@@ -60,7 +60,7 @@ hub_expect( 'Your BrandDad dashboard' === $dash['heading'], 'dashboard copy has 
 hub_expect( false !== strpos( json_encode( $dash ), 'does not start a charge' ), 'dashboard copy does not start a charge' );
 hub_expect( false !== strpos( json_encode( $dash ), 'inquiry only' ), 'dashboard copy keeps studios as inquiry' );
 $surf = file_get_contents( dirname( __DIR__ ) . '/deploy/cursor/bds-customer-surfaces-mu.php' );
-hub_expect( false !== strpos( $surf, 'Version: 0.2.10' ), 'surfaces MU stamps 0.2.10' );
+hub_expect( false !== strpos( $surf, 'Version: 0.2.11' ), 'surfaces MU stamps 0.2.11' );
 hub_expect( false === strpos( $surf, 'wp_get_referer' ), 'saved-listing redirects stay on this host' );
 hub_expect( false !== strpos( $surf, 'See membership plans' ), 'guest hub opens membership plans' );
 hub_expect( false !== strpos( $surf, 'select-your-plan' ), 'guest hub See membership plans goes to Select your plan' );
@@ -142,6 +142,8 @@ $ops_keys = bds_hub_ops_inspect_view(
 	)
 );
 hub_expect( 'keys_present_flags_off' === $ops_keys['state'], 'keys without flags stay gated' );
+hub_expect( false === stripos( json_encode( $ops_keys ), 'FormWise' ), 'owner inspector keeps the white-label provider name private' );
+hub_expect( false !== strpos( json_encode( $ops_keys ), 'AI execution key' ), 'owner inspector uses provider-neutral AI wording' );
 
 if ( $failed > 0 ) {
 	fwrite( STDERR, "{$failed} failed\n" );

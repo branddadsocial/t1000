@@ -332,11 +332,11 @@ if ( ! function_exists( 'bds_hub_ops_inspect_view' ) ) {
 			? 'WooCommerce has at least one active webhook. Delivery secrets stay in the dashboard.'
 			: 'No active WooCommerce webhooks were counted. Stripe Dashboard delivery is an owner inspect.';
 		$lines[] = $on( 'formwise_exec' )
-			? 'FormWise execution key is defined (value not shown).'
-			: 'FormWise execution key is missing. Owner supplies it. Cursor will not invent it.';
+			? 'AI execution key is defined (value not shown).'
+			: 'AI execution key is missing. It must be supplied by the owner.';
 		$lines[] = $on( 'formwise_prov' )
-			? 'FormWise provisioning key is defined (value not shown).'
-			: 'FormWise provisioning key is missing. Owner supplies it. Cursor will not invent it.';
+			? 'AI provisioning key is defined (value not shown).'
+			: 'AI provisioning key is missing. It must be supplied by the owner.';
 		$flag_labels = array(
 			'followup_flag'        => 'Follow-up mail',
 			'leads_flag'           => 'Lead writes',
@@ -348,13 +348,13 @@ if ( ! function_exists( 'bds_hub_ops_inspect_view' ) ) {
 		foreach ( $flag_labels as $key => $label ) {
 			if ( $on( $key ) ) {
 				$any_flag = true;
-				$lines[]  = $label . ' flag is on. Leave it off until FormWise keys and mail gates pass.';
+				$lines[]  = $label . ' flag is on. Leave it off until AI provider keys and mail gates pass.';
 			} else {
 				$lines[] = $label . ' flag is off.';
 			}
 		}
 		$lines[] = $on( 'entitlements_flag' )
-			? 'Entitlements flag is on; FormWise lifecycle still fail-closes without keys.'
+			? 'Entitlements flag is on; the AI provider lifecycle still fail-closes without keys.'
 			: 'Entitlements flag is off.';
 		$keys = $on( 'formwise_exec' ) && $on( 'formwise_prov' );
 		if ( $any_flag && ! $keys ) {
