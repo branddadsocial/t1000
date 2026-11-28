@@ -1,5 +1,12 @@
 # BrandDad Codex test results
 
+## 2026-11-28 Public/mobile navigation acceptance
+
+- Live 390px Social acceptance: homepage and Services have no horizontal overflow, use the approved logo/wordmark, expose one AI launcher, keep the primary calls to action visible, and render the recommendation form as a readable single-column card with separated consent choices.
+- Live 320px and 390px Directory acceptance: homepage and location-first category page have no document overflow and expose one Directory Concierge launcher. The category flow begins with country, region, city, then category and does not show a mixed worldwide result list before a place is selected.
+- Defect reproduced at 390px on the category page: the language switch pushed the hamburger to x=389.6 with a 40px width, fully outside the viewport. The staged guard gives the brand mark and every action a fixed mobile width budget totaling less than 320px while preserving Search, Account, EN, ES, and Menu.
+- Focused syntax/behavior coverage and complete regression pass: 49 Node contracts, 23 PHP behavior tests, 70 recursive deploy PHP lints, and a clean `git diff --check`.
+
 ## 2026-11-28 Directory legacy importer retirement guard
 
 - Recovered the historical multi-city importer template and verified its public GET token can reach privileged listing writes after setting WordPress user ID 1; the executable plugin name is still present in the live MU inventory.

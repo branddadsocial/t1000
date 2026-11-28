@@ -1,5 +1,13 @@
 # BrandDad production checklist
 
+## Public/mobile finalization
+
+- [x] Recheck live Social and Directory core public routes; all sampled routes return HTTP 200.
+- [x] Verify Social at 390px: no horizontal overflow, one AI launcher, polished recommendation form, and canonical `$19.99` AI Website Improvement Plan instead of the retired `$149` speed offer.
+- [x] Verify Directory at 320px and 390px: location-first discovery, one Concierge launcher, and no mixed listings before a location/category selection.
+- [x] Stage and behavior-test a Directory-only mobile navigation guard that keeps Search, Account, EN, ES, and Menu inside the viewport without overwriting `bds-dir-menu-chrome`.
+- [ ] Deploy the mobile navigation guard with rollback after the final consolidated release gate, then verify 320/375/390/430px on Home, Categories, Businesses, Events, Jobs, Classifieds, Add Listing, and Dashboard.
+
 ## Directory must-use consolidation gate
 
 - [x] Inventory the production must-use layer read-only: 178 must-use plugins; 51 regular plugins (39 active, 12 inactive).

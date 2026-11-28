@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-28 — Final public/mobile navigation audit
+
+- Rechecked the live Social homepage, Services, Shop, account handoff, website checker, core one-time products, AI Social Growth, and AI Website Improvement Plan. All sampled routes return HTTP 200; the public website checker no longer exposes the retired `$149 Website Speed Optimization` offer, the canonical AI plan is `$19.99`, visible pages do not expose FormWise branding, and the Social mobile homepage has one AI launcher with no horizontal overflow.
+- Rechecked the live Directory homepage, location-first category flow, Businesses, Events, Jobs, Classifieds, and Add Listing. The location-first page correctly withholds categories until a location is chosen and shows one Directory Concierge launcher.
+- Found a shared mobile-header defect at 390px: when the EN/ES control is present, Search, Account, both language buttons, and the hamburger exceed the viewport, leaving the menu off-screen. Staged a Directory-only CSS guard that collapses the text wordmark to the existing accessible logo mark and bounds every action width at 520px and below without replacing the protected shared navigation plugin.
+- Full local verification after the navigation guard: 49 Node contracts, 23 PHP behavior tests, 70 recursive deploy PHP lints, and `git diff --check` pass. Production remains unchanged pending the final consolidated deployment gate.
+
 ## 2026-11-28 — Directory must-use performance inventory
 
 - Completed a signed-in, read-only production inventory of the Directory plugin stack without changing WordPress state.
