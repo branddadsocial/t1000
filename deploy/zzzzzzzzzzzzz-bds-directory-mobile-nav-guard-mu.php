@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Mobile Navigation Guard
  * Description: Keeps the complete Directory navigation reachable when the language switch is present on narrow screens.
- * Version: 0.1.0
+ * Version: 0.1.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +18,7 @@ function bds_directory_mobile_nav_guard_css() {
 		return;
 	}
 	?>
-	<style id="bds-directory-mobile-nav-guard-css" data-version="0.1.0">
+	<style id="bds-directory-mobile-nav-guard-css" data-version="0.1.1">
 		@media (max-width: 520px) {
 			body .bdd-header .bdd-header__inner {
 				width: 100% !important;
@@ -53,6 +53,10 @@ function bds_directory_mobile_nav_guard_css() {
 				flex: 0 0 38px !important;
 				width: 38px !important;
 				min-width: 38px !important;
+			}
+
+			body .bdd-header .bdd-add-menu {
+				display: none !important;
 			}
 
 			body .bdd-header #bds-lang-switch {

@@ -42,6 +42,9 @@ bds_directory_mobile_nav_expect( false !== strpos( $directory_css, '.bdd-header_
 bds_directory_mobile_nav_expect( false !== strpos( $directory_css, '#bds-lang-switch button' ), 'language controls receive bounded widths' );
 bds_directory_mobile_nav_expect( false !== strpos( $directory_css, '.bdd-mobile-menu > summary' ), 'the hamburger keeps a dedicated reachable width' );
 bds_directory_mobile_nav_expect( false !== strpos( $directory_css, '.bdd-brand__name' ), 'the text wordmark yields to the full control set on narrow screens' );
+bds_directory_mobile_nav_expect( false !== strpos( $directory_css, '.bdd-add-menu' ), 'the wide desktop add-listing control yields to the complete mobile menu' );
+bds_directory_mobile_nav_expect( false !== strpos( $directory_css, 'display: none !important' ), 'the desktop add-listing control cannot push the mobile menu off screen' );
+bds_directory_mobile_nav_expect( false !== strpos( $directory_css, 'data-version="0.1.1"' ), 'the handoff-page correction has a distinct production marker' );
 
 $bds_directory_mobile_nav_host = 'branddad.social';
 ob_start();
