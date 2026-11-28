@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Frontend Polish
  * Description: Consolidates public sales surfaces, removes duplicate widgets, and keeps Services, Shop, product, and website-check pages visually focused.
- * Version: 1.0.19
+ * Version: 1.0.20
  * Author: BrandDad
  *
  * Secure design:
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_FRONTEND_POLISH_VERSION', '1.0.19' );
+define( 'BDS_FRONTEND_POLISH_VERSION', '1.0.20' );
 
 /**
  * Isolate the recovered health widget from a legacy whole-page script scrubber.
@@ -219,7 +219,22 @@ function bds_fp_services_content() {
 	);
 	$web = array();
 	if ( function_exists( 'bds_svc_catalog' ) ) {
-		foreach ( (array) bds_svc_catalog() as $row ) {
+		/*
+		 * Keep the public funnel aligned with the products customers actually
+		 * reach. Several historical service slugs now redirect to consolidated AI
+		 * products, so showing their old names and prices creates a misleading
+		 * name/price/destination mismatch. Historical products and orders remain
+		 * untouched; only the public comparison is narrowed to the three current
+		 * website-help paths.
+		 */
+		$catalog = (array) bds_svc_catalog();
+		$web_keys = array(
+			'website-speed-optimization',
+			'business-growth-consultation-60',
+			'complete-business-fix',
+		);
+		foreach ( $web_keys as $web_key ) {
+			$row = isset( $catalog[ $web_key ] ) ? $catalog[ $web_key ] : null;
 			if ( ! is_array( $row ) || empty( $row['slug'] ) || empty( $row['title'] ) || empty( $row['blurb'] ) ) {
 				continue;
 			}

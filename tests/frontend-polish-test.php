@@ -24,7 +24,15 @@ function shortcode_exists() { return false; }
 function get_theme_mod() { return 0; }
 function wp_get_attachment_image_url() { return ''; }
 function wp_parse_url( $url, $part = -1 ) { return parse_url( $url, $part ); }
-function bds_svc_catalog() { return array( array( 'slug' => 'website-speed-optimization', 'title' => 'AI Website Improvement Plan', 'price' => 19.99, 'type' => 'simple', 'blurb' => 'A clear plan.', 'url' => 'https://branddad.social/product/branddad-smartsites-website-optimizer/' ) ); }
+function bds_svc_catalog() {
+	return array(
+		'website-speed-optimization' => array( 'slug' => 'website-speed-optimization', 'title' => 'AI Website Improvement Plan', 'price' => 19.99, 'type' => 'simple', 'blurb' => 'A clear plan.', 'url' => 'https://branddad.social/product/branddad-smartsites-website-optimizer/' ),
+		'business-growth-consultation-60' => array( 'slug' => 'business-growth-consultation-60', 'title' => 'Business Growth Consultation (60 min)', 'price' => 149, 'type' => 'simple', 'blurb' => 'A focused diagnosis.', 'url' => 'https://branddad.social/product/business-growth-consultation-60/' ),
+		'complete-business-fix' => array( 'slug' => 'complete-business-fix', 'title' => 'BrandDad Complete Business Fix', 'price' => 499, 'type' => 'simple', 'blurb' => 'A scoped implementation package.', 'url' => 'https://branddad.social/product/complete-business-fix/' ),
+		'fix-my-website' => array( 'slug' => 'fix-my-website', 'title' => 'Fix My Website', 'price' => 49, 'type' => 'simple', 'blurb' => 'Legacy offer.', 'url' => 'https://branddad.social/product/fix-my-website/' ),
+		'business-directory-distribution' => array( 'slug' => 'business-directory-distribution', 'title' => 'Business Directory Distribution', 'price' => 149, 'type' => 'simple', 'blurb' => 'Legacy offer.', 'url' => 'https://branddad.social/product/business-directory-distribution/' ),
+	);
+}
 
 $_SERVER['HTTP_HOST'] = 'branddad.social';
 require dirname( __DIR__ ) . '/deploy/zzz-bds-frontend-polish-mu.php';
@@ -61,6 +69,10 @@ $checks = array(
 	'website_plan_price'=> false !== strpos( $page, '$19.99 one time' ) && false !== strpos( $page, 'Buy AI plan' ),
 	'website_plan_canonical_url'=> false !== strpos( $page, 'https://branddad.social/product/branddad-smartsites-website-optimizer/' )
 		&& false === strpos( $page, 'https://branddad.social/product/website-speed-optimization/' ),
+	'canonical_web_funnel' => false !== strpos( $page, 'Business Growth Consultation (60 min)' )
+		&& false !== strpos( $page, 'BrandDad Complete Business Fix' )
+		&& false === strpos( $page, 'Fix My Website' )
+		&& false === strpos( $page, 'Business Directory Distribution' ),
 	'health_renderer'=> function_exists( 'bds_fp_render_health_page' ),
 	'health_css'     => false !== strpos( bds_fp_health_page_css(), 'bds-fp-health-nav' ),
 	'health_menu'    => false !== strpos( bds_fp_health_page_css(), 'bds-fp-health-menu' ),
