@@ -192,7 +192,8 @@ Paid admin order        -> existing paid-state/idempotent staff-task boundary
 
 Security decisions:
 
-- Only `done-for-you-ai-management` and the six retired `bds-ig-growth-*` slugs are guarded. IDs and slugs are not accepted from request data.
+- The fixed server allowlist guards `done-for-you-ai-management`, the six retired `bds-ig-growth-*` products, unfulfilled Complete/automation packages, commissioned music products awaiting fulfillment approval, and unverified AI Ads products. IDs and slugs are not accepted from request data.
+- The approved `bds-dfy-engagement-*` bundles and `bds-dfy-audience-us` / `bds-dfy-audience-ww` upgrades are deliberately excluded. Their existing carts remain available and cannot be swept into quote-only behavior by a broad name or category match.
 - New cart additions are rejected server-side, including guarded parent/variation combinations. Hiding a button is presentation only and is not the security control.
 - Checkout validation also rejects a guarded item already present in a stale cart without deleting or changing that cart.
 - Existing orders, subscriptions, renewals, refunds, and staff-created admin orders are not mutated or cancelled.
@@ -207,5 +208,6 @@ Threat/abuse cases:
 - Stale cached product link: the destination cannot be added to a new cart after the guard loads.
 - Existing subscriber renewal: no cart validation path is used and no subscription record is changed.
 - Guessed unrelated product: exact allowlist miss leaves the product untouched.
+- Approved engagement or audience upgrade: exact allowlist miss preserves its existing WooCommerce purchasability and cart validation result.
 
 Residual risk: a previously cached HTML page may continue to display retired wording until that cache object expires, but the server-side cart rejection still prevents a new purchase. Cache refresh is a separate recoverable deployment step and must not delete global caches.

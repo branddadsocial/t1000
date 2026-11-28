@@ -2,13 +2,13 @@
 /**
  * Plugin Name: BrandDad Done-for-You Quote Guard
  * Description: Keeps Done-for-You and retired growth products quote-first without changing historical commerce records.
- * Version: 0.1.2
+ * Version: 0.1.3
  * Author: BrandDad Social
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_DFY_QUOTE_GUARD_VERSION', '0.1.2' );
+define( 'BDS_DFY_QUOTE_GUARD_VERSION', '0.1.3' );
 
 /** Exact, server-owned public slugs that must not start a new self-serve purchase. */
 function bds_dfy_quote_guard_slugs() {
@@ -30,11 +30,6 @@ function bds_dfy_quote_guard_slugs() {
 		'bds-ig-growth-ww-starter',
 		'bds-ig-growth-ww-growth',
 		'bds-ig-growth-ww-pro',
-		'bds-dfy-engagement-starter',
-		'bds-dfy-engagement-growth',
-		'bds-dfy-engagement-pro',
-		'bds-dfy-audience-us',
-		'bds-dfy-audience-ww',
 		'bd-ai-ads-setup',
 		'bd-ai-ads-starter',
 		'bd-ai-ads-growth',
@@ -195,11 +190,6 @@ function bds_dfy_quote_guard_retired_redirect() {
 		'music-album-6',
 		'music-album-12',
 		'music-monthly-partnership',
-		'bds-dfy-engagement-starter',
-		'bds-dfy-engagement-growth',
-		'bds-dfy-engagement-pro',
-		'bds-dfy-audience-us',
-		'bds-dfy-audience-ww',
 		'bd-ai-ads-setup',
 		'bd-ai-ads-starter',
 		'bd-ai-ads-growth',

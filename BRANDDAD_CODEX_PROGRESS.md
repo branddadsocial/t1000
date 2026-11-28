@@ -823,3 +823,10 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Found three homepage links to retired `#branddad-ai-solutions` and one to retired `#branddad-specialty-services`; neither fragment exists in the rendered homepage.
 - Added an exact homepage-only repair that maps those links to the current visible AI plans and assisted-submission sections. It changes no product, price, checkout, account, order, or provider behavior.
 - Extended the same nonfinancial repair to fix the Shop's missing `#content` skip-link target by pointing that exact accessibility link to the existing `#main` element only when `#content` is absent.
+
+## 2026-11-28 — Shop specialty-path fail-safe prepared
+
+- Confirmed the live Shop's Times Square, IMDb Profile Creation, and Press Release Distribution records display their high-priced human-service titles and prices but link to unrelated low-cost AI submission products. Their retired human slugs also redirect to those AI products, so a simple permalink swap is not safe.
+- Added a nonfinancial, exact-card fail-safe for product IDs `49750`, `50083`, and `49746`: their public Shop links go to the BrandDad inquiry path and the action reads `Ask about this service`. It enables no checkout and changes no product, price, order, customer, subscription, or catalog record.
+- Corrected the undeployed quote-guard candidate from `0.1.2` to `0.1.3` so the approved Engagement Starter/Growth/Pro and US/Worldwide audience upgrades remain purchasable. Removed the same five approved upgrades from the undeployed response-repair quote list.
+- The payment-layer correction remains undeployed pending the mandatory remote Rafter review. The live upgrade carts were not changed.

@@ -1304,6 +1304,17 @@ Updated: 2026-11-19
 | Security surface | NONE — no user input, SQL, auth, credentials, files, network, deletion, serialization, or dependencies |
 | Live mutation | NONE — candidate prepared only |
 
+## 2026-11-28 — Shop specialty-path and upgrade-scope correction
+
+| Check | Result |
+|---|---|
+| Live specialty-card trace | FAIL FOUND — three human service cards link to unrelated AI products |
+| Safe inquiry fallback | PASS — exact three card IDs map to the fixed Contact path with no checkout activation |
+| Approved upgrade scope | PASS — Engagement Starter/Growth/Pro and US/Worldwide audience upgrades are excluded from the staged quote guard |
+| Quote-only scope | PASS — Done-for-You base, retired growth, unfulfilled Complete packages, commissioned music, and unverified AI Ads remain guarded |
+| Focused behavior tests | PASS — quote guard, Shop response candidate, and specialty-card integrity |
+| Live mutation | NONE — no public product, price, cart, order, customer, subscription, or provider state changed |
+
 ## 2026-11-28 — Social conversion-link integrity
 
 | Check | Result |
