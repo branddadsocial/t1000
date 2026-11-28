@@ -1,5 +1,13 @@
 # BrandDad Codex test results
 
+## 2026-11-28 Directory legacy importer retirement guard
+
+- Recovered the historical multi-city importer template and verified its public GET token can reach privileged listing writes after setting WordPress user ID 1; the executable plugin name is still present in the live MU inventory.
+- Added a narrowly scoped fail-closed guard that returns HTTP 410 before the historical priority-99 callback, never parses or reflects the query value, and leaves ordinary requests unchanged.
+- Focused behavior test passes for ordinary traffic, attacker-controlled token/batch/finish values, non-caching, stable 410 status, and non-reflection.
+- Complete local suite passes: 49 Node contracts, 22 PHP behavior tests, 69 recursive deploy PHP lints, and `git diff --check`.
+- Manual Rafter/OWASP ASVS L2 review is documented in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`. The required remote fast scan remains reserved for the final stable release revision; the guard is not deployed or production-ready before that gate.
+
 ## 2026-11-26 AI Website Improvement Plan
 
 - Local verification: 42/42 Node contract files passed, 42/42 deployment PHP files linted, the focused frontend renderer passed 15/15 checks, and both repositories passed `git diff --check` apart from Git's expected CRLF notices.

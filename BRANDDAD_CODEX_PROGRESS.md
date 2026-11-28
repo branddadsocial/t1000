@@ -11,6 +11,8 @@
 - Rafter was deliberately not rerun. The final stable release revision will be scanned once after all other changes are consolidated.
 - Traced five candidate files to local source. The one-run Directory seed is an unconditional top-level no-op and the completed homepage repair is intentionally temporary; those are the only strong archive candidates after live hash proof. The retired engagement layer, language kill switch, and SMM cutover remain operational compatibility/control layers and must stay until replacements and dependency proof exist.
 - Attempted a read-only live hash/source capture through StartHost File Manager. The platform returned `CONNECTION PROBLEM` and the authenticated session then expired, so no Directory file was opened or changed. Live hash capture remains pending; no Rafter credit was consumed.
+- Recovered archived source evidence for the two remaining Directory retirement candidates. The GSC meta is still present in live public HTML and must stay. The multi-city importer template exposes a replayable public GET trigger that assumes WordPress user ID 1, so a narrow fail-closed 410 guard is now staged locally with secure-design notes and focused behavior coverage.
+- Full local verification after the guard: 49 Node contracts, 22 PHP behavior tests, 69 recursive deploy PHP lints, and `git diff --check` pass. The guard remains undeployed until the single final Rafter fast scan passes.
 
 ## 2026-11-27 AI website-plan catalog deduplication release candidate
 

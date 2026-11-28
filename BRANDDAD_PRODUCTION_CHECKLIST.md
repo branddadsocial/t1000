@@ -5,9 +5,11 @@
 - [x] Inventory the production must-use layer read-only: 178 must-use plugins; 51 regular plugins (39 active, 12 inactive).
 - [x] Record temporary/one-run/retired candidates and cache/language/metadata/navigation/homepage overlap groups in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`.
 - [x] Leave all live files and plugin states unchanged during discovery.
-- [ ] Obtain source/include graphs and completion markers for each proposed retirement candidate.
+- [x] Obtain local/archived source, include references, and completion behavior for each proposed retirement candidate; exact live hashes remain a separate gate.
 - [x] Classify the five candidates available in local source: seed and homepage repair are strong archive candidates after live hash proof; engagement compatibility, language kill switch, and SMM cutover must remain.
 - [ ] Capture live hashes/source for the GSC verification meta and multi-city leads importer, and compare the live seed/repair hashes to reviewed source.
+- [x] Verify the public Directory homepage still emits the historical GSC verification tag; keep that plugin until an authoritative alternative verification method is proven.
+- [x] Stage and behavior-test a fail-closed HTTP 410 guard for the legacy multi-city GET importer; keep it undeployed until the final Rafter gate passes.
 - [ ] Retry the read-only live hash capture only after StartHost File Manager is healthy and authenticated; the 2026-11-28 attempt ended on a platform `CONNECTION PROBLEM` without changing files.
 - [ ] Stage and measure one candidate at a time with rollback, checkout, account, listing, mobile, cache, cron, and error-log checks.
 - [ ] Perform any live file move only as a separately authorized, recoverable action after backup and proof; never broad-purge the 178-file directory.
