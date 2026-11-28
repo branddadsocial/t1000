@@ -291,3 +291,13 @@ Nothing unchecked above may be described as fully operational.
 - [x] Restore StartHost File Manager to Social `/public_html/branddad.social/wp-content/mu-plugins`.
 - [x] Pass 49 Node contract files, 20 PHP behavior tests, 67 deployment PHP lints, release checksum verification, and `git diff --check`.
 - [x] Preserve all products, prices, carts, orders, payments, refunds, subscriptions, customers, provider assets, and JustAnotherPanel state.
+
+## 2026-11-28 Bounded operational recheck
+
+- [x] Confirm ticket `898665003` still awaits staff; do not send a duplicate reply without material new evidence and action-time confirmation.
+- [x] Confirm StartHost still shows the package malware flag and zero saved Scheduled Tasks; keep GitHub as the only runner.
+- [x] Confirm the latest scheduled GitHub cron run completed with HTTP 200; retain a watch item for the earlier transient HTTP 401.
+- [x] Stop Directory probing after the homepage and Events route again exceeded the 12-second bound; keep the provider telemetry/root-cause gate open.
+- [x] Confirm the named FormWise WordPress execution key remains unused and over-privileged; do not describe the installed production key as identified or least privilege.
+- [ ] With action-time authorization, create a dedicated FormWise organization key with only `agents:execute`, `flows:execute`, and `apps:execute`; install it as `BDS_FORMWISE_EXECUTION_KEY` through a rollback-safe server-secret handoff, run one bounded no-credit/readiness check and one approved semantic execution, then verify that key's usage timestamp.
+- [ ] Separately create a FormWise organization provisioning key with only `end_users:read` and `end_users:write`; install it as `BDS_FORMWISE_PROVISIONING_KEY` only after the safe subscription lifecycle acceptance is ready. Never reuse the execution key for provisioning.

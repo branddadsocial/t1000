@@ -840,3 +840,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Verified the Social inquiry links and labels in desktop output and the Social Shop at 390x844 in a one-column mobile layout with the compact menu. Verified the refreshed Directory homepage at 390x844 with its compact header, location-first search, and no stale Featured fulfillment text.
 - Full local validation passes 49/49 Node contract files, 20/20 PHP behavior tests, 67/67 deployment PHP lints, release checksum verification, and `git diff --check`.
 - These repairs changed no product, price, checkout, order, payment, refund, subscription, customer, FormWise asset, or JustAnotherPanel setting. File Manager was restored to Social `/public_html/branddad.social/wp-content/mu-plugins`.
+
+## 2026-11-28 — bounded launch-readiness recheck
+
+- Reopened StartHost ticket `898665003` read-only. It remains `Awaiting Staff Reply`, last updated 27 November 2026 at 05:21:42; no duplicate support reply was sent.
+- Rechecked the hosting package and Scheduled Tasks control. The package still displays `Malware Detected On This Package` with last scan 26 November 2026, and the Scheduled Tasks page still reports zero saved tasks. The GitHub fallback was left as the only runner.
+- GitHub Actions shows the latest scheduled `BrandDad Social wp-cron` run completed successfully on 28 November 2026 at 18:30 UTC with HTTP 200. One earlier scheduled run returned HTTP 401, followed by a successful manual run and the later successful scheduled run; no workflow or scheduler setting was changed.
+- Bounded public checks returned HTTP 200 for Social Home, Services, and Shop in about 1.1–1.6 seconds. The first Directory homepage request timed out after 12 seconds with zero bytes; the Events request also exceeded 12 seconds before returning its expected redirect. Further Directory route probing was stopped to avoid adding load. This reproduces the unresolved provider/database/PHP-worker stability incident.
+- Rechecked the FormWise organization API page without executing a workflow or spending credits. `BrandDad Social WP execution` still reports `Never used`, and its displayed permissions include edit access for Agents, Flows, Teams, and knowledgebases. The installed production credential therefore still cannot be positively identified as that named key, and the named key is not least privilege.
+- No ticket, key, permission, scenario, scheduler, product, order, payment, customer, provider workflow, or website record changed during this read-only batch.

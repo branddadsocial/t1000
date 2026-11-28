@@ -294,7 +294,7 @@
 - `https://directory.branddad.social/wp-json/`: HTTP 200, TLS verification result 0.
 - Neither public REST index currently advertises a `/branddad/v1` route. This is positive evidence that the new backend package has not been deployed; local readiness must not be described as live functionality.
 
-Updated: 2026-11-19
+Updated: 2026-11-28
 
 ## 2026-11-19 hosted staging Business Essentials fixture verification
 
@@ -1342,3 +1342,17 @@ Updated: 2026-11-19
 | Directory mobile | PASS — 390x844 renders the compact header, location-first search, and readable controls |
 | Full local regression | PASS — 49/49 Node contracts, 20/20 PHP behavior tests, 67/67 deployment PHP lints, checksum verification, and diff check |
 | Commerce/provider mutation | NONE — no product, price, checkout, order, payment, refund, subscription, customer, FormWise, or JustAnotherPanel state changed |
+
+## 2026-11-28 — bounded operational recheck
+
+| Check | Result |
+|---|---|
+| StartHost support status | OPEN — ticket `898665003` still awaits staff; no new reply sent |
+| StartHost package restriction | FAIL — malware banner remains; last scan 26 November 2026 |
+| Host-native scheduler | FAIL — control still shows zero saved tasks |
+| GitHub fallback | PASS/WATCH — latest scheduled run returned HTTP 200; one earlier run returned HTTP 401 before later successful runs |
+| Social public availability | PASS — Home, Services, and Shop returned HTTP 200 in about 1.1–1.6 seconds |
+| Directory public availability | FAIL/WATCH — Home timed out at 12 seconds with zero bytes; Events exceeded 12 seconds before its expected redirect; probing stopped |
+| FormWise key identity | FAIL — named `BrandDad Social WP execution` key still reports `Never used` |
+| FormWise least privilege | FAIL — the named key visibly has edit permissions for Agents, Flows, Teams, and knowledgebases |
+| External mutation | NONE — no ticket, key, permission, runner, provider execution, commerce, or customer state changed |

@@ -1,5 +1,12 @@
 # BrandDad shared API contracts
 
+## FormWise server credential split
+
+- `BDS_FORMWISE_EXECUTION_KEY` is a server-only FormWise organization key restricted to `agents:execute`, `flows:execute`, and `apps:execute`. The current runtime calls known published IDs directly and does not require Agent, Flow, App, Team, or knowledgebase write access.
+- `BDS_FORMWISE_PROVISIONING_KEY` is a different server-only FormWise organization key restricted to `end_users:read` and `end_users:write`. It is used only for customer identity/plan provisioning and revocation.
+- Neither key may be rendered to the browser, stored in WordPress content, committed to Git, written to logs, or reused as the other key.
+- Key creation, permission changes, revocation, and production secret replacement require action-time authorization. Rotate one lane at a time, preserve the prior secret until the bounded readiness check succeeds, and revoke the superseded key only as a separate confirmed cleanup.
+
 ## Verified provider-cost contribution summary
 
 - Route: `GET /wp-json/branddad/v1/admin/finance/contribution`
