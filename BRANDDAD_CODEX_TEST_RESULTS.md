@@ -1461,6 +1461,9 @@ Updated: 2026-11-28
 | Billboard Submission | PASS — product `53798`; `Billboard Vendor Submission — One Inquiry`; `$49.99` one time |
 | Press Release Submission | PASS — product `53797`; `Press Release Submission — One Submission Round`; `$39.99` one time |
 | Checkout controls | PASS — billing details and Place order present on all eight isolated sessions; configured payment choices render |
+| 390px checkout | PASS — `scrollWidth 379 <= innerWidth 390`; order review 355px wide; Place order visible |
+| 320px checkout | PASS — `scrollWidth 309 <= innerWidth 320`; billing email 279px and order review 285px wide; Place order visible |
+| Payment configuration read | PASS — Stripe and PayPal active; Stripe reports recurring-payment support; no setting changed |
 | Financial mutation | NONE — no order submission, card entry, payment, webhook, entitlement, staff task, email, or provider execution |
 | Staging fixture report | PASS — launch fixture report is complete with all four launch-product checks true |
 | Staging cart/checkout | BLOCKED — exact staging host currently renders WooCommerce Coming soon in place of the cart/checkout workflow |
