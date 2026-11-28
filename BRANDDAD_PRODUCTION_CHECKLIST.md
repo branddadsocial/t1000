@@ -19,11 +19,11 @@
 - [x] Record temporary/one-run/retired candidates and cache/language/metadata/navigation/homepage overlap groups in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`.
 - [x] Leave all live files and plugin states unchanged during discovery.
 - [x] Obtain local/archived source, include references, and completion behavior for each proposed retirement candidate; exact live hashes remain a separate gate.
-- [x] Classify the five candidates available in local source: seed and homepage repair are strong archive candidates after live hash proof; engagement compatibility, language kill switch, and SMM cutover must remain.
-- [ ] Capture live hashes/source for the GSC verification meta and multi-city leads importer, and compare the live seed/repair hashes to reviewed source.
+- [x] Classify the five candidates available in local source, then reconcile with live hashes: repair matches and remains an archive candidate; live seed differs and is now a privileged-trigger blocker; engagement compatibility, language kill switch, and SMM cutover must remain.
+- [x] Capture live hashes/source for the GSC verification meta and multi-city leads importer, and compare the live seed/repair hashes to reviewed source. GSC stays; repair matches; live seed does not match the archived no-op copy; exact live importer and seed both retain unsafe public privileged triggers.
 - [x] Verify the public Directory homepage still emits the historical GSC verification tag; keep that plugin until an authoritative alternative verification method is proven.
-- [x] Stage and behavior-test a fail-closed HTTP 410 guard for the legacy multi-city GET importer; keep it undeployed until the final Rafter gate passes.
-- [ ] Retry the read-only live hash capture only after StartHost File Manager is healthy and authenticated; the 2026-11-28 attempt ended on a platform `CONNECTION PROBLEM` without changing files.
+- [x] Stage and behavior-test a fail-closed HTTP 410 guard for both confirmed legacy privileged GET triggers (`bds_mc_leads` and `bds_seed`); keep it undeployed until the final Rafter gate passes.
+- [x] Retry the read-only live hash capture after StartHost File Manager recovered and authentication was available; four exact byte counts/SHA-256 values were recorded without saving or changing any live file.
 - [ ] Stage and measure one candidate at a time with rollback, checkout, account, listing, mobile, cache, cron, and error-log checks.
 - [ ] Perform any live file move only as a separately authorized, recoverable action after backup and proof; never broad-purge the 178-file directory.
 - [ ] Obtain StartHost database/PHP-worker telemetry before classifying the intermittent Directory outage as fixed.

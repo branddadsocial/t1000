@@ -43,15 +43,15 @@ The already documented exact-file removal for `bds-directory-home-cache-repair-m
 
 ## Local-source classification
 
-Local or archived source evidence was found for all seven named candidates. The live file must still be hash-matched before relying on a retirement classification.
+Local or archived source evidence was found for all seven named candidates. On 2026-11-28, the four priority live files were also opened read-only in the authenticated StartHost editor and copied exactly for byte-count and SHA-256 comparison. No file was saved or changed.
 
-- `bds-directory-seed-branddad-mu.php`: strongest archive candidate. The reviewed source exits through an unconditional top-level `return;` before registering any hook; the former GET force trigger is explicitly retired. If the live hash matches the reviewed source, moving this one file to a dated non-executable archive should remove include/parse work without changing runtime behavior.
-- `bds-directory-home-cache-repair-mu.php`: strong archive candidate after the already verified repair. The reviewed source is an administrator-only single-use homepage cache tool and explicitly says it is intended to be removed after the repair. Its exact removal remains a separate confirmed production action.
+- `bds-directory-seed-branddad-mu.php`: **do not classify from the archived no-op copy**. The live 29,144-byte source does not match the 30,209-byte reviewed no-op copy. The live source still accepts the public shared token `bds_seed=BDS_SEED_2026`, assigns WordPress user ID 1, and runs the seed routine. It normally no-ops after `bds_seed_branddad_done`, but the force token bypasses that completion option. Treat it as an executable privileged legacy trigger until a fail-closed replacement is reviewed and the completion marker is proved; then archive it recoverably.
+- `bds-directory-home-cache-repair-mu.php`: strong archive candidate after the already verified repair. The live 3,702-byte source is an exact SHA-256 match for the reviewed administrator-only single-use homepage cache tool and explicitly says it is intended to be removed after the repair. Its exact removal remains a separate confirmed production action.
 - `bds-directory-engagement-group-mu.php`: **keep for now**. Although the product is retired, the file still registers the `/engagement/` redirect, retired REST responses, legacy status/admin compatibility, and related hooks. Removing it without a smaller compatibility replacement could revive dead routes or break callers.
 - `aaa-bd-lc-killswitch.php`: **keep for now**. It actively suppresses the older language/currency UI and assets. Removing it by itself could restore the translator clutter the owner asked to keep off the public site. Retire it only together with the underlying obsolete switcher layer.
 - `bds-smm-prepaid-rest-mu.php`: **keep for now**. It still registers an authenticated status/cutover route and can mutate exact product metadata when deliberately invoked. Confirm cutover completion, remove every dependency, and preserve status evidence before retirement.
 - `bds-gsc-verify-meta-mu.php`: **keep for now**. A 296-byte archived source stub adds the Google verification meta at `wp_head` priority 1, and a fresh public homepage response still contains that exact tag. No alternative DNS verification record was observed in the focused check. Removing it could break Search Console ownership.
-- `bds-directory-mc-leads-import-oneshot.php`: **block execution, then archive after proof**. The historical template uses an unauthenticated shared GET token, elevates the request to WordPress user ID 1, and writes listings. It self-renames only when the final run supplies `finish=1` and completes without errors. Because production still reports the executable `.php` filename, the safe release adds a fail-closed 410 guard; exact live source/hash and completion evidence are still required before moving the legacy file.
+- `bds-directory-mc-leads-import-oneshot.php`: **block execution, then archive after proof**. The exact live 64,425-byte source confirms the unauthenticated shared GET token, elevation to WordPress user ID 1, and listing writes. It self-renames only when the final run supplies `finish=1` and completes without errors. Because production still exposes the executable `.php` filename, the staged fail-closed 410 guard remains required before any release; completion evidence and a recoverable archive are still required before moving the legacy file.
 
 No source-backed evidence currently supports removing the GSC ownership tag, engagement compatibility layer, language kill switch, or SMM cutover route.
 
@@ -66,30 +66,43 @@ Reviewed-source SHA-256 references for later live comparison:
 
 ## Live-source capture status
 
-The 2026-11-28 read-only StartHost File Manager attempt did not reach the Directory MU-plugin folder. The hosting file browser reported `CONNECTION PROBLEM` while listing the account root, then the authenticated session expired. No file was opened, edited, moved, renamed, uploaded, or deleted. Live hash capture remains blocked until StartHost's file-manager connection is healthy and a fresh authenticated session is available.
+The first 2026-11-28 StartHost attempt ended on `CONNECTION PROBLEM` without reaching the Directory files. A later authenticated retry succeeded. Each target was opened in the StartHost code editor, selected and copied without saving; the editor was closed after capture. No live file was edited, moved, renamed, uploaded, or deleted.
 
-## Multi-city importer retirement guard design
+| Live file | Bytes | Live SHA-256 | Comparison / decision |
+|---|---:|---|---|
+| `bds-gsc-verify-meta-mu.php` | 296 | `EFEED0E8CA76227799C03F4ED9933658C46D738515EE47FEE38E0F44F96B8235` | Exact live source emits the currently observed Search Console verification tag. Keep until an authoritative alternate ownership method is proved. |
+| `bds-directory-mc-leads-import-oneshot.php` | 64,425 | `27392BBBF6878C30B60C45CCFA47803C676F89CFF470ACF302A1838836E9D6A0` | Exact live source confirms the public shared-token/user-1 importer. Do not invoke. Staged 410 guard must pass final Rafter before deployment; archive only after completion/rollback proof. |
+| `bds-directory-seed-branddad-mu.php` | 29,144 | `BFA8BFC77B37B7E7981A81C9D14AFE30B4238B894E1DA235EC23F2AF0AE5D0FA` | Does **not** match reviewed no-op copy `A94D...9392`; exact live source still exposes a public force token and user-1 elevation. Do not invoke or archive based on the old copy. |
+| `bds-directory-home-cache-repair-mu.php` | 3,702 | `4BE0D58578E6662E1DE16888BD64CECE37E40AB42874348BBB2E97B5C4588B08` | Exact match to reviewed temporary admin-only repair. Remains a recoverable archive candidate after separate destructive-action approval. |
 
-The historical source inventory contains a template matching the live plugin name `bds-directory-mc-leads-import-oneshot.php`. That template accepts a public GET query, sets WordPress user ID 1, and performs listing writes. Its self-retirement occurs only when the caller supplies `finish=1`, the final batch completes, and the run has no errors. Because the production MU inventory still exposes the executable `.php` filename, the import trigger must be treated as live until its exact source/hash is captured.
+The live hashes close the source-identification gate, not the security/deployment gate. The importer guard and any seed-trigger retirement change touch privileged request execution and remain undeployed until the required final Rafter fast scan can review the exact release revision.
+
+## Legacy privileged-trigger retirement guard design
+
+The exact live `bds-directory-mc-leads-import-oneshot.php` source accepts a public GET query, sets WordPress user ID 1, and performs listing writes. Its self-retirement occurs only when the caller supplies `finish=1`, the final batch completes, and the run has no errors. The exact live `bds-directory-seed-branddad-mu.php` also accepts a public GET force token, sets WordPress user ID 1, and can seed listings/products even after the normal completion option is present. Because production still exposes both executable `.php` files, both public force triggers must be treated as live until the reviewed guard is deployed and archive proof is complete.
 
 Secure-design decisions for the staged guard:
 
 - **Data flow / trust boundary:** Internet request query → CDN/WAF → WordPress MU bootstrap → local retirement guard. No request field is persisted or forwarded.
-- **Accepted input:** only the presence of the exact legacy key `bds_mc_leads` matters. Its value, batch, size, city, photo, and finish parameters are never parsed or reflected.
-- **Behavior:** a request containing that key receives a generic HTTP 410 response before the legacy importer callback runs. Every request without that exact key is unchanged.
+- **Accepted input:** only the presence of either exact legacy key, `bds_mc_leads` or `bds_seed`, matters. Values and companion parameters are never parsed, normalized, logged, stored, or reflected. Unknown keys remain untouched.
+- **Behavior:** a request containing either retired key receives one generic HTTP 410 response before either legacy callback runs. Every request without both exact keys is unchanged.
 - **Authorization:** there is no public or administrator bypass. Any future import requires a new authenticated, nonce-protected, bounded workflow instead of re-enabling the shared URL token.
 - **Side effects:** the guard performs no database, file, cache, account, listing, payment, or provider write. It only terminates the retired trigger request.
-- **Abuse twin:** an attacker replays the known legacy URL to create/update listings or consume server resources; the guard turns the request into a constant-cost 410 response.
-- **STRIDE:** spoofing/elevation are closed by removing the URL-token path; tampering is prevented because no input reaches the importer; disclosure is limited by a generic response; denial risk is bounded to ordinary WordPress bootstrap cost; repudiation is not material because the retired endpoint performs no action.
-- **Residual risk:** the legacy importer file remains parsed on normal requests until separately archived. The guard prevents execution but does not remove that parse cost. Exact live hash capture and recoverable archive remain separate follow-up work.
+- **Abuse twin:** an attacker replays either known legacy URL to create/update listings/products or consume server resources; the guard turns both requests into the same constant-cost 410 response.
+- **STRIDE:** spoofing/elevation are closed by removing both URL-token paths; tampering is prevented because no request value reaches an importer/seed routine; disclosure is limited by one generic response; denial risk is bounded to ordinary WordPress bootstrap cost; repudiation is not material because the retired endpoints perform no action.
+- **Negative-space assumptions:** the guard must load before both priority-5 and priority-99 legacy callbacks; WordPress core `wp_send_json()` remains the sole termination mechanism; no hidden caller is permitted to depend on the public tokens. The safer failure is an explicit 410 rather than silently retaining privileged backdoors.
+- **Baseline:** OWASP ASVS L2, specifically V4 access control, V5 input handling, V7 error/logging behavior, and V11 abuse resistance; NIST SSDF PW.1/PW.6 and RV.1 apply to review, deployment, and subsequent vulnerability handling.
+- **Residual risk:** both legacy files remain parsed on normal requests until separately archived. The guard prevents trigger execution but does not remove their parse cost. Completion proof and recoverable archive remain separate follow-up work.
 
 Manual Rafter/OWASP review of the staged guard (ASVS L2 because the retired path formerly performed privileged listing writes):
 
-- A01 / V4 deny-by-default: `deploy/00-bds-directory-import-retirement-guard-mu.php:18-32` offers no authenticated or unauthenticated bypass and runs at init priority `-1000`, before the historical priority `99` callback.
-- A03 / V5 input and output handling: lines 19-21 check only the exact query-key presence; lines 24-31 return a constant JSON body and never parse, persist, log, execute, or reflect the request value.
-- A04 / V11 abuse resistance: every legacy-trigger request takes the same bounded termination path; the focused behavior test covers attacker-controlled value, batch, and finish inputs.
+- A01 / V4 deny-by-default: `deploy/00-bds-directory-import-retirement-guard-mu.php:18-35` offers no authenticated or unauthenticated bypass and runs at init priority `-1000`, before the historical priority-5 seed and priority-99 importer callbacks.
+- A03 / V5 input and output handling: lines 19-22 check only the presence of the two exact query keys; lines 26-33 return one constant JSON body and never parse, persist, log, execute, or reflect either request value.
+- A04 / V11 abuse resistance: every legacy-trigger request takes the same bounded termination path; the focused behavior test covers importer-only, seed-only, combined-key, attacker-controlled value, batch, and finish cases.
 - A05 / V7 error handling: the response is generic, cache-disabled, and contains no token, path, stack, database, or listing detail.
-- A02, A06-A10 / V2-V3, V6, V8-V10, V12-V14: not present in this diff—no credential, cryptography, dependency, session, deserialization, file operation, outbound request, database query, or new external service is introduced.
+- API1/BOLA and API3/BOPLA: N/A; the guard accepts no resource identifier/body and returns no object/property data. API5/BFLA is closed by making both formerly privileged public flows unconditionally unavailable. API4/API6 resource and business-flow abuse are bounded to ordinary WordPress bootstrap plus a constant response. API8 uses a fixed non-diagnostic response. API9 records the retired surface and exact live hashes here. API7/API10 are N/A because no fetch or third party is introduced.
+- A02, A06-A10 / V2-V3, V6, V8-V10, V12-V14: no credential, cryptography, dependency, session, deserialization, file operation, outbound request, database query, or new external service is introduced. File-scoped `rafter secrets` found no secret.
+- Deterministic verification: focused behavior passes; complete local regression passes 49 Node contracts, 23 PHP behavior tests, 70 deployment PHP lints, and `git diff --check` with zero failures.
 - Automated remote SAST/SCA remains intentionally deferred to the one final `rafter run --mode fast` on the stable release revision. The guard is not production-ready until that required gate passes.
 
 ## Overlap groups requiring source comparison

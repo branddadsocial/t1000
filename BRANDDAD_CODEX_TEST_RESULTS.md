@@ -1430,3 +1430,20 @@ Updated: 2026-11-28
 | Production marker | PASS — sampled handoff routes expose `data-version="0.1.1"` |
 | Full local regression | PASS — 49 Node contracts, 23 PHP behavior tests, 64 deployment PHP lints, and diff check |
 | External mutation | NONE — no form, account, listing, commerce, customer, FormWise, cache, or JustAnotherPanel state changed |
+
+## 2026-11-28 — Directory priority MU live-source verification
+
+| Check | Result |
+|---|---|
+| StartHost authenticated read | PASS — exact source copied from four live Directory MU files; every editor closed without saving |
+| GSC verification file | KEEP — 296 bytes; SHA-256 `EFEED0E8CA76227799C03F4ED9933658C46D738515EE47FEE38E0F44F96B8235`; emits the live ownership tag |
+| Multi-city importer | BLOCKER CONFIRMED — 64,425 bytes; SHA-256 `27392BBBF6878C30B60C45CCFA47803C676F89CFF470ACF302A1838836E9D6A0`; public shared token assigns user ID 1 and runs listing writes |
+| Directory seed | MISMATCH / BLOCKER — 29,144 bytes; SHA-256 `BFA8BFC77B37B7E7981A81C9D14AFE30B4238B894E1DA235EC23F2AF0AE5D0FA`; differs from archived no-op copy and retains a public force token plus user-ID-1 elevation |
+| Homepage cache repair | EXACT MATCH — 3,702 bytes; SHA-256 `4BE0D58578E6662E1DE16888BD64CECE37E40AB42874348BBB2E97B5C4588B08` |
+| Legacy trigger execution | NONE — importer and seed URLs were not invoked |
+| Production mutation | NONE — no file save/edit/move/rename/upload/delete and no listing, product, order, payment, customer, provider, or JAP change |
+| Security release status | BLOCKED — privileged-trigger guards/retirement must pass the mandatory final Rafter fast scan before deployment; quota remains 16/16 |
+| Combined retirement guard | PASS LOCALLY — `0.2.0` blocks importer-only, seed-only, and combined trigger requests with a constant cache-disabled HTTP 410 before either legacy callback |
+| Full local regression | PASS — 49 Node contracts, 23 PHP behavior tests, 70 deployment PHP lints, and `git diff --check`; zero failures |
+| Local Rafter secrets | PASS — no secret detected in the exact staged guard or its focused test/review artifacts |
+| Manual Rafter/OWASP | PASS — ASVS L2 V4/V5/V7/V11 plus web/API Top 10 evidence recorded in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md` |
