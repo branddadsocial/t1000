@@ -63,3 +63,11 @@ Updated: 2026-11-28
 | Music providers/distribution | Commission workflow concept only | Not production-ready |
 
 No installed plugin or subscription was treated as proof of API readiness.
+
+## Directory must-use layer audit — 2026-11-28
+
+- Production WordPress reports 178 automatically loaded must-use plugins, plus 51 regular plugins (39 active, 12 inactive).
+- The must-use inventory contains explicit temporary, one-run, retired, cutover, and overlapping cache/navigation/language layers. This is a credible performance risk, but it does not replace StartHost's required database/PHP-worker telemetry for the intermittent timeouts and database failures.
+- No live plugin was disabled, moved, deleted, renamed, or edited during the audit.
+- The exact inventory, overlap groups, retirement candidates, and one-file-at-a-time rollback sequence are recorded in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`.
+- Decision: do not broad-purge or consolidate live files before source/include analysis and isolated staging proof. Preserve protected production modules and use one final Rafter scan only after the release revision is stable.

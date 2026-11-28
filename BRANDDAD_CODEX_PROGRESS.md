@@ -1,5 +1,15 @@
 # BrandDad Codex progress
 
+## 2026-11-28 — Directory must-use performance inventory
+
+- Completed a signed-in, read-only production inventory of the Directory plugin stack without changing WordPress state.
+- Verified 178 automatically loaded must-use plugins and 51 regular plugins (39 active, 12 inactive).
+- Identified seven highest-confidence temporary/one-run/retired/cutover candidates and five overlap groups covering guest HTML cache, language presentation, metadata, navigation chrome, and homepage composition.
+- Restored the audited browser tab to the Food & Beverage location-first route and verified the city gate remained intact.
+- Added `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md` with exact safeguards and a one-file-at-a-time staging/rollback sequence.
+- No plugin, file, product, order, payment, subscription, customer, listing, provider asset, API key, JustAnotherPanel setting, or live cache was changed.
+- Rafter was deliberately not rerun. The final stable release revision will be scanned once after all other changes are consolidated.
+
 ## 2026-11-27 AI website-plan catalog deduplication release candidate
 
 - Identified that Social Shop exposed both legacy product `53082` and canonical product `53645` as separate **AI Website Improvement Plan** cards at `$19.99`, despite the legacy URL already redirecting to the canonical page.

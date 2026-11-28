@@ -1,5 +1,16 @@
 # BrandDad production checklist
 
+## Directory must-use consolidation gate
+
+- [x] Inventory the production must-use layer read-only: 178 must-use plugins; 51 regular plugins (39 active, 12 inactive).
+- [x] Record temporary/one-run/retired candidates and cache/language/metadata/navigation/homepage overlap groups in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`.
+- [x] Leave all live files and plugin states unchanged during discovery.
+- [ ] Obtain source/include graphs and completion markers for each proposed retirement candidate.
+- [ ] Stage and measure one candidate at a time with rollback, checkout, account, listing, mobile, cache, cron, and error-log checks.
+- [ ] Perform any live file move only as a separately authorized, recoverable action after backup and proof; never broad-purge the 178-file directory.
+- [ ] Obtain StartHost database/PHP-worker telemetry before classifying the intermittent Directory outage as fixed.
+- [ ] Run one final Rafter fast scan only after the release revision is stable; do not spend another scan on exploratory cleanup.
+
 ## Source and coordination
 
 - [x] Locate repo, domains, branches, worktrees, and Cursor ownership.
