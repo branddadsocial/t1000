@@ -182,3 +182,11 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Frontends must show organic and paid results separately and must not imply guaranteed placement, reach, followers, leads, or sales.
 - The current catalog is qualification-only/fail-closed. A future execution UI must collect explicit platform, audience, creative, schedule, and separate-budget approval before any promotion can run.
 - `deploy/zzzzz-bds-dfy-official-promotion-hotfix-mu.php` is intentionally additive: StartHost continued executing the cached `1.1.0` overlay after its file was replaced, while canonical frontend `1.0.14` was active. The hotfix removes that legacy callback and calls the canonical renderer. Keep it until the host opcode cache is safely recycled and the stale overlay can be retired through a controlled deployment.
+
+## 2026-11-28 Social Sales Assistant restore candidate
+
+- Production currently renders unrelated review-appeal copy inside the existing Sales Assistant dialog body, then hides that body through frontend-polish CSS. The launcher and dialog shell are not missing and must not be duplicated.
+- Candidate: `deploy/zzzzzzzzzzzz-bds-sales-assistant-restore-mu.php` `0.1.0`.
+- It targets only `#bds-sales-preview-dialog #bds-formwise-sales` on BrandDad Social and restores the approved white-label Suite `https://ai.branddad.social/toolsets/e49a28ba-e73c-4c4e-b945-92018cd47034` with the reviewed sandbox/referrer policy.
+- Do not rebuild the popup, create another floating icon, expose provider branding, alter the review-appeal product, or touch checkout/order logic.
+- Local tests pass, but deployment is blocked until the exact revision passes the mandatory remote Rafter fast review. Current quota: 16/16; paid Plus not authorized.

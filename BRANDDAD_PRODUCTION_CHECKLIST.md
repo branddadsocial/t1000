@@ -303,3 +303,12 @@ Nothing unchecked above may be described as fully operational.
 - [ ] Obtain a provider-supported scoped-key path, then create a dedicated key limited to `agents:execute`, `flows:execute`, and `apps:execute`; install it as `BDS_FORMWISE_EXECUTION_KEY` through a rollback-safe server-secret handoff, run one bounded no-credit/readiness check and one approved semantic execution, then verify that key's usage timestamp.
 - [ ] Separately create a provisioning key limited to `end_users:read` and `end_users:write`; install it as `BDS_FORMWISE_PROVISIONING_KEY` only after safe subscription lifecycle acceptance is ready. Never reuse the execution key for provisioning.
 - [x] Send the authorized 28 November timeout/scheduler/malware evidence to StartHost ticket `898665003`; verify the message at 19:07:44 and leave the ticket open for staff.
+
+## 2026-11-28 Social Sales Assistant restore gate
+
+- [x] Reproduce the missing-chat regression in raw production HTML and at 390x844.
+- [x] Confirm the approved white-label Sales Assistant Suite and existing launcher/dialog remain present.
+- [x] Prepare one additive exact-target restore with no duplicate launcher and no commerce/customer changes.
+- [x] Pass PHP syntax, 13 focused restore checks, 49 Node contracts, 21 PHP behavior tests, 62 deployment PHP lints, release checksums, existing frontend regression, secure design, and manual review.
+- [!] Do not deploy until the exact revision passes `rafter run --mode fast`; quota is 16/16 and paid Plus is not authorized.
+- [ ] After the gate passes, deploy with rollback, then verify desktop and 320/375/390/430 px: one launcher, one dialog, visible chat, correct Directory-independent assistant identity, no provider branding, readable light-on-dark contrast, preserved contact links, and no horizontal overflow.

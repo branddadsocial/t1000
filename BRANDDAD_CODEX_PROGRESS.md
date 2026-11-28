@@ -857,3 +857,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Stopped before key creation because the requested execution-only and provisioning-only privilege sets cannot be verified through the current FormWise UI. No key, permission, secret, server configuration, or provider credit changed; existing rollback credentials remain intact.
 - Sent the authorized fresh timeout/scheduler/malware evidence to StartHost ticket `898665003`. The submitted message is visible at 19:07:44 on 28 November 2026 and the ticket remains `Awaiting Staff Reply`.
 - The update asks StartHost for whitelist/clean-scan status, Scheduled Tasks/PHP-mail restoration without activating a second runner, and database/PHP-worker/resource telemetry. It explicitly prohibits uncoordinated file/customer-data deletion, broad cache purges, service restarts, credential rotation, plugin disabling, or scheduler activation.
+
+## 2026-11-28 — Social Sales Assistant regression isolated and repair staged
+
+- Confirmed in raw production HTML and a 390x844 browser that the single public Sales Assistant launcher opens the correct dialog shell but its conversation body has been replaced by unrelated review-appeal copy; the frontend polish rule hides that replacement, leaving only WhatsApp, consultation, and email links.
+- Confirmed the live white-label assistant plugin and approved Suite URL still exist. The approved public Sales Assistant Suite is `https://ai.branddad.social/toolsets/e49a28ba-e73c-4c4e-b945-92018cd47034`; no new Suite, Agent, key, or provider credit is needed.
+- Added an additive, late-loaded restore candidate that repairs only `#bds-sales-preview-dialog #bds-formwise-sales`, reuses the existing launcher/dialog/contact links, creates no duplicate widget, and changes no product, checkout, order, payment, subscription, customer, entitlement, or Directory surface.
+- The iframe uses the fixed white-label URL, reviewed sandbox, strict referrer policy, no camera/microphone grant, DOM-node construction, a 12-second bounded observer, and responsive mobile height.
+- Focused syntax and behavior tests, 49 Node contracts, 21 PHP behavior tests, 62 deployment PHP lints, release checksums, and the existing frontend regression pass. The secure design and manual review are recorded in `BRANDDAD_SALES_ASSISTANT_RESTORE_REVIEW.md`.
+- Production deployment remains blocked by the mandatory remote Rafter fast gate at 16/16 scans. No live file or customer state changed.

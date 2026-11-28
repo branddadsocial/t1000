@@ -1369,3 +1369,17 @@ Updated: 2026-11-28
 | Ticket status | OPEN — `Awaiting Staff Reply` |
 | Runner safety | PASS — message requests repair without activating host cron; GitHub remains the only runner |
 | Commerce/customer mutation | NONE — no product, checkout, order, payment, subscription, refund, or customer record changed |
+
+## 2026-11-28 — Social Sales Assistant restore candidate
+
+| Check | Result |
+|---|---|
+| Live regression reproduction | FAIL on production — the dialog opens, but only contact links are visible and no assistant iframe is rendered |
+| Raw HTML diagnosis | PASS — exact unrelated review-appeal block found inside `#bds-sales-preview-dialog #bds-formwise-sales` |
+| PHP syntax | PASS — restore plugin and focused test have no syntax errors |
+| Focused restore contract | PASS — 13/13 fixed-host, fixed-URL, sandbox, DOM-safety, duplicate-widget, resource-bound, and commerce-isolation checks |
+| Existing frontend regression | PASS — all 25 frontend-polish checks remain green |
+| Full local regression | PASS — 49/49 Node contracts, 21/21 PHP behavior tests, 62/62 deployment PHP lints, release checksums, and `git diff --check` |
+| Secure design/manual review | PASS — `BRANDDAD_SALES_ASSISTANT_RESTORE_REVIEW.md` |
+| Remote Rafter fast gate | BLOCKED — account remains at 16/16 scans; paid Plus not authorized |
+| Production mutation | NONE — candidate is local and undeployed |
