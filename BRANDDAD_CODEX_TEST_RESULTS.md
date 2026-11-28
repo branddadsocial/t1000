@@ -1487,8 +1487,10 @@ Updated: 2026-11-28
 |---|---|
 | Social product-parent inventory | PASS — 135/135 records inspected; 123 explicitly virtual, 12 older variable-service parents not marked virtual |
 | Non-virtual parent classification | PASS — nine published and three draft variable services; no audited record has weight or dimensions |
-| Child-variation spot proof | PASS — all three LinkedIn Done-for-You variations explicitly virtual |
-| Global shipping disable gate | OPEN — remaining older variable-service children require exact proof; shipping left unchanged |
+| Child-variation proof | PASS — 90/90 child variations across all 12 variable-service parents explicitly virtual |
+| Global shipping state | PASS — Social shipping/calculations disabled through the exact WooCommerce General control; reload retained `disabled` |
+| Shipping Site Health warning | PASS — critical count reduced from four to three; missing-method critical removed |
+| Post-change checkout smoke | PASS — Business Essentials trial/renewal, billing, card, terms, and Place order remain; no shipping-address section and no order/payment submitted |
 | Directory Site Health severity | PASS — no critical item; four recommended improvements |
 | Directory late event | OPEN — `directorist_gallery_import_cron` is late; it was not manually executed |
 | Directory page-cache test | FAIL — cURL error 28 after 5,000 ms with zero bytes |
@@ -1496,4 +1498,4 @@ Updated: 2026-11-28
 | Directory OPcache | FAIL — 128/128 MB used, 16/16 MB interned strings used, 0 B free, cache full, 79.50% hit rate |
 | Directory autoload/debug | PASS — 952 options / 214 KB acceptable; debug logging disabled |
 | StartHost escalation | PASS — exact evidence added to ticket `898665003`; read-back verified; awaiting staff reply |
-| Mutation | NONE — no product, shipping, cache, cron, plugin, theme, database, order, payment, customer, provider, or JAP setting changed |
+| Mutation | BOUNDED — only the reversible Social shipping switch changed; no product, variation, price, gateway, cache, cron, plugin, theme, database, order, payment, customer, provider, or JAP setting changed |

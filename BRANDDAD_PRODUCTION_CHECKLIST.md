@@ -42,7 +42,7 @@
 - [x] Complete the live Social Site Health read-only audit and verify both public debug-log paths are denied with HTTP 403.
 - [ ] Disable production debug logging through the protected host configuration path after capturing needed diagnostics and proving rollback; retain non-public error logging only if operationally required.
 - [ ] Inventory exact autoloaded option names/owners and sizes before changing any option; never bulk-delete the reported 1 MB set.
-- [~] Prove every active/historical product that could be sold is virtual before disabling unused WooCommerce shipping: 135/135 parent records inspected, 123 explicitly virtual, 12 older variable-service parents isolated; all three sampled LinkedIn children are virtual, but the remaining child variations still require exact proof.
+- [x] Prove every active/historical Social product configuration is virtual, then disable unused shipping: 135/135 parent records inspected; 123 explicitly virtual; all 90 child variations under the 12 variable parents explicitly virtual; Woo shipping/calculations disabled and the critical warning removed; live trial checkout remains intact.
 - [ ] Resolve page-cache/slow-origin findings with host telemetry and one authoritative cache design; do not add a competing cache layer or broad purge.
 - [x] Capture Directory Site Health runtime evidence: no critical item, late `directorist_gallery_import_cron`, page-cache cURL timeout, `advanced-cache.php` with `WP_CACHE` disabled, full 128 MB OPcache, full 16 MB interned-string buffer, and 79.50% hit rate; add exact evidence to StartHost ticket `898665003`.
 - [x] Keep secrets out of Git/frontend/logs.
