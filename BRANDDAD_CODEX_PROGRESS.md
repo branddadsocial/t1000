@@ -849,3 +849,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Bounded public checks returned HTTP 200 for Social Home, Services, and Shop in about 1.1–1.6 seconds. The first Directory homepage request timed out after 12 seconds with zero bytes; the Events request also exceeded 12 seconds before returning its expected redirect. Further Directory route probing was stopped to avoid adding load. This reproduces the unresolved provider/database/PHP-worker stability incident.
 - Rechecked the FormWise organization API page without executing a workflow or spending credits. `BrandDad Social WP execution` still reports `Never used`, and its displayed permissions include edit access for Agents, Flows, Teams, and knowledgebases. The installed production credential therefore still cannot be positively identified as that named key, and the named key is not least privilege.
 - No ticket, key, permission, scenario, scheduler, product, order, payment, customer, provider workflow, or website record changed during this read-only batch.
+
+## 2026-11-28 — confirmed credential/support follow-up
+
+- Reopened the FormWise organization API page in a fresh tab. The named `BrandDad Social WP execution` key reports `Used Nov 23, 2026`; the earlier `Never used` observation was stale UI state.
+- Verified the key still displays broad Agents, Flows, Teams, knowledgebase edit, and End users access. The new-key form offers only a name plus an optional knowledgebase restriction and does not expose endpoint-level scopes.
+- Stopped before key creation because the requested execution-only and provisioning-only privilege sets cannot be verified through the current FormWise UI. No key, permission, secret, server configuration, or provider credit changed; existing rollback credentials remain intact.
+- Sent the authorized fresh timeout/scheduler/malware evidence to StartHost ticket `898665003`. The submitted message is visible at 19:07:44 on 28 November 2026 and the ticket remains `Awaiting Staff Reply`.
+- The update asks StartHost for whitelist/clean-scan status, Scheduled Tasks/PHP-mail restoration without activating a second runner, and database/PHP-worker/resource telemetry. It explicitly prohibits uncoordinated file/customer-data deletion, broad cache purges, service restarts, credential rotation, plugin disabling, or scheduler activation.

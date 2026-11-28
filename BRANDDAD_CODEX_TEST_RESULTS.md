@@ -1356,3 +1356,16 @@ Updated: 2026-11-28
 | FormWise key identity | FAIL — named `BrandDad Social WP execution` key still reports `Never used` |
 | FormWise least privilege | FAIL — the named key visibly has edit permissions for Agents, Flows, Teams, and knowledgebases |
 | External mutation | NONE — no ticket, key, permission, runner, provider execution, commerce, or customer state changed |
+
+## 2026-11-28 — FormWise key-control and StartHost follow-up acceptance
+
+| Check | Result |
+|---|---|
+| Fresh FormWise key state | PASS — `BrandDad Social WP execution` visibly reports `Used Nov 23, 2026`; the prior `Never used` rendering was stale |
+| Existing key privilege | FAIL — the card still exposes broad Agents/Flows/Teams/knowledgebase edit plus End users access |
+| New-key least-privilege controls | BLOCKED — current UI exposes only key name and optional knowledgebase restriction, not endpoint-level scopes |
+| Credential mutation | NONE — no key created, revoked, revealed, copied, installed, or replaced; no provider credit spent |
+| StartHost update | PASS — confirmed fresh-evidence message is visible on ticket `898665003` at 19:07:44 on 28 November 2026 |
+| Ticket status | OPEN — `Awaiting Staff Reply` |
+| Runner safety | PASS — message requests repair without activating host cron; GitHub remains the only runner |
+| Commerce/customer mutation | NONE — no product, checkout, order, payment, subscription, refund, or customer record changed |
