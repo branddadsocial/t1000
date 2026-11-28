@@ -2,10 +2,12 @@
 
 ## 2026-11-28 Public/mobile navigation acceptance
 
+- Public destination crawl: 192/192 real internal destinations extracted from ten core Social/Directory pages return successful responses; zero broken destinations and zero unexpected final hosts. BrandDad.co website CTAs, HostTech hosting CTAs, and the `312-428-7008` WhatsApp route also return HTTP 200.
+- Live no-purchase Woo inspection: the six reviewed product pages each expose one cart form with the expected authoritative product ID. No cart, order, checkout, card, subscription, or customer record was created. The staged bounded-submission CTA filter changes only four exact allowlisted labels and preserves unrelated product text.
 - Live 390px Social acceptance: homepage and Services have no horizontal overflow, use the approved logo/wordmark, expose one AI launcher, keep the primary calls to action visible, and render the recommendation form as a readable single-column card with separated consent choices.
 - Live 320px and 390px Directory acceptance: homepage and location-first category page have no document overflow and expose one Directory Concierge launcher. The category flow begins with country, region, city, then category and does not show a mixed worldwide result list before a place is selected.
 - Defect reproduced at 390px on the category page: the language switch pushed the hamburger to x=389.6 with a 40px width, fully outside the viewport. The staged guard gives the brand mark and every action a fixed mobile width budget totaling less than 320px while preserving Search, Account, EN, ES, and Menu.
-- Focused syntax/behavior coverage and complete regression pass: 49 Node contracts, 23 PHP behavior tests, 70 recursive deploy PHP lints, and a clean `git diff --check`.
+- Focused syntax/behavior coverage and complete regression pass: 49 Node contracts, 23 PHP behavior tests, 70 recursive deploy PHP lints, release checksums, and a clean `git diff --check`.
 
 ## 2026-11-28 Directory legacy importer retirement guard
 

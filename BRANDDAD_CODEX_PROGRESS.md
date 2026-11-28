@@ -2,10 +2,12 @@
 
 ## 2026-11-28 — Final public/mobile navigation audit
 
+- Completed a read-only destination audit from ten core public entry pages. All 192 real internal Social/Directory destinations return a successful response, no destination leaves the intended BrandDad hosts unexpectedly, and the primary BrandDad.co, HostTech, and WhatsApp routes return HTTP 200. JavaScript template strings and Cloudflare placeholders were excluded from the customer-link result rather than misreported as broken pages.
+- Verified the live purchase controls on AI Website Improvement Plan (`53645`), Airbnb Review Appeal (`53640`), IMDb Submission (`53796`), Billboard Vendor Submission (`53798`), Press Release Submission (`53797`), and AI Social Growth (`53757`). Each page has exactly one Woo cart form for its authoritative product. Staged a presentation-only label correction so the four bounded submission services say `Buy this submission service` on their product pages instead of the generic `Add to cart`; product IDs, prices, cart behavior, fulfillment, and payment state are unchanged.
 - Rechecked the live Social homepage, Services, Shop, account handoff, website checker, core one-time products, AI Social Growth, and AI Website Improvement Plan. All sampled routes return HTTP 200; the public website checker no longer exposes the retired `$149 Website Speed Optimization` offer, the canonical AI plan is `$19.99`, visible pages do not expose FormWise branding, and the Social mobile homepage has one AI launcher with no horizontal overflow.
 - Rechecked the live Directory homepage, location-first category flow, Businesses, Events, Jobs, Classifieds, and Add Listing. The location-first page correctly withholds categories until a location is chosen and shows one Directory Concierge launcher.
 - Found a shared mobile-header defect at 390px: when the EN/ES control is present, Search, Account, both language buttons, and the hamburger exceed the viewport, leaving the menu off-screen. Staged a Directory-only CSS guard that collapses the text wordmark to the existing accessible logo mark and bounds every action width at 520px and below without replacing the protected shared navigation plugin.
-- Full local verification after the navigation guard: 49 Node contracts, 23 PHP behavior tests, 70 recursive deploy PHP lints, and `git diff --check` pass. Production remains unchanged pending the final consolidated deployment gate.
+- Full local verification after the navigation and CTA guards: 49 Node contracts, 23 PHP behavior tests, 70 recursive deploy PHP lints, release checksums, and `git diff --check` pass. Production remains unchanged pending the final consolidated deployment gate.
 
 ## 2026-11-28 — Directory must-use performance inventory
 

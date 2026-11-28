@@ -59,7 +59,7 @@ submit_expect( false !== strpos( $fixed, 'Buy this submission service' ), 'legac
 ob_start();
 bds_submit_home_legacy_patch();
 $home_patch = ob_get_clean();
-submit_expect( false !== strpos( $home_patch, 'data-version="0.2.6"' ), 'late homepage patch exposes the current submission-copy version' );
+submit_expect( false !== strpos( $home_patch, 'data-version="0.2.7"' ), 'late homepage patch exposes the current submission-copy version' );
 submit_expect( false !== strpos( $home_patch, 'branddad-ai-help' ), 'late homepage patch is limited to the exact legacy section' );
 submit_expect( false !== strpos( $home_patch, 'IMDb Submission Service — One Contribution' ), 'late homepage patch contains approved submission wording' );
 submit_expect( false === strpos( $home_patch, '/product/branddad-ai-imdb-submission-pack/' ), 'late homepage patch does not invent a second IMDb product path' );
@@ -71,6 +71,15 @@ class BdsSubmitTestProduct {
 	public function __construct( $slug ) { $this->slug = $slug; }
 	public function get_slug() { return $this->slug; }
 }
+
+submit_expect(
+	'Buy this submission service' === bds_submit_add_to_cart_text( 'Add to cart', new BdsSubmitTestProduct( 'ai-imdb-submission-pack' ) ),
+	'one-time submission products use a specific purchase action'
+);
+submit_expect(
+	'Add to cart' === bds_submit_add_to_cart_text( 'Add to cart', new BdsSubmitTestProduct( 'unrelated-product' ) ),
+	'unrelated products keep their existing purchase action'
+);
 
 class BdsSubmitTestItem {
 	public $meta = array();

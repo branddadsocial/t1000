@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Assisted Submission Services
  * Description: Defines bounded service scope and paid WooCommerce fulfillment tasks for BrandDad services.
- * Version: 0.2.6
+ * Version: 0.2.7
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.6' );
+define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.7' );
 
 /**
  * Public scope is allowlisted here; prices and service identity never come from the browser.
@@ -108,6 +108,17 @@ function bds_submit_product_title( $title, $post_id = 0 ) {
 	return is_array( $service ) ? $service['name'] : $title;
 }
 add_filter( 'the_title', 'bds_submit_product_title', PHP_INT_MAX, 2 );
+
+/** Keep the purchase action as specific as the bounded service scope. */
+function bds_submit_add_to_cart_text( $text, $product ) {
+	if ( ! is_object( $product ) || ! is_callable( array( $product, 'get_slug' ) ) ) {
+		return $text;
+	}
+	$service = bds_submit_service( (string) $product->get_slug() );
+	return is_array( $service ) ? esc_html__( 'Buy this submission service', 'branddad' ) : $text;
+}
+add_filter( 'woocommerce_product_single_add_to_cart_text', 'bds_submit_add_to_cart_text', PHP_INT_MAX, 2 );
+add_filter( 'woocommerce_product_add_to_cart_text', 'bds_submit_add_to_cart_text', PHP_INT_MAX, 2 );
 
 /** Render bounded product copy with no external-action promises beyond the approved scope. */
 function bds_submit_product_html( array $service, $short = false ) {

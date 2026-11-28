@@ -2,6 +2,10 @@
 
 ## Public/mobile finalization
 
+- [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
+- [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.
+- [x] Verify one authoritative cart form and product ID on AI Website Improvement Plan, four bounded submission services, and AI Social Growth without adding anything to a cart.
+- [x] Stage and behavior-test exact product-page CTA labels for the four bounded submission services; prices, product IDs, checkout, and fulfillment are unchanged.
 - [x] Recheck live Social and Directory core public routes; all sampled routes return HTTP 200.
 - [x] Verify Social at 390px: no horizontal overflow, one AI launcher, polished recommendation form, and canonical `$19.99` AI Website Improvement Plan instead of the retired `$149` speed offer.
 - [x] Verify Directory at 320px and 390px: location-first discovery, one Concierge launcher, and no mixed listings before a location/category selection.
