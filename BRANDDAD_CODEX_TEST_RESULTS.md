@@ -1480,3 +1480,20 @@ Updated: 2026-11-28
 | OPcache | PASS / WATCH — enabled, 98.46% hit rate, not full; interned strings at 98.80% of 16 MB |
 | Social storage | OBSERVED — 3.74 GB WordPress, 2.23 GB uploads, 83.18 MB plugins, 356.70 MB database, 6.40 GB total |
 | Mutation | NONE — no Site Health, WordPress, WooCommerce, gateway, cache, plugin, theme, file, database, order, or customer setting changed |
+
+## 2026-11-28 — product virtuality and Directory host diagnostics
+
+| Check | Result |
+|---|---|
+| Social product-parent inventory | PASS — 135/135 records inspected; 123 explicitly virtual, 12 older variable-service parents not marked virtual |
+| Non-virtual parent classification | PASS — nine published and three draft variable services; no audited record has weight or dimensions |
+| Child-variation spot proof | PASS — all three LinkedIn Done-for-You variations explicitly virtual |
+| Global shipping disable gate | OPEN — remaining older variable-service children require exact proof; shipping left unchanged |
+| Directory Site Health severity | PASS — no critical item; four recommended improvements |
+| Directory late event | OPEN — `directorist_gallery_import_cron` is late; it was not manually executed |
+| Directory page-cache test | FAIL — cURL error 28 after 5,000 ms with zero bytes |
+| Directory cache configuration | REVIEW — `advanced-cache.php` present while Site Health reports `WP_CACHE` disabled |
+| Directory OPcache | FAIL — 128/128 MB used, 16/16 MB interned strings used, 0 B free, cache full, 79.50% hit rate |
+| Directory autoload/debug | PASS — 952 options / 214 KB acceptable; debug logging disabled |
+| StartHost escalation | PASS — exact evidence added to ticket `898665003`; read-back verified; awaiting staff reply |
+| Mutation | NONE — no product, shipping, cache, cron, plugin, theme, database, order, payment, customer, provider, or JAP setting changed |
