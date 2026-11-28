@@ -808,3 +808,10 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The candidate is limited to the exact Social/Directory hosts, GET/HEAD HTML, a 2 KiB request URI, and an 8 MiB response. Admin, AJAX, cron, REST, XML-RPC, wrong-host, non-HTML, and oversized responses fail closed. It does not create a canonical from request data or mutate WordPress records.
 - Full local validation passes 49 Node contracts, 17 PHP behavior tests, 64 deployment PHP lints, release checksums, `git diff --check`, and local secret scanning. Manual OWASP web review is recorded in `BRANDDAD_PUBLIC_SEO_INTEGRITY_REVIEW.md`.
 - Required `rafter run --mode fast` was attempted and rejected at the existing 16/16 quota. The candidate remains staged and must not be deployed until that exact committed revision passes the mandatory gate.
+
+## 2026-11-28 — Directory Featured empty-state copy prepared
+
+- Verified in the rendered homepage that the category experience does not expose the repeated legacy `List here` links present in source; visitors see the intended location-first category cards.
+- Found internal fulfillment wording in the empty Featured Worldwide and Featured Near You lanes. Added a narrow translation filter that changes only the two exact protected-plugin strings and leaves Featured pricing, rules, inventory, rotation, checkout gating, and the protected implementation untouched.
+- New public wording asks the owner to claim the listing and request the named placement, and clearly says availability is confirmed before payment.
+- The filter has no user input, database, payment, credential, file, network, or dependency surface. Its focused behavior test and PHP lint pass. It is prepared for Directory deployment but has not changed the live site.

@@ -1292,3 +1292,14 @@ Updated: 2026-11-19
 | Manual OWASP review | PASS — A01–A10 recorded in `BRANDDAD_PUBLIC_SEO_INTEGRITY_REVIEW.md` |
 | Mandatory remote review | BLOCKED — fast allowance remains 16/16; paid Plus not used |
 | Production deployment | NOT PERFORMED — staged only; no live HTML, record, or provider state changed |
+
+## 2026-11-28 — Directory Featured copy polish
+
+| Check | Result |
+|---|---|
+| Rendered category flow | PASS — location-first category cards are visible; legacy repeated `List here` source links are not rendered |
+| Exact copy replacement | PASS — only the two intended `branddad` translation strings change |
+| Unrelated translations | PASS — other domains and other BrandDad strings remain unchanged |
+| PHP lint | PASS |
+| Security surface | NONE — no user input, SQL, auth, credentials, files, network, deletion, serialization, or dependencies |
+| Live mutation | NONE — candidate prepared only |
