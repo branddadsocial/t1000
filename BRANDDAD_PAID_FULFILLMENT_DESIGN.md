@@ -12,6 +12,8 @@ One-time submission products keep their immutable service metadata on the order 
 
 BrandDad Custom Business Automation remains a public base subscription at its existing WooCommerce price and checkout path. The first confirmed paid order creates one private onboarding task. Each later confirmed paid renewal order creates one private continuation task for that billing period. The task directs staff to deliver only the purchased base scope, collect the minimum onboarding facts, and obtain a separate written approval before any extra integration, usage, or charge. An unpaid, failed, cancelled, or merely created order creates no task.
 
+The preserved AI Sales Assistant Basic and Plus subscriptions use the same paid boundary. Basic installation is limited to one approved website, up to 25 approved knowledge items, and one lead form. Plus is limited to one approved website, up to 75 approved knowledge items, and up to two supported integrations. Renewals create one continuation task for that paid billing period; they do not create a second installation or authorize work beyond the plan. Credentials must use an approved secure-access workflow and never appear in an order note.
+
 ## Data flow and trust boundaries
 
 ```text

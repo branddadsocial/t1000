@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Assisted Submission Services
  * Description: Defines bounded service scope and paid WooCommerce fulfillment tasks for BrandDad services.
- * Version: 0.2.4
+ * Version: 0.2.5
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.4' );
+define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.5' );
 
 /**
  * Public scope is allowlisted here; prices and service identity never come from the browser.
@@ -91,6 +91,8 @@ function bds_submit_service( $slug ) {
  */
 function bds_submit_paid_onboarding_services() {
 	return array(
+		'branddad-ai-sales-basic'    => 'BrandDad AI Sales Assistant Basic — paid installation or monthly continuation',
+		'branddad-ai-sales-plus'     => 'BrandDad AI Sales Assistant Plus — paid installation or monthly continuation',
 		'branddad-custom-automation' => 'BrandDad Custom Business Automation — paid onboarding or monthly continuation',
 	);
 }
@@ -346,6 +348,12 @@ function bds_submit_maybe_create_paid_staff_task( $order_or_id ) {
 	}
 	if ( isset( $services['branddad-custom-automation'] ) ) {
 		$note .= 'For the first paid order, collect only the minimum onboarding facts and confirm the purchased base scope. For a paid renewal, schedule only the agreed work for this billing period. Obtain separate written approval before adding integrations, usage, scope, or charges. ';
+	}
+	if ( isset( $services['branddad-ai-sales-basic'] ) ) {
+		$note .= 'For the first paid order, install the assistant for one approved website with up to 25 approved knowledge items and one lead form. For a paid renewal, maintain only that plan scope for this billing period. Use the approved secure-access workflow; do not request credentials in an order note. ';
+	}
+	if ( isset( $services['branddad-ai-sales-plus'] ) ) {
+		$note .= 'For the first paid order, install the assistant for one approved website with up to 75 approved knowledge items and up to two supported integrations. For a paid renewal, maintain only that plan scope for this billing period. Use the approved secure-access workflow; do not request credentials in an order note. ';
 	}
 	if ( count( array_intersect_key( $services, bds_submit_services() ) ) > 0 ) {
 		$note .= 'Request only the necessary facts and public evidence, prepare the submission, obtain customer approval, then submit once within the purchased scope. Never request a password. Third-party fees are not included.';

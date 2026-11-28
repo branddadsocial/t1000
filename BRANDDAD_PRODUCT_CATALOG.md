@@ -17,6 +17,7 @@ Source of truth: `deploy/bds-ai-commercial-catalog-mu.php` plus verified Woo pro
 | AI Business Monitoring | $9.99/mo | SSRF-resistant daily availability worker and actual monthly counters implemented default-off; standalone plan mapping, real-host acceptance, and verified failure alerts remain staged |
 | AI Website Chatbot | $29.99/mo | Blocked by observed reply cost and customer knowledge automation |
 | AI Sales Assistant Plus | $39.99/mo | Blocked by observed reply cost; BrandDad's own assistant has a separate capped proxy |
+| Legacy installed AI Sales Assistant Basic/Plus | $99/$199 setup + $39/$79/mo | Existing public checkout and prices preserved; paid-order installation task is implemented locally with exact plan limits and exactly-once enforcement, awaiting the required Rafter gate and hosted acceptance |
 | BrandDad Custom Business Automation | $499 setup + $149/mo | Existing public checkout and price preserved; paid-order onboarding/renewal task is implemented locally with exactly-once enforcement, awaiting the required Rafter gate and hosted acceptance before production deployment |
 | Complete AI Starter/Growth/Pro | $79.99/$149.99/$249.99 | Quote-only until real fulfillment allowances/providers pass cost tests |
 | Done-for-You Complete Management | $399/mo | Public qualification offer with 20 approved posts spaced through the month; no paid promotion or media spend is included or required; quote/contact only until fulfillment and billing pass |

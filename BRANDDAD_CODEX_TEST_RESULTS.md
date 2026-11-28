@@ -1228,7 +1228,7 @@ Updated: 2026-11-19
 | FormWise credits | ZERO — no valid message was sent; no agent/flow execution occurred |
 | Least-privilege key identity | UNPROVEN — production has a non-empty key, but the separately named WP execution key still reports never used |
 
-## 2026-11-28 — Custom Business Automation fulfillment regression
+## 2026-11-28 — Installed AI fulfillment regression
 
 | Check | Result |
 | --- | --- |
@@ -1238,6 +1238,9 @@ Updated: 2026-11-19
 | Duplicate paid/status hooks | PASS — no second task |
 | Distinct paid renewal order | PASS — exactly one billing-period continuation task |
 | Scope protection | PASS — task requires minimum onboarding facts and separate written approval before additional integrations, usage, scope, or charges |
+| Sales Assistant Basic | PASS — paid task is limited to one website, 25 approved knowledge items, and one lead form; unpaid/replayed events create no task |
+| Sales Assistant Plus | PASS — paid task is limited to one website, 75 approved knowledge items, and two supported integrations; unpaid/replayed events create no task |
+| Credential handling | PASS — installation tasks require the approved secure-access workflow and forbid credentials in order notes |
 | Staging helper contract | PASS — 14/14 assertions; exact host, synthetic no-gateway method, cleanup marker, no request input/mail/network/provider calls |
 | PHP lint | PASS — production handler and staging helper |
 | Full local regression | PASS — 49/49 Node contracts, 15/15 PHP behavior tests, and 56/56 deployment PHP lints |

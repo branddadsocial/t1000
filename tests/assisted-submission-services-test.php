@@ -59,7 +59,7 @@ submit_expect( false !== strpos( $fixed, 'Buy this submission service' ), 'legac
 ob_start();
 bds_submit_home_legacy_patch();
 $home_patch = ob_get_clean();
-submit_expect( false !== strpos( $home_patch, 'data-version="0.2.4"' ), 'late homepage patch exposes the current submission-copy version' );
+submit_expect( false !== strpos( $home_patch, 'data-version="0.2.5"' ), 'late homepage patch exposes the current submission-copy version' );
 submit_expect( false !== strpos( $home_patch, 'branddad-ai-help' ), 'late homepage patch is limited to the exact legacy section' );
 submit_expect( false !== strpos( $home_patch, 'IMDb Submission Service — One Contribution' ), 'late homepage patch contains approved submission wording' );
 submit_expect( false === strpos( $home_patch, '/product/branddad-ai-imdb-submission-pack/' ), 'late homepage patch does not invent a second IMDb product path' );
@@ -170,6 +170,26 @@ $custom_spoof_item->meta['_bds_submission_service_slug'] = 'branddad-custom-auto
 $custom_spoof->items[] = $custom_spoof_item;
 submit_expect( false === bds_submit_maybe_create_paid_staff_task( $custom_spoof ), 'submission metadata cannot impersonate the custom automation product' );
 submit_expect( 0 === count( $custom_spoof->notes ), 'spoofed custom automation metadata creates no task' );
+
+$sales_plans = array(
+	'branddad-ai-sales-basic' => array( '25 approved knowledge items', 'one lead form' ),
+	'branddad-ai-sales-plus'  => array( '75 approved knowledge items', 'two supported integrations' ),
+);
+$sales_order_id = 1010;
+foreach ( $sales_plans as $sales_slug => $expected_scope ) {
+	$sales_order_id++;
+	$sales_order = new BdsSubmitTestOrder( $sales_order_id );
+	$sales_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( $sales_slug ) );
+	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $sales_order ), $sales_slug . ' creates no installation task before payment' );
+	$sales_order->paid = true;
+	submit_expect( true === bds_submit_maybe_create_paid_staff_task( $sales_order ), $sales_slug . ' creates one installation task after payment' );
+	submit_expect( 1 === count( $sales_order->notes ), $sales_slug . ' has exactly one installation task' );
+	submit_expect( false !== strpos( $sales_order->notes[0], $expected_scope[0] ), $sales_slug . ' task includes its knowledge limit' );
+	submit_expect( false !== strpos( $sales_order->notes[0], $expected_scope[1] ), $sales_slug . ' task includes its integration limit' );
+	submit_expect( false !== strpos( $sales_order->notes[0], 'do not request credentials in an order note' ), $sales_slug . ' task protects credentials' );
+	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $sales_order ), $sales_slug . ' duplicate paid event is idempotent' );
+	submit_expect( 1 === count( $sales_order->notes ), $sales_slug . ' duplicate event creates no second task' );
+}
 
 $service_order_id = 2000;
 foreach ( array_keys( $services ) as $service_slug ) {
