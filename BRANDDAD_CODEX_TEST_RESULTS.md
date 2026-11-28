@@ -1313,5 +1313,6 @@ Updated: 2026-11-19
 | Done-for-You safeguard | PASS — current page has no cart form; retired slug redirects to the current quote-first page |
 | Homepage submission cards | PASS — rendered DOM shows the current four names, assisted-submission scopes, prices, and checkout paths |
 | Fragment mapping | PASS — retired AI/specialty fragments map only to current visible sections when those targets exist |
+| Shop skip link | PASS — exact `#content` skip link maps to existing `#main` only when the original target is absent |
 | Security surface | NONE — fixed DOM selectors and attributes only; no user input, network, records, auth, or commerce mutation |
 | Live mutation | NONE — candidate prepared only |

@@ -822,3 +822,4 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Confirmed every self-service and optional-upgrade product has a real cart form. Done-for-You has no cart form and continues to redirect its retired slug to the current quote-first product.
 - Found three homepage links to retired `#branddad-ai-solutions` and one to retired `#branddad-specialty-services`; neither fragment exists in the rendered homepage.
 - Added an exact homepage-only repair that maps those links to the current visible AI plans and assisted-submission sections. It changes no product, price, checkout, account, order, or provider behavior.
+- Extended the same nonfinancial repair to fix the Shop's missing `#content` skip-link target by pointing that exact accessibility link to the existing `#main` element only when `#content` is absent.

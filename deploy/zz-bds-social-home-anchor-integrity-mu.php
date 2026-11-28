@@ -1,20 +1,26 @@
 <?php
 /**
- * Plugin Name: BrandDad Social Homepage Anchor Integrity
- * Description: Maps retired homepage fragments to the current visible sections.
- * Version: 0.1.0
+ * Plugin Name: BrandDad Social Anchor Integrity
+ * Description: Repairs missing skip-link targets and maps retired homepage fragments to current visible sections.
+ * Version: 0.1.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
 function bds_social_home_anchor_integrity() {
 	$host = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
-	if ( 'branddad.social' !== $host || ! is_front_page() ) {
+	if ( 'branddad.social' !== $host ) {
 		return;
 	}
+	$is_front = is_front_page();
 	?>
-	<script id="bds-social-home-anchor-integrity" data-version="0.1.0">
+	<script id="bds-social-anchor-integrity" data-version="0.1.1">
 	(function(){
+		if(!document.getElementById('content')&&document.getElementById('main')){
+			var skipLinks=document.querySelectorAll('a.skip-link[href="#content"]');
+			for(var s=0;s<skipLinks.length;s++)skipLinks[s].setAttribute('href','#main');
+		}
+		if(!<?php echo $is_front ? 'true' : 'false'; ?>)return;
 		var replacements={
 			'#branddad-ai-solutions':'#branddad-ai-plans',
 			'#branddad-specialty-services':'#branddad-ai-help'
