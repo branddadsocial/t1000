@@ -190,3 +190,10 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - It targets only `#bds-sales-preview-dialog #bds-formwise-sales` on BrandDad Social and restores the approved white-label Suite `https://ai.branddad.social/toolsets/e49a28ba-e73c-4c4e-b945-92018cd47034` with the reviewed sandbox/referrer policy.
 - Do not rebuild the popup, create another floating icon, expose provider branding, alter the review-appeal product, or touch checkout/order logic.
 - Local tests pass, but deployment is blocked until the exact revision passes the mandatory remote Rafter fast review. Current quota: 16/16; paid Plus not authorized.
+
+## 2026-11-28 Directory privileged-trigger backend note
+
+- Exact live-source capture confirmed that the old multi-city importer and Directory seed MU files both retain public shared-token GET paths that assign WordPress user ID 1 before privileged writes.
+- Backend guard `deploy/00-bds-directory-import-retirement-guard-mu.php` `0.2.0` is staged and locally verified to return a constant cache-disabled HTTP 410 for either exact key before the legacy callbacks. It is not deployed and must remain out of Cursor frontend bundles.
+- No frontend should link to, submit, document, preserve, or test the legacy `bds_mc_leads` or `bds_seed` query paths. Any future import/seed tool needs a separately reviewed authenticated, nonce-protected, bounded admin workflow.
+- Deployment remains blocked until the mandatory final Rafter fast scan reviews the exact stable release revision; quota is still 16/16. Do not bypass this by editing protected live files or invoking the legacy URLs.

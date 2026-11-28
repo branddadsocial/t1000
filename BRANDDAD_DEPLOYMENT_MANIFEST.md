@@ -66,6 +66,12 @@ Install only after exact-file backups and database backup verification:
 
 The Featured adapter must be deployed together with Cursor's Directory Featured modules and only after the four WooCommerce SKUs, claimed-listing handoff, authoritative geography callback, and inventory/capacity integration exist.
 
+### Next Directory security release candidate (not in the immutable 2026-11-20 archive)
+
+- `deploy/00-bds-directory-import-retirement-guard-mu.php` version `0.2.0`
+
+This additive guard is staged only. Exact live-source capture proved that `bds_mc_leads` and `bds_seed` still reach separate legacy callbacks that assign WordPress user ID 1. The guard must pass the mandatory final Rafter fast scan on the exact stable release revision, then be deployed with an exact-file backup and verified with ordinary-request, importer-key, seed-key, REST, listing, checkout, account, cache, cron, and error-log smoke tests. Do not invoke either legacy trigger to test it. Do not include the legacy one-run files in a new package or archive/delete them until completion evidence and recoverable rollback are proved.
+
 ## Server-only configuration
 
 Never add these values to Git, frontend JavaScript, a public upload, or this manifest:
