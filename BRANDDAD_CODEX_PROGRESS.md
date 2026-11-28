@@ -831,3 +831,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Corrected the undeployed quote-guard candidate from `0.1.2` to `0.1.3` so the approved Engagement Starter/Growth/Pro and US/Worldwide audience upgrades remain purchasable. Removed the same five approved upgrades from the undeployed response-repair quote list.
 - The payment-layer correction remains undeployed pending the mandatory remote Rafter review. The live upgrade carts were not changed.
 - Remote commit `6eec67197dc848a84dd3c93a4eb741cd55950927` matched the branch exactly when `rafter run --mode fast` was invoked. Rafter rejected the scan before analysis because the account remains at 16/16 fast scans; no paid scan was used.
+
+## 2026-11-28 — approved frontend integrity repairs deployed
+
+- Deployed Social homepage anchor repair `0.1.1`. The retired AI and specialty fragments now resolve to the current visible homepage sections, while the homepage's valid `#content` skip link remains unchanged and the Shop's missing target is corrected to `#main`.
+- Deployed Social specialty-card integrity repair `0.1.1`. The exact Times Square, IMDb Profile Creation, and Press Release Distribution Shop cards now use a clean Contact URL, visible `Ask about this service` text, and the same accessible label. No checkout was enabled.
+- Deployed Directory Featured copy polish `0.1.1`, then used the existing homepage-only cache repair tool. The stale internal empty-state wording no longer appears in fresh anonymous output; the refreshed homepage currently omits empty Featured lanes rather than displaying fulfillment details.
+- Verified the Social inquiry links and labels in desktop output and the Social Shop at 390x844 in a one-column mobile layout with the compact menu. Verified the refreshed Directory homepage at 390x844 with its compact header, location-first search, and no stale Featured fulfillment text.
+- Full local validation passes 49/49 Node contract files, 20/20 PHP behavior tests, 67/67 deployment PHP lints, release checksum verification, and `git diff --check`.
+- These repairs changed no product, price, checkout, order, payment, refund, subscription, customer, FormWise asset, or JustAnotherPanel setting. File Manager was restored to Social `/public_html/branddad.social/wp-content/mu-plugins`.

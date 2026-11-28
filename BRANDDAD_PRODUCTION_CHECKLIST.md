@@ -281,3 +281,13 @@ Nothing unchecked above may be described as fully operational.
 - [x] Require confirmed Woo paid state and one atomic claim before consultation or Complete Business Fix creates a staff task.
 - [x] Pass 49 Node tests, 16 PHP tests, 63 PHP lints, checksum verification, diff checks, local secret scanning, and manual OWASP review.
 - [!] Do not deploy the three production modules until `rafter run --mode fast` passes for the exact revision. Current attempt is blocked at 16/16; paid Plus is not authorized.
+
+## 2026-11-28 Approved frontend integrity deployment
+
+- [x] Deploy Social homepage anchor repair `0.1.1` without editing protected launch, catalog, navigation, revenue, or checkout modules.
+- [x] Deploy Social specialty-card integrity `0.1.1`; verify the exact three human-service cards route to a clean inquiry URL and expose matching visible/accessibility labels.
+- [x] Deploy Directory Featured copy polish `0.1.1` and run the existing homepage-only cache repair; verify the stale internal fulfillment/checkout wording is absent from fresh anonymous output.
+- [x] Verify Social Shop and Directory Home at 390x844; retain the compact navigation and usable one-column/location-first layouts.
+- [x] Restore StartHost File Manager to Social `/public_html/branddad.social/wp-content/mu-plugins`.
+- [x] Pass 49 Node contract files, 20 PHP behavior tests, 67 deployment PHP lints, release checksum verification, and `git diff --check`.
+- [x] Preserve all products, prices, carts, orders, payments, refunds, subscriptions, customers, provider assets, and JustAnotherPanel state.

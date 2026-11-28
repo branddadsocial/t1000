@@ -1328,3 +1328,17 @@ Updated: 2026-11-19
 | Shop skip link | PASS — exact `#content` skip link maps to existing `#main` only when the original target is absent |
 | Security surface | NONE — fixed DOM selectors and attributes only; no user input, network, records, auth, or commerce mutation |
 | Live mutation | NONE — candidate prepared only |
+
+## 2026-11-28 — approved frontend integrity deployment acceptance
+
+| Check | Result |
+|---|---|
+| Social homepage anchors | PASS — retired fragments are absent; current AI-plan and AI-help targets are used; valid homepage skip link remains `#content` |
+| Social Shop accessibility | PASS — Shop skip link targets existing `#main` |
+| Specialty inquiry routes | PASS — exact three human specialty cards use clean `/contact-us/?ref=mcdqf8t1iinf` links with no duplicate query or encoded-fragment artifact |
+| Specialty button labeling | PASS — visible text and accessible name both read `Ask about this service` |
+| Directory stale Featured copy | PASS — homepage-only cache rebuild removed the old internal empty-state/checkout wording from fresh anonymous output |
+| Social mobile | PASS — 390x844 renders a compact Menu and one-column product cards; specialty controls remain in the accessibility tree |
+| Directory mobile | PASS — 390x844 renders the compact header, location-first search, and readable controls |
+| Full local regression | PASS — 49/49 Node contracts, 20/20 PHP behavior tests, 67/67 deployment PHP lints, checksum verification, and diff check |
+| Commerce/provider mutation | NONE — no product, price, checkout, order, payment, refund, subscription, customer, FormWise, or JustAnotherPanel state changed |

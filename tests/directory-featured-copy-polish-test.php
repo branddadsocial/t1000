@@ -1,10 +1,16 @@
 <?php
 
 $filters = array();
+$actions = array();
 
 function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
 	global $filters;
 	$filters[ $hook ][] = array( $callback, $priority, $accepted_args );
+}
+
+function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
+	global $actions;
+	$actions[ $hook ][] = array( $callback, $priority, $accepted_args );
 }
 
 define( 'ABSPATH', __DIR__ );
@@ -44,5 +50,11 @@ assert_same(
 	bds_directory_featured_polish_text( 'Keep this copy', 'Keep this copy', 'branddad' ),
 	'unrelated BrandDad copy'
 );
+
+$source = file_get_contents( dirname( __DIR__ ) . '/deploy/zz-bds-directory-featured-copy-polish-mu.php' );
+assert_same( true, false !== strpos( $source, 'Version: 0.1.1' ), 'version is pinned' );
+assert_same( true, false !== strpos( $source, "document.querySelector('.bds-featured-lanes')" ), 'fallback is scoped to Featured lanes' );
+assert_same( true, false !== strpos( $source, 'We will confirm availability before payment.' ), 'fallback keeps customer-facing availability copy' );
+assert_same( true, false === strpos( $source, 'innerHTML' ), 'fallback avoids HTML injection' );
 
 echo "Directory featured copy polish tests passed.\n";
