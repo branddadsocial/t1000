@@ -772,3 +772,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Sent an intentionally empty, owned-origin Sales Assistant request. Production returned HTTP 422 `invalid_message`, which can only occur after the server-side enable flag and execution-key readiness check passes; the request stopped before any FormWise call and spent no provider credit.
 - Repeated the empty request from an unowned origin and received HTTP 403 `origin_not_allowed`; the owned Directory origin reached the expected HTTP 422 validation boundary.
 - This proves the BrandDad-hosted sales proxy is enabled with a non-empty server credential and origin enforcement. It does not prove that the installed credential is the new least-privilege key, because FormWise still reports the specifically named `BrandDad Social WP execution` key as never used.
+
+## 2026-11-28 — Custom Business Automation paid onboarding
+
+- Preserved the live `branddad-custom-automation` checkout, its existing $499 setup plus $149/month price, product history, orders, subscriptions, and customer records.
+- Extended the existing paid fulfillment boundary so an unpaid custom-automation order creates no work, the first confirmed paid order creates one private onboarding task, a distinct confirmed paid renewal creates one billing-period continuation task, and duplicate payment/status events create no second task.
+- Product identity comes from the actual WooCommerce product attached to the paid line item and the exact server-owned slug. Submission metadata cannot impersonate the product.
+- Expanded the exact-host, no-gateway staging acceptance fixture to cover unpaid, paid, replay, and renewal behavior without invoking Stripe, `payment_complete()`, mail, or any provider.
+- Local PHP behavior, staging contracts, lint, diff checks, and Rafter secret scanning pass. Production deployment remains blocked until the required remote Rafter gate is available and the updated exact-host staging acceptance runs on the hosted staging site.

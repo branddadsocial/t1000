@@ -1,5 +1,17 @@
 # BrandDad backend security review
 
+## 2026-11-28 — Custom Business Automation paid-task extension
+
+Review depth: ASVS L2 because the change reacts to payment state and creates private fulfillment work.
+
+- **V1 / threat boundary:** browser and gateway data are not parsed by this change. WooCommerce's persisted paid state is rechecked before work creation (`deploy/bds-assisted-submission-services-mu.php:319-329`).
+- **V4 / access and identity:** the onboarding service is an exact server-owned allowlist and must match the actual Woo product attached to the paid line item; submission metadata cannot impersonate it (`deploy/bds-assisted-submission-services-mu.php:92-96,243-309`).
+- **V5 / input:** no request parameter, form field, scope text, price, product id, or task label is accepted. The diff adds no endpoint, query, deserialization, shell, file, or outbound-network surface.
+- **V7 / audit:** the task is a private Woo order note with task id, UTC creation time, implementation version, paid order id, and service slugs (`deploy/bds-assisted-submission-services-mu.php:343-364`). No credentials or raw customer request body are logged.
+- **V11 / business logic:** `WC_Order::is_paid()` is required; an atomic option claim plus order marker prevents concurrent/replayed hooks from creating a second task (`deploy/bds-assisted-submission-services-mu.php:319-364`). Checkout creation is not a trigger; only Woo paid/completed recovery hooks enter the same guarded function (`deploy/bds-assisted-submission-services-mu.php:368-370`).
+- **Abuse tests:** unpaid order, duplicated paid hooks, distinct renewal, and metadata impersonation are covered in `tests/assisted-submission-services-test.php:143-176`.
+- `rafter secrets .` passes. The required remote `rafter run` is not retried because the documented free quota is exhausted until reset; therefore the diff is staged and not production-approved.
+
 ## 2026-11-20 production-package release gate
 
 The exact 2026-11-20 Social and Directory production packages were re-walked using the Rafter web-application, API, and LLM checklists. This is a release review of unchanged, previously tested source rather than a new feature diff.

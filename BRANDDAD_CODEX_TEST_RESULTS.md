@@ -1227,3 +1227,19 @@ Updated: 2026-11-19
 | Owned Directory origin | PASS — reached HTTP 422 input validation |
 | FormWise credits | ZERO — no valid message was sent; no agent/flow execution occurred |
 | Least-privilege key identity | UNPROVEN — production has a non-empty key, but the separately named WP execution key still reports never used |
+
+## 2026-11-28 — Custom Business Automation fulfillment regression
+
+| Check | Result |
+| --- | --- |
+| Product identity | PASS — exact actual Woo product slug required; order-item submission metadata cannot impersonate it |
+| Unpaid checkout | PASS — zero private staff tasks and zero task marker |
+| Confirmed paid order | PASS — exactly one private onboarding task |
+| Duplicate paid/status hooks | PASS — no second task |
+| Distinct paid renewal order | PASS — exactly one billing-period continuation task |
+| Scope protection | PASS — task requires minimum onboarding facts and separate written approval before additional integrations, usage, scope, or charges |
+| Staging helper contract | PASS — 14/14 assertions; exact host, synthetic no-gateway method, cleanup marker, no request input/mail/network/provider calls |
+| PHP lint | PASS — production handler and staging helper |
+| Full local regression | PASS — 49/49 Node contracts, 15/15 PHP behavior tests, and 56/56 deployment PHP lints |
+| Secrets | PASS — `rafter secrets .` found none |
+| Remote SAST/SCA | BLOCKED — known fast quota 16/16 until the documented reset; paid Plus was not used |

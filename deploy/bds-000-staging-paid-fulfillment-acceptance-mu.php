@@ -1,17 +1,17 @@
 <?php
 /**
  * Plugin Name: BrandDad Staging Paid Fulfillment Acceptance
- * Description: One-time, exact-host acceptance for unpaid suppression and paid task idempotency.
- * Version: 0.1.0
+ * Description: One-time, exact-host acceptance for unpaid suppression, paid task idempotency, and recurring onboarding tasks.
+ * Version: 0.1.1
  * Author: BrandDad Social
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_STAGING_PAID_TASK_VERSION', '0.1.0' );
+define( 'BDS_STAGING_PAID_TASK_VERSION', '0.1.1' );
 define( 'BDS_STAGING_PAID_TASK_HOST', 'staging-branddad-social.stackstaging.com' );
-define( 'BDS_STAGING_PAID_TASK_REPORT', 'bds_staging_paid_task_report_v1' );
-define( 'BDS_STAGING_PAID_TASK_MARKER', 'paid-task-acceptance-v1' );
+define( 'BDS_STAGING_PAID_TASK_REPORT', 'bds_staging_paid_task_report_v2' );
+define( 'BDS_STAGING_PAID_TASK_MARKER', 'paid-task-acceptance-v2' );
 
 function bds_staging_paid_task_is_host() {
 	return BDS_STAGING_PAID_TASK_HOST === strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
@@ -31,6 +31,11 @@ function bds_staging_paid_task_checks() {
 			'quote_product_ready',
 			'accepted_quote_admin_order_created',
 			'accepted_quote_paid_task_created_once',
+			'custom_automation_product_ready',
+			'custom_automation_unpaid_no_task',
+			'custom_automation_paid_task_created_once',
+			'custom_automation_replay_no_second_task',
+			'custom_automation_renewal_task_created_once',
 			'no_real_gateway_or_payment',
 			'fixture_records_cleaned',
 		),
@@ -208,7 +213,40 @@ function bds_staging_paid_task_run() {
 		do_action( 'woocommerce_payment_complete', $quote_order->get_id() );
 		do_action( 'woocommerce_payment_complete', $quote_order->get_id() );
 		$checks['accepted_quote_paid_task_created_once'] = 1 === bds_staging_paid_task_note_count( $quote_order->get_id() );
-		$checks['no_real_gateway_or_payment'] = 2 === count(
+
+		$custom_created = false;
+		$custom = bds_staging_paid_task_product( 'branddad-custom-automation', 'BrandDad Custom Business Automation — Staging Acceptance', '149.00', $custom_created );
+		$product_records[] = array( $custom, $custom_created );
+		$checks['custom_automation_product_ready'] = $custom instanceof WC_Product && 'branddad-custom-automation' === (string) $custom->get_slug();
+		if ( ! $checks['custom_automation_product_ready'] ) {
+			throw new RuntimeException( 'custom_automation_product_unavailable' );
+		}
+
+		$custom_order = bds_staging_paid_task_order( $custom, 'branddad-custom-automation', 'checkout' );
+		if ( ! $custom_order instanceof WC_Order ) {
+			throw new RuntimeException( 'custom_automation_order_unavailable' );
+		}
+		$order_ids[] = $custom_order->get_id();
+		bds_submit_maybe_create_paid_staff_task( $custom_order );
+		$checks['custom_automation_unpaid_no_task'] = 0 === bds_staging_paid_task_note_count( $custom_order->get_id() );
+		bds_staging_paid_task_mark_paid( $custom_order );
+		do_action( 'woocommerce_payment_complete', $custom_order->get_id() );
+		$checks['custom_automation_paid_task_created_once'] = 1 === bds_staging_paid_task_note_count( $custom_order->get_id() );
+		do_action( 'woocommerce_payment_complete', $custom_order->get_id() );
+		do_action( 'woocommerce_order_status_completed', $custom_order->get_id() );
+		$checks['custom_automation_replay_no_second_task'] = 1 === bds_staging_paid_task_note_count( $custom_order->get_id() );
+
+		$custom_renewal = bds_staging_paid_task_order( $custom, 'branddad-custom-automation', 'subscription' );
+		if ( ! $custom_renewal instanceof WC_Order ) {
+			throw new RuntimeException( 'custom_automation_renewal_unavailable' );
+		}
+		$order_ids[] = $custom_renewal->get_id();
+		bds_staging_paid_task_mark_paid( $custom_renewal );
+		do_action( 'woocommerce_payment_complete', $custom_renewal->get_id() );
+		do_action( 'woocommerce_payment_complete', $custom_renewal->get_id() );
+		$checks['custom_automation_renewal_task_created_once'] = 1 === bds_staging_paid_task_note_count( $custom_renewal->get_id() );
+
+		$checks['no_real_gateway_or_payment'] = 4 === count(
 			array_filter(
 				array_map(
 					static function ( $order_id ) {

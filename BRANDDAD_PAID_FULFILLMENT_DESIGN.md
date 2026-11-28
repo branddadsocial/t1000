@@ -1,6 +1,6 @@
 # BrandDad paid fulfillment boundary
 
-Updated: 2026-11-27
+Updated: 2026-11-28
 
 ## Decision
 
@@ -9,6 +9,8 @@ WooCommerce's persisted paid state is the only authority that may create a staff
 Done-for-You AI Management remains quote-first. Public buttons lead to Contact Us. After both sides accept a written scope, staff creates a pending WooCommerce order in the WordPress admin for the exact quote-only product and sends WooCommerce's native order-payment link. The paid-task handler recognizes that product only when the order was created through `admin`; a browser-created order cannot activate quote-only fulfillment. After Woo records payment, the same paid-task boundary creates one private staff task.
 
 One-time submission products keep their immutable service metadata on the order line at checkout, but no staff task is created until the order is paid.
+
+BrandDad Custom Business Automation remains a public base subscription at its existing WooCommerce price and checkout path. The first confirmed paid order creates one private onboarding task. Each later confirmed paid renewal order creates one private continuation task for that billing period. The task directs staff to deliver only the purchased base scope, collect the minimum onboarding facts, and obtain a separate written approval before any extra integration, usage, or charge. An unpaid, failed, cancelled, or merely created order creates no task.
 
 ## Data flow and trust boundaries
 
@@ -33,6 +35,7 @@ Trust boundaries are browser to WordPress, gateway callback to WooCommerce, and 
 
 - Product/service identity comes only from allowlisted server data or the persisted Woo product slug; no request parameter supplies it.
 - The quote-only product requires `created_via=admin`, so adding or guessing a public product URL cannot create a task.
+- The public custom-automation product is recognized only from the actual WooCommerce product attached to the paid line item and the exact server-owned slug `branddad-custom-automation`. Submission metadata cannot impersonate it. The flow does not accept a scope, price, product id, or task label from browser input.
 - `woocommerce_checkout_order_created` is not a fulfillment trigger.
 - `woocommerce_payment_complete`, `woocommerce_order_status_processing`, and `woocommerce_order_status_completed` are recovery/retry triggers; all enter the same paid-state check.
 - An atomic WordPress option claim is keyed to one order. It is retained after success and prevents concurrent or duplicate payment/status notifications from creating a second task, including with Woo HPOS enabled.
@@ -50,10 +53,13 @@ Trust boundaries are browser to WordPress, gateway callback to WooCommerce, and 
 - Abuse twin — abandoned checkout: a pending order is created but never paid. Expected result: no task.
 - Abuse twin — duplicate gateway webhook: paid hooks fire more than once. Expected result: one task.
 - Abuse twin — guessed Done-for-You product URL: a browser-created order exists. Expected result: no quote task.
+- Abuse twin — abandoned custom-automation checkout: a pending order exists. Expected result: no onboarding task.
+- Abuse twin — duplicate custom-automation payment/status events: the same paid order is replayed. Expected result: exactly one private task.
+- Abuse twin — recurring renewal: a distinct paid renewal order is recorded. Expected result: exactly one continuation task for that billing period, without changing the subscription or charging again.
 
 ## Residual risk
 
-The paid-task handler relies on WooCommerce and the installed payment gateway to verify payment correctly. A compromised administrator can mark an order paid; that is an existing WooCommerce administrative power, not a new capability. Quote acceptance remains a staff process rather than a public API so it cannot be automated without a separately reviewed authorization and audit design.
+The paid-task handler relies on WooCommerce and the installed payment gateway to verify payment correctly. A compromised administrator can mark an order paid; that is an existing WooCommerce administrative power, not a new capability. Quote acceptance remains a staff process rather than a public API so it cannot be automated without a separately reviewed authorization and audit design. The custom-automation task is an internal work signal, not proof that onboarding, provider configuration, or a customer result has completed; staff must keep those states distinct.
 
 ## Public quote-only purchase guard
 

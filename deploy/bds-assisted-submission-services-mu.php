@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: BrandDad Assisted Submission Services
- * Description: Defines the bounded submission scope and WooCommerce fulfillment metadata for BrandDad's one-time submission services.
- * Version: 0.2.3
+ * Description: Defines bounded service scope and paid WooCommerce fulfillment tasks for BrandDad services.
+ * Version: 0.2.4
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.3' );
+define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.4' );
 
 /**
  * Public scope is allowlisted here; prices and service identity never come from the browser.
@@ -79,6 +79,20 @@ function bds_submit_service( $slug ) {
 	$slug     = sanitize_title( (string) $slug );
 	$services = bds_submit_services();
 	return isset( $services[ $slug ] ) ? $services[ $slug ] : null;
+}
+
+/**
+ * Public services that begin onboarding only after WooCommerce confirms payment.
+ *
+ * These values are server-owned. Browser fields cannot add a service or change
+ * its task label, price, scope, or billing behavior.
+ *
+ * @return array<string,string> Product slug => private task label.
+ */
+function bds_submit_paid_onboarding_services() {
+	return array(
+		'branddad-custom-automation' => 'BrandDad Custom Business Automation — paid onboarding or monthly continuation',
+	);
 }
 
 /** Keep the public product heading consistent with the purchased submission scope. */
@@ -225,16 +239,10 @@ function bds_submit_order_line_item( $item, $cart_item_key, $values, $order ) {
 }
 add_action( 'woocommerce_checkout_create_order_line_item', 'bds_submit_order_line_item', 10, 4 );
 
-/** Resolve an order line to a server-owned product slug. */
-function bds_submit_order_item_slug( $item ) {
+/** Resolve an order line's current Woo product to a server-owned product slug. */
+function bds_submit_order_item_product_slug( $item ) {
 	if ( ! is_object( $item ) ) {
 		return '';
-	}
-	if ( is_callable( array( $item, 'get_meta' ) ) ) {
-		$stored = sanitize_title( (string) $item->get_meta( '_bds_submission_service_slug', true ) );
-		if ( '' !== $stored ) {
-			return $stored;
-		}
 	}
 	if ( ! is_callable( array( $item, 'get_product' ) ) ) {
 		return '';
@@ -245,12 +253,28 @@ function bds_submit_order_item_slug( $item ) {
 		: '';
 }
 
+/** Resolve an order line to its immutable submission slug when present. */
+function bds_submit_order_item_slug( $item ) {
+	if ( ! is_object( $item ) ) {
+		return '';
+	}
+	if ( is_callable( array( $item, 'get_meta' ) ) ) {
+		$stored = sanitize_title( (string) $item->get_meta( '_bds_submission_service_slug', true ) );
+		if ( '' !== $stored ) {
+			return $stored;
+		}
+	}
+	return bds_submit_order_item_product_slug( $item );
+}
+
 /**
  * Return the paid fulfillment work represented by an order.
  *
  * Done-for-You remains quote-first. Its task is eligible only when staff created
  * the Woo order in admin after agreeing the written scope; browser checkout can
- * never turn that quote-only catalog record into a task.
+ * never turn that quote-only catalog record into a task. Exact allowlisted public
+ * onboarding products may create work from checkout, but still only after Woo
+ * persists the order as paid.
  *
  * @return array<string,string> Slug => task label.
  */
@@ -259,12 +283,18 @@ function bds_submit_order_fulfillment_services( $order ) {
 		return array();
 	}
 	$services    = bds_submit_services();
+	$onboarding  = bds_submit_paid_onboarding_services();
 	$created_via = is_callable( array( $order, 'get_created_via' ) ) ? sanitize_key( (string) $order->get_created_via() ) : '';
 	$found       = array();
 	foreach ( (array) $order->get_items() as $item ) {
-		$slug = bds_submit_order_item_slug( $item );
+		$slug         = bds_submit_order_item_slug( $item );
+		$product_slug = bds_submit_order_item_product_slug( $item );
 		if ( isset( $services[ $slug ] ) ) {
 			$found[ $slug ] = (string) $services[ $slug ]['name'];
+			continue;
+		}
+		if ( isset( $onboarding[ $product_slug ] ) ) {
+			$found[ $product_slug ] = (string) $onboarding[ $product_slug ];
 			continue;
 		}
 		if ( 'done-for-you-ai-management' === $slug && 'admin' === $created_via ) {
@@ -313,6 +343,9 @@ function bds_submit_maybe_create_paid_staff_task( $order_or_id ) {
 	$note = 'BrandDad paid fulfillment task: ' . implode( '; ', array_values( $services ) ) . '. Payment is confirmed. ';
 	if ( isset( $services['done-for-you-ai-management'] ) ) {
 		$note .= 'Verify the accepted written scope, complete onboarding, and schedule only the agreed work. ';
+	}
+	if ( isset( $services['branddad-custom-automation'] ) ) {
+		$note .= 'For the first paid order, collect only the minimum onboarding facts and confirm the purchased base scope. For a paid renewal, schedule only the agreed work for this billing period. Obtain separate written approval before adding integrations, usage, scope, or charges. ';
 	}
 	if ( count( array_intersect_key( $services, bds_submit_services() ) ) > 0 ) {
 		$note .= 'Request only the necessary facts and public evidence, prepare the submission, obtain customer approval, then submit once within the purchased scope. Never request a password. Third-party fees are not included.';

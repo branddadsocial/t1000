@@ -9,6 +9,8 @@ const checks = [
   ['duplicate payment and completed hooks are replayed', /woocommerce_payment_complete[\s\S]*woocommerce_payment_complete[\s\S]*woocommerce_order_status_completed/.test(source)],
   ['task acceptance requires exactly one note', /confirmed_payment_created_one_task[\s\S]*1 === bds_staging_paid_task_note_count[\s\S]*duplicate_payment_created_no_second_task[\s\S]*1 === bds_staging_paid_task_note_count/.test(source)],
   ['quote acceptance uses an admin-created order', /done-for-you-ai-management[\s\S]*'admin'[\s\S]*accepted_quote_admin_order_created/.test(source)],
+  ['custom automation acceptance uses the exact live product', /branddad-custom-automation[\s\S]*custom_automation_product_ready/.test(source)],
+  ['custom automation checks unpaid paid replay and renewal behavior', /custom_automation_unpaid_no_task[\s\S]*custom_automation_paid_task_created_once[\s\S]*custom_automation_replay_no_second_task[\s\S]*custom_automation_renewal_task_created_once/.test(source)],
   ['no real payment gateway is invoked', /bds_staging_synthetic_no_gateway/.test(source) && !/process_payment\s*\(|->payment_complete\s*\(|WC_Gateway|stripe/i.test(source)],
   ['fixtures are marked before cleanup', /_bds_staging_paid_task[\s\S]*BDS_STAGING_PAID_TASK_MARKER[\s\S]*delete\( true \)/.test(source)],
   ['idempotency claim is removed only for marked staging order cleanup', /BDS_STAGING_PAID_TASK_MARKER[\s\S]*delete_option\( bds_submit_staff_task_claim_key/.test(source)],

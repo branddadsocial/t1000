@@ -59,7 +59,7 @@ submit_expect( false !== strpos( $fixed, 'Buy this submission service' ), 'legac
 ob_start();
 bds_submit_home_legacy_patch();
 $home_patch = ob_get_clean();
-submit_expect( false !== strpos( $home_patch, 'data-version="0.2.3"' ), 'late homepage patch exposes the current submission-copy version' );
+submit_expect( false !== strpos( $home_patch, 'data-version="0.2.4"' ), 'late homepage patch exposes the current submission-copy version' );
 submit_expect( false !== strpos( $home_patch, 'branddad-ai-help' ), 'late homepage patch is limited to the exact legacy section' );
 submit_expect( false !== strpos( $home_patch, 'IMDb Submission Service — One Contribution' ), 'late homepage patch contains approved submission wording' );
 submit_expect( false === strpos( $home_patch, '/product/branddad-ai-imdb-submission-pack/' ), 'late homepage patch does not invent a second IMDb product path' );
@@ -139,6 +139,37 @@ $public_quote->created_via = 'checkout';
 $public_quote->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'done-for-you-ai-management' ) );
 submit_expect( false === bds_submit_maybe_create_paid_staff_task( $public_quote ), 'browser checkout cannot activate quote-only fulfillment' );
 submit_expect( 0 === count( $public_quote->notes ), 'quote-only browser order creates no staff task' );
+
+$custom_unpaid = new BdsSubmitTestOrder( 1004 );
+$custom_unpaid->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'branddad-custom-automation' ) );
+submit_expect( false === bds_submit_maybe_create_paid_staff_task( $custom_unpaid ), 'unpaid custom automation checkout creates no staff task' );
+submit_expect( 0 === count( $custom_unpaid->notes ), 'unpaid custom automation order has no task note' );
+
+$custom_unpaid->paid = true;
+submit_expect( true === bds_submit_maybe_create_paid_staff_task( $custom_unpaid ), 'paid custom automation order creates one onboarding task' );
+submit_expect( 1 === count( $custom_unpaid->notes ), 'paid custom automation order has exactly one task note' );
+submit_expect( false !== strpos( $custom_unpaid->notes[0], 'minimum onboarding facts' ), 'custom automation task sets the onboarding boundary' );
+submit_expect( false !== strpos( $custom_unpaid->notes[0], 'separate written approval' ), 'custom automation task protects scope and extra charges' );
+submit_expect( false === bds_submit_maybe_create_paid_staff_task( $custom_unpaid ), 'custom automation duplicate paid event is idempotent' );
+submit_expect( 1 === count( $custom_unpaid->notes ), 'custom automation duplicate event creates no second task' );
+
+$custom_renewal = new BdsSubmitTestOrder( 1005 );
+$custom_renewal->paid = true;
+$custom_renewal->created_via = 'subscription';
+$custom_renewal->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'branddad-custom-automation' ) );
+submit_expect( true === bds_submit_maybe_create_paid_staff_task( $custom_renewal ), 'paid custom automation renewal creates one continuation task' );
+submit_expect( 1 === count( $custom_renewal->notes ), 'custom automation renewal has exactly one task note' );
+submit_expect( false !== strpos( $custom_renewal->notes[0], 'this billing period' ), 'custom automation renewal task is billing-period scoped' );
+submit_expect( false === bds_submit_maybe_create_paid_staff_task( $custom_renewal ), 'custom automation renewal replay is idempotent' );
+submit_expect( 1 === count( $custom_renewal->notes ), 'custom automation renewal replay creates no second task' );
+
+$custom_spoof = new BdsSubmitTestOrder( 1006 );
+$custom_spoof->paid = true;
+$custom_spoof_item = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'unrelated-product' ) );
+$custom_spoof_item->meta['_bds_submission_service_slug'] = 'branddad-custom-automation';
+$custom_spoof->items[] = $custom_spoof_item;
+submit_expect( false === bds_submit_maybe_create_paid_staff_task( $custom_spoof ), 'submission metadata cannot impersonate the custom automation product' );
+submit_expect( 0 === count( $custom_spoof->notes ), 'spoofed custom automation metadata creates no task' );
 
 $service_order_id = 2000;
 foreach ( array_keys( $services ) as $service_slug ) {

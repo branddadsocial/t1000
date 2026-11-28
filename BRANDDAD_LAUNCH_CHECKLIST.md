@@ -39,6 +39,7 @@ Production readiness: controlled soft-launch surfaces are operational; unrestric
 - [~] Live Stripe was reconnected to the existing BrandDadSocial account with payments, payouts, and webhooks enabled and test mode off. A safe signed-webhook purchase/provisioning/renewal/cancellation/refund lifecycle remains required before unrestricted paid launch.
 - [!] Required remote Rafter fast review remains quota-blocked at 16/16. Local secret scans and regression gates are clean; paid Plus was not used without approval.
 - [!] Real provider fulfillment acceptance remains incomplete for the products that depend on external AI or publishing services. Do not describe an untested provider action as automatic fulfillment.
+- [!] BrandDad Custom Business Automation remains publicly purchasable at its existing price. Exactly-once paid onboarding/renewal task creation passes local tests but is not production-deployed until the Rafter gate and updated hosted staging acceptance pass.
 
 ## 2026-11-27 Directory facet heading acceptance
 
