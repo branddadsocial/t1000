@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Frontend Polish
  * Description: Consolidates public sales surfaces, removes duplicate widgets, and keeps Services, Shop, product, and website-check pages visually focused.
- * Version: 1.0.18
+ * Version: 1.0.19
  * Author: BrandDad
  *
  * Secure design:
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_FRONTEND_POLISH_VERSION', '1.0.18' );
+define( 'BDS_FRONTEND_POLISH_VERSION', '1.0.19' );
 
 /**
  * Isolate the recovered health widget from a legacy whole-page script scrubber.
@@ -361,6 +361,24 @@ function bds_fp_script() {
 	?>
 	<script id="bds-frontend-polish-js">
 	(function(){
+	  function repairNavigation(){
+	    var account='/account-hub/';
+	    var contact='/contact-us/';
+	    document.querySelectorAll('a[href]').forEach(function(link){
+	      var url;
+	      try{url=new URL(link.getAttribute('href'),window.location.href);}catch(ignore){return;}
+	      if((url.hostname==='branddad.social'||url.hostname==='www.branddad.social')&&url.pathname==='/my-account/'){
+	        url.pathname=account;
+	        link.setAttribute('href',url.toString());
+	      }
+	      var label=(link.textContent||'').replace(/\s+/g,' ').replace(/[→»]/g,'').trim();
+	      if(label==='Choose Complete Management'||label==='Ask which option fits'){
+	        link.setAttribute('href',contact);
+	      }
+	    });
+	  }
+	  repairNavigation();
+	  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repairNavigation,{once:true});
 	  document.addEventListener('click',function(e){
 	    var trigger=e.target&&e.target.closest&&e.target.closest('[data-bds-open-assistant]');
 	    if(!trigger)return;
