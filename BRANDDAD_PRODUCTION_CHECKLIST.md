@@ -272,3 +272,12 @@ Nothing unchecked above may be described as fully operational.
 - [x] Verify both flows at 390x844 with no horizontal overflow, no broken images, and one Directory Concierge.
 - [x] Verify no public FormWise provider name appears on the sampled result flow.
 - [!] Remote Rafter fast scan was attempted but remains quota-blocked at 16/16; local secrets and manual OWASP review are clean.
+
+## 2026-11-28 Shop path and fulfillment integrity gate
+
+- [x] Trace the three human specialty Shop misroutes to the protected one-shot output rewrite without editing the protected file.
+- [x] Add an exact-record outer integrity pass that restores Times Square, IMDb Profile Creation, and Press Release Distribution to their own product paths.
+- [x] Expand the exact quote-only guard for management promotion, audience, and unverified AI Ads products while preserving approved staff-created quote orders.
+- [x] Require confirmed Woo paid state and one atomic claim before consultation or Complete Business Fix creates a staff task.
+- [x] Pass 49 Node tests, 16 PHP tests, 63 PHP lints, checksum verification, diff checks, local secret scanning, and manual OWASP review.
+- [!] Do not deploy the three production modules until `rafter run --mode fast` passes for the exact revision. Current attempt is blocked at 16/16; paid Plus is not authorized.

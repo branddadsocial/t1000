@@ -59,7 +59,7 @@ submit_expect( false !== strpos( $fixed, 'Buy this submission service' ), 'legac
 ob_start();
 bds_submit_home_legacy_patch();
 $home_patch = ob_get_clean();
-submit_expect( false !== strpos( $home_patch, 'data-version="0.2.5"' ), 'late homepage patch exposes the current submission-copy version' );
+submit_expect( false !== strpos( $home_patch, 'data-version="0.2.6"' ), 'late homepage patch exposes the current submission-copy version' );
 submit_expect( false !== strpos( $home_patch, 'branddad-ai-help' ), 'late homepage patch is limited to the exact legacy section' );
 submit_expect( false !== strpos( $home_patch, 'IMDb Submission Service — One Contribution' ), 'late homepage patch contains approved submission wording' );
 submit_expect( false === strpos( $home_patch, '/product/branddad-ai-imdb-submission-pack/' ), 'late homepage patch does not invent a second IMDb product path' );
@@ -189,6 +189,24 @@ foreach ( $sales_plans as $sales_slug => $expected_scope ) {
 	submit_expect( false !== strpos( $sales_order->notes[0], 'do not request credentials in an order note' ), $sales_slug . ' task protects credentials' );
 	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $sales_order ), $sales_slug . ' duplicate paid event is idempotent' );
 	submit_expect( 1 === count( $sales_order->notes ), $sales_slug . ' duplicate event creates no second task' );
+}
+
+$direct_services = array(
+	'business-growth-consultation-60' => array( '60-minute session', 'written priority summary' ),
+	'complete-business-fix'          => array( 'secure intake', 'rollback information' ),
+);
+foreach ( $direct_services as $direct_slug => $expected_scope ) {
+	$sales_order_id++;
+	$direct_order = new BdsSubmitTestOrder( $sales_order_id );
+	$direct_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( $direct_slug ) );
+	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $direct_order ), $direct_slug . ' creates no work before payment' );
+	$direct_order->paid = true;
+	submit_expect( true === bds_submit_maybe_create_paid_staff_task( $direct_order ), $direct_slug . ' creates one staff task after payment' );
+	submit_expect( 1 === count( $direct_order->notes ), $direct_slug . ' creates exactly one task' );
+	submit_expect( false !== strpos( $direct_order->notes[0], $expected_scope[0] ), $direct_slug . ' task contains the first scope boundary' );
+	submit_expect( false !== strpos( $direct_order->notes[0], $expected_scope[1] ), $direct_slug . ' task contains the second scope boundary' );
+	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $direct_order ), $direct_slug . ' duplicate paid event is idempotent' );
+	submit_expect( 1 === count( $direct_order->notes ), $direct_slug . ' duplicate event creates no second task' );
 }
 
 $service_order_id = 2000;

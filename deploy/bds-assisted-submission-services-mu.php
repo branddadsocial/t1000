@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Assisted Submission Services
  * Description: Defines bounded service scope and paid WooCommerce fulfillment tasks for BrandDad services.
- * Version: 0.2.5
+ * Version: 0.2.6
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.5' );
+define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.6' );
 
 /**
  * Public scope is allowlisted here; prices and service identity never come from the browser.
@@ -94,6 +94,8 @@ function bds_submit_paid_onboarding_services() {
 		'branddad-ai-sales-basic'    => 'BrandDad AI Sales Assistant Basic — paid installation or monthly continuation',
 		'branddad-ai-sales-plus'     => 'BrandDad AI Sales Assistant Plus — paid installation or monthly continuation',
 		'branddad-custom-automation' => 'BrandDad Custom Business Automation — paid onboarding or monthly continuation',
+		'business-growth-consultation-60' => 'Business Growth Consultation — paid scheduling and priority summary',
+		'complete-business-fix'      => 'BrandDad Complete Business Fix — paid intake and scoped implementation',
 	);
 }
 
@@ -354,6 +356,12 @@ function bds_submit_maybe_create_paid_staff_task( $order_or_id ) {
 	}
 	if ( isset( $services['branddad-ai-sales-plus'] ) ) {
 		$note .= 'For the first paid order, install the assistant for one approved website with up to 75 approved knowledge items and up to two supported integrations. For a paid renewal, maintain only that plan scope for this billing period. Use the approved secure-access workflow; do not request credentials in an order note. ';
+	}
+	if ( isset( $services['business-growth-consultation-60'] ) ) {
+		$note .= 'Send the scheduling path, confirm the 60-minute session, and deliver the written priority summary within the published scope. Do not request passwords or promise an outcome. ';
+	}
+	if ( isset( $services['complete-business-fix'] ) ) {
+		$note .= 'Collect the minimum secure intake, confirm the included repair scope before work starts, preserve rollback information, verify the completed changes, and record the handoff summary. Do not request credentials in an order note. ';
 	}
 	if ( count( array_intersect_key( $services, bds_submit_services() ) ) > 0 ) {
 		$note .= 'Request only the necessary facts and public evidence, prepare the submission, obtain customer approval, then submit once within the purchased scope. Never request a password. Third-party fees are not included.';

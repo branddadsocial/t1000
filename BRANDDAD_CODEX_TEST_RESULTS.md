@@ -1246,3 +1246,20 @@ Updated: 2026-11-19
 | Full local regression | PASS — 49/49 Node contracts, 15/15 PHP behavior tests, and 56/56 deployment PHP lints |
 | Secrets | PASS — `rafter secrets .` found none |
 | Remote SAST/SCA | BLOCKED — known fast quota 16/16 until the documented reset; paid Plus was not used |
+
+## 2026-11-28 — Shop path and paid-task integrity candidate
+
+| Check | Result |
+|---|---|
+| Human specialty identity | PASS (local) — the three exact Shop records restore their own human-service URLs; separate AI packs remain unchanged |
+| Quote-first enforcement | PASS (local) — exact managed slugs are denied at product, variation, add-to-cart, and stale-cart boundaries |
+| Unpaid consultation/fix | PASS — creates no staff task |
+| Confirmed paid consultation/fix | PASS — creates exactly one private staff task |
+| Duplicate paid/status event | PASS — creates no second task |
+| Output isolation | PASS — exact Social hosts only; admin, REST, cron, and XML-RPC skipped; 8 MB cap; no outbound request |
+| Full local regression | PASS — 49 Node contracts + 16 PHP behavior tests + 63 deployment PHP lints |
+| Release integrity | PASS — checksums current; `git diff --check` clean apart from line-ending notices |
+| Local secrets | PASS — no detected secret |
+| Manual OWASP review | PASS — A01–A10 documented with file/line evidence in `BRANDDAD_PAID_FULFILLMENT_DESIGN.md` |
+| Mandatory remote review | BLOCKED — `rafter run --mode fast` rejected at 16/16; paid Plus was not used |
+| Production deployment | NOT PERFORMED — staged only; no live product, order, payment, subscription, customer, or panel state changed |

@@ -781,3 +781,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Added the preserved AI Sales Assistant Basic and Plus products to the same exact-product boundary. Paid tasks carry their existing one-website, knowledge-item, lead-form, and supported-integration limits and prohibit credentials in order notes.
 - Expanded the exact-host, no-gateway staging acceptance fixture to cover unpaid, paid, replay, and renewal behavior without invoking Stripe, `payment_complete()`, mail, or any provider.
 - Local PHP behavior, staging contracts, lint, diff checks, and Rafter secret scanning pass. Production deployment remains blocked until the required remote Rafter gate is available and the updated exact-host staging acceptance runs on the hosted staging site.
+
+## 2026-11-28 — Shop purchase-path integrity repair staged
+
+- Audited all three public Shop pages and traced the remaining misroutes to the protected one-shot output buffer: Times Square, IMDb Profile Creation, and Press Release Distribution cards were being linked to different low-cost AI packs even though those human specialty records must remain distinct.
+- Added an outer, additive integrity pass that restores only the three exact human product records and leaves the separate AI packs unchanged. It is exact-host scoped, capped at 8 MB, skips admin/REST/cron/XML-RPC, performs no network request, and does not edit a product, order, customer, subscription, or protected live plugin.
+- Expanded the existing quote guard to cover the optional management/promotion, audience, and unverified AI Ads products found during the live Shop sweep. Exact slugs are non-purchasable at the Woo product layer, add-to-cart validation, variation validation, and stale-cart validation while staff-created approved quote orders remain possible.
+- Added Business Growth Consultation and Complete Business Fix to the existing paid fulfillment boundary. Unpaid orders create no task; a confirmed paid order creates exactly one private staff task; replayed payment/status notifications create no second task.
+- Completed the secure design and manual OWASP web review. Final local validation passes 49 Node contracts, 16 PHP behavior tests, 63 deployment PHP lints, release checksums, diff checks, and `rafter secrets .` with no detected secret.
+- `rafter run --mode fast` was attempted against the exact branch and rejected because the account is still at 16/16 scans. The repair remains staged and undeployed; no live financial or customer state changed.

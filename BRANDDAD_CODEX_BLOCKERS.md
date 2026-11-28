@@ -87,6 +87,7 @@ Updated: 2026-11-27
 - **Rafter remote quota:** file-specific secret scans pass, but required remote fast scans are blocked at 16/16 for the billing period. Paid Plus was not run.
 - **Done-for-You public quote guard:** the exact-slug repair is locally linted, behavior-tested, regression-tested, secret-scanned, and manually reviewed. Production still serves the older product-page purchase controls. Do not upload or call the repair complete until the exact committed remote revision passes the required Rafter gate; the current fast-scan quota is 16/16 and paid Plus is not approved.
 - **Customer exposure check:** a read-only live WooCommerce review found no current subscription attached to any guarded quote-only product. The single active subscription is `BrandDad AI — Starter`, outside the guard. This lowers migration risk but does not waive the required Rafter scan or authorize deployment.
+- **Shop path and paid-task repair:** the exact human-service path restoration, expanded quote-only guard, and paid consultation/fix task boundary pass the complete local suite and manual OWASP review. The required fast scan was attempted against the current branch and rejected at 16/16. Keep `deploy/00-bds-shop-path-integrity-mu.php`, `deploy/zzzzzz-bds-dfy-quote-guard-mu.php` `0.1.2`, and `deploy/bds-assisted-submission-services-mu.php` `0.2.6` undeployed until the exact revision passes that gate.
 
 ## Not blockers to local development
 

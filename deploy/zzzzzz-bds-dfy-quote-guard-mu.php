@@ -2,13 +2,13 @@
 /**
  * Plugin Name: BrandDad Done-for-You Quote Guard
  * Description: Keeps Done-for-You and retired growth products quote-first without changing historical commerce records.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: BrandDad Social
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_DFY_QUOTE_GUARD_VERSION', '0.1.1' );
+define( 'BDS_DFY_QUOTE_GUARD_VERSION', '0.1.2' );
 
 /** Exact, server-owned public slugs that must not start a new self-serve purchase. */
 function bds_dfy_quote_guard_slugs() {
@@ -30,6 +30,16 @@ function bds_dfy_quote_guard_slugs() {
 		'bds-ig-growth-ww-starter',
 		'bds-ig-growth-ww-growth',
 		'bds-ig-growth-ww-pro',
+		'bds-dfy-engagement-starter',
+		'bds-dfy-engagement-growth',
+		'bds-dfy-engagement-pro',
+		'bds-dfy-audience-us',
+		'bds-dfy-audience-ww',
+		'bd-ai-ads-setup',
+		'bd-ai-ads-starter',
+		'bd-ai-ads-growth',
+		'bd-ai-ads-scale',
+		'bd-ai-ads-spend-tier',
 	);
 }
 
@@ -173,7 +183,30 @@ function bds_dfy_quote_guard_retired_redirect() {
 		return;
 	}
 	$slug = sanitize_title( (string) get_post_field( 'post_name', get_queried_object_id() ) );
-	if ( in_array( $slug, array( 'done-for-you-ai-management', 'complete-ai-starter', 'complete-ai-growth', 'complete-ai-pro', 'ai-business-automation', 'music-original-single', 'music-premium-single', 'music-ep-3', 'music-album-6', 'music-album-12', 'music-monthly-partnership' ), true ) || ! bds_dfy_quote_guard_is_slug( $slug ) ) {
+	$scoped_product_pages = array(
+		'done-for-you-ai-management',
+		'complete-ai-starter',
+		'complete-ai-growth',
+		'complete-ai-pro',
+		'ai-business-automation',
+		'music-original-single',
+		'music-premium-single',
+		'music-ep-3',
+		'music-album-6',
+		'music-album-12',
+		'music-monthly-partnership',
+		'bds-dfy-engagement-starter',
+		'bds-dfy-engagement-growth',
+		'bds-dfy-engagement-pro',
+		'bds-dfy-audience-us',
+		'bds-dfy-audience-ww',
+		'bd-ai-ads-setup',
+		'bd-ai-ads-starter',
+		'bd-ai-ads-growth',
+		'bd-ai-ads-scale',
+		'bd-ai-ads-spend-tier',
+	);
+	if ( in_array( $slug, $scoped_product_pages, true ) || ! bds_dfy_quote_guard_is_slug( $slug ) ) {
 		return;
 	}
 	wp_safe_redirect( home_url( '/services/#bds-fp-business-autopilot' ), 302, 'BrandDad Done-for-You Quote Guard' );

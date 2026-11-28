@@ -2,6 +2,122 @@
 
 Updated: 2026-11-28
 
+## Shop path integrity and quote-first catalog repair
+
+The live Shop currently exposes three human specialty records through links that
+are rewritten to different low-cost AI products, and it renders direct checkout
+buttons for managed products whose fulfillment is still quote-first. The repair
+is additive: it does not overwrite the protected one-shot, launch, revenue, or
+catalog modules; it does not edit a product, price, order, subscription, or
+customer record.
+
+```text
+Public Shop HTML
+  -> exact server-owned product id/slug map
+     -> human specialty record: restore its own product URL
+     -> verified self-service product: leave unchanged
+     -> unverified managed product: Contact BrandDad / written scope
+
+Direct add-to-cart request
+  -> exact server-owned quote-only slug allowlist
+     -> reject before cart mutation
+
+Accepted quote
+  -> staff-created Woo order for the canonical scoped product
+  -> native Woo order-payment link
+  -> persisted paid state
+  -> existing idempotent staff task boundary
+```
+
+Trust boundaries are browser to WordPress, public HTML to WooCommerce catalog
+state, and WooCommerce paid state to staff fulfillment. This change adds no API,
+credential, webhook, user-provided URL, file upload, or new data store.
+
+Security decisions:
+
+- Human-only Times Square, IMDb approval/submission, and press distribution stay
+  on their own existing product records. Exact ids `49750`, `50083`, and `49746`
+  are used only to repair those three rendered Shop cards; the direct request
+  path is matched against the exact existing slugs.
+- The low-cost AI submission packs remain separate products and keep their own
+  fixed URLs and prices. One product never impersonates another product's name,
+  price, or purchase path.
+- Complete AI, commissioned music, Done-for-You management, optional promotion,
+  optional audience visibility, and the unverified AI Ads family are quote-first
+  until their delivery and cost evidence is complete. A hidden button is not the
+  control: product-layer and add-to-cart validation deny the exact slugs.
+- The public Shop repair only replaces the exact purchase button inside a card
+  whose exact product slug is present. Unrelated cards and verified self-service
+  products remain byte-for-byte unchanged.
+- Business Growth Consultation and BrandDad Complete Business Fix remain priced
+  self-service products. A confirmed paid order creates exactly one private staff
+  task through the existing atomic order claim; an unpaid order creates none.
+- No endpoint is added, so there is no new BOLA, mass-assignment, rate-limit, or
+  error-disclosure surface. WooCommerce remains authoritative for checkout and
+  paid state.
+
+STRIDE and abuse cases:
+
+- Spoofing/tampering: request parameters cannot select the classification; only
+  the server-owned exact slug/id tables do.
+- Repudiation: accepted work still requires the Woo paid order and existing
+  private task metadata.
+- Information disclosure: the repair emits only public product names and links.
+- Denial: one bounded pass over a small fixed map is used; no remote calls occur.
+- Elevation: the change grants no capability and does not create an order.
+- Abuse twin — guessed `?add-to-cart=` for a quote-only product: server validation
+  rejects it even when stale HTML still shows an old button.
+- Abuse twin — duplicate payment hooks for a consultation or Complete Business
+  Fix: the existing atomic claim creates one task.
+- Abuse twin — legacy human card rewritten to the AI pack: the outer integrity
+  pass restores the exact original human product path after older buffers run.
+
+Residual risks: host/page cache can temporarily show an old label, but the
+server-side quote guard still denies the purchase. Human specialty fulfillment
+continues to rely on its existing Woo product scope and staff process; this repair
+does not claim those services are AI-fulfilled. Provider-specific automation
+remains blocked until separately tested.
+
+### Manual OWASP web-application review
+
+- **A01 access control:** no authenticated route or customer mutation is added.
+  Public cart authorization is reduced, not expanded: exact server-owned slugs are
+  denied at the product layer and add-to-cart boundary
+  (`deploy/zzzzzz-bds-dfy-quote-guard-mu.php:14-82`), and stale guarded carts are
+  blocked before checkout (`:84-105`).
+- **A02 cryptography:** no password, token, cookie, encryption, or new secret is
+  introduced. The existing staff-task idempotency key continues to use SHA-256
+  over the numeric Woo order id (`deploy/bds-assisted-submission-services-mu.php:311-314`);
+  it is an internal collision-resistant key, not password hashing.
+- **A03 injection:** product identity comes only from fixed slug/id maps
+  (`deploy/00-bds-shop-path-integrity-mu.php:23-56`). Browser-controlled host and
+  path values are compared against exact owned constants (`:13-20`, `:87-100`)
+  and never reach SQL, shell, a template evaluator, or an outbound request. New
+  customer-facing links are fixed and escaped by Woo/WordPress hooks
+  (`deploy/zzzzzz-bds-dfy-quote-guard-mu.php:107-115`, `:135-153`).
+- **A04 insecure design:** the control is layered: catalog presentation repair,
+  product non-purchasability, add-to-cart denial, and stale-cart denial. A guessed
+  checkout URL cannot bypass the presentation layer. Payment remains authoritative
+  and unpaid orders return before any task claim
+  (`deploy/bds-assisted-submission-services-mu.php:323-345`).
+- **A05 misconfiguration:** the output pass is exact-host scoped, skips admin,
+  REST, cron, and XML-RPC requests, makes no remote call, and caps processing at
+  8 MB (`deploy/00-bds-shop-path-integrity-mu.php:135-159`).
+- **A06 components:** no dependency or manifest dependency is added. PHP and Node
+  dependency surfaces are unchanged.
+- **A07 authentication:** no login/session behavior changes. WooCommerce's existing
+  order ownership and payment state remain authoritative; this diff neither creates
+  nor authenticates an account.
+- **A08 integrity:** the release checksum manifest covers all three changed
+  production files. Protected live catalog/launch/revenue/one-shot files are not
+  overwritten.
+- **A09 logging:** the one existing private Woo order note is the staff/audit record.
+  The atomic claim and stored note metadata prevent duplicate gateway/status events
+  from creating a second task (`deploy/bds-assisted-submission-services-mu.php:316-380`).
+  No secret or request body is logged.
+- **A10 SSRF:** N/A — no caller-provided or server-provided URL is fetched; the
+  output pass performs string transforms only.
+
 ## Decision
 
 WooCommerce's persisted paid state is the only authority that may create a staff fulfillment task. Creating a cart, reaching checkout, creating a pending order, or receiving an unverified/replayed notification is insufficient.

@@ -167,6 +167,13 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Woo order items expose only private fulfillment metadata: `_bds_submission_service_slug`, `_bds_submission_mode`, `_bds_submission_status`, `_bds_customer_approval_required`, and `_bds_external_fee_included`. Do not let frontend input set these fields.
 - Do not add automatic external submission calls until a destination-specific connector has verified authorization, idempotency, customer approval, retry safety, and cost controls. Paid wire fees, billboard inventory, and other third-party spend require separate approval.
 
+## 2026-11-28 staged Shop purchase-path repair
+
+- Do not redesign or replace the three human specialty products with their lower-cost AI packs. Times Square inventory, IMDb profile approval/submission, and press distribution remain separate human services; their product records are IDs `49750`, `50083`, and `49746` with their existing original slugs.
+- The additive candidate is `deploy/00-bds-shop-path-integrity-mu.php`; its early filename intentionally creates the outer output buffer that corrects the protected one-shot buffer after inner buffers finish. It does not replace the protected one-shot file.
+- The companion quote guard is `deploy/zzzzzz-bds-dfy-quote-guard-mu.php` `0.1.2`, and the paid consultation/fix task boundary is `deploy/bds-assisted-submission-services-mu.php` `0.2.6`.
+- All three are staged only. Do not deploy, duplicate, or rebuild them until the exact revision passes the required Rafter fast scan. The current quota is 16/16.
+
 ## 2026-11-27 Done-for-You official promotion contract
 
 - Public plans are $399 Complete Management, $449 Promotion Starter, $499 Promotion Growth, and $599 Promotion Pro. The promotion tiers include 4, 8, and 12 managed promotion slots respectively; all plans keep 20 approved content posts evenly spaced through the service month.

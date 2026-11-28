@@ -42,7 +42,7 @@ $dfy_woo = null;
 function WC() { global $dfy_woo; return $dfy_woo; }
 
 function wc_get_product( $id ) {
-	$map = array( 10 => 'done-for-you-ai-management', 11 => 'bds-ig-growth-us-starter', 12 => 'unrelated-product', 13 => 'variation-unrelated', 14 => 'bds-ig-growth-ww-growth', 15 => 'complete-ai-starter', 16 => 'music-original-single' );
+	$map = array( 10 => 'done-for-you-ai-management', 11 => 'bds-ig-growth-us-starter', 12 => 'unrelated-product', 13 => 'variation-unrelated', 14 => 'bds-ig-growth-ww-growth', 15 => 'complete-ai-starter', 16 => 'music-original-single', 17 => 'bds-dfy-engagement-growth', 18 => 'bd-ai-ads-scale' );
 	return isset( $map[ $id ] ) ? new BdsDfyGuardProduct( $map[ $id ] ) : null;
 }
 
@@ -55,12 +55,14 @@ function dfy_guard_expect( $condition, $message ) {
 }
 
 $slugs = bds_dfy_quote_guard_slugs();
-dfy_guard_expect( 17 === count( $slugs ), 'exactly seventeen quote-only and retired slugs are guarded' );
+dfy_guard_expect( 27 === count( $slugs ), 'exactly twenty-seven quote-only and retired slugs are guarded' );
 dfy_guard_expect( count( $slugs ) === count( array_unique( $slugs ) ), 'guarded slugs are unique' );
 dfy_guard_expect( bds_dfy_quote_guard_is_slug( 'done-for-you-ai-management' ), 'main management product is guarded' );
 dfy_guard_expect( bds_dfy_quote_guard_is_slug( 'bds-ig-growth-ww-pro' ), 'retired worldwide product is guarded' );
 dfy_guard_expect( bds_dfy_quote_guard_is_slug( 'complete-ai-starter' ), 'unfulfilled complete package is guarded' );
 dfy_guard_expect( bds_dfy_quote_guard_is_slug( 'music-original-single' ), 'commissioned music product is guarded until scoped' );
+dfy_guard_expect( bds_dfy_quote_guard_is_slug( 'bds-dfy-engagement-growth' ), 'unverified engagement package is guarded until scoped' );
+dfy_guard_expect( bds_dfy_quote_guard_is_slug( 'bd-ai-ads-scale' ), 'unverified AI Ads package is guarded until scoped' );
 dfy_guard_expect( ! bds_dfy_quote_guard_is_slug( 'ai-business-essentials' ), 'unrelated products remain unguarded' );
 dfy_guard_expect( false === bds_dfy_quote_guard_purchasable( true, new BdsDfyGuardProduct( 'done-for-you-ai-management' ) ), 'main quote product is non-purchasable for standard and accelerated checkout' );
 dfy_guard_expect( false === bds_dfy_quote_guard_purchasable( true, new BdsDfyGuardProduct( 'bds-ig-growth-us-starter' ) ), 'retired quote product is non-purchasable' );
@@ -73,17 +75,19 @@ dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 10 ), 'ma
 dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 11 ), 'retired growth product cannot be added to a new public cart' );
 dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 15 ), 'unfulfilled complete package cannot be added to a new public cart' );
 dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 16 ), 'commissioned music requires an approved scope before checkout' );
+dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 17 ), 'engagement package requires an approved scope before checkout' );
+dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 18 ), 'AI Ads package requires an approved scope before checkout' );
 dfy_guard_expect( true === bds_dfy_quote_guard_cart_validation( true, 12 ), 'unrelated product retains its original validation result' );
 dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 10, 1, 13 ), 'unguarded variation cannot bypass a guarded parent product' );
 dfy_guard_expect( false === bds_dfy_quote_guard_cart_validation( true, 12, 1, 14 ), 'guarded variation cannot bypass an unguarded parent product' );
-dfy_guard_expect( 6 === count( $dfy_notices ), 'only rejected products create a customer notice' );
+dfy_guard_expect( 8 === count( $dfy_notices ), 'only rejected products create a customer notice' );
 
 $dfy_woo = new BdsDfyGuardWoo( array( array( 'product_id' => 10, 'variation_id' => 0 ) ) );
 bds_dfy_quote_guard_check_cart();
-dfy_guard_expect( 7 === count( $dfy_notices ) && 'error' === $dfy_notices[6][1], 'stale guarded cart receives a checkout-blocking error' );
+dfy_guard_expect( 9 === count( $dfy_notices ) && 'error' === $dfy_notices[8][1], 'stale guarded cart receives a checkout-blocking error' );
 $dfy_woo = new BdsDfyGuardWoo( array( array( 'product_id' => 12, 'variation_id' => 0 ) ) );
 bds_dfy_quote_guard_check_cart();
-dfy_guard_expect( 7 === count( $dfy_notices ), 'unrelated stale cart is unchanged' );
+dfy_guard_expect( 9 === count( $dfy_notices ), 'unrelated stale cart is unchanged' );
 
 $guarded_link = bds_dfy_quote_guard_loop_link( '<a>Add</a>', new BdsDfyGuardProduct( 'bds-ig-growth-us-growth' ) );
 $normal_link  = bds_dfy_quote_guard_loop_link( '<a>Add</a>', new BdsDfyGuardProduct( 'ai-social-growth' ) );
@@ -99,7 +103,7 @@ $dfy_page = 'services';
 ob_start();
 bds_dfy_quote_guard_css();
 $services_css = ob_get_clean();
-dfy_guard_expect( false !== strpos( $services_css, '#bds-jap-fp' ) && false !== strpos( $services_css, 'data-bds-dfy-quote-guard="0.1.1"' ), 'services page hides only the exact retired package marker block' );
+dfy_guard_expect( false !== strpos( $services_css, '#bds-jap-fp' ) && false !== strpos( $services_css, 'data-bds-dfy-quote-guard="0.1.2"' ), 'services page hides only the exact retired package marker block' );
 $dfy_page = 'about-us';
 ob_start();
 bds_dfy_quote_guard_css();
