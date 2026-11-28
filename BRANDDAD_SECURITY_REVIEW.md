@@ -139,7 +139,7 @@ The follow-up worker and onboarding API added in the second batch use the same s
 ## Rafter gate
 
 - `rafter secrets .`: passed; no hardcoded secrets detected. The CLI reported a Betterleaks output-version warning, but completed with exit 0.
-- `rafter run`: attempted in required fast mode; blocked because the account has used 16/16 fast scans until 2026-11-23. Paid Plus was not run because it requires explicit approval.
+- `rafter run`: attempted in required fast mode; blocked because the account has used 16/16 fast scans. Current usage reports reset at `2026-12-23T20:03:31.846212+00:00`; Plus is unavailable on this account (`0/0`).
 - Project-specific Rafter docs: none configured.
 - The exact provider-cost batch was scanned again: local and MCP secret scans returned clean; remote fast SAST/SCA remains blocked by the same 16/16 quota.
 
