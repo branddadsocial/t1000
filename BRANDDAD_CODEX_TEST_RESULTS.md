@@ -1276,3 +1276,19 @@ Updated: 2026-11-19
 | Directory critical routes | PASS — Home, Categories, Locations, Add Listing/registration, Featured Advertising, and Restaurants returned HTTP 200 |
 | Directory performance | WATCH — `all-locations` returned HTTP 200 but required 19.2 seconds; other sampled Directory routes completed in about 1.5–2.9 seconds |
 | Live mutation | NONE — read-only verification; no order, payment, subscription, customer, product, provider, or JAP mutation |
+
+## 2026-11-28 — public SEO integrity candidate
+
+| Check | Result |
+|---|---|
+| Canonical normalization | PASS — one existing canonical retained; BrandDad-normalized tag preferred; request data never becomes a canonical |
+| Description normalization | PASS — Shop, Done-for-You, and Directory home emit one fixed escaped description |
+| Legacy heading cleanup | PASS — exact obsolete Services/Directory H1 demoted only when another H1 exists |
+| Request boundary | PASS — exact hosts, GET/HEAD, 2 KiB URI; admin/AJAX/cron/REST/XML-RPC refused |
+| Response boundary | PASS — HTML head required; 8 MiB cap; callback reinsertion avoids replacement-string interpretation |
+| Full local regression | PASS — 49 Node contracts + 17 PHP behavior tests + 64 deployment PHP lints |
+| Release integrity | PASS — checksums current; diff check clean apart from line-ending notices |
+| Local secrets | PASS — no detected secret |
+| Manual OWASP review | PASS — A01–A10 recorded in `BRANDDAD_PUBLIC_SEO_INTEGRITY_REVIEW.md` |
+| Mandatory remote review | BLOCKED — fast allowance remains 16/16; paid Plus not used |
+| Production deployment | NOT PERFORMED — staged only; no live HTML, record, or provider state changed |

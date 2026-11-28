@@ -800,3 +800,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Confirmed the Directory homepage, Categories, Locations, Add Listing/registration handoff, Featured Advertising, and Restaurants category route return HTTP 200. Location-first wording, disabled empty search submission, category-first location handoff, hidden unrelated cities, Directory-only Concierge, and complete footer/navigation remain present.
 - Directory `all-locations` reproduced the provider-side performance incident at 19.2 seconds while the other sampled Directory routes completed in roughly 1.5–2.9 seconds. No additional heavy probes were run.
 - No public content, product, order, payment, subscription, customer, FormWise asset, or JustAnotherPanel setting changed during this verification.
+
+## 2026-11-28 — public SEO integrity candidate staged
+
+- The live technical HTML audit found duplicate canonical tags on the Social homepage, Shop, and sampled products; missing descriptions on Shop and Done-for-You; duplicate Directory-home descriptions; and duplicate H1s on Social Services and Directory home. No mixed-content asset URLs were found.
+- Added a single additive response-integrity candidate that preserves an existing BrandDad-normalized canonical, supplies fixed reviewed descriptions on three exact routes, and demotes only the two exact obsolete headings when a replacement H1 is present.
+- The candidate is limited to the exact Social/Directory hosts, GET/HEAD HTML, a 2 KiB request URI, and an 8 MiB response. Admin, AJAX, cron, REST, XML-RPC, wrong-host, non-HTML, and oversized responses fail closed. It does not create a canonical from request data or mutate WordPress records.
+- Full local validation passes 49 Node contracts, 17 PHP behavior tests, 64 deployment PHP lints, release checksums, `git diff --check`, and local secret scanning. Manual OWASP web review is recorded in `BRANDDAD_PUBLIC_SEO_INTEGRITY_REVIEW.md`.
+- Required `rafter run --mode fast` was attempted and rejected at the existing 16/16 quota. The candidate remains staged and must not be deployed until that exact committed revision passes the mandatory gate.
