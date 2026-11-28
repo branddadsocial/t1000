@@ -1467,3 +1467,16 @@ Updated: 2026-11-28
 | Financial mutation | NONE — no order submission, card entry, payment, webhook, entitlement, staff task, email, or provider execution |
 | Staging fixture report | PASS — launch fixture report is complete with all four launch-product checks true |
 | Staging cart/checkout | BLOCKED — exact staging host currently renders WooCommerce Coming soon in place of the cart/checkout workflow |
+
+## 2026-11-28 — production Site Health read-only audit
+
+| Check | Result |
+|---|---|
+| Completed Site Health run | 4 critical issues and 3 recommended improvements reported |
+| Debug log public path | MITIGATED — Social and Directory `/wp-content/debug.log` each return HTTP 403; production logging configuration still needs controlled cleanup |
+| Autoloaded options | OPEN — 1,633 options, about 1 MB; no blind deletion performed |
+| Page cache / response time | OPEN — Social sampled about 0.9–1.1 seconds with `CF-Cache-Status: DYNAMIC`; Directory home reproduced at about 17.7 seconds |
+| Woo shipping | REVIEW NEEDED — no shipping method configured; 98 public products expose no weight/dimensions and sampled service checkout has no shipping address, but historical/private catalog still requires proof before disabling shipping |
+| OPcache | PASS / WATCH — enabled, 98.46% hit rate, not full; interned strings at 98.80% of 16 MB |
+| Social storage | OBSERVED — 3.74 GB WordPress, 2.23 GB uploads, 83.18 MB plugins, 356.70 MB database, 6.40 GB total |
+| Mutation | NONE — no Site Health, WordPress, WooCommerce, gateway, cache, plugin, theme, file, database, order, or customer setting changed |

@@ -39,6 +39,11 @@
 ## Security and code quality
 
 - [x] Complete secure-design/threat-model pass.
+- [x] Complete the live Social Site Health read-only audit and verify both public debug-log paths are denied with HTTP 403.
+- [ ] Disable production debug logging through the protected host configuration path after capturing needed diagnostics and proving rollback; retain non-public error logging only if operationally required.
+- [ ] Inventory exact autoloaded option names/owners and sizes before changing any option; never bulk-delete the reported 1 MB set.
+- [ ] Prove every active/historical product that could be sold is virtual before disabling unused WooCommerce shipping.
+- [ ] Resolve page-cache/slow-origin findings with host telemetry and one authoritative cache design; do not add a competing cache layer or broad purge.
 - [x] Keep secrets out of Git/frontend/logs.
 - [x] Add explicit tool/provider/host allowlists and bounded inputs/outputs.
 - [x] Add local PHP lint and contract tests.

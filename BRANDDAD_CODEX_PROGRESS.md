@@ -928,3 +928,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Production WordPress administrator access was confirmed. No plugin, product, order, payment, subscription, customer, provider, FormWise, or JustAnotherPanel setting was changed.
 - The live Business Essentials checkout also passed responsive layout checks at 390x844 and 320x844: document width stayed inside the viewport, billing fields and order review fit, and Place order remained visible. The viewport override was reset and the temporary cart tab was closed.
 - Read-only WooCommerce settings confirm Stripe and PayPal are active; Stripe is marked as recurring-payment capable. No gateway setting was saved or changed.
+
+## 2026-11-28 — live WordPress health diagnostics
+
+- Completed the production Social Site Health status/info review after all asynchronous checks finished. WordPress reports four critical items: `WP_DEBUG_LOG`, 1,633 autoloaded options totaling about 1 MB, shipping enabled without a configured method, and no detected page cache with slow server response.
+- Direct anonymous requests to both Social and Directory `/wp-content/debug.log` return HTTP 403, so the configured log is not publicly downloadable through the tested path. The production configuration should still stop writing debug output once final diagnosis is complete; the host file/config change was not made without a protected deployment and rollback path.
+- The public Woo Store API currently exposes 98 published products and none reports weight or dimensions. Representative live service checkouts require billing but no shipping address. This supports a later controlled review of disabling unused shipping, but does not by itself prove every historical/private product is virtual, so no shipping setting was changed.
+- Social responses sampled around 0.9–1.1 seconds and Cloudflare reports `DYNAMIC`; Directory home reproduced the host incident at about 17.7 seconds despite its explicit cache-control header. The existing StartHost database/PHP-worker ticket remains the correct root-cause path; no duplicate cache layer or broad purge was added.
+- PHP-FPM runs PHP 8.4.28 with OPcache enabled and a 98.46% hit rate. Interned strings are 98.80% of 16 MB, consistent with the unusually large MU/plugin load and worth including in the host/performance follow-up.
+- Reported Social footprint: WordPress directory 3.74 GB, uploads 2.23 GB, plugins 83.18 MB, database 356.70 MB, total installation 6.40 GB. No file, option, plugin, theme, cache, gateway, order, or customer state changed.
