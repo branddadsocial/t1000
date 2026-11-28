@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Sales Assistant API
  * Description: Rate-limited public proxy for the verified BrandDad Sales Assistant and authoritative checkout offers.
- * Version: 0.1.3
+ * Version: 0.1.4
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_SALES_ASSISTANT_API_VERSION', '0.1.3' );
+define( 'BDS_SALES_ASSISTANT_API_VERSION', '0.1.4' );
 define( 'BDS_SALES_ASSISTANT_AGENT_ID', '35ab0cc3-e2c5-456c-b4ef-2d1853ffd29c' );
 
 function bds_sales_assistant_ready() {
@@ -141,7 +141,14 @@ function bds_sales_assistant_offers( $message ) {
 		$url     = function_exists( 'bds_ai_commercial_checkout_url' ) ? (string) bds_ai_commercial_checkout_url( $slug ) : '';
 		$post    = get_page_by_path( $slug, OBJECT, 'product' );
 		$product = function_exists( 'wc_get_product' ) && $post instanceof WP_Post ? wc_get_product( $post->ID ) : null;
-		if ( '' === $url || ! is_object( $product ) || ! is_callable( array( $product, 'is_purchasable' ) ) || ! $product->is_purchasable() ) {
+		if (
+			'' === $url ||
+			! is_object( $product ) ||
+			! is_callable( array( $product, 'is_purchasable' ) ) ||
+			! is_callable( array( $product, 'is_in_stock' ) ) ||
+			! $product->is_purchasable() ||
+			! $product->is_in_stock()
+		) {
 			return;
 		}
 		$seen[ $slug ] = true;

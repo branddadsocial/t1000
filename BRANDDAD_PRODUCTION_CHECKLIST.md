@@ -250,6 +250,9 @@ Nothing unchecked above may be described as fully operational.
 - [x] After the native catalog safeguard, verify anonymously that standard add-to-cart, PayPal, and Venmo controls are absent on every exact product while the written-scope/contact path remains available. Nine standard templates display `Out of stock`; the custom Done-for-You page remains contact/quote-first and renders no cart form.
 - [x] Do not alter AI Business Essentials, AI Studio, AI Local SEO, AI Lead Assistant, AI Social Growth, BrandDad AI Starter, existing subscriptions, or historical commerce records. Anonymous rechecks confirmed AI Local SEO, AI Lead Assistant, and AI Social Growth still render their live cart forms.
 - [x] Keep the staged code-level quote guard undeployed until its exact committed revision passes the mandatory Rafter gate. The native catalog safeguard is the reversible pre-reset launch control, not a substitute for the final reviewed code guard.
+- [x] Recheck the public Sales Assistant catalog after the native stock safeguard. It still reports the ten out-of-stock quote-only products as `for_sale`, confirming the deployed catalog checks price/status but not stock.
+- [x] Stage Sales Assistant API `0.1.4` with an authoritative WooCommerce `is_in_stock()` requirement, a behavior test, refreshed checksum, API contract, secure design, and local API/LLM review. The full local regression passes 49 Node contracts, 15 PHP behavior tests, and 56 deployment PHP lints.
+- [!] Do not deploy Sales Assistant API `0.1.4` until the mandatory Rafter fast scan can review the exact revision. The live quote-only pages remain non-purchasable through the native catalog safeguard, but the assistant catalog can still describe them until this presentation/grounding correction is deployed.
 
 ## 2026-11-27 Social header and white-label gate
 

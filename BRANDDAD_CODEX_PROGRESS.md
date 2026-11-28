@@ -758,6 +758,14 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - No product was deleted or unpublished. Prices, copy, URLs, historical orders, customers, and subscriptions were preserved. No order, payment, refund, cancellation, subscription, provider execution, API key, JustAnotherPanel setting, or customer record was created or changed.
 - The staged code-level guard remains undeployed until its committed revision passes the mandatory Rafter fast review. The native stock safeguard is the reversible launch control in the meantime.
 
+## 2026-11-28 — Sales Assistant stock grounding staged
+
+- Rechecked the live public Sales Assistant catalog after the native Woo safeguard. The ten quote-only products are no longer purchasable on their pages, but the deployed endpoint still reports them as `for_sale: true`, because WooCommerce's `is_purchasable()` does not itself enforce stock availability.
+- Updated Sales Assistant API `0.1.4` locally to require both `is_purchasable()` and `is_in_stock()` before an offer can enter the public catalog or the model's verified-offer context. Missing Woo methods fail closed.
+- Added a runtime PHP behavior test covering an in-stock control plus out-of-stock, non-purchasable, and method-incomplete products. Updated the static contract, shared API contract, secure-design/OWASP API+LLM review, and release checksum.
+- Local validation passes 49/49 Node contracts, 15/15 PHP behavior tests, 56/56 deployment PHP lints, `git diff --check`, and `rafter secrets .` with no detected secret.
+- This correction is staged only. No remote scan was retried against the already exhausted 16/16 allowance, paid Plus was not used, and the code will not be deployed until the required Rafter fast gate clears.
+
 ## 2026-11-28 — live backend readiness probes
 
 - Rechecked the production REST surface without authentication or provider execution. The public sales catalog returned HTTP 200; eleven sampled customer/admin routes returned HTTP 401 with `rest_forbidden`, confirming their anonymous-denial boundary remains active.

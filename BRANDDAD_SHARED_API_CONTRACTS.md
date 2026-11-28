@@ -49,7 +49,7 @@ Authenticated WordPress customer request using tool `website_plan`. The server f
 
 ## GET `/sales/catalog`
 
-Public deterministic offer data from `bds_ai_commercial_catalog()` and `bds_ai_commercial_checkout_url()`. Empty checkout URL means not for sale.
+Public deterministic offer data from `bds_ai_commercial_catalog()` and `bds_ai_commercial_checkout_url()`. An offer is returned only when its authoritative WooCommerce product exists, has a non-empty checkout URL, is purchasable, and is in stock. Empty checkout URL, non-purchasable state, or out-of-stock state means not for sale and excludes the offer from both catalog output and model recommendations.
 
 ## POST `/sales/chat`
 

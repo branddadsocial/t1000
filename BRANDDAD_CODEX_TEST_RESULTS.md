@@ -1202,6 +1202,20 @@ Updated: 2026-11-19
 | Financial/customer mutation | NONE — no order, charge, refund, cancellation, subscription, provider execution, or customer record created or changed |
 | Code guard | STILL STAGED — not deployed before the mandatory Rafter fast review |
 
+## 2026-11-28 — Sales Assistant stock grounding candidate
+
+| Check | Result |
+|---|---|
+| Live catalog discovery | FAIL (presentation/grounding only) — the ten natively out-of-stock quote-only products are still labeled `for_sale: true` by the deployed Sales Assistant catalog |
+| Live checkout exposure | PASS — the exact ten guarded public pages render no Woo cart form or accelerated-payment wrapper |
+| Stock-aware filter | PASS (local) — both `is_purchasable()` and `is_in_stock()` are required; absent methods fail closed |
+| Runtime behavior | PASS — in-stock control retained; out-of-stock, non-purchasable, and method-incomplete offers excluded |
+| Static/API contract | PASS — version, eligibility rule, model grounding, bounded provider behavior, and route inventory |
+| Full local regression | PASS — 49 Node contracts + 15 PHP behavior tests + 56 deployment PHP lints, zero failures |
+| Local secrets | PASS — no detected secret |
+| Mandatory remote review | BLOCKED — known fast allowance remains 16/16; no repeat scan or paid Plus used |
+| Production deployment | NOT PERFORMED — staged correction only; native stock safeguard continues blocking purchases |
+
 ## 2026-11-28 — live REST and Sales Assistant readiness
 
 | Check | Result |
