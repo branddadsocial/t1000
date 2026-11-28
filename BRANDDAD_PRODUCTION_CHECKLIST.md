@@ -11,7 +11,7 @@
 - [x] Verify Directory at 320px and 390px: location-first discovery, one Concierge launcher, and no mixed listings before a location/category selection.
 - [x] Stage and behavior-test a Directory-only mobile navigation guard that keeps Search, Account, EN, ES, and Menu inside the viewport without overwriting `bds-dir-menu-chrome`.
 - [x] Deploy the additive Directory mobile navigation guard without overwriting the protected menu implementation; production serves version `0.1.0` and StartHost records the exact new file as completed.
-- [ ] Complete the remaining live-device matrix at 320/375/390/430px on Businesses, Events, Jobs, Classifieds, Add Listing, and Dashboard. Home and Categories are live-verified with the guard active, no page overflow, an in-bounds Menu control, and a working expandable menu.
+- [x] Complete the live 320/375/390/430px matrix on Home, Categories, Businesses, Events, Jobs, Classifieds, Add Listing/Registration, and Dashboard/Sign In: 32/32 combinations have no horizontal overflow, the production guard is active, and every visible Menu control remains inside the viewport. Registration and Sign In were corrected in `0.1.1` so their desktop Add Listing control cannot push Search, Account, or Menu off screen.
 
 ## Directory must-use consolidation gate
 

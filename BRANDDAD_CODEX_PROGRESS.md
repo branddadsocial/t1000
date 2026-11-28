@@ -897,3 +897,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Live layout checks found `scrollWidth=821` inside an `836` CSS-pixel viewport. The homepage Menu ended at `805`, the All Categories Menu ended at `805`, and the menu expanded successfully with the expected Businesses, Categories, Locations, Events, Jobs, Classifieds, WhatsApp groups, and Broadcast channels links visible.
 - The guard changes presentation only. No product, listing, account, order, payment, subscription, customer, FormWise asset, cache object, or JustAnotherPanel setting changed.
 - The complete 320/375/390/430 live-device route matrix remains open for the remaining Directory routes; the already-passed local width contracts and live marker/layout checks do not substitute for that final matrix.
+
+## 2026-11-28 — Directory mobile route matrix closed
+
+- Ran a bounded production matrix with one load per route and responsive reflow at 320, 375, 390, and 430 CSS pixels for Home, Categories, Businesses, Events, Jobs, Classifieds, Add Listing, and Dashboard.
+- The six public discovery routes passed all 24 combinations with no horizontal overflow, no server error, production guard `0.1.0`, and Menu right edges exactly 10 px inside each viewport.
+- Add Listing correctly redirected a guest to Registration and Dashboard correctly redirected a guest to Sign In. A first-pass selector falsely reported those eight combinations because the handoff pages use the legacy shared header wrapper; direct visual and DOM inspection then found the real legacy-header issue: the desktop Add Listing control could consume hidden width and push Account/Menu off screen.
+- Updated the additive guard to `0.1.1`, hiding only `.bdd-add-menu` below 520 px while retaining the complete mobile menu. Full local validation passed 49 Node contracts, 23 PHP behavior tests, 64 deployment PHP lints, and `git diff --check`.
+- Uploaded the exact `0.1.1` guard through StartHost. Production Registration and Sign In each expose one visible Directory header at every tested width, with Search, Account, and Menu visible; Menu right edges are 310/365/380/420 for 320/375/390/430 viewports, respectively. All eight handoff combinations have `scrollWidth == innerWidth`.
+- The final live matrix is 32/32 pass. No form submission, account creation, listing, product, order, payment, subscription, customer, FormWise asset, cache object, or JustAnotherPanel setting changed.

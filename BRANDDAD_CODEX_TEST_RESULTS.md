@@ -1415,3 +1415,18 @@ Updated: 2026-11-28
 | Protected implementation | PASS — additive guard only; `bds-dir-menu-chrome` was not overwritten |
 | Commerce/provider mutation | NONE — no product, listing, order, payment, subscription, customer, FormWise, cache, or JustAnotherPanel state changed |
 | Remaining acceptance | OPEN — complete live 320/375/390/430 matrix on Businesses, Events, Jobs, Classifieds, Add Listing, and Dashboard |
+
+## 2026-11-28 — Directory final mobile matrix
+
+| Check | Result |
+|---|---|
+| Public discovery matrix | PASS — Home, Categories, Businesses, Events, Jobs, and Classifieds at 320/375/390/430; 24/24 combinations |
+| Handoff matrix | PASS — Registration and Sign In at 320/375/390/430 after guard `0.1.1`; 8/8 combinations |
+| Horizontal overflow | PASS — `scrollWidth == innerWidth` in all 32 combinations |
+| Menu bounds | PASS — right edge is 310/365/380/420 at 320/375/390/430, leaving a consistent 10 px inset |
+| Registration header | PASS — logo, Search, Account, and Menu visible; desktop Add Listing hidden below 520 px |
+| Sign In header | PASS — logo, Search, Account, and Menu visible; desktop Add Listing hidden below 520 px |
+| Guest routing | PASS — Add Listing redirects to Registration; Dashboard redirects to Sign In with the Dashboard return path preserved |
+| Production marker | PASS — sampled handoff routes expose `data-version="0.1.1"` |
+| Full local regression | PASS — 49 Node contracts, 23 PHP behavior tests, 64 deployment PHP lints, and diff check |
+| External mutation | NONE — no form, account, listing, commerce, customer, FormWise, cache, or JustAnotherPanel state changed |
