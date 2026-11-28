@@ -889,3 +889,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The iframe uses the fixed white-label URL, reviewed sandbox, strict referrer policy, no camera/microphone grant, DOM-node construction, a 12-second bounded observer, and responsive mobile height.
 - Focused syntax and behavior tests, 49 Node contracts, 21 PHP behavior tests, 62 deployment PHP lints, release checksums, and the existing frontend regression pass. The secure design and manual review are recorded in `BRANDDAD_SALES_ASSISTANT_RESTORE_REVIEW.md`.
 - Production deployment remains blocked by the mandatory remote Rafter fast gate at 16/16 scans. No live file or customer state changed.
+
+## 2026-11-28 — Directory mobile navigation guard deployed
+
+- Uploaded the exact reviewed `zzzzzzzzzzzzz-bds-directory-mobile-nav-guard-mu.php` file to the Directory production `wp-content/mu-plugins` folder through the authenticated StartHost File Manager. StartHost reported the single upload `Completed`, listed the new file at 2.13 KB with permission `644`, and did not overwrite any protected menu file.
+- Production cache-busted output exposes one `#bds-directory-mobile-nav-guard-css` marker with `data-version="0.1.0"` on the Restaurants flow, Directory homepage, and All Categories page.
+- Live layout checks found `scrollWidth=821` inside an `836` CSS-pixel viewport. The homepage Menu ended at `805`, the All Categories Menu ended at `805`, and the menu expanded successfully with the expected Businesses, Categories, Locations, Events, Jobs, Classifieds, WhatsApp groups, and Broadcast channels links visible.
+- The guard changes presentation only. No product, listing, account, order, payment, subscription, customer, FormWise asset, cache object, or JustAnotherPanel setting changed.
+- The complete 320/375/390/430 live-device route matrix remains open for the remaining Directory routes; the already-passed local width contracts and live marker/layout checks do not substitute for that final matrix.

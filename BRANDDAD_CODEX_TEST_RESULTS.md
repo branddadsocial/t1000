@@ -1400,3 +1400,18 @@ Updated: 2026-11-28
 | Secure design/manual review | PASS — `BRANDDAD_SALES_ASSISTANT_RESTORE_REVIEW.md` |
 | Remote Rafter fast gate | BLOCKED — account remains at 16/16 scans; paid Plus not authorized |
 | Production mutation | NONE — candidate is local and undeployed |
+
+## 2026-11-28 — Directory mobile navigation production acceptance
+
+| Check | Result |
+|---|---|
+| StartHost upload | PASS — exact new guard file completed in Directory `wp-content/mu-plugins`; no protected file overwritten |
+| Production marker | PASS — one `#bds-directory-mobile-nav-guard-css` with version `0.1.0` on sampled live routes |
+| Directory homepage layout | PASS — `scrollWidth 821 <= innerWidth 836`; Menu right edge `805` |
+| All Categories layout | PASS — `scrollWidth 821 <= innerWidth 836`; Menu right edge `805` |
+| Restaurants location-first flow | PASS — guard active; country/region/city/business-type sequence remains intact and results stay hidden before completion |
+| Menu behavior | PASS — mobile navigation expands and exposes the expected discovery links |
+| Duplicate Concierge | PASS — one Concierge launcher on the sampled All Categories route |
+| Protected implementation | PASS — additive guard only; `bds-dir-menu-chrome` was not overwritten |
+| Commerce/provider mutation | NONE — no product, listing, order, payment, subscription, customer, FormWise, cache, or JustAnotherPanel state changed |
+| Remaining acceptance | OPEN — complete live 320/375/390/430 matrix on Businesses, Events, Jobs, Classifieds, Add Listing, and Dashboard |
