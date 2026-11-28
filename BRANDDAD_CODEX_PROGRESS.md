@@ -917,3 +917,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The combined guard remains undeployed until the one final Rafter fast scan reviews the exact stable release revision. Paid Plus was not used.
 - Homepage cache repair: 3,702 bytes, `4BE0D58578E6662E1DE16888BD64CECE37E40AB42874348BBB2E97B5C4588B08`; exact match to the reviewed temporary admin-only repair, so it remains eligible for a separately approved recoverable archive after backup.
 - No live file was saved, edited, moved, renamed, uploaded, or deleted. No request trigger, product, listing, order, payment, customer, FormWise asset, or JustAnotherPanel setting changed.
+
+## 2026-11-28 — production checkout presentation matrix
+
+- Verified the live WooCommerce checkout presentation in eight fresh, isolated anonymous sessions without submitting an order or payment: AI Business Essentials, AI Social Growth, AI Lead Assistant, AI Local SEO, Review Dispute Assistant, IMDb Submission, Billboard Vendor Submission, and Press Release Submission.
+- AI Business Essentials reaches checkout as a seven-day `$0.00` trial with a clearly displayed `$29.99 / Month` renewal. AI Social Growth is `$29.99 / Month`; AI Lead Assistant and AI Local SEO are each `$19.99 / Month`.
+- The bounded one-time services reach checkout as Review Dispute Assistant `$9.99`, IMDb Submission Service — One Contribution `$29.99`, Billboard Vendor Submission — One Inquiry `$49.99`, and Press Release Submission — One Submission Round `$39.99`.
+- Every sampled checkout exposes billing details and a Place order control. The monthly paths expose the configured card method; the one-time paths expose the available PayPal/card and supported alternative payment choices. No card data was entered, no order was created, and no payment/webhook/fulfillment event was triggered.
+- The isolated staging fixtures remain complete and readable through their exact-host report, but the staging storefront currently renders WooCommerce's `Great things are on the horizon` Coming soon screen for cart and checkout. This is now the immediate staging acceptance blocker; production checkout was not used as a substitute for payment-lifecycle testing.
+- Production WordPress administrator access was confirmed. No plugin, product, order, payment, subscription, customer, provider, FormWise, or JustAnotherPanel setting was changed.

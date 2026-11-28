@@ -86,6 +86,8 @@
 
 - [x] Align the Business Essentials catalog, Woo order, trial, consented Directory bridge, and lifecycle identities on the exact `ai-business-essentials` slug; reject the obsolete prefixed identity.
 - [x] AI Business Essentials product exists at $29.99/month with exact seven-day trial terms; live product and checkout UI verified without submitting payment.
+- [x] Verify isolated anonymous live checkout presentation for the four launch subscriptions and four bounded one-time submission services; all eight show the correct product identity, price/renewal, billing form, and Place order control without creating an order.
+- [ ] Restore the isolated staging storefront from WooCommerce Coming soon to a private/testable checkout state before using it for payment-lifecycle acceptance; do not expose staging publicly or substitute a production charge.
 - [x] Trial runtime uses authoritative WPS start/end/status fields, a separate 25-credit ledger, and blocks full paid provisioning before renewal.
 - [ ] Cursor checkout displays optional free Directory consent and the signed bridge succeeds/replays safely in staging.
 - [ ] Safe checkout creates one order/subscription and no duplicate charge.

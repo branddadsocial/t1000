@@ -1447,3 +1447,20 @@ Updated: 2026-11-28
 | Full local regression | PASS — 49 Node contracts, 23 PHP behavior tests, 70 deployment PHP lints, and `git diff --check`; zero failures |
 | Local Rafter secrets | PASS — no secret detected in the exact staged guard or its focused test/review artifacts |
 | Manual Rafter/OWASP | PASS — ASVS L2 V4/V5/V7/V11 plus web/API Top 10 evidence recorded in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md` |
+
+## 2026-11-28 — live checkout presentation matrix
+
+| Check | Result |
+|---|---|
+| AI Business Essentials | PASS — product `53760`; `$0.00` seven-day trial presentation and `$29.99 / Month` renewal |
+| AI Social Growth | PASS — product `53757`; `$29.99 / Month` |
+| AI Lead Assistant | PASS — product `53756`; `$19.99 / Month` |
+| AI Local SEO | PASS — product `53755`; `$19.99 / Month` |
+| Review Dispute Assistant | PASS — product `53640`; `$9.99` one time |
+| IMDb Submission | PASS — product `53796`; `IMDb Submission Service — One Contribution`; `$29.99` one time |
+| Billboard Submission | PASS — product `53798`; `Billboard Vendor Submission — One Inquiry`; `$49.99` one time |
+| Press Release Submission | PASS — product `53797`; `Press Release Submission — One Submission Round`; `$39.99` one time |
+| Checkout controls | PASS — billing details and Place order present on all eight isolated sessions; configured payment choices render |
+| Financial mutation | NONE — no order submission, card entry, payment, webhook, entitlement, staff task, email, or provider execution |
+| Staging fixture report | PASS — launch fixture report is complete with all four launch-product checks true |
+| Staging cart/checkout | BLOCKED — exact staging host currently renders WooCommerce Coming soon in place of the cart/checkout workflow |
