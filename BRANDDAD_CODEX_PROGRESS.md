@@ -750,6 +750,14 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Both PHP files lint clean, focused tests pass, the checksum manifest is current, all 63 local tests pass, and the local secret scan is clean.
 - This correction is **staged only**. It has not been deployed because the mandatory standard Rafter scan is externally blocked at 16/16. No live catalog file, product, order, payment, subscription, customer, API key, or JustAnotherPanel configuration changed.
 
+## 2026-11-28 — reversible live quote-only catalog safeguard applied
+
+- With action-time authorization, used WooCommerce's native bulk editor to mark exactly ten quote-only products `Out of stock`: Done-for-You AI Management, Complete AI Starter/Growth/Pro, and the six commissioned BrandDad Music offers. WooCommerce reported `10 products updated`, and each exact product row subsequently reported `outofstock`.
+- Anonymous public verification found no WooCommerce cart form and no rendered PayPal/Venmo product-button wrapper on any guarded page. Nine standard product templates visibly report `Out of stock`; the custom Done-for-You page remains contact/quote-first with no cart form.
+- Confirmed the verified self-service offers were not affected: AI Local SEO, AI Lead Assistant, and AI Social Growth remain HTTP 200 and still render their live cart forms.
+- No product was deleted or unpublished. Prices, copy, URLs, historical orders, customers, and subscriptions were preserved. No order, payment, refund, cancellation, subscription, provider execution, API key, JustAnotherPanel setting, or customer record was created or changed.
+- The staged code-level guard remains undeployed until its committed revision passes the mandatory Rafter fast review. The native stock safeguard is the reversible launch control in the meantime.
+
 ## 2026-11-28 — live backend readiness probes
 
 - Rechecked the production REST surface without authentication or provider execution. The public sales catalog returned HTTP 200; eleven sampled customer/admin routes returned HTTP 401 with `rest_forbidden`, confirming their anonymous-denial boundary remains active.

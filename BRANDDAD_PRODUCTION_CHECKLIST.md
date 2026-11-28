@@ -236,7 +236,7 @@ Nothing unchecked above may be described as fully operational.
 
 - [x] Confirm by anonymous production inspection that the direct-payment exposure is limited to the quote-only Done-for-You, Complete AI, and commissioned-music product family; the verified self-service AI products are separate.
 - [x] Confirm by read-only WooCommerce inspection that no active subscription uses a guarded quote-only product. The active `BrandDad AI — Starter` subscription is outside this product family.
-- [ ] In one reversible native WooCommerce catalog operation, mark only the exact quote-only products below unavailable for direct purchase. Preserve their pages, prices, descriptions, historical orders, and customer records.
+- [x] In one reversible native WooCommerce catalog operation, mark only the exact quote-only products below unavailable for direct purchase. Preserve their pages, prices, descriptions, historical orders, and customer records.
   - `done-for-you-ai-management`
   - `complete-ai-starter`
   - `complete-ai-growth`
@@ -247,9 +247,9 @@ Nothing unchecked above may be described as fully operational.
   - `music-album-6`
   - `music-album-12`
   - `music-monthly-partnership`
-- [ ] After the native catalog safeguard, verify anonymously that standard add-to-cart, PayPal, and Venmo controls are absent on every exact product while the written-scope/contact path remains available.
-- [ ] Do not alter AI Business Essentials, AI Studio, AI Local SEO, AI Lead Assistant, AI Social Growth, BrandDad AI Starter, existing subscriptions, or historical commerce records.
-- [ ] Keep the staged code-level quote guard undeployed until its exact committed revision passes the mandatory Rafter gate. The native catalog safeguard is the reversible pre-reset launch control, not a substitute for the final reviewed code guard.
+- [x] After the native catalog safeguard, verify anonymously that standard add-to-cart, PayPal, and Venmo controls are absent on every exact product while the written-scope/contact path remains available. Nine standard templates display `Out of stock`; the custom Done-for-You page remains contact/quote-first and renders no cart form.
+- [x] Do not alter AI Business Essentials, AI Studio, AI Local SEO, AI Lead Assistant, AI Social Growth, BrandDad AI Starter, existing subscriptions, or historical commerce records. Anonymous rechecks confirmed AI Local SEO, AI Lead Assistant, and AI Social Growth still render their live cart forms.
+- [x] Keep the staged code-level quote guard undeployed until its exact committed revision passes the mandatory Rafter gate. The native catalog safeguard is the reversible pre-reset launch control, not a substitute for the final reviewed code guard.
 
 ## 2026-11-27 Social header and white-label gate
 
