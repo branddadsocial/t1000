@@ -1303,3 +1303,15 @@ Updated: 2026-11-19
 | PHP lint | PASS |
 | Security surface | NONE — no user input, SQL, auth, credentials, files, network, deletion, serialization, or dependencies |
 | Live mutation | NONE — candidate prepared only |
+
+## 2026-11-28 — Social conversion-link integrity
+
+| Check | Result |
+|---|---|
+| Public conversion routes | PASS — 23/23 returned HTTP 200 at the intended destination |
+| Self-service purchase surfaces | PASS — flagship plans, one-time submissions, and optional upgrades expose cart forms |
+| Done-for-You safeguard | PASS — current page has no cart form; retired slug redirects to the current quote-first page |
+| Homepage submission cards | PASS — rendered DOM shows the current four names, assisted-submission scopes, prices, and checkout paths |
+| Fragment mapping | PASS — retired AI/specialty fragments map only to current visible sections when those targets exist |
+| Security surface | NONE — fixed DOM selectors and attributes only; no user input, network, records, auth, or commerce mutation |
+| Live mutation | NONE — candidate prepared only |

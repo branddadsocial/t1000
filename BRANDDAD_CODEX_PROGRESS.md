@@ -815,3 +815,10 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Found internal fulfillment wording in the empty Featured Worldwide and Featured Near You lanes. Added a narrow translation filter that changes only the two exact protected-plugin strings and leaves Featured pricing, rules, inventory, rotation, checkout gating, and the protected implementation untouched.
 - New public wording asks the owner to claim the listing and request the named placement, and clearly says availability is confirmed before payment.
 - The filter has no user input, database, payment, credential, file, network, or dependency surface. Its focused behavior test and PHP lint pass. It is prepared for Directory deployment but has not changed the live site.
+
+## 2026-11-28 — Social homepage anchor repair prepared
+
+- Verified 23 public Social conversion routes return HTTP 200 at their intended final URLs, including the flagship plans, one-time submission services, campaign funnel, Done-for-You package, and each optional upgrade.
+- Confirmed every self-service and optional-upgrade product has a real cart form. Done-for-You has no cart form and continues to redirect its retired slug to the current quote-first product.
+- Found three homepage links to retired `#branddad-ai-solutions` and one to retired `#branddad-specialty-services`; neither fragment exists in the rendered homepage.
+- Added an exact homepage-only repair that maps those links to the current visible AI plans and assisted-submission sections. It changes no product, price, checkout, account, order, or provider behavior.
