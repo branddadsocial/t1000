@@ -9,6 +9,8 @@
 - Added `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md` with exact safeguards and a one-file-at-a-time staging/rollback sequence.
 - No plugin, file, product, order, payment, subscription, customer, listing, provider asset, API key, JustAnotherPanel setting, or live cache was changed.
 - Rafter was deliberately not rerun. The final stable release revision will be scanned once after all other changes are consolidated.
+- Traced five candidate files to local source. The one-run Directory seed is an unconditional top-level no-op and the completed homepage repair is intentionally temporary; those are the only strong archive candidates after live hash proof. The retired engagement layer, language kill switch, and SMM cutover remain operational compatibility/control layers and must stay until replacements and dependency proof exist.
+- Attempted a read-only live hash/source capture through StartHost File Manager. The platform returned `CONNECTION PROBLEM` and the authenticated session then expired, so no Directory file was opened or changed. Live hash capture remains pending; no Rafter credit was consumed.
 
 ## 2026-11-27 AI website-plan catalog deduplication release candidate
 

@@ -31,15 +31,33 @@ Library files may be deliberately loaded directly or may be harmless no-ops. Do 
 
 These names explicitly describe temporary, one-run, retired, or cutover behavior. They are candidates for a controlled archive only after their completion marker, dependent hooks, and rollback file are verified:
 
-- BDS GSC verify meta
-- BrandDad Directory Home Cache Repair (Temporary)
-- BrandDad Directory Multi-City Leads Import (one-run)
-- BrandDad Directory Seed (one-run)
-- BrandDad Engagement Group (RETIRED — API Account Control)
-- BrandDad SMM prepaid cutover (REST once)
-- BrandDad LC Kill Switch
+- BDS GSC verify meta — `bds-gsc-verify-meta-mu.php`
+- BrandDad Directory Home Cache Repair (Temporary) — `bds-directory-home-cache-repair-mu.php`
+- BrandDad Directory Multi-City Leads Import (one-run) — `bds-directory-mc-leads-import-oneshot.php`
+- BrandDad Directory Seed (one-run) — `bds-directory-seed-branddad-mu.php`
+- BrandDad Engagement Group (RETIRED — API Account Control) — `bds-directory-engagement-group-mu.php`
+- BrandDad SMM prepaid cutover (REST once) — `bds-smm-prepaid-rest-mu.php`
+- BrandDad LC Kill Switch — `aaa-bd-lc-killswitch.php`
 
 The already documented exact-file removal for `bds-directory-home-cache-repair-mu.php` remains a separate destructive production action and must not be combined with other cleanup.
+
+## Local-source classification
+
+Local source was found for five of the seven named candidates. The live file must still be hash-matched before relying on this classification.
+
+- `bds-directory-seed-branddad-mu.php`: strongest archive candidate. The reviewed source exits through an unconditional top-level `return;` before registering any hook; the former GET force trigger is explicitly retired. If the live hash matches the reviewed source, moving this one file to a dated non-executable archive should remove include/parse work without changing runtime behavior.
+- `bds-directory-home-cache-repair-mu.php`: strong archive candidate after the already verified repair. The reviewed source is an administrator-only single-use homepage cache tool and explicitly says it is intended to be removed after the repair. Its exact removal remains a separate confirmed production action.
+- `bds-directory-engagement-group-mu.php`: **keep for now**. Although the product is retired, the file still registers the `/engagement/` redirect, retired REST responses, legacy status/admin compatibility, and related hooks. Removing it without a smaller compatibility replacement could revive dead routes or break callers.
+- `aaa-bd-lc-killswitch.php`: **keep for now**. It actively suppresses the older language/currency UI and assets. Removing it by itself could restore the translator clutter the owner asked to keep off the public site. Retire it only together with the underlying obsolete switcher layer.
+- `bds-smm-prepaid-rest-mu.php`: **keep for now**. It still registers an authenticated status/cutover route and can mutate exact product metadata when deliberately invoked. Confirm cutover completion, remove every dependency, and preserve status evidence before retirement.
+- `bds-gsc-verify-meta-mu.php`: source not found locally. Verify Search Console ownership no longer depends on its meta tag and capture the live source/hash before considering retirement.
+- `bds-directory-mc-leads-import-oneshot.php`: source not found locally. Verify its completion marker, source, and live hash before considering retirement.
+
+No source-backed evidence currently supports removing the engagement compatibility layer, language kill switch, or SMM cutover route.
+
+## Live-source capture status
+
+The 2026-11-28 read-only StartHost File Manager attempt did not reach the Directory MU-plugin folder. The hosting file browser reported `CONNECTION PROBLEM` while listing the account root, then the authenticated session expired. No file was opened, edited, moved, renamed, uploaded, or deleted. Live hash capture remains blocked until StartHost's file-manager connection is healthy and a fresh authenticated session is available.
 
 ## Overlap groups requiring source comparison
 

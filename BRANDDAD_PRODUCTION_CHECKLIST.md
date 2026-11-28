@@ -6,6 +6,9 @@
 - [x] Record temporary/one-run/retired candidates and cache/language/metadata/navigation/homepage overlap groups in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`.
 - [x] Leave all live files and plugin states unchanged during discovery.
 - [ ] Obtain source/include graphs and completion markers for each proposed retirement candidate.
+- [x] Classify the five candidates available in local source: seed and homepage repair are strong archive candidates after live hash proof; engagement compatibility, language kill switch, and SMM cutover must remain.
+- [ ] Capture live hashes/source for the GSC verification meta and multi-city leads importer, and compare the live seed/repair hashes to reviewed source.
+- [ ] Retry the read-only live hash capture only after StartHost File Manager is healthy and authenticated; the 2026-11-28 attempt ended on a platform `CONNECTION PROBLEM` without changing files.
 - [ ] Stage and measure one candidate at a time with rollback, checkout, account, listing, mobile, cache, cron, and error-log checks.
 - [ ] Perform any live file move only as a separately authorized, recoverable action after backup and proof; never broad-purge the 178-file directory.
 - [ ] Obtain StartHost database/PHP-worker telemetry before classifying the intermittent Directory outage as fixed.
