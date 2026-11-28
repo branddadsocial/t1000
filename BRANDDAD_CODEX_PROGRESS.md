@@ -790,3 +790,13 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Added Business Growth Consultation and Complete Business Fix to the existing paid fulfillment boundary. Unpaid orders create no task; a confirmed paid order creates exactly one private staff task; replayed payment/status notifications create no second task.
 - Completed the secure design and manual OWASP web review. Final local validation passes 49 Node contracts, 16 PHP behavior tests, 63 deployment PHP lints, release checksums, diff checks, and `rafter secrets .` with no detected secret.
 - `rafter run --mode fast` was attempted against the exact branch and rejected because the account is still at 16/16 scans. The repair remains staged and undeployed; no live financial or customer state changed.
+
+## 2026-11-28 — final public frontend and route verification
+
+- Rechecked the live Social homepage and Services funnel in the real Chrome renderer at desktop and a 400 px responsive viewport. The shared BrandDad menu, official logo, readable contrast, stacked mobile calls to action, one compact AI launcher, plain-language service scope, and separate Directory signup path render correctly without the former circular product-image artifacts.
+- Confirmed the live Services funnel keeps Complete Management quote-first, keeps promotion optional, preserves separate US/worldwide audience options, and presents the one-time assisted-submission products with their approved scope and disclaimers.
+- Confirmed the Social homepage, Services, Shop, five flagship AI product pages, AI Website Improvement Plan, and Done-for-You page return HTTP 200. Each sampled product page has a product image; the verified self-service and one-time paid products retain cart forms.
+- Rechecked a fresh cache-busted Directory homepage. Featured Worldwide and Featured Near You already render immediately before the Directory footer, so the proposed additive placement repair was deliberately not deployed and its temporary commit was reverted.
+- Confirmed the Directory homepage, Categories, Locations, Add Listing/registration handoff, Featured Advertising, and Restaurants category route return HTTP 200. Location-first wording, disabled empty search submission, category-first location handoff, hidden unrelated cities, Directory-only Concierge, and complete footer/navigation remain present.
+- Directory `all-locations` reproduced the provider-side performance incident at 19.2 seconds while the other sampled Directory routes completed in roughly 1.5–2.9 seconds. No additional heavy probes were run.
+- No public content, product, order, payment, subscription, customer, FormWise asset, or JustAnotherPanel setting changed during this verification.

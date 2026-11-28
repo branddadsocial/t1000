@@ -1263,3 +1263,16 @@ Updated: 2026-11-19
 | Manual OWASP review | PASS — A01–A10 documented with file/line evidence in `BRANDDAD_PAID_FULFILLMENT_DESIGN.md` |
 | Mandatory remote review | BLOCKED — `rafter run --mode fast` rejected at 16/16; paid Plus was not used |
 | Production deployment | NOT PERFORMED — staged only; no live product, order, payment, subscription, customer, or panel state changed |
+
+## 2026-11-28 — live frontend and route acceptance
+
+| Check | Result |
+|---|---|
+| Social desktop rendering | PASS — shared logo/menu, conversion hero, service cards, footer, and one AI launcher |
+| Social 400 px rendering | PASS — compact menu, readable contrast, single-column actions/cards, no circular image artifacts or duplicate chat panel |
+| Social critical routes | PASS — Home, Services, Shop, five flagship AI products, Website Improvement Plan, and Done-for-You returned HTTP 200 |
+| Product media | PASS — every sampled product page rendered a WooCommerce product image marker |
+| Directory fresh homepage | PASS — location-first flow, disabled incomplete search, local-only results language, Directory Concierge, Featured lanes before footer |
+| Directory critical routes | PASS — Home, Categories, Locations, Add Listing/registration, Featured Advertising, and Restaurants returned HTTP 200 |
+| Directory performance | WATCH — `all-locations` returned HTTP 200 but required 19.2 seconds; other sampled Directory routes completed in about 1.5–2.9 seconds |
+| Live mutation | NONE — read-only verification; no order, payment, subscription, customer, product, provider, or JAP mutation |
