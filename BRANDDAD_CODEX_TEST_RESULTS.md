@@ -1,5 +1,21 @@
 # BrandDad Codex test results
 
+## 2026-11-30 Directory specialized-results production acceptance
+
+- `php tests/directory-section-results-router-test.php` — PASS.
+- `node tests/directory-section-results-router-contract.mjs` — PASS, 19 assertions.
+- Live Events location handoff — PASS, HTTP 302 to `/search-result/?in_loc=13445&directory_type=events&q=music`.
+- Live Jobs location handoff — PASS, HTTP 302 with exact location and type.
+- Live Classifieds location handoff — PASS, HTTP 302 with exact location and type.
+- Live business control — PASS, HTTP 200 with no specialized redirect.
+- Live no-location specialized control — PASS, HTTP 200 on the location gate.
+- `php tests/directory-import-retirement-guard-test.php` — PASS without invoking retired triggers.
+- `php -l deploy/000-bds-directory-preloader-release-mu.php` — PASS.
+- `node tests/directory-preloader-release-contract.mjs` — PASS, 12 assertions.
+- `node tests/release-checksums-contract.mjs` — PASS.
+- `rafter secrets deploy/000-bds-directory-preloader-release-mu.php` — PASS, no secrets detected.
+- Events/Jobs/Classifieds at 320/375/390/430 — PASS for exact route parameters, released preloader, logo, mobile menu, Concierge, and no horizontal overflow.
+
 ## 2026-11-30 Rafter remediation regression
 
 | Check | Result |

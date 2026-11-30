@@ -1,5 +1,15 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Directory location routing, retired-trigger guard, and preloader reliability live
+
+- Uploaded unchanged scanned Directory router `007-bds-directory-section-results-router-mu.php` `0.1.0`, preserved an exact current `wp-config.php` copy under the server-side `_bds_tmp` rollback folder, and enabled only `BDS_DIRECTORY_SECTION_RESULTS_ROUTER_ENABLED` before WordPress loads.
+- Live HTTP acceptance proves Events, Jobs, and Classifieds return safe same-origin temporary redirects with the selected `in_loc=13445`; the optional keyword remains intact, business browsing remains HTTP 200 without redirection, and specialized requests without a location remain on their location gate.
+- Uploaded unchanged scanned `00-bds-directory-import-retirement-guard-mu.php` `0.2.0`. Focused behavior tests pass and no retired trigger was invoked during acceptance.
+- Mobile acceptance exposed a separate Directorist failure mode: `#theme-preloader` could remain fixed over already-rendered content when a resource delayed the final `window.load` event. Added and deployed host-bound, input-free `000-bds-directory-preloader-release-mu.php` `0.1.0` with normal-load, DOM-ready, and bounded 3.5-second release paths.
+- The preloader repair has no request, authentication, payment, credential, SQL, file, network, deletion, or dependency surface. PHP syntax, 12 contract assertions, release checksums, `git diff --check`, and a file-specific local secret scan pass. Exact source is commit `c774bebd` on `codex/final-backend-20261119`; no additional remote Rafter credit was consumed.
+- Live Events, Jobs, and Classifieds now pass the complete 320/375/390/430 matrix: `/search-result/`, exact type and location retained, preloader released, no horizontal overflow, and logo/menu/Concierge present.
+- Read-only hosted-source comparison also closed an outdated ledger assumption: staging storefront helper `0.1.0` is already installed and exactly matches local source SHA-256 `43C519BDAB9DF5EEA6E3158A34B8284446529AD3C76EC6F04EC3AAC9CFFBBF11`. Administrator cart/checkout acceptance remains blocked by the staging browser safety interstitial and must not be bypassed.
+
 ## 2026-11-30 — Paid Rafter scan remediation
 
 - Purchased fast capacity was verified at 15 remaining before the first successful scan. Exactly one standard fast scan was consumed; Plus was not used.
