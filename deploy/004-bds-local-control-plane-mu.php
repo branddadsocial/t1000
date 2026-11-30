@@ -2,12 +2,12 @@
 /**
  * Plugin Name: BrandDad Local Control Plane
  * Description: Administrator-only local health summary and deny-only feature pause controls.
- * Version: 0.1.0
+ * Version: 0.1.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_CONTROL_PLANE_VERSION', '0.1.0' );
+define( 'BDS_CONTROL_PLANE_VERSION', '0.1.1' );
 define( 'BDS_CONTROL_PLANE_OPTION', 'bds_control_plane_state_v1' );
 define( 'BDS_CONTROL_PLANE_AUDIT_OPTION', 'bds_control_plane_audit_v1' );
 
@@ -161,8 +161,10 @@ function bds_control_plane_readiness() {
 			'ai_jobs' => bds_control_plane_count_ai_jobs(),
 		),
 		'retry' => array(
-			'available' => false,
-			'reason'    => 'Each subsystem requires its own idempotent retry contract.',
+			'generic_replay_available' => false,
+			'ai_policy_available'      => function_exists( 'bds_ai_exec_retry_policy' ),
+			'customer_resubmission'    => 'Only pre-provider failures and explicit rate-limit rejection may produce a resubmission disposition.',
+			'manual_reconciliation'    => 'Network uncertainty, ambiguous provider outcomes, and metering failures are never replayed automatically.',
 		),
 	);
 }

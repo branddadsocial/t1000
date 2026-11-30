@@ -242,13 +242,13 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Featured presentation must consume the existing entitlement output only. Do not invent a creator fee, checkout, subscription, payout, or placement system.
 - Before enabling the flag, complete owner A/B, administrator, anonymous, opt-in/out, stale update, deletion, filter/pagination, empty state, 320/375/390/430/768/1024 responsive, accessibility, and rollback acceptance.
 
-## 2026-11-29 staged local control-plane handoff
+## 2026-11-30 staged AI retry-policy and local control-plane handoff
 
-- Backend candidate: `deploy/004-bds-local-control-plane-mu.php` `0.1.0`, installed separately on Social and Directory after the release gate.
+- Backend candidates: `deploy/004-bds-local-control-plane-mu.php` `0.1.1` and `deploy/bds-ai-execution-mu.php` `0.3.4`, installed on the appropriate local WordPress site only after the release gate.
 - Build one administrator-only view per site against local `GET /wp-json/branddad/v1/admin/control-plane`; do not make the browser assume one site's login authorizes the other.
 - Submit partial pause changes with the returned `revision` to the same local route using PUT/PATCH and the WordPress REST nonce. On 409, refresh; never silently overwrite another administrator.
 - Describe these as emergency pauses for new work/visibility. They cannot enable missing credentials, providers, permissions, consent, entitlements, or flags.
-- Do not add a Retry button. The backend intentionally returns `retry.available=false` until individual subsystems implement safe idempotent retry contracts.
+- Do not add a generic Retry button. Each owner-scoped AI job now returns `retry.disposition`: `wait`, `none`, `new_request_after_fix`, `new_request_after_backoff`, `resolve_payment`, or `manual_review`, plus a numeric `retry_after`. A new-request action is permitted only for the two explicit resubmission dispositions; payment, network uncertainty, ambiguous provider outcomes, and metering review must never trigger an automatic replay.
 - Never display a secret value, customer record, AI input/output, provider body, or administrator user ID from audit storage. The present API does not return those fields.
 - Before UI release, test local administrator, shop manager, customer, anonymous, missing/invalid nonce, 8 KB boundary, stale revision, simultaneous writers, all pause/resume states, 320/390/430 mobile, keyboard access, and rollback on both hosts.
 

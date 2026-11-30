@@ -42,7 +42,7 @@ Rules: `listing_id` is used only for `directory_free`; ownership is rechecked ag
 
 Paid/trial access takes deterministic precedence over free Directory allowance. A paid allowance cycle advances only when the authoritative paid order id changes; reactivation within the same billing period does not reset credits. The reconciliation worker uses the latest renewal order and never falls back to a stale paid parent after a failed renewal.
 
-Response: HTTP 202 with `{ id, tool, status, credit_cost, result, error_code, created_at, updated_at }` and `Location` header. An idempotent replay returns the existing job.
+Response: HTTP 202 with `{ id, tool, status, credit_cost, result, error_code, retry, created_at, updated_at }` and `Location` header. An idempotent replay returns the existing job. `retry` contains a fixed `{ disposition, retry_after }` advisory and never schedules work. Dispositions are `wait`, `none`, `new_request_after_fix`, `new_request_after_backoff`, `resolve_payment`, or `manual_review`. Unknown failures fail closed to `manual_review`; network uncertainty and metering-review states are never automatically replayed. A server-owned customer/tool/input HMAC fingerprint also rejects an identical active or manual-review request with HTTP 409 even if a caller changes the idempotency key.
 
 Errors: 403 no entitlement, 404 unknown tool, 409 in progress, 413 request too large, 422 invalid input/idempotency key, 429 allowance exhausted, 503 provider disabled or job scheduling failed. A scheduling failure releases the reservation.
 
@@ -236,7 +236,7 @@ Deploy the same component independently to each WordPress installation. It does 
 
 ### GET `/branddad/v1/admin/control-plane`
 
-Requires an authenticated local WordPress session with `manage_options`. Returns a private no-store document containing local host/environment labels, control revision/pause state, installed/allowed/enabled booleans, credential-readiness booleans, bounded aggregate AI task counts, and an explicit unavailable retry state. It never returns credentials, customer/order records, AI input/output, provider bodies, or tokens.
+Requires an authenticated local WordPress session with `manage_options`. Returns a private no-store document containing local host/environment labels, control revision/pause state, installed/allowed/enabled booleans, credential-readiness booleans, bounded aggregate AI task counts, and the installed local AI retry-policy capability. It never returns credentials, customer/order records, AI input/output, provider bodies, or tokens.
 
 ### PUT/PATCH `/branddad/v1/admin/control-plane`
 
@@ -254,7 +254,7 @@ Requires the same local administrator permission and WordPress REST nonce. Body 
 
 Only `ai_execution`, `social_analytics`, `creator_discovery`, `video_jobs`, and `outbound_followup` are accepted, and values must be JSON booleans. Changes are optimistic, locked, fixed-shape audited, and deny-only. Clearing a pause never bypasses a feature's own configuration, credential, entitlement, consent, or provider gate.
 
-There is deliberately no generic retry route. Cursor must show “retry unavailable” unless the relevant subsystem publishes a separately reviewed idempotent retry contract. Do not simulate a retry by resubmitting a payment, provider call, message, post, or fulfillment request.
+There is deliberately no generic retry route. For AI jobs, Cursor may use the owner-scoped job response's fixed `retry.disposition`: wait while active; allow a new customer request only after a pre-provider failure is corrected or the fixed rate-limit backoff has passed; direct payment state to authoritative billing resolution; and route uncertain provider or metering outcomes to manual review. Do not simulate a retry by resubmitting a payment, ambiguous provider call, message, post, or fulfillment request.
 
 ## AI Video Jobs core
 

@@ -109,8 +109,8 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P10-01 | Local readiness and emergency pause controls | IMPLEMENTED BUT NOT VERIFIED | Shared `0.1.0` component runs independently per WordPress install, requires `manage_options`, returns private aggregate/readiness data, and provides revisioned deny-only pauses integrated with new AI requests, social analytics, and creator discovery | Final scan; hosted two-install authorization/nonce/concurrency/pause/resume/rollback acceptance; then connect Cursor UI |
-| P10-02 | Safe retries and unified cross-site administration | MISSING | Generic retries are intentionally excluded because payment/provider/message/post operations need subsystem-specific idempotency; no cross-site credential was invented | Add safe retry contracts per subsystem and a separately reviewed authenticated aggregation design after local controls pass staging |
+| P10-01 | Local readiness and emergency pause controls | IMPLEMENTED BUT NOT VERIFIED | Shared `0.1.1` component runs independently per WordPress install, requires `manage_options`, returns private aggregate/readiness/retry-policy data, and provides revisioned deny-only pauses integrated with new AI requests, social analytics, and creator discovery | Final scan; hosted two-install authorization/nonce/concurrency/pause/resume/rollback acceptance; then connect Cursor UI |
+| P10-02 | Safe retries and unified cross-site administration | AI RETRY CONTRACT IMPLEMENTED; CROSS-SITE AGGREGATION BLOCKED | AI job responses now expose fixed wait/resubmit-after-fix/backoff/resolve-payment/manual-review dispositions. Unknown, network-uncertain, ambiguous-provider, and metering states fail closed to review; no generic replay route exists. No cross-site credential was invented. | Final scan and hosted AI-state isolation tests; separately review authenticated cross-site aggregation only after both local controls pass staging and an approved secret/protocol exists |
 
 ## P11 — Directory event admission
 

@@ -182,13 +182,13 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Public social proof is accepted only from the staged consented analytics projection. Featured status defaults false and is supplied only by the existing entitlement boundary.
 - Keep `BDS_CREATOR_DISCOVERY_ENABLED` false until the final standard Rafter scan and Directory staging prove owner A/B isolation, opt-in/out, stale update handling, deletion, bounded search/filter pagination, Featured integration, responsive UI, and rollback.
 
-## 2026-11-29 next local control-plane candidate
+## 2026-11-30 next local control-plane and AI retry-policy candidate
 
-- `004-bds-local-control-plane-mu.php` `0.1.0`
-- Canonical-LF SHA-256: `4C7A2FB92736BDF89452B2B22D3C522F95C3DC7B296EA60C75F1B30C4508C07B`.
+- `004-bds-local-control-plane-mu.php` `0.1.1`
+- Canonical-LF SHA-256: `A50B0A526C3476981EFB5B8AFBB00E4EA94DE89966042B881448BBFA18F06458`.
 - Deploy the same reviewed file independently to Social and Directory. It provides local administrator-only readiness and deny-only pause controls; it performs no cross-site request and creates no shared data store.
-- This candidate also advances `bds-ai-execution-mu.php` to `0.3.3` and social analytics to `0.1.1` so new AI work and optional social collection honor the local pause gate. Already accepted AI jobs continue through the existing idempotent worker.
-- Keep undeployed until the final scan and staging administrator/ordinary-user/nonce/concurrency/pause/resume/aggregate/rollback tests pass on both installations. There is intentionally no generic retry endpoint.
+- This candidate also advances `bds-ai-execution-mu.php` to `0.3.4` (canonical-LF SHA-256 `B287B022FEEBE6E3BC81D15C63FFB844307C86BCF61A0E704EAD93ADEA65AC6A`) and retains social analytics `0.1.1`. Owner-scoped AI responses expose a fixed advisory retry disposition; a server HMAC fingerprint blocks identical active or manual-review work even if a caller changes the idempotency key. The policy schedules nothing and unknown/uncertain outcomes fail closed to manual review.
+- Keep undeployed until the final scan and staging administrator/ordinary-user/nonce/concurrency/pause/resume/aggregate/AI-state/rollback tests pass. There is intentionally no generic retry endpoint or cross-site request.
 
 ## 2026-11-29 next AI Video Jobs core candidate
 

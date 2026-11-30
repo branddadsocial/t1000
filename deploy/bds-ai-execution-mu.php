@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad AI Execution API
  * Description: Authenticated, metered, fail-closed execution of allowlisted BrandDad FormWise tools.
- * Version: 0.3.3
+ * Version: 0.3.4
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_AI_EXECUTION_VERSION', '0.3.3' );
+define( 'BDS_AI_EXECUTION_VERSION', '0.3.4' );
 
 /**
  * Published workflows verified in the BrandDad Social FormWise workspace.
@@ -557,19 +557,67 @@ function bds_ai_exec_case_finish( $user_id, $order_id, $item_id, $token, $commit
 	}
 }
 
+/**
+ * Describe the only safe next action for a job without scheduling new work.
+ *
+ * Unknown failures require manual reconciliation. This policy never retries a
+ * charge, provider request, message, post, or metering commit.
+ */
+function bds_ai_exec_retry_policy( $status, $error_code ) {
+	$status     = sanitize_key( is_scalar( $status ) ? (string) $status : '' );
+	$error_code = sanitize_key( is_scalar( $error_code ) ? (string) $error_code : '' );
+	if ( in_array( $status, array( 'pending', 'running', 'awaiting_customer_approval' ), true ) ) {
+		return array(
+			'disposition' => 'wait',
+			'retry_after' => 0,
+		);
+	}
+	if ( 'failed' !== $status && 'completed_metering_review' !== $status ) {
+		return array(
+			'disposition' => 'none',
+			'retry_after' => 0,
+		);
+	}
+	if ( in_array( $error_code, array( 'case_reservation_attach_failed', 'execution_not_configured', 'job_schedule_failed' ), true ) ) {
+		return array(
+			'disposition' => 'new_request_after_fix',
+			'retry_after' => 0,
+		);
+	}
+	if ( 'provider_rate_limited' === $error_code ) {
+		return array(
+			'disposition' => 'new_request_after_backoff',
+			'retry_after' => 900,
+		);
+	}
+	if ( 'case_payment_inactive' === $error_code ) {
+		return array(
+			'disposition' => 'resolve_payment',
+			'retry_after' => 0,
+		);
+	}
+	return array(
+		'disposition' => 'manual_review',
+		'retry_after' => 0,
+	);
+}
+
 /** Return only customer-owned job data. */
 function bds_ai_exec_job_response( $job_id ) {
 	$post = get_post( absint( $job_id ) );
 	if ( ! $post instanceof WP_Post || 'bds_ai_job' !== $post->post_type || get_current_user_id() !== absint( $post->post_author ) ) {
 		return new WP_Error( 'not_found', 'Job not found.', array( 'status' => 404 ) );
 	}
+	$status     = sanitize_key( get_post_meta( $job_id, '_bds_status', true ) );
+	$error_code = sanitize_key( get_post_meta( $job_id, '_bds_error_code', true ) );
 	return array(
 		'id'          => absint( $job_id ),
 		'tool'        => sanitize_key( get_post_meta( $job_id, '_bds_tool', true ) ),
-		'status'      => sanitize_key( get_post_meta( $job_id, '_bds_status', true ) ),
+		'status'      => $status,
 		'credit_cost' => absint( get_post_meta( $job_id, '_bds_credit_cost', true ) ),
 		'result'      => (string) get_post_meta( $job_id, '_bds_result', true ),
-		'error_code'  => sanitize_key( get_post_meta( $job_id, '_bds_error_code', true ) ),
+		'error_code'  => $error_code,
+		'retry'       => bds_ai_exec_retry_policy( $status, $error_code ),
 		'created_at'  => get_post_time( DATE_ATOM, true, $post ),
 		'updated_at'  => get_post_modified_time( DATE_ATOM, true, $post ),
 	);
@@ -581,6 +629,45 @@ function bds_ai_exec_list_tools() {
 
 function bds_ai_exec_get_job( WP_REST_Request $request ) {
 	return bds_ai_exec_job_response( absint( $request['id'] ) );
+}
+
+/**
+ * Fail closed when the latest identical request is active or needs review.
+ *
+ * The fingerprint is server-owned HMAC material. Only the latest matching job
+ * is needed: after an active/manual-review job exists, the same fingerprint is
+ * blocked from creating a later job.
+ */
+function bds_ai_exec_request_gate( $user_id, $fingerprint ) {
+	if ( ! preg_match( '/^[a-f0-9]{64}$/', (string) $fingerprint ) ) {
+		return new WP_Error( 'request_fingerprint_invalid', 'The request could not be verified.', array( 'status' => 500 ) );
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => 'bds_ai_job',
+			'post_status'    => 'private',
+			'author'         => absint( $user_id ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'meta_key'       => '_bds_request_fingerprint',
+			'meta_value'     => $fingerprint,
+		)
+	);
+	if ( ! $ids ) {
+		return true;
+	}
+	$status     = sanitize_key( get_post_meta( $ids[0], '_bds_status', true ) );
+	$error_code = sanitize_key( get_post_meta( $ids[0], '_bds_error_code', true ) );
+	$policy     = bds_ai_exec_retry_policy( $status, $error_code );
+	if ( 'wait' === $policy['disposition'] ) {
+		return new WP_Error( 'request_already_active', 'An identical request is already active.', array( 'status' => 409 ) );
+	}
+	if ( 'manual_review' === $policy['disposition'] ) {
+		return new WP_Error( 'manual_review_required', 'An identical request needs review before it can be submitted again.', array( 'status' => 409 ) );
+	}
+	return true;
 }
 
 /** Create one idempotent job and reserve exactly one allowance source. */
@@ -602,9 +689,10 @@ function bds_ai_exec_create_job( WP_REST_Request $request ) {
 	if ( ! preg_match( '/^[A-Za-z0-9._:-]{16,64}$/', $idempotency ) ) {
 		return new WP_Error( 'idempotency_required', 'A valid Idempotency-Key header is required.', array( 'status' => 422 ) );
 	}
-	$body_hash = hash( 'sha256', wp_json_encode( array( $user_id, $tool_key, $inputs ) ) );
-	$idem_hash = hash_hmac( 'sha256', $idempotency . '|' . $body_hash, wp_salt( 'auth' ) );
-	$idem_lock = bds_ai_exec_lock( 'idem|' . $user_id . '|' . $idem_hash );
+	$body_hash   = hash( 'sha256', wp_json_encode( array( $user_id, $tool_key, $inputs ) ) );
+	$idem_hash   = hash_hmac( 'sha256', $idempotency . '|' . $body_hash, wp_salt( 'auth' ) );
+	$fingerprint = hash_hmac( 'sha256', 'request|' . $body_hash, wp_salt( 'auth' ) );
+	$idem_lock   = bds_ai_exec_lock( 'request|' . $user_id . '|' . $fingerprint );
 	if ( ! $idem_lock ) {
 		return new WP_Error( 'request_in_progress', 'This request is already being created.', array( 'status' => 409 ) );
 	}
@@ -622,6 +710,10 @@ function bds_ai_exec_create_job( WP_REST_Request $request ) {
 		);
 		if ( $existing ) {
 			return rest_ensure_response( bds_ai_exec_job_response( $existing[0] ) );
+		}
+		$request_gate = bds_ai_exec_request_gate( $user_id, $fingerprint );
+		if ( is_wp_error( $request_gate ) ) {
+			return $request_gate;
 		}
 
 		$access_mode = sanitize_key( (string) $request->get_param( 'access_mode' ) );
@@ -697,6 +789,7 @@ function bds_ai_exec_create_job( WP_REST_Request $request ) {
 	update_post_meta( $job_id, '_bds_order_id', $order_id );
 	update_post_meta( $job_id, '_bds_order_item_id', $order_item_id );
 	update_post_meta( $job_id, '_bds_idempotency', $idem_hash );
+	update_post_meta( $job_id, '_bds_request_fingerprint', $fingerprint );
 		if ( 'one_time_case' === $access_mode && ! bds_ai_exec_case_attach_job( $user_id, $order_id, $order_item_id, $reservation, $job_id ) ) {
 			update_post_meta( $job_id, '_bds_status', 'failed' );
 			update_post_meta( $job_id, '_bds_error_code', 'case_reservation_attach_failed' );

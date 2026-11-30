@@ -8,7 +8,7 @@ const social = fs.readFileSync(path.resolve('deploy/002-bds-directory-social-ana
 const creator = fs.readFileSync(path.resolve('deploy/003-bds-directory-creator-discovery-mu.php'), 'utf8');
 
 const checks = [
-  ['version is explicit', control.includes("define( 'BDS_CONTROL_PLANE_VERSION', '0.1.0' )")],
+  ['version is explicit', control.includes("define( 'BDS_CONTROL_PLANE_VERSION', '0.1.1' )")],
   ['capabilities are a fixed allowlist', /return array\( 'ai_execution', 'social_analytics', 'creator_discovery', 'video_jobs', 'outbound_followup' \)/.test(control)],
   ['unknown capabilities fail closed', /! in_array\( \$capability, bds_control_plane_capabilities\(\), true \)[\s\S]*return false/.test(control)],
   ['pause state defaults false', /\$pauses\[ \$capability \] = ! empty/.test(control)],
@@ -32,7 +32,9 @@ const checks = [
   ['provider key readiness is boolean only', control.includes("'provider_key_configured'") && !control.includes("'provider_key' =>")],
   ['no outbound request is performed', !/(wp_remote_get|wp_remote_post|wp_safe_remote_request|curl_exec)\s*\(/.test(control)],
   ['no generic retry endpoint exists', !/register_rest_route[\s\S]*\/retry/.test(control)],
-  ['retry is explicitly unavailable', /'available'\s*=>\s*false[\s\S]*idempotent retry contract/.test(control)],
+  ['generic replay is explicitly unavailable', /'generic_replay_available'\s*=>\s*false/.test(control)],
+  ['local response reports whether the AI retry policy is installed', /'ai_policy_available'\s*=>\s*function_exists\( 'bds_ai_exec_retry_policy' \)/.test(control)],
+  ['uncertain outcomes require manual reconciliation', /'manual_reconciliation'[\s\S]*never replayed automatically/.test(control)],
   ['no payment mutation exists', !/(wc_create_order|payment_intent|update_status\(|process_payment)/.test(control)],
   ['no cross-site request exists', !/branddad\.social|directory\.branddad\.social/.test(control)],
   ['social filter is deny only', /return \(bool\) \$enabled && bds_control_plane_allows\( 'social_analytics' \)/.test(control)],

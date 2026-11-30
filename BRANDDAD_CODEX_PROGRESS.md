@@ -1,5 +1,13 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — AI failure disposition and retry safety
+
+- Advanced AI execution to `0.3.4` with a customer-safe retry advisory on each owner-scoped job response. It does not schedule or replay work.
+- Active jobs return `wait`; exact pre-provider failures allow a new request only after repair; explicit rate limits require a fixed 15-minute backoff; inactive payment returns `resolve_payment`; network uncertainty, ambiguous provider results, metering review, and unknown codes fail closed to `manual_review`.
+- Added a customer/tool/input HMAC fingerprint and request lock. An identical active or manual-review body is rejected server-side even when a caller changes the idempotency key; completed and definite pre-provider failures remain repeatable.
+- Advanced the local control plane to `0.1.1` so administrators can see whether the local AI retry policy is installed while generic replay remains unavailable.
+- Added secure-design, focused contract, and PHP runtime coverage. No payment, order, credit charge, provider request, message, post, cross-site request, secret, product, customer, or production runtime changed. Final standard Rafter and hosted isolation/state acceptance remain required.
+
 ## 2026-11-30 — Directory external Event ticket CTA
 
 - Added default-off `009-bds-directory-external-ticket-cta-mu.php` `0.1.0` using the existing Directorist Event `custom-url` field; no duplicate field, ticket seller, checkout, payment, order, attendee, or payout system was added.

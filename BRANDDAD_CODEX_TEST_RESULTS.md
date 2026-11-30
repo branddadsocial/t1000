@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-30 AI retry-policy contract
+
+- `node tests/ai-execution-contract.mjs`: PASS — 41 assertions including the six fixed retry dispositions, 15-minute rate-limit backoff, owner-scoped response integration, request-body HMAC fingerprint/locking, active/uncertain duplicate denial, fail-closed unknown errors, and no retry execution route.
+- `php tests/ai-retry-policy-test.php`: PASS — 19 runtime cases for pending/running, pre-provider failure, rate limit, inactive payment, network/provider uncertainty, metering review, unknown future code, completion/cancellation, malformed state/fingerprint, and server-side identical-request gating.
+- `node tests/control-plane-contract.mjs`: PASS — 38 assertions; local policy readiness is visible while generic replay, payment mutation, and cross-site requests remain absent.
+- Focused PHP syntax, runtime control-plane tests, and `git diff --check`: PASS. Canonical-LF hashes are control plane `0.1.1` `A50B0A526C3476981EFB5B8AFBB00E4EA94DE89966042B881448BBFA18F06458` and AI execution `0.3.4` `B287B022FEEBE6E3BC81D15C63FFB844307C86BCF61A0E704EAD93ADEA65AC6A`.
+- Full local regression: PASS — 58/58 Node contracts, 35/35 PHP behavior tests, 82/82 recursive deployment PHP lints, release/staging/asset checksum verification, and `git diff --check`. `rafter secrets .` found no secret and repeated only the known Betterleaks output-version warning.
+- Production remains unchanged. Remote standard Rafter and hosted owner/isolation/failure-state acceptance remain required.
+
 ## 2026-11-30 Directory external Event ticket CTA
 
 - `node tests/directory-external-ticket-cta-contract.mjs`: PASS — 26 assertions covering default-off/host/type gates, exact Directorist Event binding, native field reuse, URL bounds/HTTPS/credentials/port/host validation, duplicate suppression, disclosure, escaping, responsive output, and absence of request trust, writes, fetches, commerce, uploads, or deletion.
