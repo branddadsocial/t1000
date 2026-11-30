@@ -1060,3 +1060,9 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The correction uses the configured WordPress home host rather than the request Host, merges with existing positive exclusions, contains no SQL, request input, output rendering, network call, product mutation, checkout, payment, order, or deletion path.
 - Focused behavior, the full 49 Node / 26 PHP / 73 deploy-lint regression, checksum verification, local secret review, and the manual OWASP review pass.
 - The candidate remains staged and undeployed. Its query surface requires the exact final remote Rafter fast scan, which is quota-blocked at 16/16; paid Plus is not authorized.
+
+## 2026-11-30 — Every linked product navigation/action audit
+
+- Audited all 44 unique linked Social product pages at 390 px. Every page exposes one compact shared Menu containing Services, Get Featured, Account, Contact, and List my business free; one shared footer; one visible H1; no overflow; no broken visible media; no provider branding; and no gift/travel/wallet leakage.
+- Confirmed the live quote-first defect without creating a cart or order: six Music products plus Complete AI Starter, Growth, and Pro show a `Buy this service` link that reloads the same product page. It does not open checkout, but the wording is misleading.
+- The already-staged exact-slug quote guard is the single approved repair and changes those controls to `Request a written scope`. No overlapping frontend patch was created. Deployment remains tied to the one final standard scan and rollback-safe hosted acceptance.

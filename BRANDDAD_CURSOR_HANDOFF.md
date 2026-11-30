@@ -231,3 +231,9 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - All 44 unique linked product pages have visible media; there are no genuinely image-less linked products. However, 19 products reuse `wp-content/uploads/2023/04/3-1-1.webp`, including the AI Billboard/IMDb/LinkedIn/Press packs, six BrandDad Music offers, Complete AI Starter/Growth/Pro, all three management-plus-engagement products, Done-for-You AI Management, and both optional audience-visibility offers. Replace these with distinct, relevant, on-brand product art through the current media/catalog path; preserve prices, slugs, checkout state, and alt text.
 - Do not turn Times Square Billboard Video Ads, IMDb Profile Creation, or Press Release Distribution into automatic checkout products merely to make the card action uniform. They are human specialty/contact-first services. The lower-cost AI/submission products remain separate products with their own scope.
 - After the frontend/catalog changes, retest all three Shop pages and all 44 linked products at 320, 390, and 430 px for exact counts, one H1, working media, no overflow, and one name/one action path per product.
+
+## 2026-11-30 all-product mobile menu and quote-action handoff
+
+- A fresh 390 px sweep of all 44 linked product pages confirms the shared compact menu and footer are already consistent. Do not add another menu or footer layer.
+- The six BrandDad Music products and Complete AI Starter/Growth/Pro currently expose a visible `Buy this service` link whose destination is the same product page. These are quote-first products, so the label is misleading even though it does not enter checkout.
+- Do not create a second frontend workaround. The staged `zzzzzz-bds-dfy-quote-guard-mu.php` exact-slug guard is the approved single repair and changes the action to `Request a written scope` after the final security gate. Preserve prices, records, historical orders, and product URLs.

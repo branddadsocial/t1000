@@ -1661,3 +1661,17 @@ No availability result was produced by bypassing a challenge or using an authent
 | Release integrity | PASS — production checksum manifest includes the exact candidate and excludes staging helpers |
 | Manual OWASP review | PASS — `BRANDDAD_RETIRED_PRODUCT_CATALOG_SECURITY_REVIEW.md` |
 | Remote Rafter | BLOCKED — standard quota remains 16/16; candidate is not approved for deployment |
+
+## 2026-11-30 complete product-page navigation/action sweep
+
+| Check | Result |
+|---|---|
+| Linked pages | 44/44 audited at a measured 390 px viewport |
+| Shared navigation | PASS — exactly one compact `Menu` control and all five approved destinations on every page |
+| Shared footer | PASS — exactly one locked BrandDad Social footer on every page |
+| Structure/layout | PASS — one visible H1, no horizontal overflow, and no broken visible image on every page |
+| White label/subject separation | PASS — no visible FormWise name and no gift-card, travel-stay, or wallet subject leakage |
+| Fixed-price/ordinary actions | PASS read-only — existing visible product actions remained present; none was submitted |
+| Quote-first live controls | FAIL — six BrandDad Music products and Complete AI Starter/Growth/Pro expose `Buy this service` links that point back to their own product page rather than checkout or a written-scope flow |
+| Correct repair | STAGED — existing exact-slug quote guard replaces these controls with `Request a written scope`; no second implementation is needed |
+| Financial/customer action | NOT PERFORMED — no form, cart, checkout, order, payment, account, quote, or contact request was submitted |
