@@ -32,6 +32,18 @@ function sanitize_key( $value ) {
 	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $value ) );
 }
 
+function sanitize_text_field( $value ) {
+	return trim( strip_tags( (string) $value ) );
+}
+
+function esc_url_raw( $value, $protocols = null ) {
+	return filter_var( (string) $value, FILTER_SANITIZE_URL );
+}
+
+function wp_parse_url( $url, $component = -1 ) {
+	return parse_url( $url, $component );
+}
+
 function is_user_logged_in() {
 	global $bds_sp_logged_in;
 	return $bds_sp_logged_in;
@@ -142,6 +154,24 @@ bds_sp_expect( '' === bds_smart_profile_normalize_slug( 'go' ), 'reserved route 
 bds_sp_expect( '' === bds_smart_profile_normalize_slug( 'ab' ), 'short slug is rejected' );
 bds_sp_expect( '' === bds_smart_profile_normalize_slug( str_repeat( 'a', 41 ) ), 'long slug is rejected' );
 bds_sp_expect( '' === bds_smart_profile_normalize_slug( array( 'not', 'scalar' ) ), 'non-scalar input is rejected' );
+bds_sp_expect( 'dark' === bds_smart_profile_theme( 'dark' ), 'approved dark theme is retained' );
+bds_sp_expect( 'light' === bds_smart_profile_theme( 'attacker-theme' ), 'unknown theme falls back safely' );
+bds_sp_expect( 'https://example.com/path' === bds_smart_profile_external_url( 'https://example.com/path' ), 'public HTTPS destination is accepted' );
+bds_sp_expect( '' === bds_smart_profile_external_url( 'http://example.com/path' ), 'non-TLS destination is rejected' );
+bds_sp_expect( '' === bds_smart_profile_external_url( 'https://user:pass@example.com/path' ), 'credential-bearing destination is rejected' );
+bds_sp_expect( '' === bds_smart_profile_external_url( 'https://127.0.0.1/private' ), 'IP-literal destination is rejected' );
+$bounded_links = bds_smart_profile_links(
+	array(
+		array( 'label' => 'Book now', 'url' => 'https://example.com/book' ),
+		array( 'label' => '<b>Unsafe label</b>', 'url' => 'javascript:alert(1)' ),
+		array( 'label' => str_repeat( 'a', 81 ), 'url' => 'https://example.com/long' ),
+		array( 'label' => 'Second', 'url' => 'https://example.org/' ),
+		array( 'label' => 'Third', 'url' => 'https://example.net/' ),
+		array( 'label' => 'Sixth is outside cap', 'url' => 'https://example.edu/' ),
+	)
+);
+bds_sp_expect( 3 === count( $bounded_links ), 'link ingestion drops unsafe/oversized entries and caps input at five rows' );
+bds_sp_expect( 'Book now' === $bounded_links[0]['label'], 'link label is stored as plain bounded text' );
 
 $bds_sp_posts[101] = array( 'type' => 'at_biz_dir', 'status' => 'publish', 'post_name' => 'original-business' );
 $bds_sp_posts[102] = array( 'type' => 'at_biz_dir', 'status' => 'draft', 'post_name' => 'draft-business' );
@@ -182,5 +212,8 @@ bds_sp_expect( false === strpos( $source, "get_post_field( 'post_author'" ), 'so
 bds_sp_expect( false === strpos( $source, "'go.branddad.social' ===" ), 'source contains no executable go-host allow rule' );
 bds_sp_expect( false === strpos( $source, '$_GET' ), 'incoming query values cannot choose the authoritative referral id' );
 bds_sp_expect( false !== strpos( $source, "'POST' !== \$method" ), 'state-changing handler rejects non-POST methods' );
+bds_sp_expect( false !== strpos( $source, '$content_length > 16384' ), 'state-changing request body has an early hard cap' );
+bds_sp_expect( false === strpos( $source, 'dangerouslySetInnerHTML' ), 'no raw client HTML rendering escape hatch exists' );
+bds_sp_expect( false !== strpos( $source, "'@type'            => 'Organization'" ), 'schema avoids unverified local-business claims' );
 
 fwrite( STDOUT, "Directory Smart Profile link tests passed.\n" );

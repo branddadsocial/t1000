@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Smart Profile Links
  * Description: Directory-owned /go/{slug} links and owner controls for one existing Directorist listing.
- * Version: 0.1.0
+ * Version: 0.2.0
  *
  * Deploy only to directory.branddad.social/wp-content/mu-plugins/ after the
  * required security gate. This file intentionally does not serve the separate
@@ -17,7 +17,7 @@ if ( defined( 'BDS_SMART_PROFILE_LINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.1.0' );
+define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.2.0' );
 define( 'BDS_SMART_PROFILE_LISTING_TYPE', 'at_biz_dir' );
 define( 'BDS_SMART_PROFILE_HOUSE_REF', 'mcdqf8t1iinf' );
 
@@ -217,6 +217,172 @@ function bds_smart_profile_public_url( $listing_id ) {
 }
 
 /**
+ * @param mixed $raw Untrusted theme value.
+ * @return string
+ */
+function bds_smart_profile_theme( $raw ) {
+	$theme = is_scalar( $raw ) ? sanitize_key( (string) $raw ) : '';
+	return in_array( $theme, array( 'light', 'dark', 'brand' ), true ) ? $theme : 'light';
+}
+
+/**
+ * Validate one public destination. The server never fetches it.
+ *
+ * @param mixed $raw Untrusted URL.
+ * @return string
+ */
+function bds_smart_profile_external_url( $raw ) {
+	$raw = is_scalar( $raw ) ? trim( (string) $raw ) : '';
+	if ( '' === $raw || strlen( $raw ) > 2048 ) {
+		return '';
+	}
+	$url    = esc_url_raw( $raw, array( 'https' ) );
+	$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
+	$host   = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+	$user   = (string) wp_parse_url( $url, PHP_URL_USER );
+	$pass   = (string) wp_parse_url( $url, PHP_URL_PASS );
+	if ( 'https' !== $scheme || '' === $host || '' !== $user || '' !== $pass ) {
+		return '';
+	}
+	if ( 'localhost' === $host || str_ends_with( $host, '.local' ) || filter_var( $host, FILTER_VALIDATE_IP ) ) {
+		return '';
+	}
+	return $url;
+}
+
+/**
+ * @param mixed $raw_links Untrusted link collection.
+ * @return array<int,array{label:string,url:string}>
+ */
+function bds_smart_profile_links( $raw_links ) {
+	if ( ! is_array( $raw_links ) ) {
+		return array();
+	}
+	$links = array();
+	foreach ( array_slice( $raw_links, 0, 5 ) as $raw_link ) {
+		if ( ! is_array( $raw_link ) ) {
+			continue;
+		}
+		$label = isset( $raw_link['label'] ) && is_scalar( $raw_link['label'] )
+			? trim( sanitize_text_field( (string) $raw_link['label'] ) )
+			: '';
+		$url = bds_smart_profile_external_url( $raw_link['url'] ?? '' );
+		if ( '' === $label || strlen( $label ) > 80 || '' === $url ) {
+			continue;
+		}
+		$links[] = array( 'label' => $label, 'url' => $url );
+	}
+	return $links;
+}
+
+/**
+ * @param int $listing_id Listing id.
+ * @return array{enabled:bool,theme:string,links:array<int,array{label:string,url:string}>,version:int}
+ */
+function bds_smart_profile_config( $listing_id ) {
+	return array(
+		'enabled' => 'yes' === (string) get_post_meta( (int) $listing_id, '_bds_smart_profile_enabled', true ),
+		'theme'   => bds_smart_profile_theme( get_post_meta( (int) $listing_id, '_bds_smart_profile_theme', true ) ),
+		'links'   => bds_smart_profile_links( get_post_meta( (int) $listing_id, '_bds_smart_profile_links_v1', true ) ),
+		'version' => max( 1, absint( get_post_meta( (int) $listing_id, '_bds_smart_profile_config_version', true ) ) ),
+	);
+}
+
+/**
+ * @param int $listing_id Listing id.
+ * @return string
+ */
+function bds_smart_profile_canonical_url( $listing_id ) {
+	$slug = bds_smart_profile_listing_slug( $listing_id );
+	return '' === $slug ? '' : 'https://directory.branddad.social/go/' . rawurlencode( $slug ) . '/';
+}
+
+/**
+ * @param int $listing_id Listing id.
+ * @return string
+ */
+function bds_smart_profile_summary( $listing_id ) {
+	$summary = (string) get_post_field( 'post_excerpt', $listing_id );
+	if ( '' === trim( $summary ) ) {
+		$summary = (string) get_post_field( 'post_content', $listing_id );
+	}
+	$summary = trim( wp_strip_all_tags( strip_shortcodes( $summary ), true ) );
+	return mb_substr( $summary, 0, 500 );
+}
+
+/**
+ * Emit canonical, Open Graph, and minimal accurate schema for an enabled page.
+ *
+ * @return void
+ */
+function bds_smart_profile_head() {
+	$listing_id = isset( $GLOBALS['bds_smart_profile_public_listing'] ) ? absint( $GLOBALS['bds_smart_profile_public_listing'] ) : 0;
+	if ( ! $listing_id ) {
+		return;
+	}
+	$name      = wp_strip_all_tags( get_the_title( $listing_id ), true );
+	$canonical = bds_smart_profile_canonical_url( $listing_id );
+	$summary   = bds_smart_profile_summary( $listing_id );
+	$schema    = array(
+		'@context'         => 'https://schema.org',
+		'@type'            => 'Organization',
+		'name'             => $name,
+		'url'              => $canonical,
+		'mainEntityOfPage' => get_permalink( $listing_id ),
+	);
+	echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">';
+	echo '<meta property="og:type" content="profile">';
+	echo '<meta property="og:title" content="' . esc_attr( $name ) . '">';
+	echo '<meta property="og:url" content="' . esc_url( $canonical ) . '">';
+	if ( '' !== $summary ) {
+		echo '<meta property="og:description" content="' . esc_attr( $summary ) . '">';
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . '</script>';
+}
+
+/**
+ * @param int $listing_id Listing id.
+ * @return void
+ */
+function bds_smart_profile_render_public( $listing_id ) {
+	$config    = bds_smart_profile_config( $listing_id );
+	$name      = wp_strip_all_tags( get_the_title( $listing_id ), true );
+	$summary   = bds_smart_profile_summary( $listing_id );
+	$permalink = get_permalink( $listing_id );
+	status_header( 200 );
+	nocache_headers();
+	$GLOBALS['bds_smart_profile_public_listing'] = $listing_id;
+	add_action( 'wp_head', 'bds_smart_profile_head', 1 );
+	add_filter(
+		'pre_get_document_title',
+		static function () use ( $name ) {
+			return $name . ' | BrandDad Directory';
+		},
+		99
+	);
+	get_header();
+	echo '<main id="main" class="bds-smart-profile bds-smart-profile--' . esc_attr( $config['theme'] ) . '" data-bds-smart-profile="' . esc_attr( BDS_SMART_PROFILE_LINKS_VERSION ) . '">';
+	echo '<style>.bds-smart-profile{box-sizing:border-box;max-width:680px;margin:2rem auto;padding:1.25rem;border-radius:22px;font:400 16px/1.55 system-ui,sans-serif}.bds-smart-profile--light{color:#0f172a;background:#fff;border:1px solid #dbe3ee}.bds-smart-profile--dark{color:#f8fafc;background:#0f172a}.bds-smart-profile--brand{color:#fff;background:#075fca}.bds-smart-profile h1{margin:.25rem 0 .75rem;font-size:clamp(1.8rem,7vw,3rem);line-height:1.08}.bds-smart-profile__summary{margin:0 0 1rem}.bds-smart-profile__links{display:grid;gap:.75rem}.bds-smart-profile__link{display:block;padding:.85rem 1rem;border-radius:12px;text-align:center;font-weight:800;text-decoration:none;background:#fff;color:#075fca;border:2px solid currentColor}.bds-smart-profile__listing{margin-top:1rem}.bds-smart-profile__listing a{color:inherit;font-weight:800}@media(max-width:430px){.bds-smart-profile{margin:1rem .75rem;padding:1rem;border-radius:16px}}</style>';
+	echo '<h1>' . esc_html( $name ) . '</h1>';
+	if ( '' !== $summary ) {
+		echo '<p class="bds-smart-profile__summary">' . esc_html( $summary ) . '</p>';
+	}
+	if ( ! empty( $config['links'] ) ) {
+		echo '<nav class="bds-smart-profile__links" aria-label="Business links">';
+		foreach ( $config['links'] as $link ) {
+			echo '<a class="bds-smart-profile__link" href="' . esc_url( $link['url'] ) . '" rel="nofollow noopener noreferrer">' . esc_html( $link['label'] ) . '</a>';
+		}
+		echo '</nav>';
+	}
+	if ( is_string( $permalink ) && '' !== $permalink ) {
+		echo '<p class="bds-smart-profile__listing"><a href="' . esc_url( add_query_arg( 'ref', bds_smart_profile_listing_ref( $listing_id ), $permalink ) ) . '">View the full Directory listing</a></p>';
+	}
+	echo '</main>';
+	get_footer();
+	exit;
+}
+
+/**
  * Directory-only short redirect. Incoming ref values are deliberately ignored.
  *
  * @return void
@@ -233,6 +399,10 @@ function bds_smart_profile_maybe_redirect() {
 	$listing_id = bds_smart_profile_resolve_listing_id( $matches[1] );
 	if ( 0 === $listing_id ) {
 		return;
+	}
+	$config = bds_smart_profile_config( $listing_id );
+	if ( $config['enabled'] ) {
+		bds_smart_profile_render_public( $listing_id );
 	}
 	$target = get_permalink( $listing_id );
 	if ( ! is_string( $target ) || '' === $target ) {
@@ -254,6 +424,10 @@ function bds_smart_profile_save_slug() {
 	if ( 'POST' !== $method ) {
 		wp_die( 'Method not allowed.', 'Method not allowed', array( 'response' => 405 ) );
 	}
+	$content_length = isset( $_SERVER['CONTENT_LENGTH'] ) ? absint( $_SERVER['CONTENT_LENGTH'] ) : 0;
+	if ( $content_length > 16384 ) {
+		wp_die( 'Request too large.', 'Request too large', array( 'response' => 413 ) );
+	}
 	$listing_id = isset( $_POST['listing_id'] ) ? absint( $_POST['listing_id'] ) : 0;
 	check_admin_referer( 'bds_smart_profile_save_slug_' . $listing_id );
 	if ( ! bds_smart_profile_can_manage( $listing_id ) ) {
@@ -261,9 +435,24 @@ function bds_smart_profile_save_slug() {
 	}
 	$raw    = isset( $_POST['profile_slug'] ) ? wp_unslash( $_POST['profile_slug'] ) : '';
 	$slug   = bds_smart_profile_normalize_slug( $raw );
-	$status = '' === $slug ? 'invalid' : bds_smart_profile_claim_slug( $listing_id, $slug );
+	$current_config = bds_smart_profile_config( $listing_id );
+	$request_version = isset( $_POST['config_version'] ) ? absint( $_POST['config_version'] ) : 0;
+	if ( $request_version !== $current_config['version'] ) {
+		$status = 'conflict';
+	} else {
+		$theme  = bds_smart_profile_theme( $_POST['profile_theme'] ?? '' );
+		$links  = bds_smart_profile_links( isset( $_POST['profile_links'] ) ? wp_unslash( $_POST['profile_links'] ) : array() );
+		$enable = isset( $_POST['profile_enabled'] ) && 'yes' === (string) $_POST['profile_enabled'] ? 'yes' : 'no';
+		$status = '' === $slug ? 'invalid' : bds_smart_profile_claim_slug( $listing_id, $slug );
+		if ( in_array( $status, array( 'saved', 'unchanged' ), true ) ) {
+			update_post_meta( $listing_id, '_bds_smart_profile_enabled', $enable );
+			update_post_meta( $listing_id, '_bds_smart_profile_theme', $theme );
+			update_post_meta( $listing_id, '_bds_smart_profile_links_v1', $links );
+			update_post_meta( $listing_id, '_bds_smart_profile_config_version', $current_config['version'] + 1 );
+		}
+	}
 	if ( in_array( $status, array( 'saved', 'unchanged' ), true ) ) {
-		bds_smart_profile_record_audit( get_current_user_id(), $listing_id, 'slug_saved', $slug );
+		bds_smart_profile_record_audit( get_current_user_id(), $listing_id, 'profile_saved', $slug );
 	}
 	$back = wp_get_referer();
 	if ( ! is_string( $back ) || '' === $back ) {
@@ -368,8 +557,9 @@ function bds_smart_profile_dashboard_content() {
  * @return void
  */
 function bds_smart_profile_render_owner_panel( $listing_id ) {
-	$slug = bds_smart_profile_listing_slug( $listing_id );
-	$url  = bds_smart_profile_public_url( $listing_id );
+	$slug   = bds_smart_profile_listing_slug( $listing_id );
+	$url    = bds_smart_profile_public_url( $listing_id );
+	$config = bds_smart_profile_config( $listing_id );
 	echo '<section class="bds-smart-profile-link" data-bds-smart-profile="' . esc_attr( BDS_SMART_PROFILE_LINKS_VERSION ) . '">';
 	echo '<h2>Your BrandDad profile link</h2>';
 	echo '<p>Use one short link for your Directory profile. Your normal listing and city pages stay unchanged.</p>';
@@ -379,9 +569,23 @@ function bds_smart_profile_render_owner_panel( $listing_id ) {
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	echo '<input type="hidden" name="action" value="bds_smart_profile_save_slug">';
 	echo '<input type="hidden" name="listing_id" value="' . esc_attr( (string) $listing_id ) . '">';
+	echo '<input type="hidden" name="config_version" value="' . esc_attr( (string) $config['version'] ) . '">';
 	wp_nonce_field( 'bds_smart_profile_save_slug_' . $listing_id );
 	echo '<label for="bds-smart-profile-slug-' . esc_attr( (string) $listing_id ) . '"><strong>Profile name</strong></label>';
 	echo '<input id="bds-smart-profile-slug-' . esc_attr( (string) $listing_id ) . '" type="text" name="profile_slug" value="' . esc_attr( $slug ) . '" minlength="3" maxlength="40" pattern="[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])" required>';
+	echo '<p><label><input type="checkbox" name="profile_enabled" value="yes"' . checked( true, $config['enabled'], false ) . '> Show my Link-in-Bio page</label></p>';
+	echo '<p><label for="bds-smart-profile-theme-' . esc_attr( (string) $listing_id ) . '"><strong>Style</strong></label><select id="bds-smart-profile-theme-' . esc_attr( (string) $listing_id ) . '" name="profile_theme">';
+	foreach ( array( 'light' => 'Light', 'dark' => 'Dark', 'brand' => 'Brand blue' ) as $value => $label ) {
+		echo '<option value="' . esc_attr( $value ) . '"' . selected( $config['theme'], $value, false ) . '>' . esc_html( $label ) . '</option>';
+	}
+	echo '</select></p>';
+	echo '<fieldset><legend><strong>Links</strong> (up to 5)</legend>';
+	for ( $index = 0; $index < 5; $index++ ) {
+		$link = $config['links'][ $index ] ?? array( 'label' => '', 'url' => '' );
+		echo '<p><label>Label <input type="text" name="profile_links[' . esc_attr( (string) $index ) . '][label]" value="' . esc_attr( $link['label'] ) . '" maxlength="80"></label><br>';
+		echo '<label>HTTPS URL <input type="url" name="profile_links[' . esc_attr( (string) $index ) . '][url]" value="' . esc_attr( $link['url'] ) . '" maxlength="2048" inputmode="url"></label></p>';
+	}
+	echo '</fieldset>';
 	echo '<p><button type="submit">Save profile link</button></p>';
 	echo '<p><small>Affiliate tracking is managed through your BrandDad affiliate settings. No payment or commission record is stored here.</small></p>';
 	echo '</form></section>';
