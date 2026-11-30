@@ -420,9 +420,10 @@ Nothing unchecked above may be described as fully operational.
 - [x] Implement fail-closed Search Console, URL Inspection, sitemap-status/optional-submit, and IndexNow adapters without the restricted Google Indexing API.
 - [x] Implement verified-data opportunity logic, editorial fingerprints, local link graph, client owner scope, entitlement checks, and recurring bounded monitoring.
 - [x] Pin core and staging helper canonical-LF checksums; exclude the helper from production manifest.
-- [x] Run the final standard Rafter scan on exact corrected commit `d051ab9e6624fcbb8e6953bad82f4c8f93171a0d`: scan `1f894f18-bc72-4005-a7a2-2a4c29061fbd`, zero errors; paid Plus was not used.
-- [x] Upload exact core + helper to isolated Social staging and record the boolean acceptance report, REST authz, private tables, news sitemap, normal site smoke, and exact rollback boundary: 14/14 pass, no errors.
+- [x] Run the final standard Rafter scan on exact operational commit `f2aab36b6048ffc6ed4b736a263d8db6f8aa72e4`: scan `26cca142-8eca-4beb-a117-473979551fc3`, zero errors; paid Plus was not used.
+- [x] Upload exact core + helper to isolated Social staging and record the boolean acceptance report, REST authz, private tables, registered administrator action hook, news sitemap, normal site smoke, and exact rollback boundary: 15/15 pass, no errors.
 - [x] Configure no provider during structural acceptance; the exact helper proved zero provider call and zero credential/charge.
 - [x] After acceptance, deploy core only to Social and Directory independently and verify each local public/private boundary. Administrators access the dashboard at Tools → BrandDad SEO.
+- [x] Activate bounded local inventory on both production installs: Social 103 discovered/10 checked; Directory 111 tracked/11 checked. Leave paid providers fail closed.
 - [ ] Verify Search Console property/OAuth and IndexNow ownership before enabling provider calls; verify WarpIndex/Ranklytics documentation before adding their adapters.
 - [ ] Keep automatic remote customer-site fixes disabled until a separately reviewed scoped/revocable CMS connector and rollback acceptance exist.

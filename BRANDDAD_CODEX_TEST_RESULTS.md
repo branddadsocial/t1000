@@ -2060,3 +2060,16 @@ No availability result was produced by bypassing a challenge or using an authent
 | Hosted WordPress acceptance | PASS — exact Stackstaging host, `complete=true`, 14/14 booleans true, zero error codes, news sitemap HTTP 200 XML, anonymous admin REST HTTP 401, normal home HTTP 200 |
 | Live provider execution | NOT RUN — credentials/site ownership are not verified; no provider charge or quota was consumed |
 | Production deployment | PASS — unchanged reviewed core only on both independent installs; Social Home/Services/Shop and Directory Home/Categories/Search return HTTP 200, both news sitemaps return HTTP 200 XML, and both private admin routes deny anonymous requests with HTTP 401 |
+
+### Version 0.1.2 operational acceptance
+
+| Check | Result |
+|---|---|
+| Administrator controls | PASS — fixed POST/nonce/capability/action/size/rate boundaries for Discover, bounded worker, Pause, and Resume |
+| Complete local regression | PASS — 67/67 Node, 38/38 applicable PHP behavior tests, 91/91 deploy PHP lints, checksum contracts, and `git diff --check` |
+| Standard Rafter gate | PASS — exact commit `f2aab36b6048ffc6ed4b736a263d8db6f8aa72e4`, scan `26cca142-8eca-4beb-a117-473979551fc3`, 0 errors; no paid Plus |
+| Hosted acceptance | PASS — helper `0.1.2`, report v3, `complete=true`, 15/15 checks, no error codes, no provider/worker/gateway invocation |
+| Social production activation | PASS — 103 URLs discovered; 10 checked; 93 pending; automation active |
+| Directory production activation | PASS — 111 URLs tracked; 11 checked; dashboard jobs show 8 completed and 527 pending; automation active |
+| Public/private smoke | PASS — both dedicated news sitemaps and core sitemaps HTTP 200; sampled public routes HTTP 200; both anonymous private summaries HTTP 401 |
+| External provider cost | NONE — Search Console, IndexNow, WarpIndex, and Ranklytics remain unconfigured/fail-closed; no provider quota or charge consumed |
