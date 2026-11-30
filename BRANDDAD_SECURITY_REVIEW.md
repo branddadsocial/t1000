@@ -480,3 +480,37 @@ Scope: owner-only aggregate CSV export and exact-key deletion added to Directory
 - **A10 SSRF:** no URL is fetched or submitted to another service.
 - **Resource/abuse controls:** request body is capped at 4 KiB, one listing is processed, one meta value is read/deleted, export is capped at 24 rows, and no queue/provider action occurs.
 - **Evidence:** focused PHP behavior and syntax tests pass; the complete local regression passes 49 Node contracts, 25 PHP behavior tests, 72 deployment PHP lints, checksum verification, diff hygiene, and the local secret scan. The exact candidate still requires the final standard Rafter scan and Directory staging owner-isolation/mobile acceptance before deployment.
+## 2026-11-30 customer paid-order receipt download design
+
+Scope: add a Social-only, customer-facing HTML receipt download for already-paid WooCommerce orders. This is an order receipt, not a tax invoice or a new payment system.
+
+- **Identity primitive:** existing WordPress/WooCommerce authenticated session cookies. No new token, password, SSO, or API-key scheme.
+- **Authorization model:** resource ownership plus the existing `manage_woocommerce` administrative capability. Every request loads the order server-side, then requires the current user to own that exact order (or be an authorized shop administrator), the order to be paid, and a per-order WordPress nonce to be valid. A missing or foreign order returns the same generic denial and never reveals whether it exists.
+- **Session lifecycle:** inherited from WordPress. Logging out or revoking the WordPress session removes access; the receipt URL is not a bearer link.
+- **Tenant boundary:** the order owner comes from the authenticated session and Woo order record, never from a request-supplied tenant or email.
+- **Request/API shape:** one allowlisted GET action with `order_id` and `_wpnonce`; no mass assignment, arbitrary fields, write, webhook, redirect, or outbound request. The order action link is generated only for a paid order visible in the customer's own Woo order table.
+- **Data classification and storage:** the rendered receipt contains the customer's own order identifier, purchase date, purchased item names/quantities/totals, payment-method label, and order totals. It does not include card data, gateway identifiers, secrets, private notes, raw metadata, email, phone, or address. No new database record, log body, cache, or secondary copy is created.
+- **Transport and caching:** production HTTPS plus `private, no-store` and `X-Robots-Tag: noindex, nofollow`; attachment filename is derived only from Woo's sanitized order number.
+- **Retention/deletion:** no new retention surface. If Woo deletes the order, the download ceases to exist.
+- **Availability/abuse:** rendering is bounded by the already-authorized order's existing item count and makes no network call or expensive file conversion. No PDF library or new dependency is introduced.
+- **DFD:** customer browser -> WordPress session/nonce boundary -> Social MU receipt handler -> Woo order store -> escaped HTML attachment back to the same browser. The only trust crossings are browser/app and app/order store.
+- **STRIDE:** spoofing is limited by the existing session and nonce; tampering cannot change an order because the action is read-only; repudiation is not a concern because no state changes; disclosure is limited by owner/admin checks and a field allowlist; denial is bounded by the small read-only render; elevation is blocked by exact ownership/capability checks in the domain helper, not only the link UI.
+- **Abuse twins:** guessing another order ID yields the same denial; replaying a copied URL from another session fails ownership/session checks; requesting an unpaid order returns no receipt; malicious item names are escaped before output.
+- **Residual risk:** this is not a jurisdiction-specific tax invoice. Customer-facing wording must say “receipt,” and businesses that need statutory invoices still require an approved accounting/invoice provider.
+- **Refuse-list check:** no homegrown auth/crypto, request tenant, broad request binding, unauthenticated object lookup, external fetch, secret logging, or dependency addition.
+
+### Receipt implementation review (Rafter web-app / ASVS L2)
+
+- **A01 / V4 access control:** the handler is Social-only and session-gated (`deploy/012-bds-paid-order-receipt-mu.php:17-20,37-39`); the domain helper requires exact Woo order ownership or `manage_woocommerce`, paid state, and an order-bound nonce (`:50-56`). Logged-out traffic has a separate generic-denial action (`:145-146`).
+- **A02 / V2/V3/V6 cryptography and identity:** WordPress owns session and nonce primitives; the change introduces no password, credential, signing key, custom crypto, or bearer URL. The nonce action includes the normalized order id (`:22-25,53`).
+- **A03 / V5 injection/output:** request values are scalar-checked, integer-normalized, unslashed, and sanitized (`:41-43`). Item, order, date, quantity, payment label, and total output are context-escaped (`:94-110`). No SQL, shell, deserialization, filesystem path, or template engine is introduced.
+- **A04 / V11 business logic:** unpaid orders are denied even when the caller owns them; the link is emitted only for a paid order owned by the current customer (`:50-56,69-89`). The action is read-only and creates no order, payment, note, option, post, or event.
+- **A05 / V14 configuration:** the response is an attachment with no-cache behavior, CSP, no-referrer, no-sniff, and noindex (`:130-141`). Wording explicitly says the artifact is a receipt rather than a statutory tax invoice (`:110`).
+- **A06/A08 / V10 dependencies and integrity:** no dependency, remote script, update channel, dynamic include, or serialized object was added. The release file will be checksum-pinned before deployment.
+- **A07 authentication:** authentication and logout behavior are inherited from WordPress; the same resource authorization is rechecked in the handler rather than relying on the visibility of the My Account link.
+- **A09 / V7 logging:** no request, customer field, order content, nonce, card data, or payment identifier is logged. The feature creates no new log or audit record because it performs no state change.
+- **A10 SSRF / V9 communications:** no outbound request or caller-supplied URL exists. Production delivery remains on the existing HTTPS WordPress host.
+- **V8 data protection:** the receipt allowlist contains service names, quantity, order number/date, total, and the payment-method label only; it intentionally omits email, phone, address, notes, gateway transaction id, and card data (`:93-110`; `tests/paid-order-receipt-contract.mjs`).
+- **V12 download safety:** the filename is derived through `sanitize_file_name()` from Woo's order number; there is no caller-selected path or file read (`:132-137`).
+- **Behavior evidence:** `tests/paid-order-receipt-test.php` proves paid owner/admin access and denies a foreign owner, unpaid order, invalid nonce, and logged-out request. The contract test adds eleven static boundary checks. Full regression passes 64 Node contracts, 37 PHP behavior tests (excluding the unrelated dirty Cursor-owned customer-hub test), and 88 deploy PHP lints.
+- **Finding status:** no manual-review finding remains open. Standard Rafter SAST/SCA and local secrets results are recorded separately before release.
