@@ -206,6 +206,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Contains no file/URL/upload, media storage, fetch, transcription, auto-clip analysis, renderer, export, public sharing, provider credential, publishing, checkout, or price.
 - Keep undeployed until the final scan and hosted owner A/B, anonymous, nonce, 64 KB boundary, quota, stale/concurrent update, delete, mobile, accessibility, and rollback acceptance pass. Any media adapter requires a separate secure design and acceptance.
 
+## 2026-11-30 next Directory section-results routing candidate
+
+- `007-bds-directory-section-results-router-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `3AE0BA1B74E414C308724D1C5EFB3B468046D7A8D1752A7B02BFAC802AAF7979`.
+- Fixes the verified case where the Events/Jobs/Classifieds presentation template replaces Directorist results after a valid location selection. It redirects only a valid GET from the specialized `all-listings` page to the existing same-origin `search-result` page.
+- Location is required; keyword is optional. Section, ids, keyword, category, and referral are bounded allowlists. Unknown values are dropped. There is no database write, remote request, authentication, commerce, or listing mutation.
+- Keep disabled until the final standard scan and Directory staging prove Events/Jobs/Classifieds location-only and keyword searches, truthful empty states, chosen-location visibility, back/forward, referral preservation, no loops, mobile 320/375/390/430, caching, logs, and rollback.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`

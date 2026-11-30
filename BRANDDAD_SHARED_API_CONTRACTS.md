@@ -325,6 +325,14 @@ Body must be exactly `{ "confirm": "delete_video_project" }`. Deletion is locked
 
 This core is not an editor interface, media library, uploader, auto-clip engine, transcription service, renderer, exporter, delivery system, or social publisher. Those surfaces require separate approved contracts and security reviews.
 
+## Directory specialized-section results routing
+
+This is a browser GET routing contract, not a REST API. It is unavailable unless `BDS_DIRECTORY_SECTION_RESULTS_ROUTER_ENABLED` is literal `true` and the configured `home_url()` host is `directory.branddad.social`.
+
+`GET /all-listings/?directory_type={events|jobs-careers|classifieds}&in_loc={positive-id}` returns a temporary same-origin redirect to `/search-result/` with only the allowlisted query projection. Optional `q` is plain text capped at 120 characters; optional `in_cat` is a positive 32-bit id; optional `ref` is an anchored bounded referral token. A keyword is not required. Invalid section/location input falls through to the existing landing page. Arrays, unknown parameters, external targets, writes, network fetches, and non-GET requests are never forwarded.
+
+Cursor must keep the selected location visible on the destination, provide Change location, and show the normal truthful empty state when no records exist. It must not restore the section landing template over a completed search.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`

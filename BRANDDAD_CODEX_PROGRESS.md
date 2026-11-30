@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Directory location-result routing and Event field audit
+
+- Reproduced the live specialized-section defect: after a valid Playa del Carmen location selection, the Events `all-listings` presentation still rendered “Choose a location” instead of the Directorist archive. The existing same-origin `search-result` endpoint accepts the location/type query and does not mix Dubai or Chicago content into the sampled response.
+- Added default-off `007-bds-directory-section-results-router-mu.php` `0.1.0`. It routes only completed public GET searches for Events, Jobs, or Classifieds, requires a positive location id, permits location-only browsing, preserves only bounded keyword/category/referral input, and performs no database write or remote request.
+- Read-only signed-in form inspection confirmed Directorist Events type `162`, slug `events`, and the existing native Ticket Purchase URL input `custom-url`. No duplicate ticket field was added and no Event listing, attendee, ticket, price, payment, or payout changed.
+- Focused PHP/Node tests, canonical checksum, secure design, manual review, contracts, Cursor handoff, checklist, and release-scan scope are updated. Production remains unchanged pending the final standard Rafter scan and Directory staging/mobile acceptance.
+
 ## 2026-11-30 — Video Editor private project/timeline foundation
 
 - Added default-off `006-bds-video-editor-projects-mu.php` `0.1.0` for private customer-owned edit metadata: title, aspect ratio, duration, scenes, captions, and audio placement. This is an editor data contract, not a renderer.

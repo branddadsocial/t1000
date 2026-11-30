@@ -279,6 +279,15 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - First inspect the real Directorist event type/fields and preserve event URLs/data. Then implement owner-authorized external HTTPS links before free RSVP.
 - Attendee lists, exports, check-in, and settlement are private event-scoped surfaces. Never expose attendee identities in public cards, analytics, search, or AI.
 
+## 2026-11-30 Directory specialized-results and Event field handoff
+
+- Live defect: the custom `all-listings` Events/Jobs/Classifieds template continues to render its location gate after a valid `in_loc`, so the visitor never reaches Directorist results.
+- Backend candidate: `deploy/007-bds-directory-section-results-router-mu.php` `0.1.0`, default off and undeployed. It temporarily redirects only a valid public GET for `events`, `jobs-careers`, or `classifieds` with a positive location id to the existing same-origin `/search-result/` endpoint. A keyword is optional. It preserves only bounded `q`, `in_loc`, `in_cat`, `directory_type`, and valid `ref`; all other input is dropped.
+- Cursor must not add another section-results implementation, must not require a keyword, and must not render global cards before a place is selected. After staging activation, keep the chosen place visible and provide an obvious Change location action.
+- Authoritative Event audit: Directorist type id `162`, slug `events`; the native visible Ticket Purchase URL input is `name="custom-url"`, `id="custom-url"`. Reuse it; do not add a duplicate field.
+- Do not advertise or render an external-ticket CTA until one real owner-authorized Event fixture proves the stored field, Events-type association, absolute HTTPS validation, disclosure, and rollback. The CTA text must make clear that the visitor continues to the organizer's provider; use `rel="noopener noreferrer nofollow"`.
+- Paid native tickets, deposits, attendee exports, and payouts remain unavailable pending the separate Connect/legal/privacy lifecycle approvals.
+
 ## 2026-11-30 complete Shop inventory handoff
 
 - Live Shop pagination currently says `Showing 17–32 of 48 results` on page 2, but page 2 contains only 15 product cards; the complete rendered total is 47, not 48.

@@ -1,5 +1,17 @@
 # BrandDad Codex test results
 
+## 2026-11-30 Directory section results and Event schema
+
+- Live read-only route comparison: the valid Events `all-listings` request returned HTTP 200 but retained the custom location gate; the equivalent `search-result` request returned HTTP 200 with Directorist archive markup. The sampled Playa response contained no Dubai or Chicago text.
+- Signed-in read-only Event form inspection: PASS — Directory type id `162`, slug `events`, and native visible Ticket Purchase URL input `name="custom-url"`, `id="custom-url"` confirmed.
+- `php -l deploy/007-bds-directory-section-results-router-mu.php`: PASS.
+- `php tests/directory-section-results-router-test.php`: PASS — location-only route, bounded keyword/category/referral, structured-input denial, wrong-section denial, same-origin safe redirect, no legacy restamping, and no fetch/write surface.
+- `node tests/directory-section-results-router-contract.mjs`: PASS — 19 security/scope assertions.
+- `node tests/release-checksums-contract.mjs`: PASS with canonical-LF hash `3AE0BA1B74E414C308724D1C5EFB3B468046D7A8D1752A7B02BFAC802AAF7979`.
+- Full local regression: PASS — 56/56 Node contracts, 32/32 PHP behavior tests, 80/80 recursive deployment PHP lints, release/staging/asset checksum verification, and `git diff --check`.
+- `rafter secrets .`: PASS with no detected secret; the scanner repeated its documented Betterleaks output-version warning.
+- Manual Rafter web review is recorded in `BRANDDAD_DIRECTORY_SECTION_RESULTS_ROUTER_SECURITY_REVIEW.md`; mandatory remote standard Rafter and hosted/mobile acceptance remain pending. Production was not changed.
+
 ## 2026-11-30 Video Editor private project/timeline foundation
 
 - `php -l deploy/006-bds-video-editor-projects-mu.php` and `php -l tests/video-editor-projects-test.php`: PASS.

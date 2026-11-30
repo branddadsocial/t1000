@@ -1,5 +1,11 @@
 # BrandDad Codex blockers
 
+## 2026-11-30 Directory specialized results and Event acceptance
+
+- A live Events location selection currently returns to the custom `all-listings` section template, which replaces the Directorist archive with the original location gate. The additive default-off `0.1.0` router is implemented, checksum-pinned, and locally tested; it remains undeployed until the frozen standard Rafter scan and rollback-safe Directory staging/mobile acceptance.
+- The authoritative native Event ticket URL form input is now confirmed as `custom-url`. A public external-ticket CTA is intentionally not guessed into production because no real published Event record containing that field was available for end-to-end proof. Create one owner-authorized staging fixture, prove Events-type association and HTTPS/disclosure behavior, then activate it after the security gate.
+- Free RSVP still requires transactional email readiness, privacy/retention/export/check-in acceptance, and organizer isolation. Paid tickets/deposits/payouts still require approved Stripe Connect, fee, country, tax, refund/dispute, and test-lifecycle decisions.
+
 ## 2026-11-29 larger-feature release gate
 
 - Social analytics, creator discovery, local control-plane, and AI Video Jobs foundations are committed, checksum-pinned, locally reviewed, and clean-worktree tested. They remain default off and undeployed.

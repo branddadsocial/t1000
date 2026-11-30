@@ -14,7 +14,7 @@ Purpose: spend one standard Rafter fast scan only after every currently known re
 
 ## Exact committed release sets
 
-The production set is the 38-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
+The production set is the 39-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
 
 - Directory privileged-trigger retirement guard.
 - Directory Smart Profile, digital card, owner-only print-ready media kit, aggregate analytics, export, and delete-my-activity controls.
@@ -25,6 +25,7 @@ The production set is the 38-file allowlist in `SHA256SUMS.txt`. It includes the
 - Local control plane `0.1.0` plus AI execution `0.3.3` and social analytics `0.1.1`: administrator-only local readiness, deny-only feature pauses, bounded audit/aggregates, and no generic retry or cross-site request.
 - AI Video Jobs core `0.1.0`: private owner-scoped jobs, bounded/SSRF-resistant source references, HMAC idempotency, server entitlement/provider adapters, cost ceilings, explicit metering confirmation, and no provider credential/upload/publishing endpoint.
 - Video Editor Projects core `0.1.0`: private owner-scoped timeline metadata, fixed bounded schemas, deny-by-default media authorization, HMAC idempotency, storage cap, optimistic concurrency, confirmed deletion, and no upload/fetch/render/export/publish surface.
+- Directory Section Results Router `0.1.0`: default-off same-origin GET transition from completed location-first Events/Jobs/Classifieds landing requests to the existing Directorist results page, with scalar/section/id/length allowlists and no write or fetch.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.
@@ -60,9 +61,9 @@ Production must continue to reject every `bds-000-staging-*` helper.
 Run from the clean worktree and require all commands to pass before consuming the scan:
 
 1. Verify `git status --porcelain` is empty and record `git rev-parse HEAD`.
-2. Run all 55 `tests/*.mjs` Node contracts.
-3. Run all 31 `tests/*-test.php` PHP behavior tests.
-4. Lint all 79 committed deployment PHP files and verify all 3 pinned Smart Profile QR assets against `ASSET_SHA256SUMS.txt`.
+2. Run all 56 `tests/*.mjs` Node contracts.
+3. Run all 32 `tests/*-test.php` PHP behavior tests.
+4. Lint all 80 committed deployment PHP files and verify all 3 pinned Smart Profile QR assets against `ASSET_SHA256SUMS.txt`.
 5. Run `node tests/release-checksums-contract.mjs`.
 6. Run `git diff --check`.
 7. Run local `rafter secrets .`; the known Betterleaks output-version warning is a tooling warning, not permission to ignore a detected secret.
@@ -84,6 +85,8 @@ If counts change before the scan because a reviewed test or deployment file is d
 - `BRANDDAD_RETIRED_PRODUCT_CATALOG_SECURITY_REVIEW.md`
 - `BRANDDAD_NFC_ROUTER_SECURE_DESIGN.md`
 - `BRANDDAD_NFC_ROUTER_SECURITY_REVIEW.md`
+- `BRANDDAD_DIRECTORY_SECTION_RESULTS_ROUTER_SECURE_DESIGN.md`
+- `BRANDDAD_DIRECTORY_SECTION_RESULTS_ROUTER_SECURITY_REVIEW.md`
 
 The final scanner output must be reconciled against these reviews rather than treated as a substitute for them.
 

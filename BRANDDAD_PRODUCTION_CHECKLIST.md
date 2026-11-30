@@ -16,7 +16,11 @@
 - [x] Stage a default-off private Video Editor project/timeline metadata core with fixed shallow schemas, current-owner media authorization, HMAC idempotency, 100-project storage cap, optimistic revisions, and confirmed deletion; it performs no upload, render, auto-clip, export, or publish action.
 - [ ] Keep Video Studio checkout and customer UI unavailable until the final scan, licensed provider/rights/cost approval, reservation/provider/callback/delivery adapters, real sandbox job/failure/metering/deletion acceptance, and rollback pass.
 - [x] Define separate external ticket, free RSVP, and paid Stripe Connect admission paths with organizer authorization, private attendees, capacity/idempotency, ticket security, refunds/disputes, payout, tax, and retention gates.
-- [ ] Confirm the authoritative Directorist event schema before event code; implement external links first, then free RSVP, and keep paid ticketing off until Connect/fees/policies/test lifecycle are approved.
+- [x] Confirm the authoritative Directorist Event schema read-only: Events type `162`, native Ticket Purchase URL input `custom-url`, plus native availability/price/type fields. Do not create a duplicate URL field.
+- [ ] Stage one real owner-authorized Event fixture containing `custom-url`, prove Events-type association and an escaped HTTPS external-provider CTA, then test rollback. Free RSVP follows; paid ticketing remains off until Connect/fees/policies/test lifecycle are approved.
+- [x] Reproduce the specialized-section location bug: `all-listings` retains the landing gate after valid `in_loc`, while the existing `search-result` path renders Directorist archive output.
+- [x] Implement default-off same-origin section-results router `0.1.0` with exact section/location allowlists, optional bounded keyword/category/referral preservation, no writes/fetches, and focused tests.
+- [ ] Include router `0.1.0` in the frozen standard Rafter scan, then prove Events/Jobs/Classifieds location-only, keyword, empty, back/forward, and 320/375/390/430 mobile behavior on Directory staging before production activation.
 
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.
