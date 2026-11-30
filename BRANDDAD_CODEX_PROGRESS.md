@@ -1225,8 +1225,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Added one shared bounded resolver that discovers candidates from both Woo and post storage, deduplicates them, and then re-authorizes every id through the WP Swings accessor using exact customer ownership and a fixed status allowlist. Invalid user ids or status filters return no access.
 - Trial and paid execution now use the shared resolver. Product, order, seven-day term, paid-through, plan UUID, renewal, cancellation, and provider controls are unchanged.
 - The one-time lifecycle helper was advanced to a new report/fixture generation so the corrected code can be exercised without reusing old results.
-- Local validation passes 60 Node contract suites, 36 PHP behavior suites, focused PHP syntax, release checksums, and `git diff --check`. The revised exact commit still requires one standard Rafter fast scan, followed by a staging redeploy and hosted 41/41 lifecycle rerun.
-- Exact pushed commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866` passed Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors. Its remaining 3 warnings and 2 notes are the same five fully traced false positives from the prior final scan. The security gate is closed for this revision; revised staging deployment and hosted rerun remain.
+- Local validation passes 60 Node contract suites, 36 PHP behavior suites, focused PHP syntax, release checksums, and `git diff --check`.
+- Exact pushed commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866` passed Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors. Its remaining 3 warnings and 2 notes are the same five fully traced false positives from the prior final scan.
+- Deployed the four revised files to isolated Social staging only after backing up their prior hosted versions. Production remained untouched.
+- Normal-TLS hosted verification then passed: staging root HTTP 200, AI retry 14/14 with no error codes, and subscription lifecycle 41/41 with `complete=true` and no error codes. No real gateway, payment, provider execution, customer record, or production record was used.
+- The security and no-gateway hosted lifecycle gates are closed for this exact revision. A separately authorized real Stripe test-mode purchase remains required before public paid activation; this result is not evidence of a live charge.
 
 ## 2026-11-29 — Live blocker recheck and Directory device foundation
 

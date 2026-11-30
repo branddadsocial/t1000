@@ -151,4 +151,10 @@ Manual security review (OWASP web application / ASVS L2):
 - A10 SSRF: no URL, redirect, DNS, or outbound network behavior was introduced.
 
 Manual finding result: no unresolved security finding in this compatibility diff.
-The required automated Rafter fast review remains a release gate.
+Automated Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` passed exact
+commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866` with 0 errors; its five
+non-error findings are fully traced false positives. After backup and isolated
+staging deployment, normal-TLS acceptance passed AI retry 14/14 and subscription
+lifecycle 41/41 with no error codes. The compatibility diff's security and
+no-gateway hosted acceptance gates are closed; real Stripe test-mode lifecycle
+acceptance remains separate.

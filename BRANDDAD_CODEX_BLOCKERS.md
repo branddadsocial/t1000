@@ -157,7 +157,8 @@ Updated: 2026-11-28
 
 - The first hosted no-gateway lifecycle run completed safely but exposed a dual-storage lookup defect: HPOS was enabled while the synthetic WP Swings subscription was stored as a `wps_subscriptions` post, leaving 4 of 41 entitlement assertions false.
 - The bounded fail-closed repair passes the complete local suite and exact-revision Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors. The scan returned only the same five fully traced false positives already documented.
-- Production activation remains blocked until the revised hosted lifecycle report returns all 41 checks true with cleanup confirmed. No live charge is required for this staging gate.
+- The revised bundle was backed up and deployed to isolated Social staging. The post-deploy root returned HTTP 200 over normal TLS; AI retry passed 14/14 and subscription lifecycle passed 41/41, both with `complete=true` and no error codes.
+- The no-gateway hosted lifecycle blocker is closed for exact commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866`. Production activation remains separately blocked on an authorized Stripe test-mode purchase/provision/renew/cancel acceptance and production deployment controls; do not use a live charge to close it.
 
 ## Live Sales Assistant regression
 
