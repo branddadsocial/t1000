@@ -60,7 +60,7 @@ These are real remaining requirements, mostly post-launch product expansion rath
 
 ### Additional ecosystem expansion
 
-- The complete internal administration console described in the prompt. Individual finance, lifecycle, device, featured-placement, and service records exist, but one unified control surface with global pause/retry/configuration and every requested aggregate does not.
+- A staged local control-plane backend now supplies administrator-only readiness and deny-only pause controls independently on each WordPress install. A unified Cursor interface, subsystem-specific safe retries, cross-site authenticated aggregation, and every requested operational aggregate remain; the two databases must not be merged and no shared secret may be invented.
 - Physical NFC dropshipping, supplier API, branded hardware, per-item encoding, fulfillment, shipping, returns, and replacement.
 - Full cross-property recommendation/identity expansion for BrandDad.co and HostTech is paused at the owner's explicit direction. Existing verified public handoff links remain unchanged.
 - Any native Directory ticket checkout, seller payout onboarding, paid RSVP accounting, or marketplace escrow that has not been separately approved and tested. External ticket/registration links remain the safe baseline.

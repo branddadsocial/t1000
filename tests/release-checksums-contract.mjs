@@ -79,6 +79,7 @@ assert.match(stagingRows, /bds-000-staging-report-stages-acceptance-mu\.php/);
 assert.match(productionRows, /00-bds-directory-import-retirement-guard-mu\.php/);
 assert.match(productionRows, /000-bds-directory-smart-profile-links-mu\.php/);
 assert.match(productionRows, /003-bds-directory-creator-discovery-mu\.php/);
+assert.match(productionRows, /004-bds-local-control-plane-mu\.php/);
 assert.match(productionRows, /001-bds-directory-device-router-mu\.php/);
 assert.match(productionRows, /002-bds-directory-social-analytics-mu\.php/);
 assert.match(productionRows, /zzzzz-bds-dfy-official-promotion-hotfix-mu\.php/);

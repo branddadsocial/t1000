@@ -105,6 +105,13 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 |---|---|---|---|---|
 | P9-01 | BrandDad.co and HostTech integration | PAUSED BY OWNER | The owner explicitly paused BrandDad.co and HostTech expansion on 2026-11-29; existing public handoff links remain preserved | Do not expand or modify these properties until the owner resumes this scope |
 
+## P10 — Central administration
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P10-01 | Local readiness and emergency pause controls | IMPLEMENTED BUT NOT VERIFIED | Shared `0.1.0` component runs independently per WordPress install, requires `manage_options`, returns private aggregate/readiness data, and provides revisioned deny-only pauses integrated with new AI requests, social analytics, and creator discovery | Final scan; hosted two-install authorization/nonce/concurrency/pause/resume/rollback acceptance; then connect Cursor UI |
+| P10-02 | Safe retries and unified cross-site administration | MISSING | Generic retries are intentionally excluded because payment/provider/message/post operations need subsystem-specific idempotency; no cross-site credential was invented | Add safe retry contracts per subsystem and a separately reviewed authenticated aggregation design after local controls pass staging |
+
 ## Current launch decision
 
 The public sites can continue serving existing approved pages, but the complete ecosystem is **not production-ready for unattended paid AI fulfillment**. The shortest defensible path is: resolve staging storefront mode, obtain the single final Rafter fast pass after quota reset, deploy the exact reviewed security/conversion bundle with rollback, run one safe end-to-end paid lifecycle, then enable only the products whose fulfillment evidence passes.

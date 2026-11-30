@@ -5,7 +5,7 @@ const source = readFileSync(new URL('../deploy/002-bds-directory-social-analytic
 const connectionItem = source.match(/function bds_social_connection_item[\s\S]*?(?=function bds_social_public_metric_names)/)?.[0] ?? '';
 
 const checks = [
-  ['version is explicit', /Version: 0\.1\.0[\s\S]*BDS_SOCIAL_ANALYTICS_VERSION/, true],
+  ['version is explicit', /Version: 0\.1\.1[\s\S]*BDS_SOCIAL_ANALYTICS_VERSION/, true],
   ['delivery defaults off', /defined\( 'BDS_SOCIAL_ANALYTICS_ENABLED' \) && true === BDS_SOCIAL_ANALYTICS_ENABLED/, true],
   ['six approved providers are fixed', /'instagram', 'facebook', 'tiktok', 'youtube', 'linkedin', 'x'/, true],
   ['metrics are allowlisted', /'followers'[\s\S]*'engagement_rate'[\s\S]*'follower_growth'/, true],

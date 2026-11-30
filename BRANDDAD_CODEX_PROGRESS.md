@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Local administration control-plane foundation
+
+- Added a shared `0.1.0` control-plane component that is deployed independently to Social and Directory; it does not merge their WordPress installs, databases, customers, orders, or sessions.
+- Administrators receive a private no-store readiness summary with fixed aggregate AI task counts and configuration booleans, never credential values or customer/job content.
+- Added deny-only, revisioned emergency pauses for new AI execution, social analytics, creator discovery, future video jobs, and future outbound follow-up. AI pauses occur before entitlement reservation/job creation; existing accepted work is not stranded.
+- Explicitly withheld a generic retry action because payment/provider/message/post retries require subsystem-specific idempotency evidence. Secure design and manual Rafter/OWASP review are recorded; production remains unchanged pending the final scan and hosted acceptance on both installs.
+
 ## 2026-11-29 — Opt-in creator profiles and discovery foundation
 
 - Added default-off Directory creator discovery `0.1.0` on existing published Directorist listings; it does not create a second listing, account, billing, or marketplace ledger.

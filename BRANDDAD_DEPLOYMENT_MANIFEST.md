@@ -167,8 +167,8 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 ## 2026-11-29 next Directory social analytics core candidate
 
-- `002-bds-directory-social-analytics-mu.php` `0.1.0`
-- Canonical-LF SHA-256: `9F9DDF76F4A2E0BEDF77775689EC70DA66164443A7BD1DB18FEB1E9E07F5848D`.
+- `002-bds-directory-social-analytics-mu.php` `0.1.1`
+- Canonical-LF SHA-256: `972B7A9BF34DC9AC8C9F895D7AEBE10AEB16A89E8A1FFA27BAF9C2F6C5E747D3`.
 - Provides private owner/listing-scoped connection records, dedicated-key libsodium token envelopes, normalized `source=api` metric observations, separate collection/public/recommendation consent, individual public metric choices, disconnect/deletion, 24-month retention, and one public projection for Smart Profiles/creator tools.
 - Defaults off and contains no invented OAuth endpoint, client credential, provider API call, public refresh trigger, password collection, raw provider response, or publishing capability.
 - Deploy only after the final standard Rafter scan and WordPress staging proves nonce/session handling, owner A/B isolation, exact listing permissions, encryption failure, concurrent privacy versioning, disconnect, exact-confirm deletion, retention, and no credential/private-metric exposure.
@@ -181,6 +181,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Extends existing published Directorist listings with owner-managed, explicitly opt-in creator profiles and bounded public filters. It adds no duplicate listing/account/billing system, provider fetch, upload, messaging, checkout, payout, or placement record.
 - Public social proof is accepted only from the staged consented analytics projection. Featured status defaults false and is supplied only by the existing entitlement boundary.
 - Keep `BDS_CREATOR_DISCOVERY_ENABLED` false until the final standard Rafter scan and Directory staging prove owner A/B isolation, opt-in/out, stale update handling, deletion, bounded search/filter pagination, Featured integration, responsive UI, and rollback.
+
+## 2026-11-29 next local control-plane candidate
+
+- `004-bds-local-control-plane-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `4C7A2FB92736BDF89452B2B22D3C522F95C3DC7B296EA60C75F1B30C4508C07B`.
+- Deploy the same reviewed file independently to Social and Directory. It provides local administrator-only readiness and deny-only pause controls; it performs no cross-site request and creates no shared data store.
+- This candidate also advances `bds-ai-execution-mu.php` to `0.3.3` and social analytics to `0.1.1` so new AI work and optional social collection honor the local pause gate. Already accepted AI jobs continue through the existing idempotent worker.
+- Keep undeployed until the final scan and staging administrator/ordinary-user/nonce/concurrency/pause/resume/aggregate/rollback tests pass on both installations. There is intentionally no generic retry endpoint.
 
 ## 2026-11-29 next Directory device-routing candidate
 

@@ -1,6 +1,7 @@
 # BrandDad master requirements
 
 - Creator discovery must extend existing Directorist listings, remain owner-authorized and explicit opt-in, expose no private account/contact data, accept no self-reported audience metrics, and reuse existing Featured entitlements rather than create another marketplace ledger.
+- Central administration must preserve two separate WordPress backends. Controls are local, administrator-only, deny-only, auditable, and must never expose secrets or add a generic retry without operation-specific idempotency proof.
 
 Authoritative directives: 2026-11-19 BrandDad Social + BrandDad Directory final backend implementation, reconciled with the 2026-11-29 complete master execution prompt.
 

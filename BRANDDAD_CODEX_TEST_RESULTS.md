@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-29 local control-plane foundation
+
+- `php -l deploy/004-bds-local-control-plane-mu.php`, `deploy/002-bds-directory-social-analytics-mu.php`, and `deploy/bds-ai-execution-mu.php`: PASS.
+- `node tests/control-plane-contract.mjs`: PASS — 36 assertions covering administrator-only access, bounded/typed input, deny-only controls, inside-lock revisions, bounded private audit, no-store output, aggregate bounds, secret-value exclusion, no network/payment mutation, no unsafe retry, and AI/social/creator integration.
+- `php tests/control-plane-test.php`: PASS — non-disruptive defaults, unknown-capability denial, revisioned pause update, private headers, deny-only filters, bounded audit, stale-write rejection, and unknown-control rejection.
+- Checksum contract includes control plane `0.1.0` `4C7A2FB92736BDF89452B2B22D3C522F95C3DC7B296EA60C75F1B30C4508C07B`, social analytics `0.1.1` `972B7A9BF34DC9AC8C9F895D7AEBE10AEB16A89E8A1FFA27BAF9C2F6C5E747D3`, and AI execution `0.3.3` `89F3F9FE59DB235164E5BECBDB4D1E397E1F2944FEACD66B415D334994530D35`.
+- Full local regression: PASS — 53/53 Node contracts, 29/29 PHP behavior tests, and 77/77 recursive deployment PHP lints; `git diff --check` passed with notices limited to preserved dirty files.
+- Manual Rafter/OWASP review found no blocking local defect. Remote Rafter and hosted two-install administrator/ordinary-user/nonce/concurrency/pause/rollback acceptance remain pending; production was not changed.
+
 ## 2026-11-29 creator discovery foundation
 
 - `php -l deploy/003-bds-directory-creator-discovery-mu.php`: PASS.
@@ -15,7 +24,7 @@
 - `php -l deploy/000-bds-directory-smart-profile-links-mu.php`: PASS.
 - `node tests/social-analytics-core-contract.mjs`: PASS — 57 assertions covering default-off state, provider/metric allowlists, private storage, dedicated-key AEAD, owner/listing authorization, token response exclusion, consent defaults/preservation, optimistic privacy, disconnect, exact-confirm deletion, metric idempotency/bounds, public projection, retention, scheduler uniqueness, and absence of invented providers/passwords/browser automation/raw responses.
 - `php tests/directory-smart-profile-links-test.php`: PASS, including absent-provider omission and the consented public social projection handoff.
-- `node tests/release-checksums-contract.mjs`: PASS with Smart Profile `0.7.0` hash `56DE5F234C3F8855F4C0C9704FDACEEF705E5A30BEB691F55C1AC8565BC24B60` and social core `0.1.0` hash `9F9DDF76F4A2E0BEDF77775689EC70DA66164443A7BD1DB18FEB1E9E07F5848D`.
+- `node tests/release-checksums-contract.mjs`: PASS with Smart Profile `0.7.0` hash `56DE5F234C3F8855F4C0C9704FDACEEF705E5A30BEB691F55C1AC8565BC24B60`; the social core is now `0.1.1` with deny-only control-plane integration and hash `972B7A9BF34DC9AC8C9F895D7AEBE10AEB16A89E8A1FFA27BAF9C2F6C5E747D3`.
 - Full local regression: PASS — 51/51 Node contracts, 27/27 PHP behavior tests, and 75/75 recursive deployment PHP lints.
 - `git diff --check` and `rafter secrets .`: PASS; no secret detected. The local scanner repeated its documented Betterleaks output-version warning.
 - Remote Rafter and hosted WordPress/provider acceptance remain pending. No live site, provider account, credential, customer, listing, or privacy choice changed.

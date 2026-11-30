@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad AI Execution API
  * Description: Authenticated, metered, fail-closed execution of allowlisted BrandDad FormWise tools.
- * Version: 0.3.2
+ * Version: 0.3.3
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_AI_EXECUTION_VERSION', '0.3.2' );
+define( 'BDS_AI_EXECUTION_VERSION', '0.3.3' );
 
 /**
  * Published workflows verified in the BrandDad Social FormWise workspace.
@@ -585,6 +585,9 @@ function bds_ai_exec_get_job( WP_REST_Request $request ) {
 
 /** Create one idempotent job and reserve exactly one allowance source. */
 function bds_ai_exec_create_job( WP_REST_Request $request ) {
+	if ( function_exists( 'bds_control_plane_allows' ) && ! bds_control_plane_allows( 'ai_execution' ) ) {
+		return new WP_Error( 'ai_execution_paused', 'New AI requests are temporarily paused.', array( 'status' => 503 ) );
+	}
 	$user_id = get_current_user_id();
 	$tool_key = sanitize_key( (string) $request->get_param( 'tool' ) );
 	$tools = bds_ai_exec_tool_catalog();

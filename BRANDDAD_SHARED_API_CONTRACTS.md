@@ -230,6 +230,32 @@ Anonymous read-only discovery of explicitly opted-in published listings. Optiona
 
 Cursor should render portfolio links with `rel="noopener noreferrer"`, label price as “starting at,” omit missing social values, keep platforms separate, and route contact through the existing listing/Smart Profile inquiry surfaces. Do not add a second creator checkout or listing database.
 
+## Local administration control plane
+
+Deploy the same component independently to each WordPress installation. It does not aggregate across sites or authorize one site's session on the other.
+
+### GET `/branddad/v1/admin/control-plane`
+
+Requires an authenticated local WordPress session with `manage_options`. Returns a private no-store document containing local host/environment labels, control revision/pause state, installed/allowed/enabled booleans, credential-readiness booleans, bounded aggregate AI task counts, and an explicit unavailable retry state. It never returns credentials, customer/order records, AI input/output, provider bodies, or tokens.
+
+### PUT/PATCH `/branddad/v1/admin/control-plane`
+
+Requires the same local administrator permission and WordPress REST nonce. Body maximum is 8 KB:
+
+```json
+{
+  "revision": 1,
+  "pauses": {
+    "ai_execution": true,
+    "social_analytics": true
+  }
+}
+```
+
+Only `ai_execution`, `social_analytics`, `creator_discovery`, `video_jobs`, and `outbound_followup` are accepted, and values must be JSON booleans. Changes are optimistic, locked, fixed-shape audited, and deny-only. Clearing a pause never bypasses a feature's own configuration, credential, entitlement, consent, or provider gate.
+
+There is deliberately no generic retry route. Cursor must show “retry unavailable” unless the relevant subsystem publishes a separately reviewed idempotent retry contract. Do not simulate a retry by resubmitting a payment, provider call, message, post, or fulfillment request.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`

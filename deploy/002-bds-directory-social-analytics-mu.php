@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Social Analytics Core
  * Description: Private, owner-scoped social connection and verified analytics foundation for Directory Smart Profiles.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: BrandDad Social
  *
  * Provider adapters are separate and must use official APIs. This core is
@@ -13,13 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_SOCIAL_ANALYTICS_VERSION', '0.1.0' );
+define( 'BDS_SOCIAL_ANALYTICS_VERSION', '0.1.1' );
 define( 'BDS_SOCIAL_CONNECTION_TYPE', 'bds_social_conn' );
 define( 'BDS_SOCIAL_METRIC_TYPE', 'bds_social_metric' );
 
 /** @return bool */
 function bds_social_analytics_enabled() {
-	return defined( 'BDS_SOCIAL_ANALYTICS_ENABLED' ) && true === BDS_SOCIAL_ANALYTICS_ENABLED;
+	$enabled = defined( 'BDS_SOCIAL_ANALYTICS_ENABLED' ) && true === BDS_SOCIAL_ANALYTICS_ENABLED;
+	return (bool) apply_filters( 'bds_social_analytics_enabled', $enabled );
 }
 
 /** @return array<string> */
