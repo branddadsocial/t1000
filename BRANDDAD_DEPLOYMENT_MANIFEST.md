@@ -80,6 +80,12 @@ This additive guard is staged only. Exact live-source capture proved that `bds_m
 
 ## Server-only configuration
 
+### Next Social paid-task candidate (not in the immutable 2026-11-20 archive)
+
+- `deploy/bds-assisted-submission-services-mu.php` version `0.3.0`
+
+This additive candidate extends the confirmed-payment task boundary to 17 exact staff-delivered catalog products and adds idempotent cancellation/full-refund stop notes. It does not publish checkout, change prices, create charges, or make Done-for-You self-service. Keep it undeployed until the exact final revision passes the required standard Rafter scan, then verify paid/unpaid/replay/cancel/refund behavior on staging with rollback and no production charge.
+
 Never add these values to Git, frontend JavaScript, a public upload, or this manifest:
 
 - `BDS_FORMWISE_EXECUTION_KEY`: least-privilege execution key.

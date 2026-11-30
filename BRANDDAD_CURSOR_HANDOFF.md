@@ -171,7 +171,7 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 
 - Do not redesign or replace the three human specialty products with their lower-cost AI packs. Times Square inventory, IMDb profile approval/submission, and press distribution remain separate human services; their product records are IDs `49750`, `50083`, and `49746` with their existing original slugs.
 - The additive candidate is `deploy/00-bds-shop-path-integrity-mu.php`; its early filename intentionally creates the outer output buffer that corrects the protected one-shot buffer after inner buffers finish. It does not replace the protected one-shot file.
-- The companion quote guard is `deploy/zzzzzz-bds-dfy-quote-guard-mu.php` `0.1.2`, and the paid consultation/fix task boundary is `deploy/bds-assisted-submission-services-mu.php` `0.2.6`.
+- The companion quote guard is `deploy/zzzzzz-bds-dfy-quote-guard-mu.php` `0.1.3`, and the paid staff-task boundary is `deploy/bds-assisted-submission-services-mu.php` `0.3.0`. The latter covers 17 exact catalog products, creates one private task only after confirmed payment, and adds an idempotent stop/review note for cancelled or fully refunded orders. Do not expose its private intake instructions in customer-facing UI.
 - All three are staged only. Do not deploy, duplicate, or rebuild them until the exact revision passes the required Rafter fast scan. The current quota is 16/16.
 
 ## 2026-11-27 Done-for-You official promotion contract

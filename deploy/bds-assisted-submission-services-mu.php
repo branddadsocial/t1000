@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Assisted Submission Services
  * Description: Defines bounded service scope and paid WooCommerce fulfillment tasks for BrandDad services.
- * Version: 0.2.7
+ * Version: 0.3.0
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.2.7' );
+define( 'BDS_ASSISTED_SUBMISSION_VERSION', '0.3.0' );
 
 /**
  * Public scope is allowlisted here; prices and service identity never come from the browser.
@@ -87,16 +87,41 @@ function bds_submit_service( $slug ) {
  * These values are server-owned. Browser fields cannot add a service or change
  * its task label, price, scope, or billing behavior.
  *
- * @return array<string,string> Product slug => private task label.
+ * @return array<string,array<string,string>> Product slug => private task definition.
+ */
+function bds_submit_paid_service_registry() {
+	return array(
+		'branddad-ai-sales-basic' => array( 'label' => 'BrandDad AI Sales Assistant Basic — paid installation or monthly continuation', 'required' => 'approved website, business facts, FAQs, lead destination', 'instructions' => 'Install for one approved website with up to 25 approved knowledge items and one lead form. Use secure access; do not request credentials in an order note.' ),
+		'branddad-ai-sales-plus' => array( 'label' => 'BrandDad AI Sales Assistant Plus — paid installation or monthly continuation', 'required' => 'approved website, business facts, FAQs, lead destination, supported integrations', 'instructions' => 'Install for one approved website with up to 75 approved knowledge items and up to two supported integrations. Use secure access; do not request credentials in an order note.' ),
+		'branddad-custom-automation' => array( 'label' => 'BrandDad Custom Business Automation — paid onboarding or monthly continuation', 'required' => 'accepted scope, systems, authorized connections, success criteria', 'instructions' => 'Collect only the minimum onboarding facts and schedule only the agreed work for this billing period. Obtain separate written approval before adding integrations, usage, scope, or charges.' ),
+		'business-growth-consultation-60' => array( 'label' => 'Business Growth Consultation — paid scheduling and priority summary', 'required' => 'business goal, current challenge, preferred scheduling details', 'instructions' => 'Send the scheduling path, confirm the 60-minute session, and deliver the written priority summary within the published scope. Do not request passwords or promise an outcome.' ),
+		'complete-business-fix' => array( 'label' => 'BrandDad Complete Business Fix — paid intake and scoped implementation', 'required' => 'accepted repair scope, authorized secure access, rollback contact', 'instructions' => 'Collect the minimum secure intake, confirm the included repair scope, preserve rollback information, verify completed changes, and record the handoff summary. Do not request credentials in an order note.' ),
+		'gbp-setup-optimization' => array( 'label' => 'Google Business Profile Setup & Optimization — paid onboarding', 'required' => 'business details, location/service area, ownership status, authorized access path', 'instructions' => 'Validate the business facts and ownership path, prepare the approved profile fields, and record what was submitted or changed. Never promise ranking or verification.' ),
+		'fix-my-website' => array( 'label' => 'Fix My Website — paid scoped repair', 'required' => 'problem description, affected URL, authorized secure access, rollback contact', 'instructions' => 'Confirm the included repair before editing, use the approved secure-access workflow, preserve rollback information, and verify the exact fix. Quote work outside the purchased scope.' ),
+		'website-seo-audit' => array( 'label' => 'Website SEO Audit — paid audit', 'required' => 'public website URL, target location, business priorities', 'instructions' => 'Audit the approved public website, separate observed facts from recommendations, and deliver a prioritized report. Do not promise rankings.' ),
+		'website-seo-fixes' => array( 'label' => 'Website SEO Fixes — paid scoped implementation', 'required' => 'approved audit items, authorized secure access, rollback contact', 'instructions' => 'Confirm the approved fix list, implement only that list through secure access, preserve rollback information, and verify each completed change. Do not promise rankings.' ),
+		'local-seo-management-starter' => array( 'label' => 'Local SEO Management Starter — paid monthly work', 'required' => 'website, primary location, business details, authorized profiles', 'instructions' => 'Schedule only the Starter monthly scope, keep citations and business facts consistent, and report completed work separately from recommendations. No fake reviews or ranking promises.' ),
+		'local-seo-management-growth' => array( 'label' => 'Local SEO Management Growth — paid monthly work', 'required' => 'website, primary location, business details, authorized profiles, approved content topics', 'instructions' => 'Schedule only the Growth monthly scope, require approval before publishing, and report verified work. No spam links, fake reviews, or ranking promises.' ),
+		'google-review-growth-setup' => array( 'label' => 'Google Review Growth Setup — paid setup', 'required' => 'business profile, real-customer ask point, approved contact channel', 'instructions' => 'Build an ethical review-request flow for real customers, test the handoff, and document the setup. Do not gate reviews or create reviews.' ),
+		'google-review-growth-monthly' => array( 'label' => 'Google Review Growth Monthly — paid monthly work', 'required' => 'approved review-request flow, consented customer channel, current business profile', 'instructions' => 'Run only the approved real-customer cadence, honor consent and opt-outs, and report verified requests and responses without inventing outcomes.' ),
+		'business-directory-distribution' => array( 'label' => 'Business Directory Distribution — paid submission work', 'required' => 'verified business name, address/service area, contact details, categories', 'instructions' => 'Prepare accurate consistent business data, submit or claim only approved relevant directories, and record each verified destination. Do not create duplicate or deceptive listings.' ),
+		'website-conversion-makeover' => array( 'label' => 'Website Conversion Makeover — paid scoped implementation', 'required' => 'approved pages, primary offer, customer action, authorized secure access', 'instructions' => 'Confirm the included pages and conversion changes, preserve rollback information, implement only approved work, and verify the customer path. Do not promise sales.' ),
+		'social-profile-optimization-bundle' => array( 'label' => 'Social Profile Optimization Bundle — paid profile work', 'required' => 'authorized profiles, business facts, approved branding, primary link', 'instructions' => 'Prepare the approved profile fields and visuals for supported platforms, require customer approval before publishing, and record completed updates. Never request social passwords.' ),
+		'monthly-website-care' => array( 'label' => 'Monthly Website Care — paid monthly work', 'required' => 'authorized website, maintenance contact, approved maintenance window', 'instructions' => 'Schedule only the published monthly care allowance, use secure access, preserve rollback information, verify updates, and quote larger work separately.' ),
+	);
+}
+
+/**
+ * Backward-compatible product-slug to private task-label map.
+ *
+ * @return array<string,string>
  */
 function bds_submit_paid_onboarding_services() {
-	return array(
-		'branddad-ai-sales-basic'    => 'BrandDad AI Sales Assistant Basic — paid installation or monthly continuation',
-		'branddad-ai-sales-plus'     => 'BrandDad AI Sales Assistant Plus — paid installation or monthly continuation',
-		'branddad-custom-automation' => 'BrandDad Custom Business Automation — paid onboarding or monthly continuation',
-		'business-growth-consultation-60' => 'Business Growth Consultation — paid scheduling and priority summary',
-		'complete-business-fix'      => 'BrandDad Complete Business Fix — paid intake and scoped implementation',
-	);
+	$out = array();
+	foreach ( bds_submit_paid_service_registry() as $slug => $record ) {
+		$out[ $slug ] = (string) $record['label'];
+	}
+	return $out;
 }
 
 /** Keep the public product heading consistent with the purchased submission scope. */
@@ -312,8 +337,8 @@ function bds_submit_order_fulfillment_services( $order ) {
 			$found[ $product_slug ] = (string) $onboarding[ $product_slug ];
 			continue;
 		}
-		if ( 'done-for-you-ai-management' === $slug && 'admin' === $created_via ) {
-			$found[ $slug ] = 'Done-for-You AI Management — accepted written scope';
+		if ( 'done-for-you-ai-management' === $product_slug && 'admin' === $created_via ) {
+			$found[ $product_slug ] = 'Done-for-You AI Management — accepted written scope';
 		}
 	}
 	return $found;
@@ -356,23 +381,15 @@ function bds_submit_maybe_create_paid_staff_task( $order_or_id ) {
 	}
 
 	$note = 'BrandDad paid fulfillment task: ' . implode( '; ', array_values( $services ) ) . '. Payment is confirmed. ';
+	$registry = bds_submit_paid_service_registry();
+	foreach ( array_keys( $services ) as $service_slug ) {
+		if ( isset( $registry[ $service_slug ] ) ) {
+			$record = $registry[ $service_slug ];
+			$note  .= 'Required intake: ' . (string) $record['required'] . '. ' . (string) $record['instructions'] . ' ';
+		}
+	}
 	if ( isset( $services['done-for-you-ai-management'] ) ) {
 		$note .= 'Verify the accepted written scope, complete onboarding, and schedule only the agreed work. ';
-	}
-	if ( isset( $services['branddad-custom-automation'] ) ) {
-		$note .= 'For the first paid order, collect only the minimum onboarding facts and confirm the purchased base scope. For a paid renewal, schedule only the agreed work for this billing period. Obtain separate written approval before adding integrations, usage, scope, or charges. ';
-	}
-	if ( isset( $services['branddad-ai-sales-basic'] ) ) {
-		$note .= 'For the first paid order, install the assistant for one approved website with up to 25 approved knowledge items and one lead form. For a paid renewal, maintain only that plan scope for this billing period. Use the approved secure-access workflow; do not request credentials in an order note. ';
-	}
-	if ( isset( $services['branddad-ai-sales-plus'] ) ) {
-		$note .= 'For the first paid order, install the assistant for one approved website with up to 75 approved knowledge items and up to two supported integrations. For a paid renewal, maintain only that plan scope for this billing period. Use the approved secure-access workflow; do not request credentials in an order note. ';
-	}
-	if ( isset( $services['business-growth-consultation-60'] ) ) {
-		$note .= 'Send the scheduling path, confirm the 60-minute session, and deliver the written priority summary within the published scope. Do not request passwords or promise an outcome. ';
-	}
-	if ( isset( $services['complete-business-fix'] ) ) {
-		$note .= 'Collect the minimum secure intake, confirm the included repair scope before work starts, preserve rollback information, verify the completed changes, and record the handoff summary. Do not request credentials in an order note. ';
 	}
 	if ( count( array_intersect_key( $services, bds_submit_services() ) ) > 0 ) {
 		$note .= 'Request only the necessary facts and public evidence, prepare the submission, obtain customer approval, then submit once within the purchased scope. Never request a password. Third-party fees are not included.';
@@ -387,6 +404,7 @@ function bds_submit_maybe_create_paid_staff_task( $order_or_id ) {
 	$order->update_meta_data( '_bds_submission_staff_task_note_id', absint( $note_id ) );
 	$order->update_meta_data( '_bds_submission_staff_task_created_at', gmdate( DATE_ATOM ) );
 	$order->update_meta_data( '_bds_submission_staff_task_version', BDS_ASSISTED_SUBMISSION_VERSION );
+	$order->update_meta_data( '_bds_submission_fulfillment_status', 'queued' );
 	$order->save();
 	do_action( 'bds_submission_staff_task_created', $order_id, absint( $note_id ), array_keys( $services ) );
 	return true;
@@ -395,3 +413,48 @@ function bds_submit_maybe_create_paid_staff_task( $order_or_id ) {
 add_action( 'woocommerce_payment_complete', 'bds_submit_maybe_create_paid_staff_task', 20, 1 );
 add_action( 'woocommerce_order_status_processing', 'bds_submit_maybe_create_paid_staff_task', 20, 1 );
 add_action( 'woocommerce_order_status_completed', 'bds_submit_maybe_create_paid_staff_task', 20, 1 );
+
+/** @return string */
+function bds_submit_staff_task_stop_claim_key( $order_id ) {
+	return 'bds_submit_stop_' . substr( hash( 'sha256', 'v1|order|' . absint( $order_id ) ), 0, 40 );
+}
+
+/**
+ * Pause unfinished work once Woo marks a paid-task order cancelled or refunded.
+ * History is preserved because completed work and refund policy need review.
+ *
+ * @param mixed $order_or_id Woo order or id.
+ * @return bool
+ */
+function bds_submit_maybe_stop_paid_staff_task( $order_or_id ) {
+	$order = is_object( $order_or_id ) ? $order_or_id : ( function_exists( 'wc_get_order' ) ? wc_get_order( absint( $order_or_id ) ) : null );
+	if ( ! is_object( $order )
+		|| ! is_callable( array( $order, 'get_id' ) )
+		|| ! is_callable( array( $order, 'has_status' ) )
+		|| ! is_callable( array( $order, 'add_order_note' ) )
+		|| ! is_callable( array( $order, 'get_meta' ) )
+		|| ! is_callable( array( $order, 'update_meta_data' ) )
+		|| ! is_callable( array( $order, 'save' ) )
+		|| ! $order->has_status( array( 'cancelled', 'refunded' ) )
+		|| '' === (string) $order->get_meta( '_bds_submission_staff_task_note_id', true )
+		|| '' !== (string) $order->get_meta( '_bds_submission_staff_task_stopped_at', true ) ) {
+		return false;
+	}
+	$order_id = absint( $order->get_id() );
+	if ( ! $order_id || ! add_option( bds_submit_staff_task_stop_claim_key( $order_id ), gmdate( DATE_ATOM ), '', false ) ) {
+		return false;
+	}
+	$status = $order->has_status( 'refunded' ) ? 'refunded' : 'cancelled';
+	$note_id = $order->add_order_note( 'BrandDad fulfillment stop/review: this order is ' . $status . '. Pause any unfinished work, preserve completed-work evidence, and review the approved refund/cancellation scope before further action.', false, false );
+	if ( ! $note_id ) {
+		delete_option( bds_submit_staff_task_stop_claim_key( $order_id ) );
+		return false;
+	}
+	$order->update_meta_data( '_bds_submission_fulfillment_status', $status );
+	$order->update_meta_data( '_bds_submission_staff_task_stopped_at', gmdate( DATE_ATOM ) );
+	$order->save();
+	return true;
+}
+
+add_action( 'woocommerce_order_status_cancelled', 'bds_submit_maybe_stop_paid_staff_task', 20, 1 );
+add_action( 'woocommerce_order_status_refunded', 'bds_submit_maybe_stop_paid_staff_task', 20, 1 );

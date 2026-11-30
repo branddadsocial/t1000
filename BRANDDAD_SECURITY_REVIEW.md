@@ -1,5 +1,9 @@
 # BrandDad backend security review
 
+## 2026-11-29 — Expanded paid staff-task registry
+
+The existing confirmed-payment task boundary now covers 17 exact staff-delivered Social products without changing their prices, checkout availability, or delivery promises. Product identity is resolved from the actual Woo order item, Done-for-You remains admin-created quote-first, and one atomic claim prevents duplicate payment events from creating duplicate tasks. Cancelled and fully refunded orders add one idempotent private stop/review note without erasing history; partial refunds do not automatically stop the order. The full review and remaining hosted gates are in `BRANDDAD_PAID_STAFF_TASK_SECURITY_REVIEW.md`. Local regression and secret scanning pass; the standard remote Rafter scan remains reserved for the final stable release because the free quota is exhausted.
+
 ## 2026-11-28 — Installed AI paid-task extension
 
 Review depth: ASVS L2 because the change reacts to payment state and creates private fulfillment work.

@@ -59,7 +59,7 @@ submit_expect( false !== strpos( $fixed, 'Buy this submission service' ), 'legac
 ob_start();
 bds_submit_home_legacy_patch();
 $home_patch = ob_get_clean();
-submit_expect( false !== strpos( $home_patch, 'data-version="0.2.7"' ), 'late homepage patch exposes the current submission-copy version' );
+submit_expect( false !== strpos( $home_patch, 'data-version="0.3.0"' ), 'late homepage patch exposes the current submission-copy version' );
 submit_expect( false !== strpos( $home_patch, 'branddad-ai-help' ), 'late homepage patch is limited to the exact legacy section' );
 submit_expect( false !== strpos( $home_patch, 'IMDb Submission Service — One Contribution' ), 'late homepage patch contains approved submission wording' );
 submit_expect( false === strpos( $home_patch, '/product/branddad-ai-imdb-submission-pack/' ), 'late homepage patch does not invent a second IMDb product path' );
@@ -96,6 +96,7 @@ class BdsSubmitTestOrder {
 	public $meta = array();
 	public $paid = false;
 	public $created_via = 'checkout';
+	public $status = 'pending';
 	private $id;
 	public function __construct( $id = 1001 ) { $this->id = $id; }
 	public function get_id() { return $this->id; }
@@ -103,6 +104,7 @@ class BdsSubmitTestOrder {
 	public function add_order_note( $note ) { $this->notes[] = $note; return count( $this->notes ); }
 	public function is_paid() { return $this->paid; }
 	public function get_created_via() { return $this->created_via; }
+	public function has_status( $statuses ) { return in_array( $this->status, (array) $statuses, true ); }
 	public function get_meta( $key, $single = true ) { return isset( $this->meta[ $key ] ) ? $this->meta[ $key ] : ''; }
 	public function update_meta_data( $key, $value ) { $this->meta[ $key ] = $value; }
 	public function save() { return $this->id; }
@@ -131,6 +133,7 @@ submit_expect( true === bds_submit_maybe_create_paid_staff_task( $order ), 'conf
 submit_expect( 1 === count( $order->notes ), 'confirmed payment creates exactly one fulfillment note' );
 submit_expect( false !== strpos( $order->notes[0], 'Never request a password' ), 'staff note forbids password collection' );
 submit_expect( 1 === absint( $order->get_meta( '_bds_submission_staff_task_note_id', true ) ), 'paid task note id is recorded' );
+submit_expect( 'queued' === $order->get_meta( '_bds_submission_fulfillment_status', true ), 'paid task records a queued fulfillment status' );
 submit_expect( false === bds_submit_maybe_create_paid_staff_task( $order ), 'duplicate payment notification is idempotent' );
 submit_expect( 1 === count( $order->notes ), 'duplicate payment notification creates no second task' );
 
@@ -148,6 +151,15 @@ $public_quote->created_via = 'checkout';
 $public_quote->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'done-for-you-ai-management' ) );
 submit_expect( false === bds_submit_maybe_create_paid_staff_task( $public_quote ), 'browser checkout cannot activate quote-only fulfillment' );
 submit_expect( 0 === count( $public_quote->notes ), 'quote-only browser order creates no staff task' );
+
+$spoofed_admin_quote = new BdsSubmitTestOrder( 1007 );
+$spoofed_admin_quote->paid = true;
+$spoofed_admin_quote->created_via = 'admin';
+$spoofed_admin_item = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'unrelated-product' ) );
+$spoofed_admin_item->meta['_bds_submission_service_slug'] = 'done-for-you-ai-management';
+$spoofed_admin_quote->items[] = $spoofed_admin_item;
+submit_expect( false === bds_submit_maybe_create_paid_staff_task( $spoofed_admin_quote ), 'admin metadata cannot impersonate the Done-for-You product' );
+submit_expect( 0 === count( $spoofed_admin_quote->notes ), 'spoofed admin quote creates no task' );
 
 $custom_unpaid = new BdsSubmitTestOrder( 1004 );
 $custom_unpaid->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'branddad-custom-automation' ) );
@@ -218,6 +230,78 @@ foreach ( $direct_services as $direct_slug => $expected_scope ) {
 	submit_expect( 1 === count( $direct_order->notes ), $direct_slug . ' duplicate event creates no second task' );
 }
 
+$paid_registry = bds_submit_paid_service_registry();
+submit_expect( 17 === count( $paid_registry ), 'all approved staff-delivered products are registered' );
+foreach ( $paid_registry as $registered_slug => $registered_service ) {
+	submit_expect( '' !== trim( (string) $registered_service['label'] ), $registered_slug . ' has a private task label' );
+	submit_expect( '' !== trim( (string) $registered_service['required'] ), $registered_slug . ' defines the minimum intake' );
+	submit_expect( '' !== trim( (string) $registered_service['instructions'] ), $registered_slug . ' defines a bounded delivery instruction' );
+}
+
+$expanded_staff_services = array(
+	'gbp-setup-optimization',
+	'fix-my-website',
+	'website-seo-audit',
+	'website-seo-fixes',
+	'local-seo-management-starter',
+	'local-seo-management-growth',
+	'google-review-growth-setup',
+	'google-review-growth-monthly',
+	'business-directory-distribution',
+	'website-conversion-makeover',
+	'social-profile-optimization-bundle',
+	'monthly-website-care',
+);
+foreach ( $expanded_staff_services as $staff_slug ) {
+	$sales_order_id++;
+	$staff_order = new BdsSubmitTestOrder( $sales_order_id );
+	$staff_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( $staff_slug ) );
+	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $staff_order ), $staff_slug . ' creates no task before payment' );
+	$staff_order->paid = true;
+	submit_expect( true === bds_submit_maybe_create_paid_staff_task( $staff_order ), $staff_slug . ' creates one task after payment' );
+	submit_expect( 1 === count( $staff_order->notes ), $staff_slug . ' creates exactly one task note' );
+	submit_expect( false !== strpos( $staff_order->notes[0], 'Required intake:' ), $staff_slug . ' task contains bounded intake' );
+	submit_expect( 'queued' === $staff_order->get_meta( '_bds_submission_fulfillment_status', true ), $staff_slug . ' records queued fulfillment' );
+	submit_expect( false === bds_submit_maybe_create_paid_staff_task( $staff_order ), $staff_slug . ' ignores a duplicate paid event' );
+	submit_expect( 1 === count( $staff_order->notes ), $staff_slug . ' remains exactly one task after replay' );
+}
+
+$cancelled_order = new BdsSubmitTestOrder( 3001 );
+$cancelled_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'fix-my-website' ) );
+$cancelled_order->paid = true;
+submit_expect( true === bds_submit_maybe_create_paid_staff_task( $cancelled_order ), 'cancellation test begins with one paid task' );
+$cancelled_order->status = 'cancelled';
+submit_expect( true === bds_submit_maybe_stop_paid_staff_task( $cancelled_order ), 'cancelled order adds one stop/review task' );
+submit_expect( 2 === count( $cancelled_order->notes ), 'cancelled order preserves the original task and adds one stop note' );
+submit_expect( 'cancelled' === $cancelled_order->get_meta( '_bds_submission_fulfillment_status', true ), 'cancelled order records stopped fulfillment status' );
+submit_expect( '' !== $cancelled_order->get_meta( '_bds_submission_staff_task_stopped_at', true ), 'cancelled order records the stop time' );
+submit_expect( false === bds_submit_maybe_stop_paid_staff_task( $cancelled_order ), 'duplicate cancellation event is idempotent' );
+submit_expect( 2 === count( $cancelled_order->notes ), 'duplicate cancellation creates no extra note' );
+
+$refunded_order = new BdsSubmitTestOrder( 3002 );
+$refunded_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'website-seo-audit' ) );
+$refunded_order->paid = true;
+submit_expect( true === bds_submit_maybe_create_paid_staff_task( $refunded_order ), 'refund test begins with one paid task' );
+$refunded_order->status = 'refunded';
+submit_expect( true === bds_submit_maybe_stop_paid_staff_task( $refunded_order ), 'fully refunded order adds one stop/review task' );
+submit_expect( 2 === count( $refunded_order->notes ), 'fully refunded order preserves history and adds one stop note' );
+submit_expect( 'refunded' === $refunded_order->get_meta( '_bds_submission_fulfillment_status', true ), 'fully refunded order records refunded fulfillment status' );
+submit_expect( false === bds_submit_maybe_stop_paid_staff_task( $refunded_order ), 'duplicate refund event is idempotent' );
+
+$unpaid_cancelled_order = new BdsSubmitTestOrder( 3003 );
+$unpaid_cancelled_order->status = 'cancelled';
+$unpaid_cancelled_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'fix-my-website' ) );
+submit_expect( false === bds_submit_maybe_stop_paid_staff_task( $unpaid_cancelled_order ), 'cancelled order without a paid task creates no stop task' );
+submit_expect( 0 === count( $unpaid_cancelled_order->notes ), 'cancelled unpaid order receives no fulfillment note' );
+
+$active_order = new BdsSubmitTestOrder( 3004 );
+$active_order->items[] = new BdsSubmitTestItem( new BdsSubmitTestProduct( 'fix-my-website' ) );
+$active_order->paid = true;
+submit_expect( true === bds_submit_maybe_create_paid_staff_task( $active_order ), 'active-order test begins with one paid task' );
+$active_order->status = 'processing';
+submit_expect( false === bds_submit_maybe_stop_paid_staff_task( $active_order ), 'processing or partially-refunded order is not automatically stopped' );
+submit_expect( 1 === count( $active_order->notes ), 'active order keeps only its original task' );
+
 $service_order_id = 2000;
 foreach ( array_keys( $services ) as $service_slug ) {
 	$service_order_id++;
@@ -237,6 +321,8 @@ submit_expect( ! isset( $submit_actions['woocommerce_checkout_order_created'] ),
 submit_expect( 'bds_submit_maybe_create_paid_staff_task' === $submit_actions['woocommerce_payment_complete'], 'payment completion is a fulfillment trigger' );
 submit_expect( 'bds_submit_maybe_create_paid_staff_task' === $submit_actions['woocommerce_order_status_processing'], 'paid processing status is a recovery trigger' );
 submit_expect( 'bds_submit_maybe_create_paid_staff_task' === $submit_actions['woocommerce_order_status_completed'], 'paid completed status is a recovery trigger' );
+submit_expect( 'bds_submit_maybe_stop_paid_staff_task' === $submit_actions['woocommerce_order_status_cancelled'], 'cancelled status is a fulfillment stop trigger' );
+submit_expect( 'bds_submit_maybe_stop_paid_staff_task' === $submit_actions['woocommerce_order_status_refunded'], 'fully refunded status is a fulfillment stop trigger' );
 
 if ( $failed ) {
 	fwrite( STDERR, "{$failed} assisted submission tests failed\n" );

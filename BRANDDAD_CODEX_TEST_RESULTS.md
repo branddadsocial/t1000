@@ -1540,3 +1540,17 @@ Updated: 2026-11-28
 | Full local regression | PASS — 49 Node contracts, 25 PHP behavior tests, 72 recursive deploy PHP lints; zero failures |
 | Remote Rafter/staging acceptance | BLOCKED — exact release scan and authenticated File Manager/browser path remain unavailable |
 | Live mutation | NONE — no staging/production setting, order, payment, customer, or file changed |
+
+## 2026-11-29 — Paid staff-task registry 0.3.0
+
+| Check | Result |
+|---|---|
+| Focused fulfillment behavior | PASS — unpaid, paid, replay, exact-product, quote-only, cancellation, and full-refund cases |
+| Approved staff registry | PASS — 17 fixed products, each with a private label, minimum intake, and bounded delivery instruction |
+| Metadata impersonation | PASS — unrelated products cannot impersonate Custom Automation or Done-for-You |
+| Fulfillment stop behavior | PASS — cancellation/full refund adds one stop note; replay, no-task, and active status add none |
+| Node contracts | PASS — 49 files |
+| PHP behavior | PASS — 25 files |
+| Deployment PHP lint | PASS — 72 files |
+| Release checksums | PASS — production manifest refreshed for the exact 0.3.0 source |
+| Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |

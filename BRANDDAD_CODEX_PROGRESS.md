@@ -976,3 +976,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The helper trusts configured `home_url()` rather than the request Host header, uses the existing WordPress session/capabilities, and has no token, cookie, form, REST route, option update, order, payment, network, or file-write path. Anonymous visitors, customers, wrong hosts, and production retain the original Woo behavior.
 - Secure design and manual OWASP/Rafter review are recorded separately. Focused tests plus the full 49 Node / 25 PHP / 72 deploy-lint regression pass with zero failures.
 - The helper remains undeployed. Its remaining gates are the exact final standard Rafter scan, rollback-safe staging upload, then clean-session anonymous/customer/admin/logout acceptance with no order or payment submission.
+
+## 2026-11-29 — Paid service fulfillment coverage
+
+- Expanded the existing paid-task boundary from five onboarding products to 17 exact staff-delivered Social products already present in the authoritative service catalog.
+- Preserved every public product, price, checkout state, historical order, and quote-only rule. No checkout was enabled and no charge was made.
+- Confirmed-payment events create one private staff task with fixed minimum intake and bounded delivery instructions. Unpaid and replayed events create none.
+- Done-for-You still requires an accepted scope represented by an admin-created paid order; copied metadata cannot activate it.
+- Cancelled and fully refunded paid-task orders now add one private stop/review note while preserving completed-work evidence and order history.
+- Full local regression passes: 49 Node contract files, 25 PHP behavior files, and 72 deployment PHP lints.

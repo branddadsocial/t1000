@@ -23,6 +23,16 @@ No service promises removal, approval, placement, publication, coverage, reach, 
 6. BrandDad submits once to the approved destination, except Airbnb, where BrandDad assists while the eligible customer remains signed in and performs the final submit action.
 7. The fulfillment record stores status and a destination reference when available. It does not store customer passwords or payment-card data.
 
+## Approved paid staff-service registry
+
+The same confirmed-payment boundary also protects legitimate staff-delivered Social services that already have catalog products. The registry is server-owned and records a fixed adapter, payment requirement, required intake, delivery boundary, retry rule, escalation rule, and private task label. It does not create products, publish checkout, change prices, or make a quote-only offer self-service.
+
+- A public/self-service staff product may create one private task only after WooCommerce reports the exact order paid.
+- Done-for-You remains eligible only when staff creates the order in admin after an accepted written scope.
+- Product identity is re-resolved from the Woo order item's actual product; submission metadata cannot impersonate another product.
+- A cancelled or fully refunded order adds one idempotent private stop/review note and marks the task stopped. It does not erase history, assume completed work can be undone, or trigger a new charge/refund.
+- Partial refunds do not automatically stop the whole order because the remaining paid scope requires staff review.
+
 ## Service boundaries
 
 ### Airbnb review appeal
