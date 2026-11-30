@@ -17,6 +17,12 @@ The current reporting-stage staging upload consists of exactly:
 
 Verify those two uploads against `STAGING_SHA256SUMS.txt`. The acceptance helper is test-only, must remain on the isolated staging host, and must never be installed on production.
 
+### Next staging-only storefront access candidate
+
+- `deploy/bds-000-staging-admin-storefront-access-mu.php` version `0.1.0`
+
+This file is not part of either production archive. After the exact stable revision passes the final standard Rafter scan, upload it only to `staging-branddad-social.stackstaging.com` with exact-file rollback. It does not persistently change WooCommerce visibility: it overrides Coming Soon reads only for a logged-in user with `manage_woocommerce` or `manage_options`. Acceptance must prove anonymous and ordinary-customer sessions still see Coming Soon, an administrator can inspect cart/checkout, logout restores Coming Soon, and no order/payment or stored visibility option changes.
+
 ## Hosting paths verified read-only
 
 - BrandDad Social: `public_html/branddad.social/wp-content/mu-plugins/`

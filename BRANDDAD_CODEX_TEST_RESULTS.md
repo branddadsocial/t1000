@@ -1526,3 +1526,17 @@ Updated: 2026-11-28
 | Diff and local secrets | PASS — `git diff --check`; `rafter secrets .` found no secret (existing Betterleaks format warning remains) |
 | Remote Rafter release gate | BLOCKED — standard quota remains exhausted until 2026-12-23; paid Plus not authorized |
 | Live mutation | NONE — candidate is staged and undeployed |
+
+## 2026-11-29 — staging administrator storefront candidate
+
+| Check | Result |
+|---|---|
+| Exact canonical host | PASS — configured `home_url()` must equal `staging-branddad-social.stackstaging.com`; production and suffix confusion fail |
+| Anonymous session | PASS — original Coming Soon value remains unchanged |
+| Ordinary customer | PASS — login without Woo/admin capability receives no bypass |
+| Woo manager / administrator | PASS — request-local visibility reads return `no` only for the authorized session |
+| Persistent/public bypass | PASS — no `update_option`, admin-post, REST route, query, post, cookie, or `HTTP_HOST` trust exists |
+| Focused behavior | PASS — `tests/staging-admin-storefront-access-test.php` |
+| Full local regression | PASS — 49 Node contracts, 25 PHP behavior tests, 72 recursive deploy PHP lints; zero failures |
+| Remote Rafter/staging acceptance | BLOCKED — exact release scan and authenticated File Manager/browser path remain unavailable |
+| Live mutation | NONE — no staging/production setting, order, payment, customer, or file changed |

@@ -969,3 +969,10 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Values are length-bounded, CR/LF injection is removed, separators are escaped, the filename derives only from the normalized ASCII slug, and the response is no-cache with `nosniff`. The server performs no outbound fetch and writes no file.
 - Focused behavior tests, 49 Node contracts, 24 PHP behavior tests, 71 deployment PHP lints, `git diff --check`, manual Rafter/OWASP review, and local `rafter secrets .` pass. The local secret scanner repeated its existing Betterleaks output-version warning; no tool or dependency was changed.
 - The feature remains undeployed and classified **IMPLEMENTED BUT NOT VERIFIED** until the exact final revision receives the reserved standard Rafter scan and passes staging import/privacy checks on mobile and desktop.
+
+## 2026-11-29 — private staging storefront repair candidate
+
+- Added a staging-only WooCommerce visibility helper for the exact canonical Stackstaging host. It lets an already signed-in administrator or WooCommerce manager inspect cart/checkout without changing the saved Coming Soon configuration.
+- The helper trusts configured `home_url()` rather than the request Host header, uses the existing WordPress session/capabilities, and has no token, cookie, form, REST route, option update, order, payment, network, or file-write path. Anonymous visitors, customers, wrong hosts, and production retain the original Woo behavior.
+- Secure design and manual OWASP/Rafter review are recorded separately. Focused tests plus the full 49 Node / 25 PHP / 72 deploy-lint regression pass with zero failures.
+- The helper remains undeployed. Its remaining gates are the exact final standard Rafter scan, rollback-safe staging upload, then clean-session anonymous/customer/admin/logout acceptance with no order or payment submission.
