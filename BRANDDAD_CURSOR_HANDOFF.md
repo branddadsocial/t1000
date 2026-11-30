@@ -188,6 +188,13 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Production currently renders unrelated review-appeal copy inside the existing Sales Assistant dialog body, then hides that body through frontend-polish CSS. The launcher and dialog shell are not missing and must not be duplicated.
 - Candidate: `deploy/zzzzzzzzzzzz-bds-sales-assistant-restore-mu.php` `0.1.0`.
 - It targets only `#bds-sales-preview-dialog #bds-formwise-sales` on BrandDad Social and restores the approved white-label Suite `https://ai.branddad.social/toolsets/e49a28ba-e73c-4c4e-b945-92018cd47034` with the reviewed sandbox/referrer policy.
+
+## 2026-11-30 Directory Concierge restore candidate
+
+- Production now opens the correct `#bdd-ai-dialog`, but its only deferred iframe remains blank: no source, `srcdoc`, or document content after five seconds.
+- Candidate: `deploy/zzzzzzzzzzzzzz-bds-directory-concierge-restore-mu.php` `0.1.0`.
+- It targets only the existing `#bdd-ai-dialog` deferred Concierge iframe on the Directory and pins the existing white-label one-Agent Suite `https://ai.branddad.social/toolsets/32733848-06ea-47ad-bff9-4a95b9a0e3c1`.
+- Do not add a new launcher, dialog, iframe, provider name, or alternate assistant. The candidate remains undeployed until the final scan and hosted responsive/network/rollback acceptance.
 - Do not rebuild the popup, create another floating icon, expose provider branding, alter the review-appeal product, or touch checkout/order logic.
 - Local tests pass, but deployment is blocked until the exact revision passes the mandatory remote Rafter fast review. Current quota: 16/16; paid Plus not authorized.
 

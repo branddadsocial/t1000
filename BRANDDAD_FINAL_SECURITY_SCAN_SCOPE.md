@@ -14,7 +14,7 @@ Purpose: spend one standard Rafter fast scan only after every currently known re
 
 ## Exact committed release sets
 
-The production set is the 40-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
+The production set is the 41-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
 
 - Directory privileged-trigger retirement guard.
 - Directory Smart Profile, digital card, owner-only print-ready media kit, aggregate analytics, export, and delete-my-activity controls.
@@ -35,6 +35,7 @@ The production set is the 40-file allowlist in `SHA256SUMS.txt`. It includes the
 - Done-for-You official-promotion compatibility hotfix.
 - Done-for-You/retired-product quote guard.
 - Social Sales Assistant fixed-Suite restore.
+- Directory Concierge fixed-Suite deferred-iframe restore.
 - Social retired-product query exclusion for post `53641`.
 
 The staging set is the eight-file allowlist in `STAGING_SHA256SUMS.txt`:
@@ -65,8 +66,8 @@ Run from the clean worktree and require all commands to pass before consuming th
 
 1. Verify `git status --porcelain` is empty and record `git rev-parse HEAD`.
 2. Run all 59 `tests/*.mjs` Node contracts.
-3. Run all 35 `tests/*-test.php` PHP behavior tests.
-4. Lint all 83 committed deployment PHP files and verify all 3 pinned Smart Profile QR assets against `ASSET_SHA256SUMS.txt`.
+3. Run all 36 `tests/*-test.php` PHP behavior tests.
+4. Lint all 84 committed deployment PHP files and verify all 3 pinned Smart Profile QR assets against `ASSET_SHA256SUMS.txt`.
 5. Run `node tests/release-checksums-contract.mjs`.
 6. Run `git diff --check`.
 7. Run local `rafter secrets .`; the known Betterleaks output-version warning is a tooling warning, not permission to ignore a detected secret.
@@ -98,6 +99,8 @@ If counts change before the scan because a reviewed test or deployment file is d
 - `BRANDDAD_AI_RETRY_SECURITY_REVIEW.md`
 - `BRANDDAD_STAGING_AI_RETRY_ACCEPTANCE_SECURE_DESIGN.md`
 - `BRANDDAD_STAGING_AI_RETRY_ACCEPTANCE_SECURITY_REVIEW.md`
+- `BRANDDAD_DIRECTORY_CONCIERGE_RESTORE_SECURE_DESIGN.md`
+- `BRANDDAD_DIRECTORY_CONCIERGE_RESTORE_SECURITY_REVIEW.md`
 
 The final scanner output must be reconciled against these reviews rather than treated as a substitute for them.
 

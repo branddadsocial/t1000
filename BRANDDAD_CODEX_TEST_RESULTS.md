@@ -1845,3 +1845,22 @@ No availability result was produced by bypassing a challenge or using an authent
 | Restaurants category | PASS — HTTP 200; no challenge marker, `x-stackprotect-id`, or `X-Robots-Tag` |
 | Mutation/bypass | NONE — bounded anonymous GETs only; no challenge bypass, login, form, order, payment, or customer mutation |
 | Classification | RECOVERED — MONITORING; the earlier incident remains evidence and the separate host/database stability blocker stays open |
+
+## 2026-11-30 Directory Concierge restore candidate
+
+| Check | Result |
+|---|---|
+| Live launcher/dialog | PASS — exactly one existing floating Directory Concierge opens |
+| Live conversation frame | FAIL — the only iframe has no source/content after five seconds |
+| Published provider asset | PASS read-only — dedicated Directory Concierge agent is published; direct share allows Directory embedding |
+| Preferred white-label Suite | PASS read-only — existing one-Agent Directory Suite returns HTTP 200 and title `BrandDad Directory Concierge` |
+| Fixed scope | PASS — exact configured Directory hosts, existing dialog, existing deferred iframe, exactly one match |
+| White label | PASS locally — fixed `ai.branddad.social/toolsets/...` URL; no builder/provider URL in the candidate |
+| Browser permissions | PASS — clipboard only; no camera, microphone, downloads, top navigation, or popup sandbox escape |
+| Duplicate UI | PASS — no launcher, dialog, or iframe creation primitive |
+| Data/commerce isolation | PASS — no REST route, server fetch, credential, database/listing/account/customer/order/payment/subscription mutation |
+| Focused syntax/contract | PASS — PHP lint plus fixed-host/URL/frame/sandbox/resource/commerce assertions |
+| Full local regression | PASS — 59 Node contracts, 36 PHP behavior tests, 84 recursive deployment lints, release/asset checksums, and `git diff --check` |
+| Local secret review | PASS — no secret detected; known Betterleaks output-version warning remains |
+| Manual security review | PASS — `BRANDDAD_DIRECTORY_CONCIERGE_RESTORE_SECURITY_REVIEW.md` |
+| Remote Rafter | BLOCKED/PENDING — standard quota exhausted; paid Plus not authorized; candidate remains undeployed |

@@ -384,6 +384,15 @@ Nothing unchecked above may be described as fully operational.
 - [!] Do not deploy until the exact revision passes `rafter run --mode fast`; quota is 16/16 and paid Plus is not authorized.
 - [ ] After the gate passes, deploy with rollback, then verify desktop and 320/375/390/430 px: one launcher, one dialog, visible chat, correct Directory-independent assistant identity, no provider branding, readable light-on-dark contrast, preserved contact links, and no horizontal overflow.
 
+## 2026-11-30 Directory Concierge restore gate
+
+- [x] Reproduce the blank live Concierge: correct launcher/dialog, exactly one visible iframe, empty source/document after five seconds.
+- [x] Verify the existing origin-restricted white-label Directory Concierge Suite returns HTTP 200 with the correct title.
+- [x] Implement one Directory-host-only additive repair that reuses the exact deferred iframe, pins the Suite URL, grants only clipboard access, and adds no duplicate UI or commerce/customer behavior.
+- [x] Pass PHP syntax, focused fixed-host/URL/frame/sandbox/resource/commerce checks, secure design, and manual web-app review.
+- [!] Keep the candidate undeployed until the exact final revision passes `rafter run --mode fast`; quota is exhausted and paid Plus is not authorized.
+- [ ] After the gate passes, deploy to Directory staging with rollback and prove desktop plus 320/375/390/430 open/close/focus, correct Directory identity, no provider branding, fixed network origin, readable contrast, no clipping/overflow, and exact rollback.
+
 ## 2026-11-29 Directory future-device routing gate
 
 - [x] Design an administrator-only stable `/t/{opaque-token}/` route that reuses enabled published Smart Profiles and gives public tokens no management authority.

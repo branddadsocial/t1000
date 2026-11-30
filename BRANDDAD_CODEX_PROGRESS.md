@@ -1152,6 +1152,14 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - No challenge was bypassed and no cookie, login, form, listing, cart, order, payment, or customer state was created or changed.
 - P0-13 is now recovered-but-monitoring. Ticket `898665003` and P0-05 remain open because the provider has not explained the rule change and the independent database/PHP-worker stability evidence is not resolved by four successful requests.
 
+## 2026-11-30 — Directory Concierge blank-iframe repair candidate
+
+- Reproduced the live defect without submitting a message: the correct Directory launcher opens the correct floating dialog, but its only visible iframe has an empty source, empty document, and no content after five seconds.
+- Traced the defect to an `about:blank`/deferred iframe in the preserved Directory presentation without a corresponding activation path. The existing live file was not edited or overwritten.
+- Verified the published `BrandDad Directory Concierge` agent through the connected organization and verified the stronger existing one-Agent Directory Suite returns HTTP 200 at the owned `ai.branddad.social` URL with the correct title.
+- Added Directory-only restore `0.1.0`. It reuses the exact dialog/iframe, pins the Suite URL, grants only clipboard access, adds no second UI, and performs no server request, provider execution, database/customer/listing/commerce write, credential handling, or account action.
+- Secure design, focused contract tests, PHP syntax, and manual OWASP web-app review pass. The expanded local regression passes 59 Node contracts, 36 PHP behavior tests, 84 recursive deployment lints, checksum contracts, `git diff --check`, and local secrets review with zero findings. The candidate is checksum-pinned and remains undeployed until the final standard Rafter scan and hosted responsive/network/rollback acceptance.
+
 ## 2026-11-30 — Live website-checker/product reconciliation
 
 - The legacy `/product/website-speed-optimization/` URL redirects to the canonical `/product/branddad-smartsites-website-optimizer/` product.

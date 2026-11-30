@@ -152,6 +152,12 @@ Updated: 2026-11-28
 - The additive fixed-suite restore remains staged and locally reviewed. Its iframe/network surface requires the exact final standard Rafter scan before rollback-safe production deployment; quota remains 16/16 and paid Plus is not authorized.
 - The isolated Directory mobile smoke was stopped at the site's `Security Verification` page. No CAPTCHA or browser safety barrier was bypassed.
 
+## Live Directory Concierge regression
+
+- A fresh anonymous production check now reaches the Directory page and the existing Concierge opens in the correct floating dialog, but its one visible iframe has no source, no `srcdoc`, and an empty document after five seconds.
+- The live Directory presentation emits an `about:blank` deferred iframe and no matching activation behavior was found. The published one-Agent Directory Suite remains healthy at its owned white-label URL.
+- Additive restore `0.1.0` is locally implemented, checksum-pinned, and reviewed. It reuses the exact dialog/iframe and cannot create a duplicate widget. Its fixed browser-network surface requires the final standard Rafter scan plus Directory staging/mobile/network/rollback acceptance before deployment.
+
 ## Directory StackProtect incident recovered; provider finding remains open
 
 - Earlier anonymous Directory Home, All Categories, and Restaurants checks received HTTP 401 before WordPress, with `x-stackprotect-id`, `noindex,nofollow`, and a `Security Verification` page. A separate external fetch received 403 for Home.

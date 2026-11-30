@@ -37,6 +37,13 @@ Verify those two uploads against `STAGING_SHA256SUMS.txt`. The acceptance helper
 
 This file is not part of either production archive. After the exact stable revision passes the final standard Rafter scan, upload it only to `staging-branddad-social.stackstaging.com` with exact-file rollback. It does not persistently change WooCommerce visibility: it overrides Coming Soon reads only for a logged-in user with `manage_woocommerce` or `manage_options`. Acceptance must prove anonymous and ordinary-customer sessions still see Coming Soon, an administrator can inspect cart/checkout, logout restores Coming Soon, and no order/payment or stored visibility option changes.
 
+### Next Directory Concierge restore candidate
+
+- `deploy/zzzzzzzzzzzzzz-bds-directory-concierge-restore-mu.php` version `0.1.0`
+- Canonical-LF SHA-256: `8E7E0F1FF2D76F21027EC31ED2A174EE6D8CAB622774E1693AC96A65982D0719`
+
+The live Directory launcher opens the correct floating dialog, but its one deferred iframe remains blank because no activation behavior copies the approved source into `src`. This Directory-host-only additive candidate reuses that exact dialog and iframe, pins the existing origin-restricted white-label Directory Concierge Suite, and grants only clipboard access. It creates no duplicate UI, server request, credential, account, listing, provider execution, payment, order, or customer write. Keep it undeployed until the final standard Rafter scan and Directory staging prove one working Directory-only conversation at desktop and 320/375/390/430 widths, keyboard close/focus behavior, no provider branding, fixed network origin, and exact-file rollback.
+
 ## Hosting paths verified read-only
 
 - BrandDad Social: `public_html/branddad.social/wp-content/mu-plugins/`
