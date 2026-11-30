@@ -77,6 +77,7 @@ assert.match(stagingRows, /bds-000-staging-admin-storefront-access-mu\.php/);
 assert.match(stagingRows, /bds-000-staging-subscription-lifecycle-acceptance-mu\.php/);
 assert.match(stagingRows, /bds-000-staging-report-stages-acceptance-mu\.php/);
 assert.match(productionRows, /00-bds-directory-import-retirement-guard-mu\.php/);
+assert.match(productionRows, /000-bds-directory-preloader-release-mu\.php/);
 assert.match(productionRows, /000-bds-directory-smart-profile-links-mu\.php/);
 assert.match(productionRows, /003-bds-directory-creator-discovery-mu\.php/);
 assert.match(productionRows, /004-bds-local-control-plane-mu\.php/);

@@ -99,6 +99,12 @@ The Featured adapter must be deployed together with Cursor's Directory Featured 
 
 - `deploy/00-bds-directory-import-retirement-guard-mu.php` version `0.2.0`
 
+### Directory preloader reliability repair
+
+- `deploy/000-bds-directory-preloader-release-mu.php` version `0.1.0`
+
+This additive Directory-only frontend repair releases Directorist's full-screen `#theme-preloader` after the normal load event, shortly after DOM readiness, or at a bounded 3.5-second fallback. It is host-bound through configured `home_url()`, accepts no request input, performs no fetch or storage operation, and exists only to prevent already-rendered content from remaining hidden when a third-party resource delays the final browser load event. Verify ordinary listing, specialized results, account, checkout, and 320/375/390/430 layouts after upload.
+
 This additive guard is staged only. Exact live-source capture proved that `bds_mc_leads` and `bds_seed` still reach separate legacy callbacks that assign WordPress user ID 1. The guard must pass the mandatory final Rafter fast scan on the exact stable release revision, then be deployed with an exact-file backup and verified with ordinary-request, importer-key, seed-key, REST, listing, checkout, account, cache, cron, and error-log smoke tests. Do not invoke either legacy trigger to test it. Do not include the legacy one-run files in a new package or archive/delete them until completion evidence and recoverable rollback are proved.
 
 ## Server-only configuration
