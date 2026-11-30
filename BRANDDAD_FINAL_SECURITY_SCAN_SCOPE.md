@@ -1,0 +1,84 @@
+# BrandDad final standard security scan scope
+
+Prepared: 2026-11-30
+
+Purpose: spend one standard Rafter fast scan only after every currently known release candidate is committed, checksum-pinned, locally tested, and frozen.
+
+## Non-negotiable scan rule
+
+- Do not run another exploratory scan.
+- Do not use paid Plus.
+- Do not scan the current working directory while it contains Cursor-owned modifications or untracked owner artifacts.
+- Create a clean detached Git worktree at the exact final commit, run the deterministic preflight there, record `git rev-parse HEAD`, and run `rafter run --mode fast` once from that clean root.
+- The scan applies only to that exact commit. Any code, dependency, manifest, security configuration, or executable test-helper change after the pass invalidates the pass and must be reviewed before deployment.
+
+## Exact committed release sets
+
+The production set is the 32-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
+
+- Directory privileged-trigger retirement guard.
+- Directory Smart Profile, digital card, aggregate analytics, export, and delete-my-activity controls.
+- Public SEO integrity repair.
+- Human specialty Shop path repair.
+- Confirmed-payment staff-task boundary.
+- Done-for-You official-promotion compatibility hotfix.
+- Done-for-You/retired-product quote guard.
+- Social Sales Assistant fixed-Suite restore.
+- Social retired-product query exclusion for post `53641`.
+
+The staging set is the seven-file allowlist in `STAGING_SHA256SUMS.txt`:
+
+- Customer Status API.
+- Exact-host administrator-only staging storefront access.
+- Subscription lifecycle acceptance.
+- Paid fulfillment acceptance.
+- Report-stage acceptance.
+- Featured billing acceptance.
+- Featured billing adapter.
+
+Production must continue to reject every `bds-000-staging-*` helper.
+
+## Deliberately excluded from deployment
+
+- Dirty Cursor-owned customer hub/surface/test files in the primary working tree.
+- Owner screenshots, rollback copies, and uploaded artwork stored outside the manifests.
+- Unmanifested staging and one-run acceptance helpers.
+- The targeted cache-refresh helper, because the three specialty URLs recovered without it.
+- JustAnotherPanel, supplier-panel, purchased-engagement, or panel-order integration.
+- Any invented `BDS_ACCOUNT_LINK_SECRET` or provider credential.
+
+## Deterministic preflight
+
+Run from the clean worktree and require all commands to pass before consuming the scan:
+
+1. Verify `git status --porcelain` is empty and record `git rev-parse HEAD`.
+2. Run all 49 `tests/*.mjs` Node contracts.
+3. Run all 26 `tests/*.php` PHP behavior tests.
+4. Lint all 73 committed deployment PHP files.
+5. Run `node tests/release-checksums-contract.mjs`.
+6. Run `git diff --check`.
+7. Run local `rafter secrets .`; the known Betterleaks output-version warning is a tooling warning, not permission to ignore a detected secret.
+8. Confirm `SHA256SUMS.txt` contains no staging helper and every listed byte hash matches.
+
+If counts change before the scan because a reviewed test or deployment file is deliberately added, update this document, rerun the entire preflight, and freeze again before spending the scan.
+
+## Manual-review evidence already prepared
+
+- `BRANDDAD_SECURITY_REVIEW.md`
+- `BRANDDAD_PAID_STAFF_TASK_SECURITY_REVIEW.md`
+- `BRANDDAD_PUBLIC_SEO_INTEGRITY_REVIEW.md`
+- `BRANDDAD_SALES_ASSISTANT_RESTORE_REVIEW.md`
+- `BRANDDAD_SMART_PROFILES_SECURITY_REVIEW.md`
+- `BRANDDAD_SMART_PROFILE_ANALYTICS_PRIVACY_SECURE_DESIGN.md`
+- `BRANDDAD_STAGING_STOREFRONT_SECURITY_REVIEW.md`
+- `BRANDDAD_RETIRED_PRODUCT_CATALOG_SECURITY_REVIEW.md`
+
+The final scanner output must be reconciled against these reviews rather than treated as a substitute for them.
+
+## Post-scan decision
+
+- A clean pass allows rollback-safe staging deployment of the exact staged artifacts, not automatic production activation.
+- Any finding must be triaged against reachable production code. A required code fix changes the revision and invalidates the pass for that changed revision.
+- After a clean pass, deploy staging-only access/acceptance helpers first, prove the payment/subscription/provider/customer-isolation gates, then deploy only the production candidates whose hosted acceptance prerequisites are satisfied.
+- Do not activate paid AI fulfillment, quote-only checkout, outbound messaging, provider publishing, or cross-site account linking merely because static analysis passed.
+
