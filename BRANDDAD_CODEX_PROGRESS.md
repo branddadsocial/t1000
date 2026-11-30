@@ -1026,3 +1026,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - A separate external fetch returned 403 for Directory Home; its cached copy of the Restaurants page shows that the content itself existed previously.
 - No challenge, CAPTCHA, browser warning, login, cookie, or security control was bypassed.
 - Prepared `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` with a narrow request to preserve sensitive-route protection while restoring ordinary anonymous/indexable public pages. It has not been sent.
+
+## 2026-11-30 — Live website-checker/product reconciliation
+
+- The legacy `/product/website-speed-optimization/` URL redirects to the canonical `/product/branddad-smartsites-website-optimizer/` product.
+- The live canonical product is `AI Website Improvement Plan`, priced at `$19.99` one time, with a working `Buy AI plan` control and a product image.
+- Live scope is accurate: the customer receives a plain-language prioritized AI plan; supported implementation is optional only after a secure website connection and customer approval; hosting upgrades, paid services, custom code, and unsupported work are separately quoted.
+- The free checker page no longer displays the old `$149` speed recommendation. Its after-check guidance routes to AI Business Essentials or all Services, and no visible FormWise/provider branding appears.
+- Verification was read-only. No checker URL, add-to-cart, checkout, order, or website credential was submitted.
