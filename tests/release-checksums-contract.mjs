@@ -34,12 +34,19 @@ verifyManifest('SHA256SUMS.txt');
 verifyManifest('STAGING_SHA256SUMS.txt');
 
 const stagingRows = readFileSync(new URL('STAGING_SHA256SUMS.txt', root), 'utf8');
+const productionRows = readFileSync(new URL('SHA256SUMS.txt', root), 'utf8');
 assert.match(stagingRows, /bds-customer-status-api-mu\.php/);
+assert.match(stagingRows, /bds-000-staging-admin-storefront-access-mu\.php/);
+assert.match(stagingRows, /bds-000-staging-subscription-lifecycle-acceptance-mu\.php/);
 assert.match(stagingRows, /bds-000-staging-report-stages-acceptance-mu\.php/);
+assert.match(productionRows, /00-bds-directory-import-retirement-guard-mu\.php/);
+assert.match(productionRows, /000-bds-directory-smart-profile-links-mu\.php/);
+assert.match(productionRows, /zzzzz-bds-dfy-official-promotion-hotfix-mu\.php/);
 assert.doesNotMatch(
-  readFileSync(new URL('SHA256SUMS.txt', root), 'utf8'),
+	productionRows,
   /bds-000-staging-report-stages-acceptance-mu\.php/,
   'staging-only acceptance helper must not enter the production checksum manifest',
 );
+assert.doesNotMatch(productionRows, /bds-000-staging-[a-z0-9-]+\.php/, 'staging-only helper must not enter the production checksum manifest');
 
 console.log('release checksum contracts passed');

@@ -1003,3 +1003,10 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Deletion targets only `_bds_smart_profile_metrics_v1`; the listing, profile configuration, digital card, account, orders, and audit history remain.
 - No external QR renderer, analytics provider, dependency, network call, or cross-platform performance claim was introduced.
 - Candidate is locally tested and remains undeployed pending the final standard Rafter scan and Directory staging owner-isolation/mobile acceptance.
+
+## 2026-11-29 — Final release-manifest consolidation
+
+- Added the staged Directory legacy privileged-trigger guard and required official-promotion compatibility hotfix to the production checksum manifest.
+- Added the exact-host administrator-only staging storefront helper to the staging checksum manifest.
+- Strengthened the checksum contract to require those candidates, the Smart Profile candidate, and the subscription lifecycle helper while rejecting any `bds-000-staging-*` helper from the production manifest.
+- No plugin source, live file, customer record, checkout, or provider state changed in this packaging-only batch.

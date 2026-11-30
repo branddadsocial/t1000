@@ -1555,6 +1555,15 @@ Updated: 2026-11-28
 | Release checksums | PASS — production manifest refreshed for the exact 0.3.0 source |
 | Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |
 
+## 2026-11-29 release-manifest consolidation
+
+| Check | Result |
+|---|---|
+| Production manifest | PASS — privileged-trigger guard, Smart Profile, and required promotion hotfix are hash-pinned |
+| Staging manifest | PASS — administrator storefront and subscription lifecycle helpers are hash-pinned |
+| Production/staging separation | PASS — contract rejects every `bds-000-staging-*` helper from the production manifest |
+| Checksum recomputation | PASS — every manifest row matches current source bytes |
+
 ## 2026-11-29 Smart Profile analytics privacy controls
 
 | Check | Result |
