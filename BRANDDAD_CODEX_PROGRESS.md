@@ -960,3 +960,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Directory autoloaded options are acceptable at 952 options / 214 KB; debug logging is disabled. Reported footprint is 3.55 GB WordPress, 2.11 GB uploads, 416.61 MB plugins, 188.70 MB database, and 6.31 GB total.
 - Sent the authorized bounded diagnostic evidence to StartHost ticket `898665003`. The ticket read-back contains the new OPcache, cache-timeout, late-cron, and 17.7-second response evidence; it remains `Awaiting Staff Reply`, last updated 21:07:16 on 28 November 2026.
 - Apart from the exact reversible Social shipping switch, no plugin, theme, cache, cron, product, variation, gateway, price, checkout, order, payment, subscription, customer, database, FormWise, or JustAnotherPanel setting changed during these diagnostics.
+
+## 2026-11-29 — staged Directory digital contact card
+
+- Extended the staged Directory Smart Profile plugin to version `0.3.0` with a `Save contact` download backed by the existing Directorist listing; no second account, profile, database, or public host was created.
+- The vCard is emitted only for a published listing whose owner explicitly enabled its Smart Profile. A disabled, draft, missing, or wrong-type listing produces no contact projection.
+- The projection is limited to the public business name, existing public WhatsApp field, existing public HTTPS website, existing public address, and the server-owned Directory profile URL. It does not read or remove a customer account email, private phone field, order data, or arbitrary listing metadata.
+- Values are length-bounded, CR/LF injection is removed, separators are escaped, the filename derives only from the normalized ASCII slug, and the response is no-cache with `nosniff`. The server performs no outbound fetch and writes no file.
+- Focused behavior tests, 49 Node contracts, 24 PHP behavior tests, 71 deployment PHP lints, `git diff --check`, manual Rafter/OWASP review, and local `rafter secrets .` pass. The local secret scanner repeated its existing Betterleaks output-version warning; no tool or dependency was changed.
+- The feature remains undeployed and classified **IMPLEMENTED BUT NOT VERIFIED** until the exact final revision receives the reserved standard Rafter scan and passes staging import/privacy checks on mobile and desktop.

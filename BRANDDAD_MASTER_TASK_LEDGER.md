@@ -56,7 +56,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 |---|---|---|---|---|
 | P3-01 | Recover Cursor short-link implementation | IMPLEMENTED BUT NOT VERIFIED | Recovered design was narrowly adapted into `deploy/000-bds-directory-smart-profile-links-mu.php`; the hard no-op for `go.branddad.social` is enforced and no branch was cherry-picked | Include the exact file in the final standard Rafter scan, then stage with rollback |
 | P3-02 | Smart Profile architecture extending Directorist | IMPLEMENTED BUT NOT VERIFIED | Secure design, Directory-only slug foundation, capability checks, atomic uniqueness, focused tests, full regression, and manual review exist | Keep undeployed until final Rafter scan; then verify owner A/B, admin, draft/private, cache, and mobile in staging |
-| P3-03 | Profile blocks, themes, media kit, digital card, QR, analytics, privacy | IMPLEMENTED BUT NOT VERIFIED | Owner-enabled Link-in-Bio page, three themes, five bounded HTTPS links, canonical/OG/schema, optimistic writes, mobile layout, private aggregate views/link taps, HMAC dedupe, rate caps, and 24-month retention are staged; media kit, QR, export/deletion UI remain missing | Stage-test owner isolation, SEO duplication, redirects, metrics, privacy/cache, and mobile after the final scan; then add media kit/QR/export as separate increments |
+| P3-03 | Profile blocks, themes, media kit, digital card, QR, analytics, privacy | IMPLEMENTED BUT NOT VERIFIED | Owner-enabled Link-in-Bio page, three themes, five bounded HTTPS links, canonical/OG/schema, optimistic writes, mobile layout, private aggregate views/link taps, HMAC dedupe, rate caps, 24-month retention, and a strict public-field vCard download are staged; media kit, QR, export/deletion UI remain missing | Stage-test owner isolation, SEO duplication, redirects, vCard privacy/content, metrics, cache, and mobile after the final scan; then add media kit/QR/export as separate increments |
 | P3-04 | Partnero attribution integration | IMPLEMENTED BUT NOT VERIFIED | Existing referral bridge is live; API lifecycle and eligible events remain unverified | Preserve Partnero as ledger; test referral-to-eligible-paid conversion/refund/cancel in a safe account |
 | P3-05 | `go.branddad.social` | BLOCKED BY AUTHORITATIVE RULE | Earlier approved architecture requires a hard no-op | Keep disabled unless the owner explicitly replaces that rule after security and routing review |
 
@@ -88,7 +88,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P7-01 | Directory-backed digital business card | MISSING | Must reuse listing/profile identity | Build after P3 profile ownership and canonical URL are stable |
+| P7-01 | Directory-backed digital business card | IMPLEMENTED BUT NOT VERIFIED | Directory-backed vCard uses only the enabled published profile, public listing name, verified public contact-key allowlist, and canonical Directory URL; no account email/private phone/filesystem asset | Include exact revision in the final standard Rafter scan, then verify download/import and privacy on iOS, Android, and desktop staging |
 | P7-02 | QR generation and tracking | MISSING | Requires safe redirect/event model | Use server-owned URLs and privacy-conscious counters; never put secrets in QR URLs |
 
 ## P8 — NFC

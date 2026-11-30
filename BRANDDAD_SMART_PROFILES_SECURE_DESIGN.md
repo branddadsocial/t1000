@@ -1,6 +1,6 @@
 # BrandDad Smart Profiles secure design
 
-Status: design gate complete; implementation has not started. This design extends the existing Directory listing and WordPress identity model. It does not create a second account, listing, billing, or affiliate ledger.
+Status: design gate complete; Smart Profile, private aggregate analytics, and public vCard implementation are staged but not production-verified. This design extends the existing Directory listing and WordPress identity model. It does not create a second account, listing, billing, or affiliate ledger.
 
 ## Scope and invariants
 
@@ -67,6 +67,8 @@ Policy sketch:
 - The first release performs no server-side fetch of owner-supplied URLs. This avoids an SSRF boundary.
 - Images reuse WordPress media ids and existing attachment authorization. No new upload endpoint is introduced.
 - QR codes encode only the server-owned canonical public URL. They contain no email, token, secret, or mutable customer state.
+- The first digital-card increment is a vCard download served only for an owner-enabled published profile. Its projection is limited to the public listing name, existing public WhatsApp field, existing public HTTPS website, existing public address, and the server-owned Directory profile URL. It never reads account email, order data, private phone fields, or arbitrary metadata.
+- vCard values remove CR/LF, escape separators, and use a fixed ASCII filename derived only from the normalized profile slug. The response is no-cache, attachment-only, and `nosniff`; there is no filesystem path or generated asset.
 
 ## Data flow and trust boundaries
 
@@ -87,6 +89,7 @@ Boundaries: browser-to-edge, edge-to-WordPress, WordPress-to-database, and WordP
 - **Tampering:** attackers may race slug or block updates. Use configuration versions, atomic uniqueness, server-owned listing id, and post-write readback.
 - **Repudiation:** owner/admin changes need actor, listing, action, timestamp, request id, and before/after configuration hash. Do not log full content or secrets.
 - **Information disclosure:** draft existence, private contacts, analytics, and owner ids can leak. Return not-found for unauthorized resources and build a strict published-field projection.
+- **Information disclosure (digital card):** an overly broad metadata copy could expose private contact fields. Control: exact public-meta allowlist, enabled/published-profile gate, no email projection, and no user/account metadata access.
 - **Denial of service:** bound blocks, text, page size, analytics events, and request rates; cache only public projections and invalidate by exact listing.
 - **Elevation of privilege:** caller-supplied listing/user ids can create BOLA. All writes resolve the listing and call the capability check in the domain service, not only in UI/controller code.
 

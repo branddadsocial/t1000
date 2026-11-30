@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Smart Profile Links
  * Description: Directory-owned /go/{slug} links and owner controls for one existing Directorist listing.
- * Version: 0.2.0
+ * Version: 0.3.0
  *
  * Deploy only to directory.branddad.social/wp-content/mu-plugins/ after the
  * required security gate. This file intentionally does not serve the separate
@@ -17,7 +17,7 @@ if ( defined( 'BDS_SMART_PROFILE_LINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.2.0' );
+define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.3.0' );
 define( 'BDS_SMART_PROFILE_LISTING_TYPE', 'at_biz_dir' );
 define( 'BDS_SMART_PROFILE_HOUSE_REF', 'mcdqf8t1iinf' );
 
@@ -298,6 +298,170 @@ function bds_smart_profile_canonical_url( $listing_id ) {
 }
 
 /**
+ * Return the first bounded scalar value from an explicit public listing-meta
+ * allowlist. Account, customer, order, and user metadata never enter this
+ * projection.
+ *
+ * @param int           $listing_id Listing id.
+ * @param array<string> $keys       Exact public meta keys.
+ * @param int           $max_length Maximum stored characters.
+ * @return string
+ */
+function bds_smart_profile_public_meta( $listing_id, $keys, $max_length = 300 ) {
+	if ( ! bds_smart_profile_is_listing( (int) $listing_id ) || ! is_array( $keys ) ) {
+		return '';
+	}
+	$max_length = max( 1, min( 2048, absint( $max_length ) ) );
+	foreach ( $keys as $key ) {
+		if ( ! is_string( $key ) || ! in_array( $key, array( '_whatsapp', '_bds_whatsapp', 'whatsapp', '_website', 'website', '_address' ), true ) ) {
+			continue;
+		}
+		$value = get_post_meta( (int) $listing_id, $key, true );
+		if ( ! is_scalar( $value ) ) {
+			continue;
+		}
+		$value = trim( sanitize_text_field( (string) $value ) );
+		if ( '' === $value ) {
+			continue;
+		}
+		return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $max_length ) : substr( $value, 0, $max_length );
+	}
+	return '';
+}
+
+/**
+ * Convert a public listing WhatsApp field to a vCard-safe international number.
+ * The Directory support number is never presented as the listed business.
+ *
+ * @param mixed $raw Public listing field.
+ * @return string Digits only, or an empty string.
+ */
+function bds_smart_profile_whatsapp_number( $raw ) {
+	$raw = is_scalar( $raw ) ? trim( (string) $raw ) : '';
+	if ( '' === $raw || strlen( $raw ) > 512 ) {
+		return '';
+	}
+	$candidate = $raw;
+	if ( preg_match( '#^https?://#i', $raw ) ) {
+		$host = strtolower( (string) wp_parse_url( $raw, PHP_URL_HOST ) );
+		$path = trim( (string) wp_parse_url( $raw, PHP_URL_PATH ), '/' );
+		if ( in_array( $host, array( 'wa.me', 'www.wa.me' ), true ) ) {
+			$candidate = $path;
+		} elseif ( in_array( $host, array( 'api.whatsapp.com', 'www.api.whatsapp.com' ), true ) ) {
+			$query = (string) wp_parse_url( $raw, PHP_URL_QUERY );
+			parse_str( $query, $parts );
+			$candidate = isset( $parts['phone'] ) && is_scalar( $parts['phone'] ) ? (string) $parts['phone'] : '';
+		} else {
+			return '';
+		}
+	}
+	$digits = preg_replace( '/\D+/', '', $candidate );
+	if ( ! is_string( $digits ) || strlen( $digits ) < 8 || strlen( $digits ) > 15 || '13124287008' === $digits ) {
+		return '';
+	}
+	return $digits;
+}
+
+/**
+ * Strict public contact projection used only by an enabled published profile.
+ *
+ * @param int $listing_id Listing id.
+ * @return array{name:string,address:string,website:string,whatsapp:string,profile_url:string}
+ */
+function bds_smart_profile_public_contact( $listing_id ) {
+	$config = bds_smart_profile_config( (int) $listing_id );
+	if ( ! bds_smart_profile_is_listing( (int) $listing_id ) || 'publish' !== get_post_status( (int) $listing_id ) || empty( $config['enabled'] ) ) {
+		return array( 'name' => '', 'address' => '', 'website' => '', 'whatsapp' => '', 'profile_url' => '' );
+	}
+	$name = trim( wp_strip_all_tags( get_the_title( (int) $listing_id ), true ) );
+	$name = function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 160 ) : substr( $name, 0, 160 );
+	$website_raw = bds_smart_profile_public_meta( $listing_id, array( '_website', 'website' ), 2048 );
+	$whatsapp_raw = bds_smart_profile_public_meta( $listing_id, array( '_whatsapp', '_bds_whatsapp', 'whatsapp' ), 512 );
+	return array(
+		'name'        => $name,
+		'address'     => bds_smart_profile_public_meta( $listing_id, array( '_address' ), 300 ),
+		'website'     => bds_smart_profile_external_url( $website_raw ),
+		'whatsapp'    => bds_smart_profile_whatsapp_number( $whatsapp_raw ),
+		'profile_url' => bds_smart_profile_public_url( $listing_id ),
+	);
+}
+
+/**
+ * Escape one vCard 3.0 text value after removing all newline injection.
+ *
+ * @param mixed $raw Public projected value.
+ * @return string
+ */
+function bds_smart_profile_vcard_value( $raw ) {
+	$value = is_scalar( $raw ) ? (string) $raw : '';
+	$value = str_replace( array( "\r", "\n" ), ' ', $value );
+	$value = preg_replace( '/\s+/', ' ', $value );
+	$value = is_string( $value ) ? $value : '';
+	return str_replace( array( '\\', ';', ',' ), array( '\\\\', '\\;', '\\,' ), trim( $value ) );
+}
+
+/**
+ * @param int $listing_id Listing id.
+ * @return string
+ */
+function bds_smart_profile_vcard_url( $listing_id ) {
+	$slug = bds_smart_profile_listing_slug( (int) $listing_id );
+	return '' === $slug ? '' : 'https://directory.branddad.social/go/' . rawurlencode( $slug ) . '/contact.vcf';
+}
+
+/**
+ * Create a bounded vCard from the public contact projection only.
+ *
+ * @param int $listing_id Listing id.
+ * @return string
+ */
+function bds_smart_profile_vcard( $listing_id ) {
+	$contact = bds_smart_profile_public_contact( (int) $listing_id );
+	if ( '' === $contact['name'] || '' === $contact['profile_url'] ) {
+		return '';
+	}
+	$lines = array(
+		'BEGIN:VCARD',
+		'VERSION:3.0',
+		'FN:' . bds_smart_profile_vcard_value( $contact['name'] ),
+		'ORG:' . bds_smart_profile_vcard_value( $contact['name'] ),
+	);
+	if ( '' !== $contact['whatsapp'] ) {
+		$lines[] = 'TEL;TYPE=CELL:+' . $contact['whatsapp'];
+	}
+	if ( '' !== $contact['address'] ) {
+		$lines[] = 'ADR;TYPE=WORK:;;' . bds_smart_profile_vcard_value( $contact['address'] ) . ';;;;';
+	}
+	if ( '' !== $contact['website'] ) {
+		$lines[] = 'URL;TYPE=WORK:' . bds_smart_profile_vcard_value( $contact['website'] );
+	}
+	$lines[] = 'URL;TYPE=PROFILE:' . bds_smart_profile_vcard_value( $contact['profile_url'] );
+	$lines[] = 'END:VCARD';
+	return implode( "\r\n", $lines ) . "\r\n";
+}
+
+/**
+ * Emit a contact-card download for an already authorized public profile.
+ *
+ * @param int $listing_id Listing id.
+ * @return void
+ */
+function bds_smart_profile_render_vcard( $listing_id ) {
+	$card = bds_smart_profile_vcard( (int) $listing_id );
+	if ( '' === $card ) {
+		return;
+	}
+	$slug = bds_smart_profile_listing_slug( (int) $listing_id );
+	status_header( 200 );
+	nocache_headers();
+	header( 'Content-Type: text/vcard; charset=UTF-8' );
+	header( 'Content-Disposition: attachment; filename="branddad-' . $slug . '.vcf"' );
+	header( 'X-Content-Type-Options: nosniff' );
+	echo $card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- generated from the strict public projection and vCard escaping above.
+	exit;
+}
+
+/**
  * @param int $listing_id Listing id.
  * @param int $index      Configured link index.
  * @return string
@@ -450,6 +614,7 @@ function bds_smart_profile_render_public( $listing_id ) {
 	$name      = wp_strip_all_tags( get_the_title( $listing_id ), true );
 	$summary   = bds_smart_profile_summary( $listing_id );
 	$permalink = get_permalink( $listing_id );
+	$vcard_url = bds_smart_profile_vcard_url( $listing_id );
 	bds_smart_profile_record_metric( $listing_id, 'view' );
 	status_header( 200 );
 	nocache_headers();
@@ -464,7 +629,7 @@ function bds_smart_profile_render_public( $listing_id ) {
 	);
 	get_header();
 	echo '<main id="main" class="bds-smart-profile bds-smart-profile--' . esc_attr( $config['theme'] ) . '" data-bds-smart-profile="' . esc_attr( BDS_SMART_PROFILE_LINKS_VERSION ) . '">';
-	echo '<style>.bds-smart-profile{box-sizing:border-box;max-width:680px;margin:2rem auto;padding:1.25rem;border-radius:22px;font:400 16px/1.55 system-ui,sans-serif}.bds-smart-profile--light{color:#0f172a;background:#fff;border:1px solid #dbe3ee}.bds-smart-profile--dark{color:#f8fafc;background:#0f172a}.bds-smart-profile--brand{color:#fff;background:#075fca}.bds-smart-profile h1{margin:.25rem 0 .75rem;font-size:clamp(1.8rem,7vw,3rem);line-height:1.08}.bds-smart-profile__summary{margin:0 0 1rem}.bds-smart-profile__links{display:grid;gap:.75rem}.bds-smart-profile__link{display:block;padding:.85rem 1rem;border-radius:12px;text-align:center;font-weight:800;text-decoration:none;background:#fff;color:#075fca;border:2px solid currentColor}.bds-smart-profile__listing{margin-top:1rem}.bds-smart-profile__listing a{color:inherit;font-weight:800}@media(max-width:430px){.bds-smart-profile{margin:1rem .75rem;padding:1rem;border-radius:16px}}</style>';
+	echo '<style>.bds-smart-profile{box-sizing:border-box;max-width:680px;margin:2rem auto;padding:1.25rem;border-radius:22px;font:400 16px/1.55 system-ui,sans-serif}.bds-smart-profile--light{color:#0f172a;background:#fff;border:1px solid #dbe3ee}.bds-smart-profile--dark{color:#f8fafc;background:#0f172a}.bds-smart-profile--brand{color:#fff;background:#075fca}.bds-smart-profile h1{margin:.25rem 0 .75rem;font-size:clamp(1.8rem,7vw,3rem);line-height:1.08}.bds-smart-profile__summary{margin:0 0 1rem}.bds-smart-profile__links{display:grid;gap:.75rem}.bds-smart-profile__link{display:block;padding:.85rem 1rem;border-radius:12px;text-align:center;font-weight:800;text-decoration:none;background:#fff;color:#075fca;border:2px solid currentColor}.bds-smart-profile__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}.bds-smart-profile__actions a{display:inline-block;padding:.65rem .85rem;border-radius:10px;color:inherit;font-weight:800;border:1px solid currentColor;text-decoration:none}.bds-smart-profile__listing{margin-top:1rem}.bds-smart-profile__listing a{color:inherit;font-weight:800}@media(max-width:430px){.bds-smart-profile{margin:1rem .75rem;padding:1rem;border-radius:16px}.bds-smart-profile__actions{display:grid}.bds-smart-profile__actions a{text-align:center}}</style>';
 	echo '<h1>' . esc_html( $name ) . '</h1>';
 	if ( '' !== $summary ) {
 		echo '<p class="bds-smart-profile__summary">' . esc_html( $summary ) . '</p>';
@@ -476,6 +641,9 @@ function bds_smart_profile_render_public( $listing_id ) {
 			echo '<a class="bds-smart-profile__link" href="' . esc_url( $click_url ) . '" rel="nofollow noopener noreferrer">' . esc_html( $link['label'] ) . '</a>';
 		}
 		echo '</nav>';
+	}
+	if ( '' !== $vcard_url ) {
+		echo '<div class="bds-smart-profile__actions"><a href="' . esc_url( $vcard_url ) . '" download>Save contact</a></div>';
 	}
 	if ( is_string( $permalink ) && '' !== $permalink ) {
 		echo '<p class="bds-smart-profile__listing"><a href="' . esc_url( add_query_arg( 'ref', bds_smart_profile_listing_ref( $listing_id ), $permalink ) ) . '">View the full Directory listing</a></p>';
@@ -496,6 +664,14 @@ function bds_smart_profile_maybe_redirect() {
 	}
 	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
 	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+	if ( preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/contact\.vcf$#', $path, $card_matches ) ) {
+		$listing_id = bds_smart_profile_resolve_listing_id( $card_matches[1] );
+		$config     = $listing_id ? bds_smart_profile_config( $listing_id ) : array();
+		if ( ! empty( $config['enabled'] ) ) {
+			bds_smart_profile_render_vcard( $listing_id );
+		}
+		return;
+	}
 	if ( preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/out/([0-4])/?$#', $path, $click_matches ) ) {
 		$listing_id = bds_smart_profile_resolve_listing_id( $click_matches[1] );
 		$config     = $listing_id ? bds_smart_profile_config( $listing_id ) : array();

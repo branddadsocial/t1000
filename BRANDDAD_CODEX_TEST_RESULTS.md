@@ -1510,3 +1510,19 @@ Updated: 2026-11-28
 | Directory autoload/debug | PASS — 952 options / 214 KB acceptable; debug logging disabled |
 | StartHost escalation | PASS — exact evidence added to ticket `898665003`; read-back verified; awaiting staff reply |
 | Mutation | BOUNDED — only the reversible Social shipping switch changed; no product, variation, price, gateway, cache, cron, plugin, theme, database, order, payment, customer, provider, or JAP setting changed |
+
+## 2026-11-29 — Directory Smart Profile vCard candidate
+
+| Check | Result |
+|---|---|
+| Published/enabled boundary | PASS — only an enabled published Directorist listing returns a public contact projection |
+| Disabled profile | PASS — no contact projection and no vCard body |
+| Public field allowlist | PASS — only `_whatsapp`, `_bds_whatsapp`, `whatsapp`, `_website`, `website`, and `_address` are readable; customer email and private phone are excluded |
+| WhatsApp normalization | PASS — raw/official WhatsApp forms become 8–15 digits; unrelated hosts and BrandDad support number are rejected |
+| vCard injection control | PASS — CR/LF removed, whitespace normalized, and vCard separators escaped |
+| Fixed routing | PASS — Directory host and normalized slug only; `go.branddad.social` remains disabled |
+| Focused behavior | PASS — `tests/directory-smart-profile-links-test.php` |
+| Full local regression | PASS — 49 Node contracts, 24 PHP behavior tests, 71 recursive deploy PHP lints; zero failures |
+| Diff and local secrets | PASS — `git diff --check`; `rafter secrets .` found no secret (existing Betterleaks format warning remains) |
+| Remote Rafter release gate | BLOCKED — standard quota remains exhausted until 2026-12-23; paid Plus not authorized |
+| Live mutation | NONE — candidate is staged and undeployed |

@@ -37,6 +37,11 @@ function sanitize_text_field( $value ) {
 	return trim( strip_tags( (string) $value ) );
 }
 
+function wp_strip_all_tags( $value, $remove_breaks = false ) {
+	$value = strip_tags( (string) $value );
+	return $remove_breaks ? preg_replace( '/[\r\n\t ]+/', ' ', $value ) : $value;
+}
+
 function esc_url_raw( $value, $protocols = null ) {
 	return filter_var( (string) $value, FILTER_SANITIZE_URL );
 }
@@ -73,6 +78,11 @@ function get_post_status( $listing_id ) {
 function get_post_field( $field, $listing_id ) {
 	global $bds_sp_posts;
 	return $bds_sp_posts[ (int) $listing_id ][ $field ] ?? '';
+}
+
+function get_the_title( $listing_id ) {
+	global $bds_sp_posts;
+	return $bds_sp_posts[ (int) $listing_id ]['post_title'] ?? '';
 }
 
 function get_post_meta( $listing_id, $key, $single = false ) {
@@ -189,7 +199,7 @@ $bounded_links = bds_smart_profile_links(
 bds_sp_expect( 3 === count( $bounded_links ), 'link ingestion drops unsafe/oversized entries and caps input at five rows' );
 bds_sp_expect( 'Book now' === $bounded_links[0]['label'], 'link label is stored as plain bounded text' );
 
-$bds_sp_posts[101] = array( 'type' => 'at_biz_dir', 'status' => 'publish', 'post_name' => 'original-business' );
+$bds_sp_posts[101] = array( 'type' => 'at_biz_dir', 'status' => 'publish', 'post_name' => 'original-business', 'post_title' => 'Playa Plumbing & Repair' );
 $bds_sp_posts[102] = array( 'type' => 'at_biz_dir', 'status' => 'draft', 'post_name' => 'draft-business' );
 $bds_sp_posts[103] = array( 'type' => 'post', 'status' => 'publish', 'post_name' => 'ordinary-post' );
 $bds_sp_posts[104] = array( 'type' => 'at_biz_dir', 'status' => 'publish', 'post_name' => 'existing-listing' );
@@ -225,6 +235,30 @@ $click_url = bds_smart_profile_click_url( 101, 0 );
 bds_sp_expect( 'https://directory.branddad.social/go/playa-plumber/out/0/' === $click_url, 'tracked click route is fixed to the owned Directory host and server index' );
 bds_sp_expect( '' === bds_smart_profile_click_url( 101, 5 ), 'out-of-range link index is refused' );
 
+$bds_sp_meta[101]['_website']  = 'https://playa-plumbing.example/services';
+$bds_sp_meta[101]['_address']  = "10 Calle Norte; Playa del Carmen\r\nQuintana Roo";
+$bds_sp_meta[101]['_whatsapp'] = 'https://wa.me/529841112233?text=Hello';
+$bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'yes';
+$contact = bds_smart_profile_public_contact( 101 );
+bds_sp_expect( 'Playa Plumbing & Repair' === $contact['name'], 'contact projection uses the published listing name' );
+bds_sp_expect( '529841112233' === $contact['whatsapp'], 'public WhatsApp URL becomes a bounded international number' );
+bds_sp_expect( 'https://playa-plumbing.example/services' === $contact['website'], 'public HTTPS listing website is retained' );
+bds_sp_expect( '' === bds_smart_profile_public_meta( 101, array( '_customer_email' ), 200 ), 'unapproved metadata cannot enter the public contact projection' );
+bds_sp_expect( '' === bds_smart_profile_whatsapp_number( 'https://evil.example/529841112233' ), 'unapproved WhatsApp hosts are rejected' );
+bds_sp_expect( '' === bds_smart_profile_whatsapp_number( '+1 312 428 7008' ), 'BrandDad support number is never presented as the listed business' );
+bds_sp_expect( 'https://directory.branddad.social/go/playa-plumber/contact.vcf' === bds_smart_profile_vcard_url( 101 ), 'contact-card route stays on the owned Directory host' );
+$card = bds_smart_profile_vcard( 101 );
+bds_sp_expect( false !== strpos( $card, "FN:Playa Plumbing & Repair\r\n" ), 'vCard includes the bounded public business name' );
+bds_sp_expect( false !== strpos( $card, "TEL;TYPE=CELL:+529841112233\r\n" ), 'vCard includes only the validated public WhatsApp number' );
+bds_sp_expect( false !== strpos( $card, 'ADR;TYPE=WORK:;;10 Calle Norte\\; Playa del Carmen Quintana Roo;;;;' ), 'vCard strips newlines and escapes address separators' );
+bds_sp_expect( false !== strpos( $card, 'URL;TYPE=PROFILE:https://directory.branddad.social/go/playa-plumber/?ref=owner_1234' ), 'vCard carries the authoritative Directory profile URL' );
+bds_sp_expect( false === strpos( bds_smart_profile_vcard_value( "Safe\r\nX-Injected: yes" ), "\r" ), 'vCard values cannot inject a CR header line' );
+bds_sp_expect( false === strpos( bds_smart_profile_vcard_value( "Safe\r\nX-Injected: yes" ), "\n" ), 'vCard values cannot inject an LF header line' );
+$bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'no';
+bds_sp_expect( '' === bds_smart_profile_public_contact( 101 )['name'], 'disabled profile has no public contact projection' );
+bds_sp_expect( '' === bds_smart_profile_vcard( 101 ), 'disabled profile cannot produce a contact card' );
+$bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'yes';
+
 $_SERVER['REMOTE_ADDR']     = '192.0.2.22';
 $_SERVER['HTTP_USER_AGENT'] = 'BrandDad focused test';
 bds_sp_expect( bds_smart_profile_record_metric( 101, 'view' ), 'first bounded view is aggregated' );
@@ -250,5 +284,7 @@ bds_sp_expect( false !== strpos( $source, '$content_length > 16384' ), 'state-ch
 bds_sp_expect( false === strpos( $source, 'dangerouslySetInnerHTML' ), 'no raw client HTML rendering escape hatch exists' );
 bds_sp_expect( false !== strpos( $source, "'@type'            => 'Organization'" ), 'schema avoids unverified local-business claims' );
 bds_sp_expect( false !== strpos( $source, 'server-stored, HTTPS-only destination' ), 'external click redirect documents its server-owned allowlist boundary' );
+bds_sp_expect( false !== strpos( $source, "array( '_whatsapp', '_bds_whatsapp', 'whatsapp', '_website', 'website', '_address' )" ), 'digital contact projection has a fixed public field allowlist' );
+bds_sp_expect( false === strpos( $source, "'_email'" ), 'digital contact card does not read a listing email field' );
 
 fwrite( STDOUT, "Directory Smart Profile link tests passed.\n" );
