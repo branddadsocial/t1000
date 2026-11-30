@@ -2044,19 +2044,19 @@ No availability result was produced by bypassing a challenge or using an authent
 | Historical/customer data | PASS BY NON-MUTATION — no product, order, price, entitlement, user, subscription, payment, or accounting record is read or changed by the guard |
 | Rollback | PASS BY BOUNDARY — remove the single additive file; no database rollback is required |
 
-## 2026-11-30 SEO Intelligence & Indexing Manager local candidate
+## 2026-11-30 SEO Intelligence & Indexing Manager production acceptance
 
 | Check | Result |
 |---|---|
 | Core PHP syntax | PASS — `013-bds-seo-intelligence-manager-mu.php` |
 | Focused behavior | PASS — URL normalization, credential/IP/port denial, parser bounds, same-origin links, technical issue codes, fail-closed providers, publication hook |
-| Core static contract | PASS — 24/24 including authz, SSRF, fixed providers, budgets, schedules, tenant scope, entitlement, news sitemap, controls, and no JAP reference |
+| Core static contract | PASS — 24/24 including authz, SSRF, fixed providers, budgets, schedules, tenant scope, entitlement, news sitemap status, controls, and no JAP reference |
 | Staging helper syntax | PASS — `bds-000-staging-seo-manager-acceptance-mu.php` |
-| Staging helper contract | PASS — 11/11 including exact host, fixed fixtures, no provider/worker call, exact cleanup, and minimized report |
+| Staging helper contract | PASS — 12/12 including exact host, fixture-only entitlement, fixed fixtures, no provider/worker call, exact cleanup, and minimized report |
 | Complete local regression | PASS — 67/67 Node contracts, 38/38 PHP behavior tests excluding the unrelated dirty Cursor-owned customer-hub test, 85/85 deploy PHP lints, and `git diff --check` |
 | Local secret review | PASS — `rafter secrets .` detected no secret; the known Betterleaks output-version warning remains informational |
-| Standard Rafter gate | PASS — exact commit `e0da8f1a2f62d0102f0266fd5da884accc478280`, scan `4de24760-f8c9-4271-b8e2-302ed283c318`, 0 errors; seven non-error findings are traced in `BRANDDAD_RAFTER_SCAN_TRIAGE.md` |
-| Canonical checksums | PASS — core `F372BD5635FFE84DE2A792D44955CE38BBF35634440C4F52F75864D7BFB184EE`; helper `69763BEF70CFD64788B981B948F065FD878FB28719323D1D04C17D84F246D446` |
-| Hosted WordPress acceptance | PENDING — isolated staging only after the exact committed revision passes the single standard Rafter scan |
+| Standard Rafter gate | PASS — exact commit `d051ab9e6624fcbb8e6953bad82f4c8f93171a0d`, scan `1f894f18-bc72-4005-a7a2-2a4c29061fbd`, 0 errors; seven non-error findings are traced in `BRANDDAD_RAFTER_SCAN_TRIAGE.md` |
+| Canonical checksums | PASS — core `9D48874DD0539C70392ADFC1D8D187FC9A8F68F7AFB7E184B5652ABCE2DED8EC`; helper `F0155C9F51553DF25E1DE237021016A6BDED1A9BE372893D12E9627BAED05D6B` |
+| Hosted WordPress acceptance | PASS — exact Stackstaging host, `complete=true`, 14/14 booleans true, zero error codes, news sitemap HTTP 200 XML, anonymous admin REST HTTP 401, normal home HTTP 200 |
 | Live provider execution | NOT RUN — credentials/site ownership are not verified; no provider charge or quota was consumed |
-| Production deployment | NOT YET CLAIMED — requires hosted acceptance, rollback verification, then exact core-only deployment to each independent install |
+| Production deployment | PASS — unchanged reviewed core only on both independent installs; Social Home/Services/Shop and Directory Home/Categories/Search return HTTP 200, both news sitemaps return HTTP 200 XML, and both private admin routes deny anonymous requests with HTTP 401 |

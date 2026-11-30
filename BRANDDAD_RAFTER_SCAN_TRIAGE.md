@@ -121,3 +121,11 @@ One final standard fast scan may be run only after:
 - One array note is the already-reviewed single-argument fixed-key provider-output parser; it performs no argument unpacking or deserialization and strips/bounds returned text.
 - The new SEO core produced no finding. No code change or rescan is warranted for these traced results.
 - Detached-worktree submission `ddc6364f-dff5-4ed3-ba4d-b2581f9b0b4a` failed before analysis with `BRANCH_NOT_FOUND` because a detached HEAD was auto-selected. Unlike earlier failed submissions, current Rafter usage shows that this attempt consumed one fast credit. The successful explicitly named-branch scan consumed one more. Usage is now 24/30 fast, leaving 6; Plus remains unused at 0/1.
+
+## SEO hosted-acceptance correction scan
+
+- Exact successful scan: `1f894f18-bc72-4005-a7a2-2a4c29061fbd` on pushed branch commit `d051ab9e6624fcbb8e6953bad82f4c8f93171a0d`.
+- Result: **0 errors, 4 warnings, 3 notes**.
+- The only finding in a changed file is the same deliberate credential-bearing hostile input, now on its shifted helper line. It remains an assertion-only input to `bds_seoim_normalize_url()` and is required to return an empty string; it is never fetched, logged, redirected, rendered, or sent to a provider.
+- The other three warnings and three notes are unchanged, previously traced repository false positives: centralized Smart Profile nonce enforcement, two intentional authenticated HTML document responses, and one bounded fixed-key output parser.
+- The corrected sitemap status and fixture-only entitlement-filter changes introduced no finding. Paid Plus remained unused.
