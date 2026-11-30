@@ -8,6 +8,7 @@
 - `node tests/release-checksums-contract.mjs`: verifies the exact three-file QR asset manifest in addition to production/staging PHP manifests.
 - Full local regression: PASS — 50/50 Node contract files, 27/27 PHP behavior files, and 74/74 recursive deployment PHP lints.
 - `git diff --check`: PASS (line-ending notices only on preserved dirty files); `rafter secrets .`: PASS with no secret detected and the previously documented Betterleaks output-version warning.
+- Detached clean preflight at `a39ac06c3f58b3a8490b68ef025dd1652ca082ae`: PASS — 50 Node, 27 PHP, 74 deployment lints, all checksum contracts, diff check, and local secret scan; clean worktree confirmed.
 - Remote Rafter and hosted device/browser acceptance remain pending; production was not changed.
 
 ## 2026-11-29 optional Directory membership checkout consent

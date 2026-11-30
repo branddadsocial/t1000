@@ -8,6 +8,7 @@
 - QR generation occurs entirely in the browser, uses DOM node construction, and performs no fetch, upload, CDN request, analytics beacon, or third-party QR call. The canonical text link remains usable when JavaScript or encoding fails.
 - Secure design and manual Rafter/OWASP review are recorded in `BRANDDAD_SMART_PROFILE_QR_SECURE_DESIGN.md` and `BRANDDAD_SMART_PROFILE_QR_SECURITY_REVIEW.md`.
 - Focused checks and the complete local regression pass: 50 Node contract files, 27 PHP behavior files, 74 recursive deployment PHP lints, production/staging/asset checksum verification, `git diff --check`, and local `rafter secrets .` with no detected secret.
+- Commit `a39ac06c3f58b3a8490b68ef025dd1652ca082ae` is pushed to `origin/codex/final-backend-20261119`. A detached clean worktree at that exact commit independently passes the same 50/27/74 regression, all checksum contracts, `git diff --check`, and local secret scanning with `CLEAN_WORKTREE=True`.
 - Production remains unchanged. Final standard Rafter scanning, staging network inspection, real Android/iOS camera scans, responsive acceptance, and rollback verification remain release gates.
 
 ## 2026-11-29 — Optional free Directory checkout consent
