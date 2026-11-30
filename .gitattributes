@@ -1,4 +1,7 @@
 deploy/*.php text eol=lf
+deploy/assets/*.js text eol=lf
+deploy/assets/*.txt text eol=lf
 SHA256SUMS.txt text eol=lf
 STAGING_SHA256SUMS.txt text eol=lf
+ASSET_SHA256SUMS.txt text eol=lf
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Smart Profile Links
  * Description: Directory-owned /go/{slug} links and owner controls for one existing Directorist listing.
- * Version: 0.5.0
+ * Version: 0.6.0
  *
  * Deploy only to directory.branddad.social/wp-content/mu-plugins/ after the
  * required security gate. This file intentionally does not serve the separate
@@ -17,7 +17,7 @@ if ( defined( 'BDS_SMART_PROFILE_LINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.5.0' );
+define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.6.0' );
 define( 'BDS_SMART_PROFILE_LISTING_TYPE', 'at_biz_dir' );
 define( 'BDS_SMART_PROFILE_HOUSE_REF', 'mcdqf8t1iinf' );
 
@@ -410,6 +410,51 @@ function bds_smart_profile_vcard_value( $raw ) {
 function bds_smart_profile_vcard_url( $listing_id ) {
 	$slug = bds_smart_profile_listing_slug( (int) $listing_id );
 	return '' === $slug ? '' : 'https://directory.branddad.social/go/' . rawurlencode( $slug ) . '/contact.vcf';
+}
+
+/** Load the pinned, self-hosted QR encoder and the small BrandDad renderer. */
+function bds_smart_profile_enqueue_qr_assets() {
+	static $loaded = false;
+	if ( $loaded ) {
+		return true;
+	}
+	if ( ! function_exists( 'wp_enqueue_script' ) || ! function_exists( 'plugin_dir_url' ) ) {
+		return false;
+	}
+	$base = plugin_dir_url( __FILE__ ) . 'assets/';
+	wp_enqueue_script( 'bds-qrcode-generator', $base . 'qrcode-generator-2.0.4.js', array(), '2.0.4', true );
+	wp_enqueue_script( 'bds-smart-profile-qr', $base . 'bds-smart-profile-qr.js', array( 'bds-qrcode-generator' ), BDS_SMART_PROFILE_LINKS_VERSION, true );
+	$loaded = true;
+	return true;
+}
+
+/**
+ * Render a progressive-enhancement QR panel for one server-owned profile URL.
+ * The URL stays in the browser and is never sent to a QR provider.
+ *
+ * @param int    $listing_id Listing id.
+ * @param string $context    public|owner.
+ * @return string
+ */
+function bds_smart_profile_qr_markup( $listing_id, $context = 'public' ) {
+	$listing_id = absint( $listing_id );
+	$context    = 'owner' === sanitize_key( $context ) ? 'owner' : 'public';
+	$config     = bds_smart_profile_config( $listing_id );
+	$url        = bds_smart_profile_canonical_url( $listing_id );
+	$slug       = bds_smart_profile_listing_slug( $listing_id );
+	if ( ! bds_smart_profile_is_listing( $listing_id ) || 'publish' !== get_post_status( $listing_id ) || empty( $config['enabled'] ) || '' === $url || '' === $slug ) {
+		return '';
+	}
+	bds_smart_profile_enqueue_qr_assets();
+	$filename = 'branddad-' . $slug . '-qr.gif';
+	$intro    = 'owner' === $context
+		? 'Download this QR image for printed materials. It opens your current BrandDad profile, so you can update the profile without replacing the code.'
+		: 'Scan to open this BrandDad profile on another device.';
+	return '<section class="bds-smart-profile__qr bds-smart-profile__qr--' . esc_attr( $context ) . '" data-bds-smart-profile-qr data-qr-url="' . esc_url( $url ) . '" data-qr-filename="' . esc_attr( $filename ) . '" aria-label="BrandDad profile QR code">'
+		. '<h3>Share this profile</h3><p>' . esc_html( $intro ) . '</p>'
+		. '<div class="bds-smart-profile__qr-image" data-bds-qr-image><p>Preparing the QR image…</p></div>'
+		. '<p><a class="bds-smart-profile__qr-download" data-bds-qr-download hidden href="#">Download QR image</a></p>'
+		. '<p class="bds-smart-profile__qr-fallback">Profile link: <a href="' . esc_url( $url ) . '">' . esc_html( $url ) . '</a></p></section>';
 }
 
 /**
@@ -808,6 +853,7 @@ function bds_smart_profile_render_public( $listing_id ) {
 	$summary   = bds_smart_profile_summary( $listing_id );
 	$permalink = get_permalink( $listing_id );
 	$vcard_url = bds_smart_profile_vcard_url( $listing_id );
+	$qr_markup = bds_smart_profile_qr_markup( $listing_id, 'public' );
 	bds_smart_profile_record_metric( $listing_id, 'view' );
 	status_header( 200 );
 	nocache_headers();
@@ -822,7 +868,7 @@ function bds_smart_profile_render_public( $listing_id ) {
 	);
 	get_header();
 	echo '<main id="main" class="bds-smart-profile bds-smart-profile--' . esc_attr( $config['theme'] ) . '" data-bds-smart-profile="' . esc_attr( BDS_SMART_PROFILE_LINKS_VERSION ) . '">';
-	echo '<style>.bds-smart-profile{box-sizing:border-box;max-width:680px;margin:2rem auto;padding:1.25rem;border-radius:22px;font:400 16px/1.55 system-ui,sans-serif}.bds-smart-profile--light{color:#0f172a;background:#fff;border:1px solid #dbe3ee}.bds-smart-profile--dark{color:#f8fafc;background:#0f172a}.bds-smart-profile--brand{color:#fff;background:#075fca}.bds-smart-profile h1{margin:.25rem 0 .75rem;font-size:clamp(1.8rem,7vw,3rem);line-height:1.08}.bds-smart-profile__summary{margin:0 0 1rem}.bds-smart-profile__links{display:grid;gap:.75rem}.bds-smart-profile__link{display:block;padding:.85rem 1rem;border-radius:12px;text-align:center;font-weight:800;text-decoration:none;background:#fff;color:#075fca;border:2px solid currentColor}.bds-smart-profile__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}.bds-smart-profile__actions a{display:inline-block;padding:.65rem .85rem;border-radius:10px;color:inherit;font-weight:800;border:1px solid currentColor;text-decoration:none}.bds-smart-profile__listing{margin-top:1rem}.bds-smart-profile__listing a{color:inherit;font-weight:800}@media(max-width:430px){.bds-smart-profile{margin:1rem .75rem;padding:1rem;border-radius:16px}.bds-smart-profile__actions{display:grid}.bds-smart-profile__actions a{text-align:center}}</style>';
+	echo '<style>.bds-smart-profile{box-sizing:border-box;max-width:680px;margin:2rem auto;padding:1.25rem;border-radius:22px;font:400 16px/1.55 system-ui,sans-serif}.bds-smart-profile--light{color:#0f172a;background:#fff;border:1px solid #dbe3ee}.bds-smart-profile--dark{color:#f8fafc;background:#0f172a}.bds-smart-profile--brand{color:#fff;background:#075fca}.bds-smart-profile h1{margin:.25rem 0 .75rem;font-size:clamp(1.8rem,7vw,3rem);line-height:1.08}.bds-smart-profile__summary{margin:0 0 1rem}.bds-smart-profile__links{display:grid;gap:.75rem}.bds-smart-profile__link{display:block;padding:.85rem 1rem;border-radius:12px;text-align:center;font-weight:800;text-decoration:none;background:#fff;color:#075fca;border:2px solid currentColor}.bds-smart-profile__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}.bds-smart-profile__actions a{display:inline-block;padding:.65rem .85rem;border-radius:10px;color:inherit;font-weight:800;border:1px solid currentColor;text-decoration:none}.bds-smart-profile__qr{margin-top:1.25rem;padding:1rem;border:1px solid currentColor;border-radius:14px;text-align:center}.bds-smart-profile__qr h3{margin:.1rem 0}.bds-smart-profile__qr-image{display:grid;min-height:256px;place-items:center}.bds-smart-profile__qr-image img{display:block;width:min(256px,100%);height:auto;margin:.5rem auto;background:#fff;padding:10px;border-radius:8px}.bds-smart-profile__qr-download{display:inline-block;padding:.65rem .85rem;border:1px solid currentColor;border-radius:10px;color:inherit;font-weight:800}.bds-smart-profile__qr-fallback{overflow-wrap:anywhere}.bds-smart-profile__qr-fallback a{color:inherit}.bds-smart-profile__listing{margin-top:1rem}.bds-smart-profile__listing a{color:inherit;font-weight:800}@media(max-width:430px){.bds-smart-profile{margin:1rem .75rem;padding:1rem;border-radius:16px}.bds-smart-profile__actions{display:grid}.bds-smart-profile__actions a{text-align:center}}</style>';
 	echo '<h1>' . esc_html( $name ) . '</h1>';
 	if ( '' !== $summary ) {
 		echo '<p class="bds-smart-profile__summary">' . esc_html( $summary ) . '</p>';
@@ -837,6 +883,9 @@ function bds_smart_profile_render_public( $listing_id ) {
 	}
 	if ( '' !== $vcard_url ) {
 		echo '<div class="bds-smart-profile__actions"><a href="' . esc_url( $vcard_url ) . '" download>Save contact</a></div>';
+	}
+	if ( '' !== $qr_markup ) {
+		echo $qr_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built entirely by bds_smart_profile_qr_markup() with escaped server-owned fields.
 	}
 	if ( is_string( $permalink ) && '' !== $permalink ) {
 		echo '<p class="bds-smart-profile__listing"><a href="' . esc_url( add_query_arg( 'ref', bds_smart_profile_listing_ref( $listing_id ), $permalink ) ) . '">View the full Directory listing</a></p>';
@@ -1046,6 +1095,7 @@ function bds_smart_profile_render_owner_panel( $listing_id ) {
 	$url    = bds_smart_profile_public_url( $listing_id );
 	$config = bds_smart_profile_config( $listing_id );
 	$metrics = bds_smart_profile_current_metrics( $listing_id );
+	$qr_markup = bds_smart_profile_qr_markup( $listing_id, 'owner' );
 	echo '<section class="bds-smart-profile-link" data-bds-smart-profile="' . esc_attr( BDS_SMART_PROFILE_LINKS_VERSION ) . '">';
 	echo '<h2>Your BrandDad profile link</h2>';
 	echo '<p>Use one short link for your Directory profile. Your normal listing and city pages stay unchanged.</p>';
@@ -1077,6 +1127,10 @@ function bds_smart_profile_render_owner_panel( $listing_id ) {
 	echo '<p><small>Affiliate tracking is managed through your BrandDad affiliate settings. No payment or commission record is stored here.</small></p>';
 	echo '</form>';
 	if ( '' !== $url && 'publish' === get_post_status( (int) $listing_id ) && $config['enabled'] ) {
+		if ( '' !== $qr_markup ) {
+			echo '<style>.bds-smart-profile__qr--owner{max-width:560px;margin:1rem 0;padding:1rem;border:1px solid #cbd5e1;border-radius:14px;background:#fff}.bds-smart-profile__qr--owner .bds-smart-profile__qr-image{min-height:256px}.bds-smart-profile__qr--owner img{display:block;width:min(256px,100%);height:auto;padding:10px;background:#fff}.bds-smart-profile__qr--owner .bds-smart-profile__qr-fallback{overflow-wrap:anywhere}</style>';
+			echo $qr_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built entirely by bds_smart_profile_qr_markup() with escaped server-owned fields.
+		}
 		echo '<div class="bds-smart-profile-link__media-kit"><h3>Your media kit</h3><p>Open a private, print-ready summary using approved public listing details and aggregate Directory profile activity. It does not include unverified social metrics or private customer information.</p>';
 		echo '<form method="post" target="_blank" rel="noopener" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="bds_smart_profile_media_kit"><input type="hidden" name="listing_id" value="' . esc_attr( (string) $listing_id ) . '">';
 		wp_nonce_field( 'bds_smart_profile_media_kit_' . $listing_id );

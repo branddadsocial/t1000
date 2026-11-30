@@ -4,7 +4,8 @@
 
 - [x] Implement and locally verify an owner-only print-ready Smart Profile media kit using approved public listing facts and bounded Directory aggregate activity only.
 - [!] Keep Smart Profile `0.5.0` undeployed until the final Rafter scan and hosted owner A/B, anonymous, disabled/draft, cache, print, and 320/390/430 mobile acceptance pass.
-- [ ] Add QR only after selecting and reviewing a self-hosted encoder; never send customer profile URLs to a third-party QR service.
+- [x] Stage a reviewed self-hosted Smart Profile QR encoder and browser renderer; exact assets are pinned in `ASSET_SHA256SUMS.txt`, profile URLs stay on-device, and no third-party QR service is called.
+- [ ] Before production activation, pass the final standard Rafter scan plus staging network inspection, real Android/iOS camera scans, responsive checks, and rollback verification for the Smart Profile QR.
 
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.

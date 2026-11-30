@@ -37,8 +37,38 @@ function verifyManifest(manifestName) {
   }
 }
 
+function verifyAssetManifest() {
+  const manifestName = 'ASSET_SHA256SUMS.txt';
+  const rows = readFileSync(new URL(manifestName, root), 'utf8')
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => {
+      const match = line.match(/^([A-F0-9]{64}) {2}(assets\/[A-Za-z0-9.-]+\.(?:js|txt))$/);
+      assert.ok(match, `${manifestName} has a malformed line: ${line}`);
+      return { expected: match[1], file: match[2] };
+    });
+
+  assert.equal(rows.length, 3, `${manifestName} must cover the complete pinned QR asset set`);
+  const names = rows.map(({ file }) => file);
+  assert.equal(new Set(names).size, names.length, `${manifestName} contains duplicate filenames`);
+  assert.deepEqual(
+    names.sort(),
+    [
+      'assets/bds-smart-profile-qr.js',
+      'assets/qrcode-generator-2.0.4-LICENSE.txt',
+      'assets/qrcode-generator-2.0.4.js',
+    ],
+    `${manifestName} must not omit or add an unreviewed QR asset`,
+  );
+
+  for (const { expected, file } of rows) {
+    assert.equal(sha256(new URL(`deploy/${file}`, root)), expected, `${basename(file)} checksum is stale`);
+  }
+}
+
 verifyManifest('SHA256SUMS.txt');
 verifyManifest('STAGING_SHA256SUMS.txt');
+verifyAssetManifest();
 
 const stagingRows = readFileSync(new URL('STAGING_SHA256SUMS.txt', root), 'utf8');
 const productionRows = readFileSync(new URL('SHA256SUMS.txt', root), 'utf8');

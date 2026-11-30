@@ -1,5 +1,15 @@
 # BrandDad Codex test results
 
+## 2026-11-29 self-hosted Smart Profile QR
+
+- `php -l deploy/000-bds-directory-smart-profile-links-mu.php`: PASS.
+- `php tests/directory-smart-profile-links-test.php`: focused coverage includes exact canonical QR payload, no referral parameter, enabled/published gating, disabled denial, bounded filename, local enqueue paths, dependency ordering, and enqueue deduplication.
+- `node tests/smart-profile-qr-assets-contract.mjs`: covers pinned vendor attribution, license/provenance, strict owned-host URL grammar, browser-only GIF generation, safe DOM construction, fallback behavior, and absence of fetch, XHR, `innerHTML`, `eval`, or external URL.
+- `node tests/release-checksums-contract.mjs`: verifies the exact three-file QR asset manifest in addition to production/staging PHP manifests.
+- Full local regression: PASS — 50/50 Node contract files, 27/27 PHP behavior files, and 74/74 recursive deployment PHP lints.
+- `git diff --check`: PASS (line-ending notices only on preserved dirty files); `rafter secrets .`: PASS with no secret detected and the previously documented Betterleaks output-version warning.
+- Remote Rafter and hosted device/browser acceptance remain pending; production was not changed.
+
 ## 2026-11-29 optional Directory membership checkout consent
 
 - `node tests/directory-membership-bridge-contract.mjs`: PASS, including exact-product server-cart scope, default-off optional UI, shared-secret fail-closed behavior, no hidden affirmative value, no-charge/non-marketing copy, fixed consent copy version, and unchanged signed bridge controls.

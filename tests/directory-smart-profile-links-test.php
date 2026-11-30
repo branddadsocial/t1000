@@ -12,6 +12,7 @@ $bds_sp_logged_in     = true;
 $bds_sp_editable      = array();
 $bds_sp_current_user  = 17;
 $bds_sp_transients    = array();
+$bds_sp_scripts       = array();
 
 function add_action( $hook, $callback, $priority = 10 ) {
 	global $bds_sp_actions;
@@ -48,6 +49,32 @@ function strip_shortcodes( $value ) {
 
 function esc_url_raw( $value, $protocols = null ) {
 	return filter_var( (string) $value, FILTER_SANITIZE_URL );
+}
+
+function esc_url( $value ) {
+	return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
+}
+
+function esc_attr( $value ) {
+	return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
+}
+
+function esc_html( $value ) {
+	return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
+}
+
+function plugin_dir_url( $file ) {
+	return 'https://directory.branddad.social/wp-content/mu-plugins/';
+}
+
+function wp_enqueue_script( $handle, $src, $deps = array(), $version = false, $in_footer = false ) {
+	global $bds_sp_scripts;
+	$bds_sp_scripts[ $handle ] = array(
+		'src'       => $src,
+		'deps'      => $deps,
+		'version'   => $version,
+		'in_footer' => $in_footer,
+	);
 }
 
 function wp_parse_url( $url, $component = -1 ) {
@@ -177,7 +204,7 @@ bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_sav
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_export_metrics'] ), 'no anonymous analytics export exists' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_delete_metrics'] ), 'no anonymous analytics deletion exists' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_media_kit'] ), 'no anonymous media-kit route exists' );
-bds_sp_expect( '0.5.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy and media-kit tools have an explicit release version' );
+bds_sp_expect( '0.6.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy, media-kit, and self-hosted QR tools have an explicit release version' );
 
 $_SERVER['HTTP_HOST'] = 'directory.branddad.social';
 bds_sp_expect( bds_smart_profile_is_directory_host(), 'the Directory host is accepted' );
@@ -250,6 +277,17 @@ $bds_sp_meta[101]['_website']  = 'https://playa-plumbing.example/services';
 $bds_sp_meta[101]['_address']  = "10 Calle Norte; Playa del Carmen\r\nQuintana Roo";
 $bds_sp_meta[101]['_whatsapp'] = 'https://wa.me/529841112233?text=Hello';
 $bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'yes';
+$qr_markup = bds_smart_profile_qr_markup( 101, 'owner' );
+bds_sp_expect( false !== strpos( $qr_markup, 'data-bds-smart-profile-qr' ), 'enabled published profile receives progressive-enhancement QR markup' );
+bds_sp_expect( false !== strpos( $qr_markup, 'data-qr-url="https://directory.branddad.social/go/playa-plumber/"' ), 'QR payload uses the stable canonical profile URL without referral parameters' );
+bds_sp_expect( false !== strpos( $qr_markup, 'data-qr-filename="branddad-playa-plumber-qr.gif"' ), 'owner download receives a bounded predictable filename' );
+bds_sp_expect( false === strpos( $qr_markup, '?ref=' ), 'QR payload carries no tracking or customer parameter' );
+bds_sp_expect( isset( $bds_sp_scripts['bds-qrcode-generator'], $bds_sp_scripts['bds-smart-profile-qr'] ), 'QR encoder and BrandDad renderer are enqueued from the local plugin bundle' );
+bds_sp_expect( 'https://directory.branddad.social/wp-content/mu-plugins/assets/qrcode-generator-2.0.4.js' === $bds_sp_scripts['bds-qrcode-generator']['src'], 'pinned encoder is self-hosted on the Directory origin' );
+bds_sp_expect( array( 'bds-qrcode-generator' ) === $bds_sp_scripts['bds-smart-profile-qr']['deps'], 'renderer waits for the pinned encoder dependency' );
+$script_count = count( $bds_sp_scripts );
+bds_smart_profile_qr_markup( 101, 'public' );
+bds_sp_expect( $script_count === count( $bds_sp_scripts ), 'repeated QR panels do not enqueue duplicate assets' );
 $contact = bds_smart_profile_public_contact( 101 );
 bds_sp_expect( 'Playa Plumbing & Repair' === $contact['name'], 'contact projection uses the published listing name' );
 bds_sp_expect( '529841112233' === $contact['whatsapp'], 'public WhatsApp URL becomes a bounded international number' );
@@ -266,6 +304,7 @@ bds_sp_expect( false !== strpos( $card, 'URL;TYPE=PROFILE:https://directory.bran
 bds_sp_expect( false === strpos( bds_smart_profile_vcard_value( "Safe\r\nX-Injected: yes" ), "\r" ), 'vCard values cannot inject a CR header line' );
 bds_sp_expect( false === strpos( bds_smart_profile_vcard_value( "Safe\r\nX-Injected: yes" ), "\n" ), 'vCard values cannot inject an LF header line' );
 $bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'no';
+bds_sp_expect( '' === bds_smart_profile_qr_markup( 101, 'owner' ), 'disabled profile cannot produce a QR panel' );
 bds_sp_expect( '' === bds_smart_profile_public_contact( 101 )['name'], 'disabled profile has no public contact projection' );
 bds_sp_expect( '' === bds_smart_profile_vcard( 101 ), 'disabled profile cannot produce a contact card' );
 $bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'yes';

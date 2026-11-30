@@ -1,5 +1,15 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Self-hosted Smart Profile QR
+
+- Extended the staged Directory Smart Profile candidate to `0.6.0` with a progressive-enhancement QR image and owner download for the stable canonical profile URL.
+- The public URL is created by WordPress from an enabled published listing; the browser independently accepts only `https://directory.branddad.social/go/{slug}/`. No referral query, secret, private contact, order, customer, provider identifier, or write authority enters the code.
+- Vendored `qrcode-generator` `2.0.4` from the official Kazuhiko Arase project under MIT, retained the license/provenance/integrity record, and pinned the encoder, BrandDad renderer, and license in `ASSET_SHA256SUMS.txt`. The package has no runtime dependencies.
+- QR generation occurs entirely in the browser, uses DOM node construction, and performs no fetch, upload, CDN request, analytics beacon, or third-party QR call. The canonical text link remains usable when JavaScript or encoding fails.
+- Secure design and manual Rafter/OWASP review are recorded in `BRANDDAD_SMART_PROFILE_QR_SECURE_DESIGN.md` and `BRANDDAD_SMART_PROFILE_QR_SECURITY_REVIEW.md`.
+- Focused checks and the complete local regression pass: 50 Node contract files, 27 PHP behavior files, 74 recursive deployment PHP lints, production/staging/asset checksum verification, `git diff --check`, and local `rafter secrets .` with no detected secret.
+- Production remains unchanged. Final standard Rafter scanning, staging network inspection, real Android/iOS camera scans, responsive acceptance, and rollback verification remain release gates.
+
 ## 2026-11-29 — Optional free Directory checkout consent
 
 - Upgraded the existing Social-to-Directory membership bridge to `0.2.0` and added the missing classic WooCommerce checkout choice for the exact AI Business Essentials cart.
