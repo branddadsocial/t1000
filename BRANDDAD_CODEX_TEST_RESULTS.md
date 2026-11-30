@@ -1903,3 +1903,20 @@ No availability result was produced by bypassing a challenge or using an authent
 | Subscription lifecycle post-deploy | PASS — `complete=true`, 41/41 checks, no error codes |
 | No-gateway lifecycle gate | CLOSED for exact commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866` |
 | Remaining payment gate | A real Stripe test-mode checkout/provision/renew/cancel cycle remains required before public paid activation; no live charge is authorized or implied by this synthetic acceptance |
+
+## 2026-11-30 hosted paid-fulfillment acceptance
+
+| Check | Result |
+|---|---|
+| Reviewed archive | PASS — `02-social-paid-fulfillment-staging-e2b6690.zip`, SHA-256 `CAD38C1E568E3CE2C81C1EA08E6A1ED508BABB8CDAB57EC9A3E44918D80865FD` |
+| Exact-file backup | PASS — prior five staging files copied to `/_bds_deploy_backups/20261130-e2b6690-social-paid-fulfillment/` before replacement |
+| Paid fulfillment | PASS — `complete=true`, 18/18 checks, no error codes |
+| Product identity | PASS — `ai-press-release-pack` (Press Release Submission — One Submission Round) |
+| Unpaid boundary | PASS — unpaid order creates no staff task |
+| Confirmed payment boundary | PASS — one confirmed paid-state transition creates exactly one private staff task |
+| Replay/idempotency | PASS — duplicate payment notification creates no second task |
+| Quote-first handoff | PASS — accepted-quote admin order creates its staff task only after synthetic confirmed payment |
+| Custom automation | PASS — unpaid creates none; paid creates one; replay creates none; distinct renewal creates one continuation task |
+| Woo refund acceptance | PASS — stored `complete=true` report remains 30/30 with exact refund accounting, replay protection, cleanup, no gateway, and no mail |
+| Airbnb one-case acceptance | PASS — stored `complete=true` report remains 26/26 with entitlement, bounded result, duplicate denial, refund denial, failed-case release, and cleanup |
+| Production/customer action | NONE — no production file, order, customer, gateway, card charge, provider request, or outbound email was used |
