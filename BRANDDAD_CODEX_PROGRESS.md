@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Consolidated larger-feature preflight
+
+- Four implemented backend batches and one architecture batch are pushed: consented social analytics/media-kit metrics, opt-in creator discovery, local administrator readiness/pause controls, fail-closed AI Video Jobs, and external/free/paid event admission architecture.
+- Detached commit `3f38fb7750123155197d9746d2892f6b79a6bce8` passes the complete 54 Node / 30 PHP / 78 deploy-lint suite, all checksum contracts, diff check, clean-worktree verification, and local secret scanning.
+- No live page, customer, order, payment, product, provider, FormWise execution, Stripe account, ticket, attendee, JAP configuration, BrandDad.co property, or HostTech property changed.
+- The exact remaining production gates are external: one final standard Rafter scan after quota reset, authorized staging deployment/acceptance, official provider credentials/adapters, and approval-dependent payment/payout configuration.
+
 ## 2026-11-29 — Event ticketing, free RSVP, and organizer payout architecture
 
 - Defined three non-overlapping Directory event paths: disclosed external registration, free RSVP with private attendee handling, and future internal paid tickets/RSVPs through an approved Stripe Connect marketplace model.

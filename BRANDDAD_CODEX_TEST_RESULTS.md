@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-29 consolidated larger-feature clean preflight
+
+- Detached clean worktree commit: `3f38fb7750123155197d9746d2892f6b79a6bce8`.
+- Clean full regression: PASS — 54/54 Node contracts, 30/30 PHP behavior tests, 78/78 recursive deployment PHP lints, release/staging/asset checksum verification, and `git diff --check`.
+- Git state: `CLEAN_WORKTREE=True`.
+- `rafter secrets .`: PASS with no detected secret; the scanner repeated its documented Betterleaks output-version warning.
+- The completed release set now includes the social analytics privacy core, creator discovery, local administration control plane, and AI Video Jobs foundation, plus the event ticketing/payout architecture. BrandDad.co and HostTech remain paused; JustAnotherPanel was untouched.
+- The remote standard Rafter scan was not rerun because the account remains at its documented 16/16 allowance until reset. Paid Plus was not authorized. Production was not changed.
+
 ## 2026-11-29 AI Video Jobs foundation
 
 - `php -l deploy/005-bds-ai-video-jobs-mu.php`: PASS.
