@@ -6,7 +6,14 @@ import { basename } from 'node:path';
 const root = new URL('../', import.meta.url);
 
 function sha256(path) {
-  return createHash('sha256').update(readFileSync(path)).digest('hex').toUpperCase();
+  // Deployment PHP is UTF-8 text. Hash its canonical LF representation so a
+  // Windows checkout cannot invalidate a reviewed artifact solely by applying
+  // CRLF translation. No other byte or whitespace normalization is permitted.
+  const canonical = Buffer.from(
+    readFileSync(path).toString('latin1').replace(/\r\n/g, '\n'),
+    'latin1',
+  );
+  return createHash('sha256').update(canonical).digest('hex').toUpperCase();
 }
 
 function verifyManifest(manifestName) {

@@ -60,7 +60,7 @@ Run from the clean worktree and require all commands to pass before consuming th
 7. Run local `rafter secrets .`; the known Betterleaks output-version warning is a tooling warning, not permission to ignore a detected secret.
 8. Confirm `SHA256SUMS.txt` contains no staging helper and every listed byte hash matches.
 
-The repository pins direct deployment PHP and both checksum manifests to LF through `.gitattributes`. This prevents Windows checkout translation from changing the bytes after a manifest is generated. Treat any line-ending-only mismatch as a packaging failure to correct before scanning, not as permission to ignore checksum evidence.
+The repository requests LF for direct deployment PHP and both checksum manifests through `.gitattributes`. The checksum contract also canonicalizes only CRLF to LF before hashing, so Windows checkout translation cannot invalidate a reviewed artifact while every other byte remains exact. Release archives must be built from committed Git blobs. Treat any mismatch after that one normalization as a packaging failure to correct before scanning, not as permission to ignore checksum evidence.
 
 If counts change before the scan because a reviewed test or deployment file is deliberately added, update this document, rerun the entire preflight, and freeze again before spending the scan.
 

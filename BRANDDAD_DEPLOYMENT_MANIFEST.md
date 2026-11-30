@@ -118,7 +118,7 @@ Enable one capability at a time only after its staging acceptance tests, provide
 2. Export the affected WordPress database tables/options and verify the backup opens.
 3. Copy each replaced target file into a timestamped folder under `_bds_deploy_backups/` while preserving its host and relative path.
 4. Upload to a temporary non-executable staging folder on the same filesystem.
-5. Verify uploaded size and SHA-256 against `SHA256SUMS.txt`; for a staging acceptance helper, use `STAGING_SHA256SUMS.txt` and confirm that the helper is not present on production.
+5. Build release archives from committed Git blobs. Verify each uploaded PHP file's canonical-LF SHA-256 against `SHA256SUMS.txt`; for a staging acceptance helper, use `STAGING_SHA256SUMS.txt` and confirm that the helper is not present on production. Canonical-LF verification may normalize CRLF to LF and must not ignore any other byte difference.
 6. Move one file at a time into the target `mu-plugins` directory using an atomic same-filesystem rename where the host permits it.
 7. Confirm WordPress front page, login, REST index, WooCommerce checkout, cron/Action Scheduler, and error log after every activation group.
 8. Leave all default-off capabilities disabled until their individual acceptance gates pass.
