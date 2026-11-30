@@ -13,6 +13,9 @@
 - [x] Deploy the additive Directory mobile navigation guard without overwriting the protected menu implementation; production serves version `0.1.0` and StartHost records the exact new file as completed.
 - [x] Complete the live 320/375/390/430px matrix on Home, Categories, Businesses, Events, Jobs, Classifieds, Add Listing/Registration, and Dashboard/Sign In: 32/32 combinations have no horizontal overflow, the production guard is active, and every visible Menu control remains inside the viewport. Registration and Sign In were corrected in `0.1.1` so their desktop Add Listing control cannot push Search, Account, or Menu off screen.
 - [x] Recheck Social Home, Services, Website Checker, Shop, Business Essentials, Social Growth, Lead Assistant, Local SEO, Done-for-You, and Review Appeal at 320/390/430px: no horizontal overflow, broken images, circular placeholders, visible provider branding, or gift/travel/wallet remnants. The Website Checker shares the same menu and exposes all six links after its mobile Menu control opens.
+- [x] Audit all three live Shop pages and all 44 unique linked product pages: visible media and mobile structure pass; exact evidence shows retired post `53641` is counted and then CSS-hidden, causing 48 reported results but 47 rendered cards.
+- [x] Stage and behavior-test a Social-only query-level exclusion for retired post `53641` without changing its record, protected one-shot `0.1.9`, live SKU `53757`, checkout, orders, or administration.
+- [ ] Run the exact retired-product exclusion candidate through the final Rafter scan, deploy with rollback, and verify 47/47 count/card consistency across all Shop pages.
 
 ## Directory must-use consolidation gate
 

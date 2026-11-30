@@ -1053,3 +1053,10 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Confirmed the Shop count defect precisely: WooCommerce reports 48 results, while 47 render because retired post `53641` is still counted and then hidden by CSS in protected one-shot `0.1.9`. The safe frontend/catalog repair is query-level exclusion of that retired product, not removing the CSS before the query is fixed and not reactivating the old SKU.
 - Confirmed a presentation issue rather than a missing-media defect: 19 product pages reuse the same generic `3-1-1.webp` image. Unique on-brand product art remains a Cursor/catalog-content polish item; no live media record was replaced in this read-only pass.
 - No cart, checkout, payment, quote, form, account, order, or customer state was changed.
+
+## 2026-11-30 — Retired-product count repair candidate
+
+- Added a Social-only WooCommerce query correction that excludes exact retired post `53641` before product totals and pagination are calculated, while preserving the record for historical orders and leaving administration available.
+- The correction uses the configured WordPress home host rather than the request Host, merges with existing positive exclusions, contains no SQL, request input, output rendering, network call, product mutation, checkout, payment, order, or deletion path.
+- Focused behavior, the full 49 Node / 26 PHP / 73 deploy-lint regression, checksum verification, local secret review, and the manual OWASP review pass.
+- The candidate remains staged and undeployed. Its query surface requires the exact final remote Rafter fast scan, which is quota-blocked at 16/16; paid Plus is not authorized.

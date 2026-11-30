@@ -1646,3 +1646,18 @@ No availability result was produced by bypassing a challenge or using an authent
 | White label and subject separation | PASS — no visible FormWise branding and no gift-card, travel-stay, or wallet copy on audited product pages |
 | Product media uniqueness | POLISH NEEDED — 19 linked products reuse the same `3-1-1.webp` generic brand image even though every linked page has visible media |
 | Financial/customer action | NOT PERFORMED — no add-to-cart, checkout, order, payment, quote, login, form, or account mutation |
+
+## 2026-11-30 retired-product query repair candidate
+
+| Check | Result |
+|---|---|
+| Exact scope | PASS — only post `53641` is appended to public Social `post__not_in` product-query state |
+| Host boundary | PASS — configured `home_url()` must resolve to `branddad.social` or `www.branddad.social`; request Host is not trusted |
+| Administration/history | PASS — WordPress administration is untouched and no product/order record is mutated or deleted |
+| Existing query exclusions | PASS — positive existing exclusions are preserved, invalid/nonpositive values are discarded, and duplicates collapse |
+| Directory isolation | PASS — Directory-configured queries are unchanged |
+| Focused verification | PASS — PHP lint and behavior test |
+| Full regression | PASS — 49 Node contracts, 26 PHP behavior tests, and 73 deployment PHP lints |
+| Release integrity | PASS — production checksum manifest includes the exact candidate and excludes staging helpers |
+| Manual OWASP review | PASS — `BRANDDAD_RETIRED_PRODUCT_CATALOG_SECURITY_REVIEW.md` |
+| Remote Rafter | BLOCKED — standard quota remains 16/16; candidate is not approved for deployment |

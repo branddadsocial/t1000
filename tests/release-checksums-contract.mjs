@@ -42,6 +42,7 @@ assert.match(stagingRows, /bds-000-staging-report-stages-acceptance-mu\.php/);
 assert.match(productionRows, /00-bds-directory-import-retirement-guard-mu\.php/);
 assert.match(productionRows, /000-bds-directory-smart-profile-links-mu\.php/);
 assert.match(productionRows, /zzzzz-bds-dfy-official-promotion-hotfix-mu\.php/);
+assert.match(productionRows, /bds-retired-product-catalog-exclusion-mu\.php/);
 assert.doesNotMatch(
 	productionRows,
   /bds-000-staging-report-stages-acceptance-mu\.php/,

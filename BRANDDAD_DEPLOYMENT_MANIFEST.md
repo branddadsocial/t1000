@@ -86,6 +86,12 @@ This additive guard is staged only. Exact live-source capture proved that `bds_m
 
 This additive candidate extends the confirmed-payment task boundary to 17 exact staff-delivered catalog products and adds idempotent cancellation/full-refund stop notes. It does not publish checkout, change prices, create charges, or make Done-for-You self-service. Keep it undeployed until the exact final revision passes the required standard Rafter scan, then verify paid/unpaid/replay/cancel/refund behavior on staging with rollback and no production charge.
 
+### Next Social retired-product count repair (not in the immutable 2026-11-20 archive)
+
+- `deploy/bds-retired-product-catalog-exclusion-mu.php` version `0.1.0`
+
+This additive candidate excludes only retired product post `53641` from public WooCommerce product queries before totals and page ranges are calculated. It preserves the product record for historical orders and keeps WordPress administration unchanged. It does not alter product data, price, checkout, payment, order, or the protected one-shot module. Keep it undeployed until the exact release revision passes the required standard Rafter scan; then verify a total of 47 live cards, internally consistent page ranges, live SKU `53757`, direct historical-order administration, and exact rollback.
+
 Never add these values to Git, frontend JavaScript, a public upload, or this manifest:
 
 - `BDS_FORMWISE_EXECUTION_KEY`: least-privilege execution key.
