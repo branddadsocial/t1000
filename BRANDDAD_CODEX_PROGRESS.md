@@ -1066,3 +1066,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Audited all 44 unique linked Social product pages at 390 px. Every page exposes one compact shared Menu containing Services, Get Featured, Account, Contact, and List my business free; one shared footer; one visible H1; no overflow; no broken visible media; no provider branding; and no gift/travel/wallet leakage.
 - Confirmed the live quote-first defect without creating a cart or order: six Music products plus Complete AI Starter, Growth, and Pro show a `Buy this service` link that reloads the same product page. It does not open checkout, but the wording is misleading.
 - The already-staged exact-slug quote guard is the single approved repair and changes those controls to `Request a written scope`. No overlapping frontend patch was created. Deployment remains tied to the one final standard scan and rollback-safe hosted acceptance.
+
+## 2026-11-30 — Single-scan clean-worktree preflight
+
+- Created an isolated detached worktree so the eventual one standard Rafter scan cannot include the active worktree's three Cursor-owned modifications, screenshots, or rollback artifacts.
+- The first clean checkout correctly caught a cross-platform checksum reproducibility flaw before any scan was spent. Two manifest rows had been generated from translated working bytes.
+- Corrected the two rows to committed canonical-LF hashes, requested LF in `.gitattributes`, and hardened the checksum contract to normalize only CRLF to LF while rejecting every other byte difference. Deployment instructions now require archives built from committed Git blobs.
+- Clean commit `38eed849f883bda2e31e17779a0db7d79a4b2b10` passes 49/49 Node contracts, 26/26 PHP behavior tests, 73/73 deployment PHP lints, release checksums, `git diff --check`, and local `rafter secrets .`; the worktree remains clean.
+- No remote fast scan or paid Plus scan was used. `BRANDDAD_FINAL_SECURITY_SCAN_SCOPE.md` remains the exact one-pass procedure after the standard quota resets.

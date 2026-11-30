@@ -1685,4 +1685,4 @@ No availability result was produced by bypassing a challenge or using an authent
 | Canonical hash reconciliation | FIXED — AI Commercial Catalog and AI Launch Pages hashes now match the committed LF blobs |
 | Line-ending policy | FIXED — `.gitattributes` requests LF and the checksum contract canonicalizes only CRLF to LF before hashing; no other byte is ignored |
 | Scan consumption | NONE — only local contracts and `rafter secrets .` ran; no remote fast or paid Plus scan was used |
-| Final clean preflight | PENDING — update the detached worktree to the correction commit and rerun all gates before freezing the scan revision |
+| Final clean preflight | PASS at `38eed849f883bda2e31e17779a0db7d79a4b2b10` — 49 Node, 26 PHP behavior, 73 deployment PHP lints, checksum contract, diff check, and local secret scan all pass with a clean worktree |
