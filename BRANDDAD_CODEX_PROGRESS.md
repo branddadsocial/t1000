@@ -1,5 +1,13 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — consolidated non-video launch acceptance
+
+- Reconciled every installed Social staging acceptance endpoint. Nineteen exact-host suites pass completely, including authentication, account linking, tenant isolation, paid-task idempotency, subscription renewal/cancellation/reactivation, refunds, provider-cost accounting, sales recommendations, lead consent, monitoring, AI retry/failure behavior, and cleanup.
+- The paid fulfillment suite proves unpaid orders create no staff task, a confirmed payment creates exactly one task, and a duplicate payment notification creates no second task. It also proves the accepted-quote Done-for-You admin-order path without enabling public checkout or using a real gateway.
+- The only non-passing suite is the intentionally bounded 5,000-event analytics truncation stress fixture, which stopped with `host_execution_ceiling`; it does not affect checkout, fulfillment, subscriptions, or customer AI execution.
+- Anonymous staging storefront checks confirm Cart, Checkout, and the sample product remain protected by WooCommerce Coming Soon. The exact admin-only access helper is installed; the browser safety interstitial was not bypassed.
+- Re-ran the complete branch regression: 61/61 Node contracts, 79/79 deployable PHP lints, and 36/36 standalone PHP tests pass. AI Video Studio remains deferred by owner instruction; no JustAnotherPanel configuration was touched.
+
 ## 2026-11-30 — Directory location routing, retired-trigger guard, and preloader reliability live
 
 - Uploaded unchanged scanned Directory router `007-bds-directory-section-results-router-mu.php` `0.1.0`, preserved an exact current `wp-config.php` copy under the server-side `_bds_tmp` rollback folder, and enabled only `BDS_DIRECTORY_SECTION_RESULTS_ROUTER_ENABLED` before WordPress loads.

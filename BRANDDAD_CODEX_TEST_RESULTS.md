@@ -1,5 +1,12 @@
 # BrandDad Codex test results
 
+## 2026-11-30 — consolidated hosted acceptance and full regression
+
+- Queried every installed exact-host staging acceptance report without using a payment gateway. Nineteen suites are complete: account link 30/30, AI failure 9/9, AI retry 14/14, Airbnb one-case 26/26, authentication 9/9, customer API 17/17, customer inquiries 34/34, Featured billing 28/28, follow-up consent 26/26, lifecycle 12/12, lifecycle boundary 15/15, paid fulfillment 18/18, provider cost 24/24, report stages 10/10, sales assistant 31/31, sales lead 34/34, subscription lifecycle 41/41, website monitoring 27/27, and Woo refund 30/30.
+- The separate 5,000-event analytics truncation stress fixture remains incomplete at 8/11 with the explicit `host_execution_ceiling` stop. It cleaned its bounded fixture and is not a payment, entitlement, AI delivery, or customer-journey failure.
+- Anonymous staging requests confirm Home is HTTP 200/noindex while Cart, Checkout, and the sample product remain behind WooCommerce Coming Soon. The exact administrator-only storefront helper is installed, but authenticated visual acceptance remains blocked by the browser safety interstitial and was not bypassed.
+- Full local regression passed: 61/61 Node contracts, 79/79 deployable PHP syntax checks, and 36/36 standalone PHP behavior tests.
+
 ## 2026-11-30 Directory specialized-results production acceptance
 
 - `php tests/directory-section-results-router-test.php` — PASS.
