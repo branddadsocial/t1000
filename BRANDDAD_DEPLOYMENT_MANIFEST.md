@@ -287,12 +287,12 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 ## 2026-11-30 SEO Intelligence & Indexing Manager candidate
 
-- `013-bds-seo-intelligence-manager-mu.php` `0.1.1`
-- Canonical-LF SHA-256: `9D48874DD0539C70392ADFC1D8D187FC9A8F68F7AFB7E184B5652ABCE2DED8EC`.
+- `013-bds-seo-intelligence-manager-mu.php` `0.1.2`
+- Canonical-LF SHA-256: `30E6D70C25CC06C1AB4EC3807136483F0369A12F5F5AC0A11CA91D42674B1CB3`.
 - Install independently on Social and Directory only after the exact revision passes the single standard Rafter scan and isolated WordPress acceptance. It provides local private inventory/metrics/jobs/audit/editorial tables, safe same-host technical monitoring, verified-data opportunities, bounded schedules/budgets/retention, admin controls, client owner scope, core/news sitemap support, and fail-closed Search Console/IndexNow adapters.
 - It does not change pricing, checkout, orders, subscriptions, public content, URLs, redirects, robots/noindex, account identity, or customer CMS data. It does not use Google's restricted Indexing API or automate Money Robot backlinks.
 - Server-only optional constants: `BDS_SEO_GSC_PROPERTY`, either `BDS_SEO_GSC_ACCESS_TOKEN` or the refresh-token trio, `BDS_SEO_INDEXNOW_KEY`, and `BDS_SEO_INDEXNOW_KEY_LOCATION`. Never add them to Git or frontend JavaScript. `BDS_SEO_GSC_ALLOW_SITEMAP_SUBMIT` defaults off.
-- Staging-only helper: `bds-000-staging-seo-manager-acceptance-mu.php` `0.1.1`, canonical-LF SHA-256 `F0155C9F51553DF25E1DE237021016A6BDED1A9BE372893D12E9627BAED05D6B`. It belongs only on `staging-branddad-social.stackstaging.com`, invokes no provider/worker/gateway, cleans exact fixtures, and must never enter production.
+- Staging-only helper: `bds-000-staging-seo-manager-acceptance-mu.php` `0.1.2`, canonical-LF SHA-256 `EC79B7808CCF196AFD72CCE686EDCD0B6A1D758C4625247D144968F41D73E49B`. It belongs only on `staging-branddad-social.stackstaging.com`, invokes no provider/worker/gateway, verifies the administrator action hook without invoking it, cleans exact fixtures, and must never enter production.
 - Rollback: pause crawl/providers, remove the additive core, restore the database backup only if rollback policy requires removal of new private tables; never delete customer/order/subscription/lifecycle data. Removing the helper after acceptance requires no customer-data rollback.
 - Production rollout evidence: core `0.1.1` was deployed independently to Social and Directory after Stackstaging passed 14/14 exact-host acceptance checks and Rafter scan `1f894f18-bc72-4005-a7a2-2a4c29061fbd` returned zero errors. The helper remains staging-only.
 

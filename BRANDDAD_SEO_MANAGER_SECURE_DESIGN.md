@@ -82,6 +82,44 @@ Boundaries are browser-to-edge, edge-to-WordPress, WordPress-to-database, WordPr
 
 Refuse-list review: no homegrown auth/crypto, raw SQL concatenation, unbounded fetch, request-selected owner, unrestricted redirect, credential UI, unsupported Google Indexing API, spam backlink automation, or automatic destructive SEO change is permitted.
 
+## Administrator operational controls (0.1.2 design)
+
+The administrator page adds four narrow operational actions: discover eligible local content, run one bounded worker batch, pause all automation, and resume all automation. These actions reuse WordPress's existing `admin-post.php` boundary and do not add a public REST route, provider authorization, arbitrary URL input, content mutation, or new dependency.
+
+### Authentication, authorization, and input contract
+
+- The human principal is the current WordPress cookie-session user. Every action requires `manage_options`; missing authority fails with WordPress's standard denial.
+- Mutations are POST-only through the fixed `admin_post_bds_seoim_admin_action` hook. Each form carries an action-bound WordPress nonce verified with `check_admin_referer`.
+- The entire request is capped at 2 KiB before parsing. The only accepted business field is `task`, and its complete allowlist is `discover`, `worker`, `pause_all`, or `resume_all`; unknown tasks fail closed.
+- The handler never accepts site IDs, owner IDs, URLs, SQL fragments, provider names, credentials, counts, schedules, or redirects. It derives the system site from canonical WordPress configuration.
+- The response is a same-origin `wp_safe_redirect` to a fixed Tools page with one allowlisted status code. Raw input, exception text, database output, and provider output never enter the redirect or administrator notice.
+- Administrator actions are limited per authenticated user to six requests per minute. Discovery remains idempotent through the existing unique job keys; the worker remains capped at ten jobs per invocation.
+
+### State integrity and audit
+
+- Pause/resume uses the existing three fixed booleans (`crawl`, `providers`, `recommendations`), the revisioned state record, and the existing stale-safe option lock. The administrator form submits no desired state or revision.
+- Discover and pause/resume create bounded audit records containing only fixed action/status fields and actor ID. The worker already records per-job outcomes and does not log page/provider bodies or secrets.
+- Controls do not call Search Console, IndexNow, WarpIndex, FormWise, or any paid provider directly. A worker can process only jobs already accepted by the fail-closed queue and its existing provider/crawl budgets.
+
+### Trust boundary and STRIDE delta
+
+```text
+[Admin browser] -> [WordPress cookie + nonce + manage_options] -> [fixed admin-post handler]
+                                                            -> [revisioned local control option]
+                                                            -> [idempotent bounded local job queue]
+```
+
+- **Spoofing/elevation:** an unauthenticated, non-admin, or nonce-less caller cannot execute the handler.
+- **Tampering:** the caller cannot name a site, URL, provider, count, or state field; all mutations map from a four-value task allowlist.
+- **Repudiation:** successful actions name the current administrator and fixed action in the existing audit ledger.
+- **Disclosure:** only fixed status codes are returned; the dashboard continues escaping all dynamic output.
+- **Denial/cost abuse:** per-user throttling, 2 KiB input ceiling, 100-post discovery ceiling, ten-job worker ceiling, idempotent job keys, and provider budgets limit repeated clicks.
+- Abuse twin “run discovery” -> “enqueue arbitrary/duplicate URLs” is blocked by local published-post enumeration, canonical-host enforcement, and unique job keys.
+- Abuse twin “run worker” -> “spend unlimited provider credits” is blocked by the ten-job batch cap, provider configuration checks, and daily provider budgets.
+- Abuse twin “pause/resume” -> “change unrelated settings” is blocked by a fixed all-three-state mapping and existing revisioned option lock.
+
+Residual risk: a compromised WordPress administrator can repeatedly request bounded work, as they already can through the authenticated REST endpoints. The additional per-user throttle reduces accidental or abusive repetition; WordPress administrator account security remains the governing boundary. No refuse-list item is accepted.
+
 ## Isolated staging acceptance
 
 The staging helper is pinned to the canonical Stackstaging `home_url()` host, one-time report, and stale-safe lock. It reuses only the two exact-marked existing non-admin fixture users; creates one `.invalid`, exact-marker site/URL and one idempotent non-executed job; tests owner/foreign-owner isolation, minimized output, unsafe-URL denial, and schema presence; invokes no worker, gateway, provider, email, or external request; and deletes only its exact marker rows in `finally`. Its public report contains only fixed booleans, bounded error codes, version, and completion time, and the route repeats the canonical-host permission check. Production registers neither the runner nor the route.

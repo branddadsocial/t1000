@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad SEO Intelligence & Indexing Manager
  * Description: Private multi-site SEO inventory, verified search intelligence, safe indexing notifications, and bounded technical monitoring.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: BrandDad Social
  */
 
@@ -12,9 +12,10 @@ if ( defined( 'BDS_SEOIM_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SEOIM_VERSION', '0.1.1' );
+define( 'BDS_SEOIM_VERSION', '0.1.2' );
 define( 'BDS_SEOIM_SCHEMA_VERSION', '1' );
 define( 'BDS_SEOIM_MAX_BODY', 8192 );
+define( 'BDS_SEOIM_ADMIN_MAX_BODY', 2048 );
 define( 'BDS_SEOIM_MAX_HTML', 524288 );
 define( 'BDS_SEOIM_MAX_LINKS', 200 );
 define( 'BDS_SEOIM_MAX_JOBS_RUN', 10 );
@@ -1531,20 +1532,138 @@ function bds_seoim_admin_menu() {
 }
 add_action( 'admin_menu', 'bds_seoim_admin_menu' );
 
+function bds_seoim_admin_rate_limit( $user_id ) {
+	$key   = 'bds_seoim_admin_' . absint( $user_id );
+	$count = absint( get_transient( $key ) );
+	if ( $count >= 6 ) {
+		return false;
+	}
+	set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+	return true;
+}
+
+function bds_seoim_set_all_paused( $paused ) {
+	$lock = 'bds_seoim_controls_lock';
+	$now  = time();
+	if ( ! add_option( $lock, $now, '', false ) ) {
+		if ( absint( get_option( $lock, 0 ) ) < $now - 30 ) {
+			delete_option( $lock );
+		}
+		if ( ! add_option( $lock, $now, '', false ) ) {
+			return false;
+		}
+	}
+	try {
+		$state = bds_seoim_state();
+		$value = true === $paused;
+		if ( count( array_filter( $state['paused'] ) ) !== ( $value ? 3 : 0 ) ) {
+			$state['paused'] = array( 'crawl' => $value, 'providers' => $value, 'recommendations' => $value );
+			++$state['revision'];
+			$state['updated_at'] = gmdate( 'c' );
+			update_option( 'bds_seoim_state_v1', $state, false );
+		}
+	} finally {
+		delete_option( $lock );
+	}
+	return true;
+}
+
+function bds_seoim_admin_action() {
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : '';
+	if ( 'POST' !== $method ) {
+		wp_die( esc_html__( 'This action requires a POST request.', 'branddad' ), '', array( 'response' => 405 ) );
+	}
+	if ( isset( $_SERVER['CONTENT_LENGTH'] ) && absint( $_SERVER['CONTENT_LENGTH'] ) > BDS_SEOIM_ADMIN_MAX_BODY ) {
+		wp_die( esc_html__( 'Request is too large.', 'branddad' ), '', array( 'response' => 413 ) );
+	}
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to run this action.', 'branddad' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'bds_seoim_admin_action' );
+	$user_id = get_current_user_id();
+	if ( ! bds_seoim_admin_rate_limit( $user_id ) ) {
+		wp_safe_redirect( admin_url( 'tools.php?page=branddad-seo-intelligence&seoim_status=rate_limited' ) );
+		exit;
+	}
+	$task = isset( $_POST['task'] ) && is_scalar( $_POST['task'] ) ? sanitize_key( wp_unslash( (string) $_POST['task'] ) ) : '';
+	if ( ! in_array( $task, array( 'discover', 'worker', 'pause_all', 'resume_all' ), true ) ) {
+		wp_safe_redirect( admin_url( 'tools.php?page=branddad-seo-intelligence&seoim_status=invalid_task' ) );
+		exit;
+	}
+	$site_id = bds_seoim_ensure_system_site();
+	$status  = 'action_failed';
+	if ( 'discover' === $task ) {
+		$count  = bds_seoim_discover_posts( 100 );
+		$status = 'discovery_queued';
+		bds_seoim_audit( 'manual_discovery', 'site', $site_id, array( 'status' => 'queued', 'reason' => (string) $count ), $user_id );
+	} elseif ( 'worker' === $task ) {
+		bds_seoim_run_jobs();
+		$status = 'worker_completed';
+		bds_seoim_audit( 'manual_worker', 'site', $site_id, array( 'status' => 'completed' ), $user_id );
+	} else {
+		$paused = 'pause_all' === $task;
+		if ( bds_seoim_set_all_paused( $paused ) ) {
+			$status = $paused ? 'automation_paused' : 'automation_resumed';
+			bds_seoim_audit( 'controls_updated', 'seo_manager', 0, array( 'status' => $paused ? 'paused' : 'resumed', 'revision' => bds_seoim_state()['revision'] ), $user_id );
+		} else {
+			$status = 'controls_busy';
+		}
+	}
+	wp_safe_redirect( admin_url( 'tools.php?page=branddad-seo-intelligence&seoim_status=' . $status ) );
+	exit;
+}
+add_action( 'admin_post_bds_seoim_admin_action', 'bds_seoim_admin_action' );
+
+function bds_seoim_admin_action_form( $task, $label, $class = 'button' ) {
+	?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin:0 8px 8px 0">
+		<input type="hidden" name="action" value="bds_seoim_admin_action">
+		<input type="hidden" name="task" value="<?php echo esc_attr( $task ); ?>">
+		<?php wp_nonce_field( 'bds_seoim_admin_action' ); ?>
+		<button type="submit" class="<?php echo esc_attr( $class ); ?>"><?php echo esc_html( $label ); ?></button>
+	</form>
+	<?php
+}
+
 function bds_seoim_admin_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You are not allowed to view this page.', 'branddad' ) );
 	}
 	$summary = bds_seoim_summary();
 	$opps    = bds_seoim_opportunities( bds_seoim_ensure_system_site(), 10 );
+	$status  = isset( $_GET['seoim_status'] ) && is_scalar( $_GET['seoim_status'] ) ? sanitize_key( wp_unslash( (string) $_GET['seoim_status'] ) ) : '';
+	$notices = array(
+		'discovery_queued'  => array( 'success', __( 'Eligible local content was added to the bounded inspection queue.', 'branddad' ) ),
+		'worker_completed'  => array( 'success', __( 'One bounded worker batch completed.', 'branddad' ) ),
+		'automation_paused' => array( 'warning', __( 'SEO automation is paused.', 'branddad' ) ),
+		'automation_resumed'=> array( 'success', __( 'SEO automation resumed.', 'branddad' ) ),
+		'rate_limited'      => array( 'error', __( 'Too many actions were requested. Wait one minute and try again.', 'branddad' ) ),
+		'invalid_task'      => array( 'error', __( 'That SEO action is not available.', 'branddad' ) ),
+		'controls_busy'     => array( 'error', __( 'SEO controls are busy. Refresh and try again.', 'branddad' ) ),
+		'action_failed'     => array( 'error', __( 'The SEO action did not complete.', 'branddad' ) ),
+	);
 	?>
 	<div class="wrap"><h1><?php esc_html_e( 'BrandDad SEO Intelligence', 'branddad' ); ?></h1>
+	<?php if ( isset( $notices[ $status ] ) ) : ?><div class="notice notice-<?php echo esc_attr( $notices[ $status ][0] ); ?> is-dismissible"><p><?php echo esc_html( $notices[ $status ][1] ); ?></p></div><?php endif; ?>
 	<p><?php esc_html_e( 'Verified search data is labeled by source. Unknown indexing state is never counted as unindexed.', 'branddad' ); ?></p>
 	<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:1000px">
 	<?php foreach ( array( 'Total URLs' => $summary['inventory']['total_urls'], 'Checked' => $summary['inventory']['checked_urls'], 'Verified indexed' => $summary['inventory']['verified_indexed'], 'Index unknown' => $summary['inventory']['index_unknown'], '28-day clicks' => $summary['search_28d']['clicks'], '28-day impressions' => $summary['search_28d']['impressions'] ) as $label => $value ) : ?>
 	<div class="card"><h2 style="margin-top:0"><?php echo esc_html( $label ); ?></h2><p style="font-size:1.5rem"><?php echo esc_html( number_format_i18n( $value ) ); ?></p></div>
 	<?php endforeach; ?>
 	</div>
+	<h2><?php esc_html_e( 'Operations', 'branddad' ); ?></h2>
+	<p><?php esc_html_e( 'Discover adds up to 100 eligible local pages to the queue. Run worker processes at most 10 queued jobs. Neither action bypasses provider configuration or daily budgets.', 'branddad' ); ?></p>
+	<?php
+	bds_seoim_admin_action_form( 'discover', __( 'Discover local content', 'branddad' ), 'button button-primary' );
+	bds_seoim_admin_action_form( 'worker', __( 'Run bounded worker', 'branddad' ) );
+	$all_paused = 3 === count( array_filter( $summary['controls']['paused'] ) );
+	if ( $all_paused ) {
+		bds_seoim_admin_action_form( 'resume_all', __( 'Resume automation', 'branddad' ) );
+	} else {
+		bds_seoim_admin_action_form( 'pause_all', __( 'Pause automation', 'branddad' ), 'button button-secondary' );
+	}
+	?>
+	<p><strong><?php esc_html_e( 'Automation:', 'branddad' ); ?></strong> <?php echo $all_paused ? esc_html__( 'Paused', 'branddad' ) : esc_html__( 'Active', 'branddad' ); ?> &nbsp; <strong><?php esc_html_e( 'Jobs:', 'branddad' ); ?></strong> <?php echo esc_html( wp_json_encode( $summary['jobs'] ) ); ?></p>
 	<h2><?php esc_html_e( 'Provider readiness', 'branddad' ); ?></h2><table class="widefat striped"><thead><tr><th>Provider</th><th>Configured</th><th>Source</th></tr></thead><tbody>
 	<?php foreach ( $summary['providers'] as $name => $provider ) : ?><tr><td><?php echo esc_html( ucwords( str_replace( '_', ' ', $name ) ) ); ?></td><td><?php echo $provider['configured'] ? esc_html__( 'Yes', 'branddad' ) : esc_html__( 'No', 'branddad' ); ?></td><td><?php echo esc_html( $provider['source'] ); ?></td></tr><?php endforeach; ?>
 	</tbody></table>

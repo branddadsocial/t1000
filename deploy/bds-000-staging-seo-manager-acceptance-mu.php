@@ -2,15 +2,15 @@
 /**
  * Plugin Name: BrandDad Staging SEO Manager Acceptance
  * Description: Exact-host, one-time database/authz/idempotency acceptance for the SEO Intelligence Manager without provider calls.
- * Version: 0.1.1
+ * Version: 0.1.2
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_STAGING_SEOIM_VERSION', '0.1.1' );
+define( 'BDS_STAGING_SEOIM_VERSION', '0.1.2' );
 define( 'BDS_STAGING_SEOIM_HOST', 'staging-branddad-social.stackstaging.com' );
-define( 'BDS_STAGING_SEOIM_REPORT', 'bds_staging_seoim_acceptance_v2' );
-define( 'BDS_STAGING_SEOIM_MARKER', 'seoim-acceptance-v2' );
+define( 'BDS_STAGING_SEOIM_REPORT', 'bds_staging_seoim_acceptance_v3' );
+define( 'BDS_STAGING_SEOIM_MARKER', 'seoim-acceptance-v3' );
 
 function bds_staging_seoim_is_host() {
 	return BDS_STAGING_SEOIM_HOST === strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
@@ -27,6 +27,7 @@ function bds_staging_seoim_checks() {
 		array(
 			'exact_staging_host',
 			'dependencies_loaded',
+			'admin_control_hook_registered',
 			'tables_created',
 			'system_site_registered',
 			'fixture_users_verified',
@@ -93,7 +94,7 @@ function bds_staging_seoim_run() {
 	if ( ! bds_staging_seoim_is_host() || get_option( BDS_STAGING_SEOIM_REPORT, false ) ) {
 		return;
 	}
-	$lock = 'bds_staging_seoim_lock_v2';
+	$lock = 'bds_staging_seoim_lock_v3';
 	if ( ! add_option( $lock, time(), '', false ) ) {
 		if ( absint( get_option( $lock, 0 ) ) >= time() - 300 ) {
 			return;
@@ -110,8 +111,9 @@ function bds_staging_seoim_run() {
 	$entitlement_filter_added = false;
 	try {
 		$checks['exact_staging_host'] = bds_staging_seoim_is_host();
-		$checks['dependencies_loaded'] = function_exists( 'bds_seoim_summary' ) && function_exists( 'bds_seoim_enqueue' ) && function_exists( 'bds_seoim_rest_me_summary' );
-		if ( ! $checks['dependencies_loaded'] ) {
+		$checks['dependencies_loaded'] = function_exists( 'bds_seoim_summary' ) && function_exists( 'bds_seoim_enqueue' ) && function_exists( 'bds_seoim_rest_me_summary' ) && function_exists( 'bds_seoim_admin_action' );
+		$checks['admin_control_hook_registered'] = 10 === has_action( 'admin_post_bds_seoim_admin_action', 'bds_seoim_admin_action' );
+		if ( ! $checks['dependencies_loaded'] || ! $checks['admin_control_hook_registered'] ) {
 			throw new RuntimeException( 'dependencies_unavailable' );
 		}
 		bds_seoim_install();
