@@ -82,6 +82,8 @@ assert.match(productionRows, /003-bds-directory-creator-discovery-mu\.php/);
 assert.match(productionRows, /004-bds-local-control-plane-mu\.php/);
 assert.match(productionRows, /005-bds-ai-video-jobs-mu\.php/);
 assert.match(productionRows, /006-bds-video-editor-projects-mu\.php/);
+  assert.match(productionRows, /007-bds-directory-section-results-router-mu\.php/);
+  assert.match(productionRows, /008-bds-directory-free-rsvp-mu\.php/);
 assert.match(productionRows, /001-bds-directory-device-router-mu\.php/);
 assert.match(productionRows, /002-bds-directory-social-analytics-mu\.php/);
 assert.match(productionRows, /zzzzz-bds-dfy-official-promotion-hotfix-mu\.php/);

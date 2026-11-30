@@ -288,6 +288,16 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Do not advertise or render an external-ticket CTA until one real owner-authorized Event fixture proves the stored field, Events-type association, absolute HTTPS validation, disclosure, and rollback. The CTA text must make clear that the visitor continues to the organizer's provider; use `rel="noopener noreferrer nofollow"`.
 - Paid native tickets, deposits, attendee exports, and payouts remain unavailable pending the separate Connect/legal/privacy lifecycle approvals.
 
+## 2026-11-30 Free RSVP backend handoff
+
+- Backend candidate: `deploy/008-bds-directory-free-rsvp-mu.php` `0.1.0`; default off, undeployed, and account-required. It creates no Event listing and does not alter Directorist fields.
+- Cursor must keep every RSVP UI hidden/unavailable until `BDS_DIRECTORY_FREE_RSVP_ENABLED` is true and the separately reviewed `bds_directory_rsvp_event_eligible` adapter authorizes the exact Event.
+- Public availability exposes only `available`, `not_open`, `closed`, `full`, or `unavailable`, plus maximum party size only when available. Do not show an exact attendee/reserved count.
+- RSVP create requires the signed-in account, party size, exact event-operations consent, and a new 16–64 character idempotency key. This is not marketing consent. Explain that the organizer can see the account name/email for event operations.
+- Customer UI states: sign in, unavailable, not open, closed, full, consent, creating, confirmed, cancelled, conflict, and checked-in cancellation denial. Customer list/cancel is owner scoped.
+- Organizer UI states: unavailable, config revision conflict, capacity below reserved, private paginated attendee list, active/cancelled/checked-in, replay-safe check-in, and explicit persistence-review errors. Never expose this list publicly or to AI.
+- There is no guest RSVP, email, QR, export, staff role, waitlist, payment, order, ticket, refund, payout, or external provider in this revision. Do not imply those features work.
+
 ## 2026-11-30 complete Shop inventory handoff
 
 - Live Shop pagination currently says `Showing 17–32 of 48 results` on page 2, but page 2 contains only 15 product cards; the complete rendered total is 47, not 48.

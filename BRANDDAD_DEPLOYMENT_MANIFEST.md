@@ -214,6 +214,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Location is required; keyword is optional. Section, ids, keyword, category, and referral are bounded allowlists. Unknown values are dropped. There is no database write, remote request, authentication, commerce, or listing mutation.
 - Keep disabled until the final standard scan and Directory staging prove Events/Jobs/Classifieds location-only and keyword searches, truthful empty states, chosen-location visibility, back/forward, referral preservation, no loops, mobile 320/375/390/430, caching, logs, and rollback.
 
+## 2026-11-30 next Directory Free RSVP candidate
+
+- `008-bds-directory-free-rsvp-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `739411A8B45F90F83E436E0A946FCE956AC0ED67076BEF9401930ADCBD8E7ADC`.
+- Default-off, account-required free RSVP core extending an existing Directorist Event: owner configuration, coarse availability, operations consent, HMAC idempotency, account rate cap, one active RSVP/account/event, event-locked capacity, customer list/cancel, private owner attendee list, and replay-safe check-in.
+- Event eligibility adapter defaults deny. No guest input, email, export, QR, staff delegation, waitlist, hard deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, remote call, upload, or provider credential is included.
+- Keep disabled until the final standard scan, authoritative Event adapter, and Directory staging owner/attendee isolation, nonce, capacity-race/failure, cancel/rebook/check-in, privacy, mobile/accessibility, logs, backup, and rollback acceptance pass.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`

@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Directory Free RSVP private core
+
+- Added default-off `008-bds-directory-free-rsvp-mu.php` `0.1.0` for account-required free event reservations while preserving Directorist as the Event/owner source of truth.
+- Implemented owner optimistic configuration, coarse public availability, explicit event-operations consent, 8 KB fixed-shape input, HMAC idempotency, account rate cap, one active RSVP/account/event, event-locked capacity, read-after-write verification, customer list/cancel, owner-only private attendees, and replay-safe check-in.
+- Event eligibility defaults deny until an authoritative Directorist adapter is staged. No guest RSVP, email, export, QR, staff delegation, waitlist, retention deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, upload, fetch, or provider credential was added.
+- Focused runtime behavior covers creation/replay, capacity denial, cancellation/reuse, foreign cancellation denial, owner list, check-in replay, and checked-in cancellation denial. Production remains unchanged pending the final scan and hosted isolation/race/privacy/mobile acceptance.
+
 ## 2026-11-30 — Directory location-result routing and Event field audit
 
 - Reproduced the live specialized-section defect: after a valid Playa del Carmen location selection, the Events `all-listings` presentation still rendered “Choose a location” instead of the Directorist archive. The existing same-origin `search-result` endpoint accepts the location/type query and does not mix Dubai or Chicago content into the sampled response.

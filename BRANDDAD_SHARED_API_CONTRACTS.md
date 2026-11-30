@@ -333,6 +333,38 @@ This is a browser GET routing contract, not a REST API. It is unavailable unless
 
 Cursor must keep the selected location visible on the destination, provide Change location, and show the normal truthful empty state when no records exist. It must not restore the section landing template over a completed search.
 
+## Directory Free RSVP core
+
+The component is available only on `directory.branddad.social`, only when `BDS_DIRECTORY_FREE_RSVP_ENABLED` is literal `true`, and only for exact published Directorist listings authorized by the server filter `bds_directory_rsvp_event_eligible`. The filter defaults false. `BDS_DIRECTORY_FREE_RSVP_PAUSED=true` denies new configuration, RSVP, and check-in writes while owner/customer reads and customer cancellation remain available.
+
+### GET `/branddad/v1/events/{event_id}/rsvp-availability`
+
+Anonymous coarse projection: `available`, `not_open`, `closed`, `full`, or `unavailable`; `max_party_size` is nonzero only when available. No exact reservation count or attendee identity is public.
+
+### GET/PUT/PATCH `/branddad/v1/me/events/{event_id}/rsvp-config`
+
+Requires the existing authenticated WordPress session, exact Event eligibility, and `edit_post` permission. Write body maximum is 8 KB and exact fields are `revision`, `enabled`, `capacity` (1–10,000), `max_party_size` (1–10), and optional `opens_at`/`closes_at` Unix timestamps. Writes are event-locked and optimistic. Capacity cannot drop below active reservations.
+
+### POST `/branddad/v1/events/{event_id}/rsvps`
+
+Requires the signed-in account, `Idempotency-Key` of 16–64 allowlisted characters, and exact JSON `{ "party_size": 1..10, "event_operations_consent": true }`. The server derives attendee identity, enforces configuration/time/capacity, one active RSVP/account/event, account rate cap, event lock, HMAC idempotency, consent version, and read-after-write verification. Success returns a private opaque 32-character reference and status; it never returns another attendee.
+
+### GET `/branddad/v1/me/rsvps?page={1..100}`
+
+Returns only the current account's private RSVP records, 20 per page, no-store/noindex.
+
+### DELETE `/branddad/v1/me/rsvps/{reference}`
+
+Author-scoped cancellation. It preserves the record and releases capacity exactly once under the event lock. A checked-in RSVP cannot be cancelled.
+
+### GET `/branddad/v1/me/events/{event_id}/attendees?page={1..100}`
+
+Requires exact Event owner permission. Returns the private exact-event list, including current account display name/email for event operations, 20 per page. It is never public, cached, indexed, exported, or sent to AI by this core.
+
+### POST `/branddad/v1/me/events/{event_id}/attendees/{reference}/check-in`
+
+Requires exact Event owner permission. Active-record check-in is event-locked, stores server actor/time, verifies persistence, and is replay safe. No public scanner or QR route exists.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`
