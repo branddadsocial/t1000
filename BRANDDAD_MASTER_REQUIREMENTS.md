@@ -6,6 +6,8 @@ The 2026-11-29 directive adds Smart Profiles/Link-in-Bio, media kits, digital ca
 
 `BRANDDAD_MASTER_TASK_LEDGER.md` is the status authority for this expanded scope. A feature is complete only when that ledger says **COMPLETE AND VERIFIED** and links to supporting evidence.
 
+`BRANDDAD_PROMPT_SCOPE_RECONCILIATION.md` separates the immediate revenue-launch boundary from later social analytics, creator, video, NFC, administration, and cross-property expansion so no prompt item is silently omitted or falsely reported as operational.
+
 ## Product boundaries
 
 - BrandDad Social: sales, subscriptions, AI Studio, ongoing business services, specialty fulfillment.

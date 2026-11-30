@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Complete prompt-scope reconciliation
+
+- Reconciled the expanded Social, Directory, Smart Profile, analytics/creator, Video Studio, NFC, central-administration, and cross-property prompts against verified repository and hosted evidence.
+- Added `BRANDDAD_PROMPT_SCOPE_RECONCILIATION.md`, separating complete public work, built-but-unverified launch systems, external blockers, and genuinely unbuilt post-launch expansion.
+- Corrected the stale blocker text that still described QR as deferred; Smart Profile `0.6.0` and its pinned local assets remain staged, not production-live.
+- No product, checkout, payment, customer, listing, provider, credential, live page, or runtime configuration changed in this documentation-only batch. No Rafter credit was required or consumed.
+
 ## 2026-11-29 — Self-hosted Smart Profile QR
 
 - Extended the staged Directory Smart Profile candidate to `0.6.0` with a progressive-enhancement QR image and owner download for the stable canonical profile URL.
