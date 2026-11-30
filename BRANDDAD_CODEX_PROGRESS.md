@@ -1044,3 +1044,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Existing priced-product actions resolve to the current product/trial/subscription destinations; Done-for-You remains written-scope/contact first. No cart, checkout, form, order, or financial state was submitted.
 - Reproduced the remaining Social Sales Assistant defect at 320 px: one launcher and one dialog exist, but the dialog has no iframe/conversation and exposes only manual contact links. The exact fixed-Suite restore remains the pinned release candidate; it was not deployed around the mandatory Rafter gate.
 - Re-ran the complete local suite: 49 Node contracts, 25 PHP behavior tests, and 72 deployment PHP lints pass.
+
+## 2026-11-30 — Full Social Shop/product inventory acceptance
+
+- Audited all three Shop pages and every one of the 44 unique linked product-detail pages at a measured 390 px viewport.
+- All 47 rendered Shop cards have working media. All 44 linked detail pages load with one H1, no horizontal overflow, no broken image, no redirect drift, and visible product media. No FormWise name, gift-card, travel-stay, or wallet subject leakage was found.
+- Preserved the three human specialty services as contact-first and the three genuinely quote-only AI services without inventing prices or enabling checkout.
+- Confirmed the Shop count defect precisely: WooCommerce reports 48 results, while 47 render because retired post `53641` is still counted and then hidden by CSS in protected one-shot `0.1.9`. The safe frontend/catalog repair is query-level exclusion of that retired product, not removing the CSS before the query is fixed and not reactivating the old SKU.
+- Confirmed a presentation issue rather than a missing-media defect: 19 product pages reuse the same generic `3-1-1.webp` image. Unique on-brand product art remains a Cursor/catalog-content polish item; no live media record was replaced in this read-only pass.
+- No cart, checkout, payment, quote, form, account, order, or customer state was changed.

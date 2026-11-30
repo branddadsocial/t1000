@@ -1632,3 +1632,17 @@ No availability result was produced by bypassing a challenge or using an authent
 | Product actions | PASS read-only — priced products expose their existing trial/subscription/cart destination; Done-for-You retains its written-scope contact path; no cart or checkout was submitted |
 | Social Sales Assistant | FAIL — at 320 px the existing launcher opens one dialog whose visible body contains only WhatsApp, consultation, and email links; no iframe/conversation is present |
 | Full local regression | PASS — 49 Node contracts, 25 PHP behavior tests, and 72 deployment PHP lints |
+
+## 2026-11-30 complete Social Shop and product-detail audit
+
+| Check | Result |
+|---|---|
+| Shop pagination | FAIL — WooCommerce reports 48 results, but only 47 cards render (16 + 15 + 16) |
+| Count mismatch cause | CONFIRMED — retired product post `53641` remains in the query/count and is hidden only by `li.product.post-53641{display:none!important}` from protected one-shot `0.1.9` |
+| Rendered card inventory | PASS — 47 cards, no duplicate visible titles, no hidden zero-height cards, and no broken/circular images |
+| Linked product inventory | PASS — all 44 unique linked product pages loaded at 390 px with one H1, no horizontal overflow, no broken image, no redirect drift, and at least one visible product image |
+| Quote-only products | PASS — Instagram Domain Recovery Assessment, AI Reputation Manager, and AI SEO Growth Suite show quote/contact actions and no invented fixed price |
+| Human specialty cards | PASS — Times Square Billboard Video Ads, IMDb Profile Creation, and Press Release Distribution remain contact-first rather than being silently turned into checkout products |
+| White label and subject separation | PASS — no visible FormWise branding and no gift-card, travel-stay, or wallet copy on audited product pages |
+| Product media uniqueness | POLISH NEEDED — 19 linked products reuse the same `3-1-1.webp` generic brand image even though every linked page has visible media |
+| Financial/customer action | NOT PERFORMED — no add-to-cart, checkout, order, payment, quote, login, form, or account mutation |
