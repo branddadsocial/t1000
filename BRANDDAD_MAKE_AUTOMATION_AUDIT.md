@@ -1,5 +1,23 @@
 # BrandDad Make automation audit
 
+## Current production read-back — 2026-11-30
+
+This supersedes the older account-wide status below while preserving it as history. The connected Make team now has eight effective active scenarios relevant to current BrandDad operations. This pass was read-only: no scenario was edited, activated, deactivated, run, replayed, or deleted.
+
+- `5075226` BrandDad Social — Facebook comment replies: active, daily 11:15, Facebook/OpenAI connections healthy, no module issues, no incomplete executions, one successful scheduled run, no error runs.
+- `5075227` BrandDad Directory — Facebook comment replies: active, daily 11:30, connections healthy, one successful scheduled run, no error runs.
+- `5075223` BrandDad Social — Instagram comment replies: active, daily 11:45, connections healthy, one successful scheduled run, no error runs.
+- `5075224` BrandDad Directory — Instagram comment replies: active, daily 12:00, connections healthy, one successful scheduled run, no error runs.
+- Each reply workflow excludes the brand's own user, requires an unanswered external comment, deduplicates with a datastore, and treats post/comment text as untrusted. The model returns exactly `HOLD` for spam, sensitive complaints, abuse, unclear requests, or private data; otherwise it returns one or two factual sentences without unsolicited links, guarantees, or repetitive promotion.
+- `5065824` BrandDad — Grow Your Business Free Group (Daily drafts): active, OpenAI connection healthy, seven successful scheduled runs, no recent errors.
+- `5065819` BrandDad Directory — Facebook regular posts: active, Facebook/OpenAI connections healthy, four successful scheduled runs, no recent errors.
+- `5065818` BrandDad Social — Facebook regular posts: active and structurally healthy; its next scheduled run is 2026-12-02 and no execution has occurred since the current audit window began.
+- Protected scenario `1717130` BrandDad — LinkedIn Founder Sales + Authority remains active and was not edited. Its last three errors were on 2026-11-24 and reported a string-valued token limit; current read-back shows integer `max_tokens` values and healthy OpenAI/LinkedIn connections. Its next scheduled run is 2026-12-01, so the correction is structurally verified but not yet runtime-verified.
+- Legacy `1947560` Facebook Auto-Comment remains inactive/error and is not the live reply path. The four new reply scenarios are separate bounded implementations.
+- Video Autopost remains inactive and deferred by owner instruction.
+
+The current account therefore supports bounded BrandDad-owned Facebook/Instagram replies and Facebook content publishing. It still does not prove customer-by-customer social fulfillment, WhatsApp delivery, video autoposting, or unrestricted cross-platform automation.
+
 Date: 2026-11-20
 
 ## Scope and method
