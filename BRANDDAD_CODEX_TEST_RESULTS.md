@@ -2085,3 +2085,19 @@ No availability result was produced by bypassing a challenge or using an authent
 | Cache signal | Cloudflare `cf-cache-status: DYNAMIC` despite public cache-control headers |
 | Post-pause public smoke | HTTP 200, but Home reproduced 18.26s TTFB / 20.98s total; scoped search 4.84s TTFB / 5.14s total |
 | Diagnosis | OPEN HOST/PHP/DATABASE PERFORMANCE INCIDENT — pausing SEO did not resolve latency and therefore rules it out as the primary cause |
+
+## 2026-11-30 — Independent provider and final-candidate verification
+
+| Check | Result |
+|---|---|
+| Final-candidate Rafter identity | PASS — five Directory candidate files are byte-for-byte unchanged from zero-error commit `e2b669009d546c0b602ce2814293c03e8918b8bf`; no new scan was needed |
+| Focused PHP behavior | PASS — free RSVP, external ticket CTA, device router, Smart Profile, and local control-plane suites |
+| Node contracts | PASS — RSVP 53 assertions, external ticket CTA 26 assertions, QR asset contract, and control-plane 38 assertions |
+| PHP syntax | PASS — all five candidate files lint cleanly |
+| FormWise published execution | PASS — one bounded Website Improvement Planner run returned a nonempty, usable result from the published workflow |
+| FormWise least privilege | BLOCKED — live API UI explicitly describes org-wide all-endpoint keys and exposes no endpoint-scope selector; no key was created or changed |
+| Make active-scenario inventory | PASS — eight active BrandDad scenarios, zero stored incomplete runs |
+| Make reply lanes | PASS — Social and Directory Facebook/Instagram reply scenarios each have a real successful 2026-11-30 run |
+| Make publishing/drafts | PASS — both Facebook publishing lanes and daily group drafts have successful runtime evidence |
+| Make LinkedIn recovery | PASS — five successful runs after three 2026-11-24 setup failures; latest success 2026-11-30 |
+| Production mutation | NONE — no product, price, checkout, order, payment, customer, FormWise key, Make scenario, or Directory release candidate was changed |
