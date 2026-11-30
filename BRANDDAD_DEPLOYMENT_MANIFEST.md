@@ -198,6 +198,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Contains no provider endpoint/key/model/price, upload/download, public webhook, social publishing, checkout, or product activation. It does not make the unpublished FormWise Video Director operational.
 - Keep undeployed until the final scan and an approved licensed provider plus entitlement, callback, secure delivery, retention/deletion, real sandbox failure/cost/metering, and rollback acceptance pass.
 
+## 2026-11-30 next Video Editor project/timeline candidate
+
+- `006-bds-video-editor-projects-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `72672926B625CE78693E5F87303881842169549703CE22A2229A1B8E3186D56F`.
+- Provides default-off private owner-scoped edit metadata, fixed scene/caption/audio schemas, current-owner media-reference authorization, HMAC idempotency, a 100-project cap, optimistic revisions, private no-store reads, and exact-confirm deletion.
+- Contains no file/URL/upload, media storage, fetch, transcription, auto-clip analysis, renderer, export, public sharing, provider credential, publishing, checkout, or price.
+- Keep undeployed until the final scan and hosted owner A/B, anonymous, nonce, 64 KB boundary, quota, stale/concurrent update, delete, mobile, accessibility, and rollback acceptance pass. Any media adapter requires a separate secure design and acceptance.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`

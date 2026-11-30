@@ -84,7 +84,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
 | P6-01 | Provider abstraction, rendering jobs, credits, delivery | IMPLEMENTED BUT NOT VERIFIED | Default-off private job core now provides fixed briefs/formats, HMAC idempotency, server entitlement/cost reservation, provider abstraction, uncertain-result review, explicit metering confirmation, and owner-only status; Video Director remains unpublished and no provider/delivery adapter is claimed | Final scan; approve licensed provider/costs; implement reservation/provider/callback/delivery adapters; run one real bounded sandbox job before sale |
-| P6-02 | Editor, auto-clip, captions, publishing | MISSING | No accepted end-to-end implementation | Implement phased MVP only after P0-P4 launch gates |
+| P6-02 | Editor, auto-clip, captions, publishing | IN PROGRESS — METADATA CORE IMPLEMENTED BUT NOT VERIFIED | Default-off private project/timeline metadata now has owner isolation, opaque references, fixed scene/caption/audio schemas, authorized asset references, HMAC idempotency, storage caps, optimistic updates, and confirmed deletion. No upload, renderer, auto-clip analysis, export, or publisher exists. | Final scan and hosted metadata acceptance; then separately design and approve media storage, auto-clip/transcription provider, renderer, delivery, and official publishing adapters |
 
 ## P7 — Digital cards and QR
 

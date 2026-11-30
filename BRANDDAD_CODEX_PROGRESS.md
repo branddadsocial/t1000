@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Video Editor private project/timeline foundation
+
+- Added default-off `006-bds-video-editor-projects-mu.php` `0.1.0` for private customer-owned edit metadata: title, aspect ratio, duration, scenes, captions, and audio placement. This is an editor data contract, not a renderer.
+- Added fixed shallow schemas, 64 KB request limits, bounded durations/counts/text, opaque project/media references, deny-by-default current-owner asset authorization, HMAC idempotency, locks, a 100-project cap, optimistic revisions, private no-store responses, and exact-confirm deletion.
+- The core accepts no URL, path, file, upload, provider, model, price, credential, render, export, sharing, or publishing field. Media upload/storage, auto-clip analysis, transcription, rendering, secure delivery, and official social publishing remain separately gated.
+- Focused contract/runtime tests and manual Rafter/OWASP review pass locally. The standard remote Rafter scan, hosted rate/nonce/owner/concurrency/mobile acceptance, and approved media/provider infrastructure remain required; production was not changed.
+
 ## 2026-11-29 — Consolidated larger-feature preflight
 
 - Four implemented backend batches and one architecture batch are pushed: consented social analytics/media-kit metrics, opt-in creator discovery, local administrator readiness/pause controls, fail-closed AI Video Jobs, and external/free/paid event admission architecture.

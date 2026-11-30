@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-30 Video Editor private project/timeline foundation
+
+- `php -l deploy/006-bds-video-editor-projects-mu.php` and `php -l tests/video-editor-projects-test.php`: PASS.
+- `node tests/video-editor-projects-contract.mjs`: PASS — 41 assertions covering default-off/control-plane gating, private storage, authenticated owner isolation, fixed schemas, resource limits, deny-by-default asset authorization, inside-lock revalidation, opaque references, HMAC idempotency, quota, optimistic revisions, deletion, private responses, and absence of fetch/upload/render/publish/credentials.
+- `php tests/video-editor-projects-test.php`: PASS — normalization, plain-text storage, unknown-field/color denial, foreign-asset denial, exactly-once create, private response, revision update/stale rejection, foreign-owner denial, and exact-confirm deletion.
+- Full local regression: PASS — 55/55 Node contracts, 31/31 PHP behavior tests, 79/79 recursive deployment PHP lints, all checksum contracts, and `git diff --check`; notices are limited to expected Windows line-ending warnings and preserved unrelated dirty files.
+- `rafter secrets .`: PASS with no detected secret; the scanner repeated its documented Betterleaks output-version warning.
+- Manual Rafter web/API review is recorded in `BRANDDAD_VIDEO_EDITOR_PROJECTS_SECURITY_REVIEW.md`; the final standard remote scan and hosted acceptance remain required. Production was not changed.
+
 ## 2026-11-29 consolidated larger-feature clean preflight
 
 - Detached clean worktree commit: `3f38fb7750123155197d9746d2892f6b79a6bce8`.

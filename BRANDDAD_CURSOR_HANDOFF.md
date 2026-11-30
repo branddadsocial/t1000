@@ -262,6 +262,15 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - A later delivery UI must be separately reviewed for URL expiry, ownership, malware/media validation, download authorization, and retention before displaying files.
 - Required responsive states eventually include brief form, confirmation, processing, provider-review, metering-review, completed, empty, and unavailable at 320/375/390/430/768/1024 plus keyboard/screen-reader acceptance.
 
+## 2026-11-30 staged Video Editor project/timeline handoff
+
+- Backend candidate: `deploy/006-bds-video-editor-projects-mu.php` `0.1.0`; default off, undeployed, and limited to private metadata.
+- Do not expose the editor publicly yet. Media ownership adapter, storage/upload scanning, renderer, delivery, retention, auto-clip/transcription, and official publishing are not implemented.
+- When hosted gates pass, use the `/branddad/v1/me/video-projects` contracts in `BRANDDAD_SHARED_API_CONTRACTS.md`. Send a new idempotency key for each intended new project and the returned revision for each edit.
+- Generate stable 8–40 character base64url-style IDs client-side for every scene, caption, and audio item. Never submit author, provider, URL, path, price, entitlement, execution state, or credential fields.
+- Keep all edit state private. Handle 404 without revealing foreign ownership, 409 as a refresh/conflict state, 413 as a project-size state, 422 as a field-validation state, and 429 as the 100-project storage limit.
+- Required eventual responsive/editor states: empty, loading, timeline, saved, dirty, conflict, unavailable, quota, validation, deletion confirmation, and keyboard-operable reorder at 320/375/390/430/768/1024/1280/1440/1920. Do not imply preview/render/export/publish until those independent services pass acceptance.
+
 ## 2026-11-29 event admission design handoff
 
 - Read `BRANDDAD_EVENT_TICKETING_PAYOUT_DESIGN.md`; it is the approved separation between external tickets, free Directory RSVP, and future internal paid tickets.

@@ -57,6 +57,7 @@ These are real remaining requirements, mostly post-launch product expansion rath
 - A licensed production provider, entitlement/callback/delivery adapters, and one real cost-bounded sandbox render job remain required; the FormWise Video Director remains unpublished.
 - Uploads, timeline editing, trim/split/reorder, captions, overlays, transitions, audio, silence removal, reframing, aspect conversion, B-roll, scene/highlight detection, and preview/final rendering.
 - Website/blog/product/listing-to-video, faceless/cartoon/presenter modes, recurring characters, multilingual audio, and licensed media handling.
+- A private project/timeline metadata core is now staged with fixed scenes, captions, audio placement, ownership checks, idempotency, quota, revisions, and deletion. It does not yet satisfy auto-clip, transcription, preview/render, export, media upload/storage, or publishing requirements.
 - Official per-platform publishing, approval/autopilot controls, publishing calendar, retry/deduplication, and provider-confirmed analytics.
 
 ### Additional ecosystem expansion

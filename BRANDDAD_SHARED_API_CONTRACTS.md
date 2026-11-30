@@ -290,6 +290,41 @@ Returns one job only when its private post author matches the current customer. 
 
 Cursor must keep Video Studio sales/creation UI disabled until provider, cost, entitlement, callback, secure delivery, retention/deletion, and real sandbox acceptance pass. Do not label this foundation as a renderer.
 
+## Video Editor private project/timeline core
+
+All routes require the existing authenticated WordPress REST session. Create and update remain unavailable unless `BDS_VIDEO_EDITOR_ENABLED` is literal `true` and the local `video_jobs` control is not paused. Owner read and owner-confirmed deletion remain available during a pause so customer data is retrievable and erasable.
+
+### POST `/branddad/v1/me/video-projects`
+
+Requires a 16–64 character `Idempotency-Key`; body maximum is 64 KB. The exact body is a fixed JSON object:
+
+- `title`: plain text, 1–120 characters.
+- `aspect_ratio`: `9:16`, `1:1`, or `16:9`.
+- `duration_ms`: 1,000–600,000.
+- `scenes`: at most 40 fixed-shape `video`, `image`, `text`, or `color` entries.
+- `captions`: at most 200 fixed-shape bounded plain-text entries with `standard`, `bold`, `highlight`, or `minimal` style.
+- `audio`: at most 10 fixed-shape entries.
+
+Scene/audio media is an opaque 16–128 character reference. The server adapter `bds_video_project_asset_authorized` must return literal `true` for the current user, reference, and media kind. It defaults to deny. There is no URL, path, file, provider, model, cost, state, author, render, or publish field. A customer may store at most 100 projects.
+
+### GET `/branddad/v1/me/video-projects?page={1..100}`
+
+Returns only the current author's private records, 20 per page, with opaque reference, revision, normalized project, and update time. Response is private/no-store/noindex.
+
+### GET `/branddad/v1/me/video-projects/{reference}`
+
+`reference` is exactly 32 base64url characters generated from 192 random bits. The lookup still requires the current author; missing and foreign records return the same 404.
+
+### PUT/PATCH `/branddad/v1/me/video-projects/{reference}`
+
+Body is `{ "revision": integer, "project": project-object }`. The server obtains a project lock, checks the current revision, and revalidates the complete project including media ownership inside the lock. Success increments the revision; stale writes return 409.
+
+### DELETE `/branddad/v1/me/video-projects/{reference}`
+
+Body must be exactly `{ "confirm": "delete_video_project" }`. Deletion is locked and removes only the owner-scoped project metadata. It never deletes referenced media.
+
+This core is not an editor interface, media library, uploader, auto-clip engine, transcription service, renderer, exporter, delivery system, or social publisher. Those surfaces require separate approved contracts and security reviews.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`
