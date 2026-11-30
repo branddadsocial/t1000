@@ -1564,6 +1564,27 @@ Updated: 2026-11-28
 | Production/staging separation | PASS — contract rejects every `bds-000-staging-*` helper from the production manifest |
 | Checksum recomputation | PASS — every manifest row matches current source bytes |
 
+## 2026-11-29 live 390px public smoke
+
+| Surface | Result |
+|---|---|
+| Social Home layout | PASS — one visible H1, no overflow, no broken/circular images, launcher visible |
+| Social Services layout/content | PASS — one H1, no overflow/broken images, current menu/CTAs, no provider or retired-subject remnants |
+| Social Sales Assistant | FAIL — dialog opens without an assistant iframe/conversation body |
+| Directory Home | NOT RETESTED — isolated browser reached site Security Verification; no challenge bypass attempted |
+
+## 2026-11-30 Directory anonymous availability
+
+| URL | Result |
+|---|---|
+| `https://directory.branddad.social/` | FAIL — HTTP 401 StackProtect Security Verification; external fetch 403 |
+| `https://directory.branddad.social/all-categories/` | FAIL — HTTP 401 StackProtect Security Verification |
+| Restaurants category | FAIL from direct client — HTTP 401; an external cached copy from the prior week remains readable |
+| `https://branddad.social/` | PASS — HTTP 200 |
+| `https://branddad.social/services/` | PASS — HTTP 200 |
+
+No availability result was produced by bypassing a challenge or using an authenticated customer session.
+
 ## 2026-11-29 Smart Profile analytics privacy controls
 
 | Check | Result |

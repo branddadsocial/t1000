@@ -124,3 +124,15 @@ Updated: 2026-11-28
 - Production read-only inspection verified the native portal surfaces and revealed the wrong backend subscription endpoint plus ID-less custom Account Hub order links.
 - Backend corrections are staged, but hosted acceptance must still prove renewal records the boundary, early cancellation preserves access, due cancellation revokes exactly once, reactivation clears the pending event without resetting same-cycle credits, and invoice/download behavior works.
 - Do not submit a live cancel, payment method, charge, or refund merely to close this gate. The final exact revision also requires the reserved standard Rafter scan.
+
+## Live Sales Assistant regression
+
+- Fresh 390px production evidence confirms the launcher opens but the assistant body is absent; the dialog contains only manual contact links.
+- The additive fixed-suite restore remains staged and locally reviewed. Its iframe/network surface requires the exact final standard Rafter scan before rollback-safe production deployment; quota remains 16/16 and paid Plus is not authorized.
+- The isolated Directory mobile smoke was stopped at the site's `Security Verification` page. No CAPTCHA or browser safety barrier was bypassed.
+
+## Directory public access blocked by StackProtect
+
+- Anonymous Directory Home, All Categories, and Restaurants category checks receive HTTP 401 before WordPress, with `x-stackprotect-id`, `noindex,nofollow`, and a `Security Verification` page. A separate external fetch received 403 for Home.
+- This is host/WAF behavior and cannot be corrected safely in the WordPress release without provider evidence. It is a launch blocker for public discovery and indexing.
+- The exact narrow support request is prepared in `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md`. It is unsent; sending external communication requires action-time confirmation.

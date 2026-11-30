@@ -1010,3 +1010,19 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Added the exact-host administrator-only staging storefront helper to the staging checksum manifest.
 - Strengthened the checksum contract to require those candidates, the Smart Profile candidate, and the subscription lifecycle helper while rejecting any `bds-000-staging-*` helper from the production manifest.
 - No plugin source, live file, customer record, checkout, or provider state changed in this packaging-only batch.
+
+## 2026-11-29 — Fresh public mobile smoke audit
+
+- Social Home at 390px: one visible H1, no horizontal overflow, no broken images, no circular image artifacts, no visible provider branding, and one visible `Ask BrandDad AI` launcher.
+- Social Services at 390px: one visible H1, no horizontal overflow, no broken images, one consistent visible navigation set, live CTAs for Business Essentials, Lead Assistant, Social Growth, Local SEO, LinkedIn, Studio plans, and one-time services, with no visible FormWise/gift-card/travel/wallet remnants.
+- Live Sales Assistant remains broken: the launcher opens a 337×134 dialog containing only WhatsApp, booking, and email links; no assistant iframe or conversation surface is present.
+- Directory Home redirected the isolated in-app browser to `Security Verification`. No CAPTCHA or safety control was bypassed, so this pass did not replace the previously recorded Directory mobile acceptance.
+- Audit was read-only: no form, login, chat message, product, cart, payment, order, or account state was submitted or changed.
+
+## 2026-11-30 — Directory StackProtect public-access evidence
+
+- Direct anonymous requests to Directory Home, All Categories, and the Restaurants category returned HTTP 401 while Social Home and Services returned HTTP 200.
+- The Directory response is issued before WordPress by StartHost/StackProtect and includes `x-stackprotect-id`, a short-lived `__Host-stackprotect_state` cookie, `x-robots-tag: noindex, nofollow`, and the HTML title `Security Verification`.
+- A separate external fetch returned 403 for Directory Home; its cached copy of the Restaurants page shows that the content itself existed previously.
+- No challenge, CAPTCHA, browser warning, login, cookie, or security control was bypassed.
+- Prepared `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` with a narrow request to preserve sensitive-route protection while restoring ordinary anonymous/indexable public pages. It has not been sent.
