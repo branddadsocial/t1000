@@ -1,5 +1,7 @@
 # BrandDad master requirements
 
+- Creator discovery must extend existing Directorist listings, remain owner-authorized and explicit opt-in, expose no private account/contact data, accept no self-reported audience metrics, and reuse existing Featured entitlements rather than create another marketplace ledger.
+
 Authoritative directives: 2026-11-19 BrandDad Social + BrandDad Directory final backend implementation, reconciled with the 2026-11-29 complete master execution prompt.
 
 The 2026-11-29 directive adds Smart Profiles/Link-in-Bio, media kits, digital cards, QR, Partnero-aware identity, a deterministic sales engine, social analytics/creator discovery, video, NFC, and cross-property growth work. It does not cancel the earlier recovery, payment, fulfillment, security, hosting, and subject-boundary requirements. Revenue and stability gates remain first priority.

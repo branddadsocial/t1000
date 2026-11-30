@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-29 creator discovery foundation
+
+- `php -l deploy/003-bds-directory-creator-discovery-mu.php`: PASS.
+- `node tests/creator-discovery-contract.mjs`: PASS — 42 assertions covering default-off delivery, listing authorization, input/portfolio bounds, explicit opt-in, locks/revisions, private no-store owner responses, bounded public filters, minimized responses, consented metric provenance, fail-closed featured state, and confirmed deletion.
+- `php tests/creator-discovery-test.php`: PASS — enum normalization, HTTPS portfolio validation, owner/public response separation, fail-closed featured state, and consented metric projection.
+- `node tests/release-checksums-contract.mjs`: PASS with creator discovery `0.1.0` canonical-LF hash `D6CD915CEEC114D241571EA63482A80CB37DC5421677C0E80BC79C325ABC58D7`.
+- Full local regression: PASS — 52/52 Node contracts, 28/28 PHP behavior tests, and 76/76 recursive deployment PHP lints; `git diff --check` passed with notices limited to preserved dirty files.
+- Manual Rafter/OWASP review corrected the revision/delete race and found no remaining blocking local defect. Remote Rafter and hosted WordPress/frontend acceptance remain pending; production was not changed.
+
 ## 2026-11-29 social analytics privacy core
 
 - `php -l deploy/002-bds-directory-social-analytics-mu.php`: PASS.

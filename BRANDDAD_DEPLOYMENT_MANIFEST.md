@@ -174,6 +174,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Deploy only after the final standard Rafter scan and WordPress staging proves nonce/session handling, owner A/B isolation, exact listing permissions, encryption failure, concurrent privacy versioning, disconnect, exact-confirm deletion, retention, and no credential/private-metric exposure.
 - It is not operational social analytics until at least one separately reviewed official provider adapter passes real OAuth, refresh, metrics, rate-limit, public-display, disconnect, and deletion acceptance.
 
+## 2026-11-29 next Directory creator discovery candidate
+
+- `003-bds-directory-creator-discovery-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `D6CD915CEEC114D241571EA63482A80CB37DC5421677C0E80BC79C325ABC58D7`.
+- Extends existing published Directorist listings with owner-managed, explicitly opt-in creator profiles and bounded public filters. It adds no duplicate listing/account/billing system, provider fetch, upload, messaging, checkout, payout, or placement record.
+- Public social proof is accepted only from the staged consented analytics projection. Featured status defaults false and is supplied only by the existing entitlement boundary.
+- Keep `BDS_CREATOR_DISCOVERY_ENABLED` false until the final standard Rafter scan and Directory staging prove owner A/B isolation, opt-in/out, stale update handling, deletion, bounded search/filter pagination, Featured integration, responsive UI, and rollback.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`

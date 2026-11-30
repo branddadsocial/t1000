@@ -8,6 +8,8 @@
 - [ ] Before production activation, pass the final standard Rafter scan plus staging network inspection, real Android/iOS camera scans, responsive checks, and rollback verification for the Smart Profile QR.
 - [x] Stage a default-off social analytics core with dedicated-key encrypted token envelopes, exact owner/listing authorization, individual public metric consent, disconnect/deletion, bounded retention, and separate-platform Smart Profile media-kit projection.
 - [ ] Keep every social provider adapter and public Connect action unavailable until current official OAuth scopes/credentials, platform review, rate/cost ceilings, and real hosted connect/refresh/metric/revoke/delete acceptance pass.
+- [x] Stage default-off creator profiles and public discovery on existing Directorist listings with explicit opt-in, owner authorization, bounded fields/filters, privacy-safe social proof, confirmed deletion, and no duplicate billing or listing ledger.
+- [ ] Before creator discovery is enabled publicly, pass the final Rafter scan and staging owner A/B, anonymous, opt-in/out, stale edit, delete, pagination/filter, featured-entitlement, mobile, and rollback acceptance.
 
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.

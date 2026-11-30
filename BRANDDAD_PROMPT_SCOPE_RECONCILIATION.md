@@ -48,7 +48,7 @@ These are real remaining requirements, mostly post-launch product expansion rath
 - The shared encrypted connection, normalized metric, privacy, deletion, retention, and media-kit projection core is now staged and defaults off. Official OAuth adapters for Instagram, Facebook Pages, TikTok, YouTube, LinkedIn, X, and other approved platforms remain unimplemented pending current credentials/scopes and real acceptance.
 - Provider-specific permission status, refresh/reconnect workers, and platform restrictions remain to be implemented in each official adapter; the core already enforces per-metric public/recommendation consent and omits unavailable data.
 - Creator-specific public media kits using only authorized API metrics.
-- Opt-in influencer/creator discovery with niche, location, platform, language, collaboration, availability, price, inquiry, moderation, and featured-placement controls.
+- Opt-in influencer/creator discovery now has a staged backend foundation for niche, Directory location, language, collaboration, availability, starting price, portfolio links, privacy-safe social proof, and fail-closed featured placement. Responsive profile/discovery UI, inquiry routing, moderation operations, and hosted acceptance remain.
 - A complete Partnero affiliate dashboard showing verified clicks, registrations, qualified referrals, sales, commissions, earnings, and payout history.
 
 ### AI Video Studio and publishing

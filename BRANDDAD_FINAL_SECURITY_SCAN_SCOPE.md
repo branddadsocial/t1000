@@ -21,6 +21,7 @@ The production set is the 33-file allowlist in `SHA256SUMS.txt`. It includes the
 - Directory administrator-only future-device registry and stable NFC/QR routing foundation; no hardware is included.
 - Smart Profile `0.7.0` browser-only QR generation/download plus an optional individually consented official-API social metric media-kit projection; no external QR request or combined/invented metric.
 - Directory social analytics core `0.1.0`: authenticated owner/listing isolation, dedicated-key libsodium token envelopes, privacy choices, normalized API metrics, deletion, retention, and default-off provider adapter boundary.
+- Directory creator discovery `0.1.0`: native listing authorization, explicit public opt-in, bounded profile/filter data, HTTPS-only public portfolios, consented social metric projection, concurrency controls, and confirmed deletion.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.

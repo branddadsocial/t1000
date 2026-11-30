@@ -232,6 +232,16 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Cursor owns this public-page correction. Reconcile it in the current shared service-detail renderer without overwriting protected catalog/launch modules, removing refund/terms links, changing the $19.99 price, altering checkout, or affecting the explicit human-service exceptions.
 - The live Sales Assistant regression remains separate: one launcher/dialog exists, but no iframe/conversation body is visible. Use the already-reviewed fixed-Suite restore candidate after its mandatory security gate; do not rebuild the popup or create another floating control.
 
+## 2026-11-29 staged creator discovery handoff
+
+- Backend candidate: `deploy/003-bds-directory-creator-discovery-mu.php` `0.1.0`; default off and not production-live.
+- Use the documented owner GET/update/delete routes for a creator-profile panel inside the existing listing dashboard. Do not build a separate creator account or listing form.
+- Use public `GET /wp-json/branddad/v1/creators` for a responsive discovery page with location, niche, language, and collaboration filters. Keep page size at or below 24 and preserve location-first Directory behavior.
+- Public cards may show listing image/name, bio, availability, “starting at” price, approved portfolio links, and separately reported consented platform metrics. Omit missing metrics; never combine follower counts as unique people.
+- Link contact to the existing listing/Smart Profile inquiry path. Render external portfolio links with `rel="noopener noreferrer"`.
+- Featured presentation must consume the existing entitlement output only. Do not invent a creator fee, checkout, subscription, payout, or placement system.
+- Before enabling the flag, complete owner A/B, administrator, anonymous, opt-in/out, stale update, deletion, filter/pagination, empty state, 320/375/390/430/768/1024 responsive, accessibility, and rollback acceptance.
+
 ## 2026-11-30 complete Shop inventory handoff
 
 - Live Shop pagination currently says `Showing 17–32 of 48 results` on page 2, but page 2 contains only 15 product cards; the complete rendered total is 47, not 48.

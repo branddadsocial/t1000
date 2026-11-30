@@ -208,6 +208,28 @@ Authenticated owner-only normalized metrics. Each item stays separated by provid
 
 Provider adapters must define current official OAuth endpoints/scopes, state+PKCE handling, TLS/redirect policy, schema/size limits, rate/backoff rules, refresh/revoke behavior, and platform-specific retention/display restrictions. The core does not invent these values.
 
+## Directory creator discovery
+
+All routes are unavailable unless the default-off creator-discovery feature is enabled. Directorist `at_biz_dir` remains the authoritative listing record.
+
+### GET `/branddad/v1/me/creator-profile/{listing_id}`
+
+Authenticated owner view. WordPress must grant `edit_post` for the published listing. Returns the draft/public settings and optimistic `revision`; it returns no account identity, payment, provider credential, or private social metric.
+
+### PUT/PATCH `/branddad/v1/me/creator-profile/{listing_id}`
+
+Authenticated exact-listing update. The JSON body is capped at 24 KB and must include the current `revision`. Fields are bounded server allowlists: up to five niches, five languages, six collaboration types, one availability value, optional price/currency, 500-character plain-text bio, and five credential-free HTTPS portfolio URLs. `discoverable=true` succeeds only with a nonempty bio and niche. A listing lock and an inside-lock revision recheck prevent lost writes.
+
+### DELETE `/branddad/v1/me/creator-profile/{listing_id}`
+
+Authenticated exact-listing deletion with JSON `{ "confirm": "delete_creator_profile" }`. Removes creator-profile data and its server-created filter metadata; it does not delete the Directorist listing.
+
+### GET `/branddad/v1/creators`
+
+Anonymous read-only discovery of explicitly opted-in published listings. Optional parameters: `q`, allowlisted `niche`, allowlisted `language`, allowlisted `collaboration`, valid Directorist `location_id`, `page` (maximum 100), and `per_page` (maximum 24). Responses contain only the public listing/profile projection, optional separately consented social metrics, and fail-closed Featured state. They omit account IDs, emails, phones, revisions, draft controls, and self-reported audience counts.
+
+Cursor should render portfolio links with `rel="noopener noreferrer"`, label price as “starting at,” omit missing social values, keep platforms separate, and route contact through the existing listing/Smart Profile inquiry surfaces. Do not add a second creator checkout or listing database.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`

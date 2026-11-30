@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Opt-in creator profiles and discovery foundation
+
+- Added default-off Directory creator discovery `0.1.0` on existing published Directorist listings; it does not create a second listing, account, billing, or marketplace ledger.
+- Owners with native `edit_post` permission can maintain bounded niches, languages, collaboration types, availability, optional starting price, bio, and up to five HTTPS portfolio links. Public discovery requires an explicit opt-in plus a nonempty bio and niche.
+- Public results omit account/contact/control data, never accept self-reported social counts, and may show only the separate public-consented official-API projection from the analytics core. Featured status fails closed through the existing entitlement boundary.
+- Added bounded public filters, location taxonomy support, pagination, optimistic revisions, stale-safe locks, confirmed deletion, a secure design, and a manual Rafter/OWASP review. Production remains unchanged pending the final scan, staging acceptance, and frontend integration.
+
 ## 2026-11-29 — Social analytics privacy core and media-kit projection
 
 - Added default-off Directory social analytics core `0.1.0` using existing WordPress identity and published Directorist listing permissions. It provides private connection/snapshot records, dedicated-key libsodium AEAD credential envelopes, normalized allowlisted `source=api` metrics, exact owner routes, optimistic privacy choices, disconnect, confirmed deletion, idempotent observations, and bounded retention.
