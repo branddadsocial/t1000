@@ -112,6 +112,14 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 | P10-01 | Local readiness and emergency pause controls | IMPLEMENTED BUT NOT VERIFIED | Shared `0.1.0` component runs independently per WordPress install, requires `manage_options`, returns private aggregate/readiness data, and provides revisioned deny-only pauses integrated with new AI requests, social analytics, and creator discovery | Final scan; hosted two-install authorization/nonce/concurrency/pause/resume/rollback acceptance; then connect Cursor UI |
 | P10-02 | Safe retries and unified cross-site administration | MISSING | Generic retries are intentionally excluded because payment/provider/message/post operations need subsystem-specific idempotency; no cross-site credential was invented | Add safe retry contracts per subsystem and a separately reviewed authenticated aggregation design after local controls pass staging |
 
+## P11 — Directory event admission
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P11-01 | External ticket and registration links | DESIGNED, NOT IMPLEMENTED | Exact HTTPS/SSRF/disclosure/analytics boundary is documented; existing event URLs/data must be inspected before code | Confirm authoritative Directorist event fields, then implement owner-authorized external link and public disclosure first |
+| P11-02 | Free RSVP and private attendee list | DESIGNED, NOT IMPLEMENTED | Capacity, consent, idempotency, organizer isolation, check-in, export, and retention model is documented | Implement on Directory staging after event schema confirmation and transactional email readiness |
+| P11-03 | Paid tickets, paid RSVP, organizer payouts | BLOCKED BY APPROVAL AND EXTERNAL DEPENDENCIES | Stripe Connect architecture, countries, fees, taxes, refunds/disputes, payout timing, and test onboarding are unapproved; no charge or product was created | Approve marketplace/fee/legal design, configure Connect test mode, then implement webhook-driven holds/orders/tickets/reconciliation and run full test lifecycle |
+
 ## Current launch decision
 
 The public sites can continue serving existing approved pages, but the complete ecosystem is **not production-ready for unattended paid AI fulfillment**. The shortest defensible path is: resolve staging storefront mode, obtain the single final Rafter fast pass after quota reset, deploy the exact reviewed security/conversion bundle with rollback, run one safe end-to-end paid lifecycle, then enable only the products whose fulfillment evidence passes.

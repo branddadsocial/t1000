@@ -1,5 +1,11 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Event ticketing, free RSVP, and organizer payout architecture
+
+- Defined three non-overlapping Directory event paths: disclosed external registration, free RSVP with private attendee handling, and future internal paid tickets/RSVPs through an approved Stripe Connect marketplace model.
+- Preserved Directorist as the event source of truth and specified organizer authorization, atomic capacity holds, signed-webhook ticket issuance, opaque QR/check-in tokens, private attendee lists, refunds/disputes, payout reconciliation, fee/tax decisions, retention, and rollout order.
+- No event record, product, price, Stripe/Connect account, charge, payout, customer, attendee, or public page changed. External links come first after real event-schema confirmation; paid internal tickets remain blocked on commercial/provider approval and a complete test-mode lifecycle.
+
 ## 2026-11-29 — AI Video Studio provider/job foundation
 
 - Added default-off AI Video Jobs core `0.1.0` for prompt, website, blog, product, and Directory-listing briefs with fixed styles, formats, durations, and languages. It is a private job/cost boundary, not a renderer or public product.

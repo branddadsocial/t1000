@@ -262,6 +262,14 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - A later delivery UI must be separately reviewed for URL expiry, ownership, malware/media validation, download authorization, and retention before displaying files.
 - Required responsive states eventually include brief form, confirmation, processing, provider-review, metering-review, completed, empty, and unavailable at 320/375/390/430/768/1024 plus keyboard/screen-reader acceptance.
 
+## 2026-11-29 event admission design handoff
+
+- Read `BRANDDAD_EVENT_TICKETING_PAYOUT_DESIGN.md`; it is the approved separation between external tickets, free Directory RSVP, and future internal paid tickets.
+- Do not add simultaneous competing ticket actions. One admission type has one active path and a clear external-provider/payment disclosure.
+- Do not implement paid checkout or organizer payout UI yet. Stripe Connect architecture, supported countries, platform fee, processing/refund/dispute allocation, payout timing, tax, policies, and a test account require approval.
+- First inspect the real Directorist event type/fields and preserve event URLs/data. Then implement owner-authorized external HTTPS links before free RSVP.
+- Attendee lists, exports, check-in, and settlement are private event-scoped surfaces. Never expose attendee identities in public cards, analytics, search, or AI.
+
 ## 2026-11-30 complete Shop inventory handoff
 
 - Live Shop pagination currently says `Showing 17–32 of 48 results` on page 2, but page 2 contains only 15 product cards; the complete rendered total is 47, not 48.
