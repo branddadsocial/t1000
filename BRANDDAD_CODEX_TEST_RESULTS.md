@@ -1724,4 +1724,5 @@ No availability result was produced by bypassing a challenge or using an authent
 | Focused PHP syntax/behavior | PASS — `directory-device-router-test.php` |
 | Full local regression | PASS — 49 Node contracts, 27 PHP behavior tests, 74 deployment PHP lints, checksum contract, and `git diff --check` |
 | Local secret review | PASS — `rafter secrets .` reports no secret; known Betterleaks output-version warning remains |
+| Detached clean preflight | PASS at `d5e6c7c71b5de6a2c5134f37a396f212aba42e3e` — 49 Node, 27 PHP, 74 deploy lints, checksums/diff/secrets, clean worktree |
 | Remote Rafter | PENDING/BLOCKED — candidate is reserved for the single final standard scan; quota remains exhausted and paid Plus is not authorized |
