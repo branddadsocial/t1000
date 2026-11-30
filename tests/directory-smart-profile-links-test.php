@@ -42,6 +42,10 @@ function wp_strip_all_tags( $value, $remove_breaks = false ) {
 	return $remove_breaks ? preg_replace( '/[\r\n\t ]+/', ' ', $value ) : $value;
 }
 
+function strip_shortcodes( $value ) {
+	return preg_replace( '/\[[^\]]*\]/', '', (string) $value );
+}
+
 function esc_url_raw( $value, $protocols = null ) {
 	return filter_var( (string) $value, FILTER_SANITIZE_URL );
 }
@@ -168,10 +172,12 @@ bds_sp_expect( isset( $bds_sp_actions['template_redirect'][0] ), 'public redirec
 bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_save_slug'][10] ), 'slug save is authenticated admin-post only' );
 bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_export_metrics'][10] ), 'analytics export is authenticated admin-post only' );
 bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_delete_metrics'][10] ), 'analytics deletion is authenticated admin-post only' );
+bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_media_kit'][10] ), 'media kit is authenticated admin-post only' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_save_slug'] ), 'no anonymous slug-save handler exists' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_export_metrics'] ), 'no anonymous analytics export exists' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_delete_metrics'] ), 'no anonymous analytics deletion exists' );
-bds_sp_expect( '0.4.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy tools have an explicit release version' );
+bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_media_kit'] ), 'no anonymous media-kit route exists' );
+bds_sp_expect( '0.5.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy and media-kit tools have an explicit release version' );
 
 $_SERVER['HTTP_HOST'] = 'directory.branddad.social';
 bds_sp_expect( bds_smart_profile_is_directory_host(), 'the Directory host is accepted' );
@@ -293,6 +299,18 @@ bds_sp_expect( 24 === count( $history ), 'analytics export normalizes and caps h
 bds_sp_expect( ! isset( $history['bad-month'] ), 'invalid month keys cannot enter analytics export' );
 bds_sp_expect( ! isset( $history['2026-01']['links'][888] ) && 888 !== ( $history['2026-01']['links'][0] ?? 0 ), 'invalid link indexes cannot be remapped into export data' );
 bds_sp_expect( 25 === $history['2026-01']['views'] && 50 === $history['2026-01']['clicks'], 'export retains only normalized aggregate counts' );
+$bds_sp_meta[101]['_email'] = 'owner-private@example.com';
+$bds_sp_meta[101]['_phone'] = '+52 984 000 0000';
+$media_kit = bds_smart_profile_media_kit_data( 101 );
+bds_sp_expect( 'Playa Plumbing & Repair' === $media_kit['name'], 'media kit uses the approved public listing projection' );
+bds_sp_expect( $history === $media_kit['history'], 'media kit reuses the normalized 24-month aggregate history' );
+$expected_views  = array_sum( array_column( $history, 'views' ) );
+$expected_clicks = array_sum( array_column( $history, 'clicks' ) );
+bds_sp_expect( $expected_views === $media_kit['totals']['views'] && $expected_clicks === $media_kit['totals']['clicks'], 'media kit totals only the normalized aggregate counts' );
+bds_sp_expect( ! isset( $media_kit['email'] ) && ! isset( $media_kit['phone'] ) && ! isset( $media_kit['orders'] ) && ! isset( $media_kit['provider'] ), 'media kit excludes private contact, commerce, and provider data' );
+$bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'no';
+bds_sp_expect( array() === bds_smart_profile_media_kit_data( 101 ), 'disabled profile cannot produce a media kit' );
+$bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'yes';
 
 $source = file_get_contents( dirname( __DIR__ ) . '/deploy/000-bds-directory-smart-profile-links-mu.php' );
 bds_sp_expect( false === strpos( $source, "admin_post_nopriv_bds_smart_profile_save_slug" ), 'source contains no anonymous write route' );
@@ -311,5 +329,11 @@ bds_sp_expect( false !== strpos( $source, "'delete_metrics' === \$confirm" ), 'd
 bds_sp_expect( false !== strpos( $source, "check_admin_referer( sanitize_key( \$action ) . '_' . \$listing_id )" ), 'analytics actions require a nonce bound to the exact listing' );
 bds_sp_expect( false === strpos( $source, 'delete_post(' ), 'privacy action cannot delete the Directorist listing' );
 bds_sp_expect( false === strpos( $source, 'wp_delete_user(' ), 'privacy action cannot delete a customer account' );
+bds_sp_expect( false !== strpos( $source, "bds_smart_profile_analytics_action_listing( 'bds_smart_profile_media_kit' )" ), 'media kit reuses the owner-only listing authorization boundary' );
+bds_sp_expect( false !== strpos( $source, "wp_nonce_field( 'bds_smart_profile_media_kit_' . \$listing_id )" ), 'media-kit form nonce is bound to the exact listing' );
+bds_sp_expect( false !== strpos( $source, 'Content-Security-Policy:' ) && false !== strpos( $source, "frame-ancestors 'none'" ), 'media-kit response defines a restrictive content-security policy' );
+bds_sp_expect( false !== strpos( $source, 'They are not guaranteed unique people, leads, customers, sales, revenue, or results from other platforms.' ), 'media kit states the limits of its aggregate observations' );
+bds_sp_expect( false === stripos( $source, 'api.qrserver.com' ) && false === stripos( $source, 'chart.googleapis.com' ), 'media kit does not send profile data to a third-party QR service' );
+bds_sp_expect( false === stripos( $source, 'dompdf' ) && false === stripos( $source, 'tcpdf' ), 'media kit introduces no PDF-generation dependency' );
 
 fwrite( STDOUT, "Directory Smart Profile link tests passed.\n" );

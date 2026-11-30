@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-29 Smart Profile owner media kit
+
+- `php tests/directory-smart-profile-links-test.php`: PASS, including authenticated-only route registration, disabled-profile denial, normalized 24-month aggregates, private-field exclusion, exact-listing nonce, CSP, non-outcome wording, and no third-party QR/PDF dependency.
+- `php -l deploy/000-bds-directory-smart-profile-links-mu.php`: PASS.
+- Full local regression: 49/49 Node contract files, 26/26 PHP behavior files, and 73/73 recursive deployment PHP lints; zero failures.
+- `node tests/release-checksums-contract.mjs`: PASS with canonical-LF hash `1EF27A16828E0245A7E6002861C71D0B60B04749C012F193C768C08CCE539FE2` for Smart Profile `0.5.0`.
+- `git diff --check`: PASS; warnings are limited to line-ending notices on preserved Cursor-owned dirty files.
+- Manual Rafter/OWASP A01-A10 review: PASS for local release preparation. Remote Rafter and hosted owner-isolation/mobile/print acceptance remain required before deployment.
+
 ## 2026-11-29 Smart Profile foundation
 
 - `php tests/directory-smart-profile-links-test.php`: PASS.

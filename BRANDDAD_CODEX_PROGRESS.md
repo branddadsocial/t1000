@@ -1,5 +1,14 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Owner-only Smart Profile media kit
+
+- Extended Directory Smart Profile Links to `0.5.0` with an authenticated owner-only, POST-only print-ready media kit for one enabled published listing.
+- The kit reuses the exact listing-bound nonce and native `edit_post` resource authorization. It reads only the approved public listing projection plus at most 24 normalized months of aggregate Directory profile views/link taps.
+- It excludes account email, private phone, orders, subscriptions, payments, IP/user-agent material, customer inquiries, provider data, and unverified social metrics. The response is no-cache, escaped, scriptless, framed-denied, and guarded by a deny-by-default CSP.
+- No QR service, PDF dependency, external request, new data store, customer record, or payment behavior was added. QR remains intentionally deferred to a reviewed self-hosted encoder.
+- Focused behavior, 49 Node contracts, 26 PHP behavior tests, 73 deployment PHP lints, release checksums, and `git diff --check` pass. Manual Rafter/OWASP review is recorded in `BRANDDAD_SMART_PROFILE_MEDIA_KIT_SECURE_DESIGN.md`.
+- The candidate remains **IMPLEMENTED BUT NOT VERIFIED** and undeployed until the exact final release revision passes the single standard Rafter scan and hosted Directory staging proves owner isolation, cache/privacy behavior, print/mobile layout, and rollback.
+
 ## 2026-11-29 — Master recovery ledger and Smart Profile foundation
 
 - Reconciled the expanded master execution directive with the existing verified work and created `BRANDDAD_MASTER_TASK_LEDGER.md`. The ledger separates complete, unverified, broken, missing, and externally blocked work and keeps stability/payment/fulfillment ahead of later product expansion.

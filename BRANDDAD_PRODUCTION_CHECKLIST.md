@@ -2,6 +2,10 @@
 
 ## Public/mobile finalization
 
+- [x] Implement and locally verify an owner-only print-ready Smart Profile media kit using approved public listing facts and bounded Directory aggregate activity only.
+- [!] Keep Smart Profile `0.5.0` undeployed until the final Rafter scan and hosted owner A/B, anonymous, disabled/draft, cache, print, and 320/390/430 mobile acceptance pass.
+- [ ] Add QR only after selecting and reviewing a self-hosted encoder; never send customer profile URLs to a third-party QR service.
+
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.
 - [x] Verify one authoritative cart form and product ID on AI Website Improvement Plan, four bounded submission services, and AI Social Growth without adding anything to a cart.

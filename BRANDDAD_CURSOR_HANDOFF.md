@@ -206,13 +206,13 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - AI subscription lifecycle `0.5.2` preserves a cancelled customer's FormWise tier only until the future paid-through boundary copied from WP Swings after a verified paid order. On-hold, paused, expired, failed-renewal, and missing-boundary cases still fail closed.
 - Do not add a custom cancel or payment-method mutation endpoint. Keep native Woo/WP Swings nonce-protected actions. Hosted acceptance and the mandatory final Rafter fast scan remain required before deployment.
 
-## 2026-11-29 Smart Profile analytics privacy controls
+## 2026-11-29 Smart Profile analytics privacy controls and owner media kit
 
-- Directory Smart Profile Links `0.4.0` adds authenticated owner-only forms to download the selected listing's aggregate 24-month profile activity as CSV or delete only that aggregate metrics key.
+- Directory Smart Profile Links `0.5.0` adds authenticated owner-only forms to download the selected listing's aggregate 24-month profile activity as CSV, delete only that aggregate metrics key, or open a no-cache print-ready media kit for the exact listing.
 - The UI copy explicitly says views/taps are observed activity, not unique people, leads, customers, or sales. Do not relabel them as business outcomes.
 - Export/deletion use native `admin-post.php`, exact listing-bound nonces, and the existing `edit_post` capability boundary. Do not replace them with browser-supplied owner ids or a public REST mutation.
 - Deletion preserves the Directorist listing, slug, profile configuration, vCard, account, affiliate attribution, orders, subscriptions, and bounded audit history.
-- QR and media-kit work remain separate. Do not use a third-party QR endpoint that receives customer profile URLs, and do not invent cross-platform metrics while official provider analytics are unavailable.
+- The media kit contains only approved public listing facts and bounded aggregate Directory views/taps, with explicit non-outcome wording. It has no email, private phone, order, provider, IP, user-agent, third-party renderer, or cross-platform metrics. QR remains separate: do not use a third-party QR endpoint that receives customer profile URLs, and do not invent cross-platform metrics while official provider analytics are unavailable.
 
 ## 2026-11-30 final Social mobile and priced-product CTA handoff
 

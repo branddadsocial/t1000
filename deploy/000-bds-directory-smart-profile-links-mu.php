@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Smart Profile Links
  * Description: Directory-owned /go/{slug} links and owner controls for one existing Directorist listing.
- * Version: 0.4.0
+ * Version: 0.5.0
  *
  * Deploy only to directory.branddad.social/wp-content/mu-plugins/ after the
  * required security gate. This file intentionally does not serve the separate
@@ -17,7 +17,7 @@ if ( defined( 'BDS_SMART_PROFILE_LINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.4.0' );
+define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.5.0' );
 define( 'BDS_SMART_PROFILE_LISTING_TYPE', 'at_biz_dir' );
 define( 'BDS_SMART_PROFILE_HOUSE_REF', 'mcdqf8t1iinf' );
 
@@ -25,6 +25,7 @@ add_action( 'template_redirect', 'bds_smart_profile_maybe_redirect', 0 );
 add_action( 'admin_post_bds_smart_profile_save_slug', 'bds_smart_profile_save_slug' );
 add_action( 'admin_post_bds_smart_profile_export_metrics', 'bds_smart_profile_export_metrics' );
 add_action( 'admin_post_bds_smart_profile_delete_metrics', 'bds_smart_profile_delete_metrics' );
+add_action( 'admin_post_bds_smart_profile_media_kit', 'bds_smart_profile_media_kit' );
 add_action( 'add_meta_boxes', 'bds_smart_profile_add_meta_box' );
 add_filter( 'directorist_dashboard_tabs', 'bds_smart_profile_dashboard_tab', 39 );
 
@@ -678,6 +679,83 @@ function bds_smart_profile_delete_metrics() {
 }
 
 /**
+ * Build one owner-only media-kit projection without introducing a second
+ * analytics store or unverified third-party metrics.
+ *
+ * @param int $listing_id Listing id.
+ * @return array<string,mixed>
+ */
+function bds_smart_profile_media_kit_data( $listing_id ) {
+	$listing_id = absint( $listing_id );
+	$contact    = bds_smart_profile_public_contact( $listing_id );
+	if ( '' === $contact['name'] || '' === $contact['profile_url'] ) {
+		return array();
+	}
+	$history = bds_smart_profile_metrics_history( $listing_id );
+	$totals  = array( 'views' => 0, 'clicks' => 0 );
+	foreach ( $history as $row ) {
+		$totals['views']  += absint( $row['views'] ?? 0 );
+		$totals['clicks'] += absint( $row['clicks'] ?? 0 );
+	}
+	return array(
+		'name'    => $contact['name'],
+		'summary' => bds_smart_profile_summary( $listing_id ),
+		'address' => $contact['address'],
+		'website' => $contact['website'],
+		'whatsapp'=> $contact['whatsapp'],
+		'profile' => $contact['profile_url'],
+		'history' => $history,
+		'totals'  => $totals,
+	);
+}
+
+/** Emit a no-cache, print-ready media kit for the exact authorized owner. */
+function bds_smart_profile_media_kit() {
+	$listing_id = bds_smart_profile_analytics_action_listing( 'bds_smart_profile_media_kit' );
+	$data       = bds_smart_profile_media_kit_data( $listing_id );
+	if ( empty( $data ) ) {
+		wp_die( 'This profile is not available.', 'Not found', array( 'response' => 404 ) );
+	}
+	bds_smart_profile_record_audit( get_current_user_id(), $listing_id, 'media_kit_opened', 'owner-print-v1' );
+	status_header( 200 );
+	nocache_headers();
+	header( 'Content-Type: text/html; charset=UTF-8' );
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Frame-Options: DENY' );
+	header( 'Referrer-Policy: no-referrer' );
+	header( "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" );
+	echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+	echo '<title>' . esc_html( $data['name'] ) . ' — BrandDad media kit</title>';
+	echo '<style>html{color:#0f172a;background:#eef4fb;font:400 16px/1.55 system-ui,sans-serif}body{margin:0}.bds-kit{box-sizing:border-box;max-width:900px;margin:2rem auto;padding:clamp(1rem,4vw,2.5rem);background:#fff;border:1px solid #dbe5ef;border-radius:22px}.bds-kit__brand{margin:0 0 .5rem;color:#0668d8;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.bds-kit h1{margin:.25rem 0;font-size:clamp(2rem,7vw,4rem);line-height:1.05}.bds-kit h2{margin:1.75rem 0 .5rem}.bds-kit__facts,.bds-kit__metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.bds-kit__card{padding:1rem;border:1px solid #dbe5ef;border-radius:14px;background:#f8fbff}.bds-kit__number{display:block;font-size:2rem;font-weight:900;color:#0668d8}.bds-kit a{color:#075fca;overflow-wrap:anywhere}.bds-kit table{width:100%;border-collapse:collapse}.bds-kit th,.bds-kit td{padding:.6rem;text-align:left;border-bottom:1px solid #dbe5ef}.bds-kit__note{padding:1rem;border-radius:12px;background:#fff8e7}.bds-kit__print{margin-top:1.5rem;color:#475569}@media(max-width:600px){.bds-kit{margin:.75rem;border-radius:16px}.bds-kit__facts,.bds-kit__metrics{grid-template-columns:1fr}.bds-kit table{font-size:.9rem}}@media print{html{background:#fff}.bds-kit{max-width:none;margin:0;border:0;box-shadow:none}.bds-kit__print{display:none}}</style></head><body><main class="bds-kit">';
+	echo '<p class="bds-kit__brand">BrandDad Directory media kit</p><h1>' . esc_html( $data['name'] ) . '</h1>';
+	if ( '' !== $data['summary'] ) {
+		echo '<p>' . esc_html( $data['summary'] ) . '</p>';
+	}
+	echo '<section><h2>Business details</h2><div class="bds-kit__facts">';
+	if ( '' !== $data['address'] ) {
+		echo '<div class="bds-kit__card"><strong>Location or service address</strong><br>' . esc_html( $data['address'] ) . '</div>';
+	}
+	if ( '' !== $data['website'] ) {
+		echo '<div class="bds-kit__card"><strong>Website</strong><br><a href="' . esc_url( $data['website'] ) . '">' . esc_html( $data['website'] ) . '</a></div>';
+	}
+	if ( '' !== $data['whatsapp'] ) {
+		echo '<div class="bds-kit__card"><strong>WhatsApp</strong><br>+' . esc_html( $data['whatsapp'] ) . '</div>';
+	}
+	echo '<div class="bds-kit__card"><strong>BrandDad profile</strong><br><a href="' . esc_url( $data['profile'] ) . '">' . esc_html( $data['profile'] ) . '</a></div></div></section>';
+	echo '<section><h2>Directory profile activity</h2><div class="bds-kit__metrics"><div class="bds-kit__card"><span class="bds-kit__number">' . esc_html( (string) $data['totals']['views'] ) . '</span>observed profile views</div><div class="bds-kit__card"><span class="bds-kit__number">' . esc_html( (string) $data['totals']['clicks'] ) . '</span>observed link taps</div></div>';
+	echo '<p class="bds-kit__note">These are aggregate observations from this BrandDad Directory profile. They are not guaranteed unique people, leads, customers, sales, revenue, or results from other platforms.</p>';
+	if ( ! empty( $data['history'] ) ) {
+		echo '<table><thead><tr><th scope="col">Month</th><th scope="col">Profile views</th><th scope="col">Link taps</th></tr></thead><tbody>';
+		foreach ( $data['history'] as $month => $row ) {
+			echo '<tr><th scope="row">' . esc_html( $month ) . '</th><td>' . esc_html( (string) $row['views'] ) . '</td><td>' . esc_html( (string) $row['clicks'] ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+	echo '</section><p class="bds-kit__print">Use your browser’s Print command to print this page or save it as a PDF. BrandDad does not store the generated document.</p></main></body></html>';
+	exit;
+}
+
+/**
  * @param int $listing_id Listing id.
  * @return string
  */
@@ -998,6 +1076,12 @@ function bds_smart_profile_render_owner_panel( $listing_id ) {
 	echo '<p><button type="submit">Save profile link</button></p>';
 	echo '<p><small>Affiliate tracking is managed through your BrandDad affiliate settings. No payment or commission record is stored here.</small></p>';
 	echo '</form>';
+	if ( '' !== $url && 'publish' === get_post_status( (int) $listing_id ) && $config['enabled'] ) {
+		echo '<div class="bds-smart-profile-link__media-kit"><h3>Your media kit</h3><p>Open a private, print-ready summary using approved public listing details and aggregate Directory profile activity. It does not include unverified social metrics or private customer information.</p>';
+		echo '<form method="post" target="_blank" rel="noopener" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="bds_smart_profile_media_kit"><input type="hidden" name="listing_id" value="' . esc_attr( (string) $listing_id ) . '">';
+		wp_nonce_field( 'bds_smart_profile_media_kit_' . $listing_id );
+		echo '<p><button type="submit">Open printable media kit</button></p></form></div>';
+	}
 	echo '<div class="bds-smart-profile-link__privacy"><h3>Your profile activity</h3><p>Download or remove the aggregate profile-view and link-tap counts stored for this listing. These counts do not identify people and are not sales or lead totals.</p>';
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="bds_smart_profile_export_metrics"><input type="hidden" name="listing_id" value="' . esc_attr( (string) $listing_id ) . '">';
 	wp_nonce_field( 'bds_smart_profile_export_metrics_' . $listing_id );

@@ -151,8 +151,9 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 ## 2026-11-29 next Directory Smart Profile candidate
 
-- `000-bds-directory-smart-profile-links-mu.php` `0.4.0`
-- Includes existing Directory-only Link-in-Bio, digital contact card, bounded aggregate metrics, plus owner-only aggregate CSV export/deletion.
-- Deploy only to Directory staging after the exact standard Rafter scan. Test owner A, owner B, administrator, anonymous, logout, wrong nonce, wrong confirmation, CSV download, exact-key deletion, listing/config preservation, 320/390/430 mobile layout, cache, and rollback.
-- Do not send profile URLs to a third-party QR service and do not advertise cross-platform metrics that are not connected.
+- `000-bds-directory-smart-profile-links-mu.php` `0.5.0`
+- Includes existing Directory-only Link-in-Bio, digital contact card, bounded aggregate metrics, owner-only aggregate CSV export/deletion, and an owner-only no-cache print-ready media kit built from approved public listing facts plus those aggregates.
+- Canonical-LF SHA-256: `1EF27A16828E0245A7E6002861C71D0B60B04749C012F193C768C08CCE539FE2`.
+- Deploy only to Directory staging after the exact standard Rafter scan. Test owner A, owner B, administrator, anonymous, logout, wrong nonce, wrong confirmation, CSV download, exact-key deletion, media-kit private-field exclusion, print layout, listing/config preservation, 320/390/430 mobile layout, cache, and rollback.
+- Do not send profile URLs to a third-party QR or PDF service and do not advertise cross-platform metrics that are not connected. QR is not part of this release.
 

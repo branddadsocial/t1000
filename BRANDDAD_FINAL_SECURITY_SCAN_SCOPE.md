@@ -17,7 +17,7 @@ Purpose: spend one standard Rafter fast scan only after every currently known re
 The production set is the 32-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
 
 - Directory privileged-trigger retirement guard.
-- Directory Smart Profile, digital card, aggregate analytics, export, and delete-my-activity controls.
+- Directory Smart Profile, digital card, owner-only print-ready media kit, aggregate analytics, export, and delete-my-activity controls.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.
