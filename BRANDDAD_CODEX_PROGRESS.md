@@ -1231,6 +1231,14 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Normal-TLS hosted verification then passed: staging root HTTP 200, AI retry 14/14 with no error codes, and subscription lifecycle 41/41 with `complete=true` and no error codes. No real gateway, payment, provider execution, customer record, or production record was used.
 - The security and no-gateway hosted lifecycle gates are closed for this exact revision. A separately authorized real Stripe test-mode purchase remains required before public paid activation; this result is not evidence of a live charge.
 
+## 2026-11-30 — Hosted Social Sales Assistant staging acceptance
+
+- Installed the scanned Sales Assistant catalog, API, acceptance helper, and fixed-Suite restore on isolated Social staging after preserving the prior hosted files. Production remained untouched.
+- The hosted acceptance report returns `complete=true` with 31/31 checks. It covers owned and unowned origins, request-size limits, authoritative catalog grounding, verified checkout destinations, recommendation ranking, provider response shaping, hostile link/HTML stripping, signed-session tamper/expiry/client binding, conversation continuation, rate caps, provider-call counts, fixture cleanup, and no real provider execution.
+- The public staging catalog returns HTTP 200 and exactly five approved purchasable offers with authoritative monthly prices: AI Business Essentials `$29.99`, AI Studio Starter `$14.99`, AI Local SEO `$19.99`, AI Lead Assistant `$19.99`, and AI Social Growth `$29.99`. Each links to its staging product page.
+- A direct chat request returns fail-closed HTTP 503 `assistant_unavailable` because the isolated staging host intentionally does not contain `BDS_FORMWISE_EXECUTION_KEY`. No FormWise run or credit was spent.
+- The fixed-Suite frontend restore is deliberately host-bounded to `branddad.social` and `www.branddad.social`, so it does not activate on the Stack staging hostname. This preserves the reviewed production boundary but means visual iframe acceptance must occur on the production host during the rollback-controlled rollout, not by weakening the host allowlist.
+
 ## 2026-11-29 — Live blocker recheck and Directory device foundation
 
 - Reopened StartHost ticket `898665003` read-only. The latest staff message says only that a developer was asked to investigate; it does not report a StackProtect rule change, scheduler/PHP-mail restoration, whitelist/clean scan, cache repair, or database/PHP-worker root cause. No duplicate support message was sent.

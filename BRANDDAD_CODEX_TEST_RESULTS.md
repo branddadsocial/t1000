@@ -1920,3 +1920,18 @@ No availability result was produced by bypassing a challenge or using an authent
 | Woo refund acceptance | PASS — stored `complete=true` report remains 30/30 with exact refund accounting, replay protection, cleanup, no gateway, and no mail |
 | Airbnb one-case acceptance | PASS — stored `complete=true` report remains 26/26 with entitlement, bounded result, duplicate denial, refund denial, failed-case release, and cleanup |
 | Production/customer action | NONE — no production file, order, customer, gateway, card charge, provider request, or outbound email was used |
+
+## 2026-11-30 hosted Social Sales Assistant acceptance
+
+| Check | Result |
+|---|---|
+| Isolated staging deployment | PASS — prior hosted versions backed up; four scanned Sales Assistant files installed; production untouched |
+| Acceptance helper | PASS — `complete=true`, 31/31 checks, no error codes |
+| Catalog endpoint | PASS — HTTP 200; five authoritative purchasable offers |
+| Catalog pricing | PASS — Business Essentials `$29.99`, AI Studio Starter `$14.99`, Local SEO `$19.99`, Lead Assistant `$19.99`, Social Growth `$29.99` monthly |
+| Catalog destinations | PASS — every offer resolves to its staging product URL; no invented checkout URL |
+| Origin/session/input/rate/provider controls | PASS in hosted acceptance — unowned origin, oversized body, tampered/expired/client-mismatched session, hostile provider markup/link, and rate caps all exercised |
+| Direct chat readiness | EXPECTED FAIL-CLOSED — HTTP 503 `assistant_unavailable` because the isolated staging host has no FormWise execution key |
+| Provider-credit spend | NONE — no live FormWise conversation executed |
+| Visual restore on staging alias | NOT APPLICABLE — reviewed restore permits only the two exact Social production hosts and is intentionally inert on the Stack staging alias |
+| Production/customer action | NONE — no production file, conversation, lead, checkout, order, customer, payment, or provider record changed |

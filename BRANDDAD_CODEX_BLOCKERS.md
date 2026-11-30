@@ -166,6 +166,12 @@ Updated: 2026-11-28
 - The additive fixed-suite restore remains staged and locally reviewed. Its iframe/network surface requires the exact final standard Rafter scan before rollback-safe production deployment; quota remains 16/16 and paid Plus is not authorized.
 - The isolated Directory mobile smoke was stopped at the site's `Security Verification` page. No CAPTCHA or browser safety barrier was bypassed.
 
+### 2026-11-30 isolated-staging status
+
+- The scanned catalog/API/restore bundle is installed on isolated Social staging after exact-file backup. Hosted functional acceptance passes 31/31, and the catalog endpoint exposes the five approved purchasable offers with current prices and product URLs.
+- The direct chat endpoint remains deliberately fail-closed on staging because no FormWise execution key is installed there. The restore also remains intentionally inactive on the Stack staging alias because its reviewed host allowlist contains only `branddad.social` and `www.branddad.social`.
+- Closing the public regression therefore requires a rollback-controlled production upload followed by a visual/mobile check on the exact production host. It does not require weakening the allowlist or copying the production provider credential into staging.
+
 ## Live Directory Concierge regression
 
 - A fresh anonymous production check now reaches the Directory page and the existing Concierge opens in the correct floating dialog, but its one visible iframe has no source, no `srcdoc`, and an empty document after five seconds.
