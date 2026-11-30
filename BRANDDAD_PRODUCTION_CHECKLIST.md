@@ -124,6 +124,11 @@
 
 ## Revenue acceptance
 
+- [x] Verify production Stripe mode read-only: official Stripe gateway enabled, test mode off; no charge/order created.
+- [x] Implement and security-review an additive paid-order receipt download with exact owner/admin, paid-state, order-bound nonce, minimized fields, and no write/provider/dependency surface.
+- [ ] Upload the exact receipt candidate to isolated staging and prove paid owner/admin success plus foreign owner, unpaid order, invalid nonce, and logged-out denial before production activation.
+- [ ] Deploy the same checksum-pinned receipt bytes to Social, verify public checkout/account health, and complete one authorized paid-order download acceptance without creating a test charge.
+
 - [x] Align the Business Essentials catalog, Woo order, trial, consented Directory bridge, and lifecycle identities on the exact `ai-business-essentials` slug; reject the obsolete prefixed identity.
 - [x] AI Business Essentials product exists at $29.99/month with exact seven-day trial terms; live product and checkout UI verified without submitting payment.
 - [x] Verify isolated anonymous live checkout presentation for the four launch subscriptions and four bounded one-time submission services; all eight show the correct product identity, price/renewal, billing form, and Place order control without creating an order.
