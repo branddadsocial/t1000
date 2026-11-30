@@ -12,7 +12,8 @@
 | Deployable syntax | PASS — 84 recursive PHP lints |
 | Integrity | PASS — production and staging checksum contracts plus `git diff --check` |
 | Local secret review | PASS — no secret detected; known Betterleaks output-version warning remains |
-| Final remote gate | PENDING — exactly one standard fast rescan reserved for the clean pushed remediation commit |
+| Final remote gate | PASS with triage — scan `5b226d14-5416-4063-a49c-335c4a12eb22` on exact code commit `e2b669009d546c0b602ce2814293c03e8918b8bf`; 0 errors, 3 centralized-nonce false-positive warnings, 2 non-applicable notes |
+| Remaining quota | 13/30 fast scans remain; Plus remains unused at 0/1 |
 
 ## 2026-11-30 AI retry-policy contract
 

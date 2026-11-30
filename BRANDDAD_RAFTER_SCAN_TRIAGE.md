@@ -55,4 +55,14 @@ One final standard fast scan may be run only after:
 5. `rafter secrets .` reports no secret;
 6. the exact candidate commit is pushed to the named remote branch.
 
-The final scan result must be appended here before deployment approval.
+## Final scan result
+
+- Final standard fast scan: `5b226d14-5416-4063-a49c-335c4a12eb22`
+- Exact scanned code commit: `e2b669009d546c0b602ce2814293c03e8918b8bf`
+- Result: **0 errors, 3 warnings, 2 notes**
+- The 24 REST callback errors, public-write error, and seven regex notes are resolved.
+- The remaining three warnings are the centralized nonce false positives described above. Each handler reaches the same POST/matching-nonce/native-capability gate before any action.
+- The remaining HTML note is the intentional owner-only print document described above, not an AJAX/JSON response.
+- The remaining array note is the fixed-key, single-argument, text-sanitizing provider-output parser described above, not argument unpacking or deserialization.
+- No further scan was run. Usage after completion is 17/30 fast, leaving 13 fast scans; Plus remains unused at 0/1.
+- A later documentation-only commit records this result. It does not change the scanned `deploy/` or `tests/` trees and therefore does not invalidate the code review.

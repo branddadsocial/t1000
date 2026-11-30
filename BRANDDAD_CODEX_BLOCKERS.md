@@ -5,6 +5,7 @@
 - Current status supersedes the older exhausted-quota notes below: paid fast capacity was added successfully. The first successful standard scan consumed one scan and returned actionable findings; it was not treated as approval.
 - All findings are now grouped, fixed or evidence-triaged, and locally regression-tested. One additional standard fast scan is reserved exclusively for the final clean pushed remediation commit. No exploratory rescans and no paid Plus scan are authorized.
 - Security review is therefore no longer blocked by purchase/reset timing. Production activation still requires a passing final scan plus the applicable hosted staging, backup, rollback, account-isolation, checkout, payment, and mobile acceptance gates described below.
+- Final standard scan `5b226d14-5416-4063-a49c-335c4a12eb22` completed on exact code commit `e2b669009d546c0b602ce2814293c03e8918b8bf` with 0 errors. The 3 warnings and 2 notes are documented false positives with direct code evidence. The remote code-security gate is cleared; the hosted acceptance gates remain.
 
 ## 2026-11-30 Free RSVP activation
 

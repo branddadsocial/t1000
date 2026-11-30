@@ -8,6 +8,7 @@
 - Converted every reported regex decision, plus the remaining validation branches in touched files, to strict fail-closed comparisons.
 - Traced the three Smart Profile nonce warnings to their shared exact-listing POST/nonce/capability gate; traced the HTML content-type and provider-array notes as non-applicable. Details are in `BRANDDAD_RAFTER_SCAN_TRIAGE.md`.
 - Local regression passes at 60 Node contracts, 36 PHP behavior tests, 84 recursive deployable lints, both checksum manifests, `git diff --check`, and local secret review. One final standard fast scan remains reserved for the clean pushed remediation commit.
+- Final standard scan `5b226d14-5416-4063-a49c-335c4a12eb22` then reviewed exact code commit `e2b669009d546c0b602ce2814293c03e8918b8bf`: 0 errors, 3 traced centralized-nonce false-positive warnings, and 2 traced non-applicable notes. No further scan was consumed; 13 fast scans remain and Plus is unused.
 
 ## 2026-11-30 — AI failure disposition and retry safety
 
