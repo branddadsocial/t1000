@@ -2055,6 +2055,7 @@ No availability result was produced by bypassing a challenge or using an authent
 | Staging helper contract | PASS — 11/11 including exact host, fixed fixtures, no provider/worker call, exact cleanup, and minimized report |
 | Complete local regression | PASS — 67/67 Node contracts, 38/38 PHP behavior tests excluding the unrelated dirty Cursor-owned customer-hub test, 85/85 deploy PHP lints, and `git diff --check` |
 | Local secret review | PASS — `rafter secrets .` detected no secret; the known Betterleaks output-version warning remains informational |
+| Standard Rafter gate | PASS — exact commit `e0da8f1a2f62d0102f0266fd5da884accc478280`, scan `4de24760-f8c9-4271-b8e2-302ed283c318`, 0 errors; seven non-error findings are traced in `BRANDDAD_RAFTER_SCAN_TRIAGE.md` |
 | Canonical checksums | PASS — core `F372BD5635FFE84DE2A792D44955CE38BBF35634440C4F52F75864D7BFB184EE`; helper `69763BEF70CFD64788B981B948F065FD878FB28719323D1D04C17D84F246D446` |
 | Hosted WordPress acceptance | PENDING — isolated staging only after the exact committed revision passes the single standard Rafter scan |
 | Live provider execution | NOT RUN — credentials/site ownership are not verified; no provider charge or quota was consumed |

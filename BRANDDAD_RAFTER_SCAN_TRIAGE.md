@@ -110,3 +110,14 @@ One final standard fast scan may be run only after:
 - Two HTML content-type notes are intentional attachment responses (owner-only media kit and paid-order receipt), not AJAX/JSON endpoints. Both are escaped/allowlisted and send restrictive no-cache/security headers.
 - The remaining note is the existing bounded provider-output parser false positive; it uses a fixed response-key allowlist, strips HTML, and caps output.
 - Plus was not run. Do not spend another scan on these unchanged bytes; the next standard scan is reserved for one coherent final SEO security-surface batch.
+
+## SEO Intelligence & Indexing Manager scan
+
+- Exact successful scan: `4de24760-f8c9-4271-b8e2-302ed283c318` on pushed branch commit `e0da8f1a2f62d0102f0266fd5da884accc478280`.
+- Result: **0 errors; 7 non-error findings across four rule families**.
+- Three Smart Profile nonce warnings are the previously traced hook-registration false positives. Each handler immediately reaches `bds_smart_profile_analytics_action_listing()`, which enforces POST, request size, action/listing-bound `check_admin_referer()`, and native listing authority; originating forms emit matching nonces.
+- One new credential-in-URL warning points to the staging harness's literal hostile test input `https://user:pass@branddad.social/`. The value is passed only to `bds_seoim_normalize_url()` and the assertion requires an empty result. It never reaches `wp_safe_remote_*`, a log, a redirect, a browser, or a provider. Keeping the abuse input explicit proves credential-bearing URLs fail closed; this is a reviewed false positive.
+- Two HTML content-type notes are the already-reviewed owner-only media-kit document and paid receipt attachment, not AJAX/JSON responses. Their contracts require HTML and both apply authorization plus restrictive response headers and escaped/allowlisted output.
+- One array note is the already-reviewed single-argument fixed-key provider-output parser; it performs no argument unpacking or deserialization and strips/bounds returned text.
+- The new SEO core produced no finding. No code change or rescan is warranted for these traced results.
+- Detached-worktree submission `ddc6364f-dff5-4ed3-ba4d-b2581f9b0b4a` failed before analysis with `BRANCH_NOT_FOUND` because a detached HEAD was auto-selected. Unlike earlier failed submissions, current Rafter usage shows that this attempt consumed one fast credit. The successful explicitly named-branch scan consumed one more. Usage is now 24/30 fast, leaving 6; Plus remains unused at 0/1.

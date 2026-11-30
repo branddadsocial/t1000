@@ -420,7 +420,7 @@ Nothing unchecked above may be described as fully operational.
 - [x] Implement fail-closed Search Console, URL Inspection, sitemap-status/optional-submit, and IndexNow adapters without the restricted Google Indexing API.
 - [x] Implement verified-data opportunity logic, editorial fingerprints, local link graph, client owner scope, entitlement checks, and recurring bounded monitoring.
 - [x] Pin core and staging helper canonical-LF checksums; exclude the helper from production manifest.
-- [ ] Run the single standard Rafter scan on the exact clean committed revision; do not use paid Plus.
+- [x] Run the standard Rafter scan on exact commit `e0da8f1a2f62d0102f0266fd5da884accc478280`: scan `4de24760-f8c9-4271-b8e2-302ed283c318`, zero errors; do not use paid Plus.
 - [ ] Upload exact core + helper to isolated Social staging and record the boolean acceptance report, REST authz, tables, schedules, news sitemap, normal site smoke, error log, and exact rollback.
 - [ ] Configure no provider during structural acceptance; prove zero provider call and zero external charge.
 - [ ] After acceptance, deploy core only to Social and Directory independently with exact-file/database backups and verify each local dashboard.
