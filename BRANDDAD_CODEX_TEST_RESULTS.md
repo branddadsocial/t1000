@@ -1554,3 +1554,15 @@ Updated: 2026-11-28
 | Deployment PHP lint | PASS — 72 files |
 | Release checksums | PASS — production manifest refreshed for the exact 0.3.0 source |
 | Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |
+
+## 2026-11-29 billing portal and paid-through cancellation
+
+| Check | Result |
+|---|---|
+| PHP syntax | PASS — subscription lifecycle, execution, status API, and staging acceptance helper |
+| Focused lifecycle contracts | PASS — paid boundary, cancelled access, one scheduled revocation, reactivation cleanup |
+| Status API contract | PASS — installed WP Swings, Orders, and Payment Methods endpoints |
+| Staging lifecycle contract | PASS — 48 assertions covering 41 unique runtime checks |
+| Production portal audit | PASS read-only — native order history, payment methods, subscription, next-payment, and cancel UI observed; no mutation submitted |
+| Hosted lifecycle acceptance | PENDING — no live cancel or financial test authorized/performed |
+| Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |

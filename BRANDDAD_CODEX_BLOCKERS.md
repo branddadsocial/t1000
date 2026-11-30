@@ -118,3 +118,9 @@ Updated: 2026-11-28
 - The 2026-11-28 read-only Directory MU-plugin source/hash capture was blocked by StartHost File Manager reporting `CONNECTION PROBLEM`; the session then expired.
 - No live file was opened, edited, moved, renamed, uploaded, or deleted.
 - Retry only after the hosting file browser is healthy and freshly authenticated. This is independent of the final Rafter scan.
+
+## Paid-through cancellation acceptance
+
+- Production read-only inspection verified the native portal surfaces and revealed the wrong backend subscription endpoint plus ID-less custom Account Hub order links.
+- Backend corrections are staged, but hosted acceptance must still prove renewal records the boundary, early cancellation preserves access, due cancellation revokes exactly once, reactivation clears the pending event without resetting same-cycle credits, and invoice/download behavior works.
+- Do not submit a live cancel, payment method, charge, or refund merely to close this gate. The final exact revision also requires the reserved standard Rafter scan.

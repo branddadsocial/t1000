@@ -71,3 +71,10 @@ No installed plugin or subscription was treated as proof of API readiness.
 - No live plugin was disabled, moved, deleted, renamed, or edited during the audit.
 - The exact inventory, overlap groups, retirement candidates, and one-file-at-a-time rollback sequence are recorded in `BRANDDAD_DIRECTORY_MU_CONSOLIDATION_AUDIT.md`.
 - Decision: do not broad-purge or consolidate live files before source/include analysis and isolated staging proof. Preserve protected production modules and use one final Rafter scan only after the release revision is stable.
+
+## Woo/WP Swings customer billing audit — 2026-11-29
+
+- Production read-only evidence confirms native Orders, Payment Methods, and WP Swings Subscriptions account surfaces are installed. The correct subscription endpoint is `wps_subscriptions`; the generic Woo `subscriptions` path is absent.
+- The native subscription UI exposes next payment and a nonce-protected Cancel action. No cancel, payment method, order, charge, or refund was submitted during the audit.
+- The custom Account Hub purchase cards omit the order id from their view-order URLs; the backend status API previously returned the absent generic subscription endpoint. The backend URL contract is corrected locally; Cursor owns the custom-card binding.
+- Paid-through FormWise access is now modeled from the server-owned WP Swings next-payment timestamp after a verified paid order. Hosted renewal/cancel/reactivation and invoice/download acceptance remain required before production activation.

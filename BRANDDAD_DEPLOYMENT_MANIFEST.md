@@ -134,3 +134,12 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - WordPress staging tests cover authentication, permissions, nonces, replay, rate limits, duplicate webhooks, provider outage, tenant isolation, and rollback.
 - A safe test purchase proves payment, provisioning, one successful AI result, one usage deduction, renewal, cancellation, and preserved free access.
 
+## 2026-11-29 next Social billing candidate
+
+- `bds-ai-subscriptions-mu.php` `0.5.2`
+- `bds-ai-execution-mu.php` (paid-through access enforcement)
+- `bds-customer-status-api-mu.php` `0.3.1`
+- Staging only: `bds-000-staging-subscription-lifecycle-acceptance-mu.php` `0.1.2`
+- Activation order: staging helper first, then the three production candidates on staging, run the exact-host report, inspect scheduler and error log, and remove the helper after evidence capture.
+- Do not activate on production until the exact revision passes the final standard Rafter scan and hosted acceptance. No protected live module is replaced by this candidate.
+

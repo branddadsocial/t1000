@@ -4,7 +4,7 @@ import process from 'node:process';
 const source = fs.readFileSync('deploy/bds-ai-subscriptions-mu.php', 'utf8');
 
 const checks = [
-  ['version is 0.5.1', /BDS_AI_SUBSCRIPTIONS_VERSION', '0\.5\.1'/],
+  ['version is 0.5.2', /BDS_AI_SUBSCRIPTIONS_VERSION', '0\.5\.2'/],
   ['launch subscription identity comes from the server-side catalog', /function bds_ai_cart_has_launch_subscription[\s\S]*bds_ai_subscription_catalog\(\)[\s\S]*get_post_field\( 'post_name'/],
   ['only customer plans with FormWise tier ids enter the live lane', /'customer' === \( \$plan\['audience'\][\s\S]*wp_is_uuid\( \(string\) \( \$plan\['formwise_plan_id'\]/],
   ['launch subscription checkout is Stripe only and fails closed', /return isset\( \$gateways\['stripe'\] \) \? array\( 'stripe' => \$gateways\['stripe'\] \) : array\(\)/],
@@ -22,6 +22,10 @@ const checks = [
   ['AI Studio tiers are mutually exclusive', /bds_ai_formwise_tier_plan_ids[\s\S]*remote_plan_id[\s\S]*bds_ai_formwise_remove_tier/],
   ['generic renewal hook is connected', /add_action\( 'wps_sfw_after_renewal_payment', 'bds_ai_sfw_after_renewal_payment', 30, 2 \)/],
   ['failed renewal statuses are handled', /array\( 'failed', 'pending', 'wps_renewal' \)/],
+  ['verified paid activation records the authoritative next-payment boundary', /function bds_ai_subscription_refresh_paid_through[\s\S]*wps_next_payment_date[\s\S]*_bds_ai_paid_through[\s\S]*bds_ai_subscription_refresh_paid_through\( \$subscription_id \)/],
+  ['cancelled access is scheduled through the paid period', /'cancelled' === \$status[\s\S]*_bds_ai_paid_through[\s\S]*bds_ai_subscription_schedule_paid_through_revocation/],
+  ['paid-through revocation scheduling is idempotent', /_bds_ai_cancel_at_period_end[\s\S]*wp_next_scheduled\( 'bds_ai_retry_cancel'[\s\S]*wp_schedule_single_event\( \$paid_through \+ MINUTE_IN_SECONDS/],
+  ['verified reactivation clears a pending cancellation', /function bds_ai_subscription_refresh_paid_through[\s\S]*_bds_ai_cancel_at_period_end'[\s\S]*bds_ai_subscription_unschedule_cancel/],
   ['on-hold access is revoked', /array\( 'cancelled', 'expired', 'on-hold', 'paused' \)/],
   ['legacy status writes have a backstop', /add_action\( 'updated_post_meta', 'bds_ai_sfw_status_meta_updated', 40, 4 \)/],
   ['HPOS admin reactivation is reconciled', /add_action\( 'admin_init', 'bds_ai_capture_admin_reactivation', 1 \)/],

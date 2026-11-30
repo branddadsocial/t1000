@@ -5,9 +5,11 @@ const source = fs.readFileSync('deploy/bds-customer-status-api-mu.php', 'utf8');
 const exec = fs.readFileSync('deploy/bds-ai-execution-mu.php', 'utf8');
 
 const checks = [
-  ['API is versioned', /BDS_CUSTOMER_STATUS_API_VERSION', '0\.3\.0'/.test(source)],
+  ['API is versioned', /BDS_CUSTOMER_STATUS_API_VERSION', '0\.3\.1'/.test(source)],
   ['both routes require authenticated sessions', (source.match(/'permission_callback' => 'bds_customer_status_permission'/g) || []).length === 2],
   ['status is scoped to current user', /bds_customer_status_response\( get_current_user_id\(\) \)/.test(source)],
+  ['billing uses the installed WP Swings account endpoint', /wc_get_account_endpoint_url\( 'wps_subscriptions' \)/.test(source) && !/wc_get_account_endpoint_url\( 'subscriptions' \)/.test(source)],
+  ['native orders and payment methods are exposed without ids or nonces', /'orders_url'[\s\S]*wc_get_account_endpoint_url\( 'orders' \)[\s\S]*'payment_methods_url'[\s\S]*wc_get_account_endpoint_url\( 'payment-methods' \)/.test(source)],
   ['provider ids and ledger keys are not returned', !/'plan_id'\s*=>/.test(source) && !/ledger_key/.test(source)],
   ['usage excludes expired reservations', /expires_at[\s\S]*> \$now/.test(exec)],
   ['usage reports allowance used pending and remaining', /'allowance'[\s\S]*'used'[\s\S]*'pending'[\s\S]*'remaining'/.test(exec)],

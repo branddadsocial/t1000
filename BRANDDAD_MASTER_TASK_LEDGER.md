@@ -38,7 +38,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 | P1-04 | One-time AI service paid-task boundary | IMPLEMENTED BUT NOT VERIFIED | Confirmed-payment/atomic-claim code and local tests prove paid once, unpaid none, replay none, cancellation/refund stop once | Include exact 0.3.0 revision in the final scan and prove the lifecycle on staging |
 | P1-05 | Staff-delivered service onboarding tasks | IMPLEMENTED BUT NOT VERIFIED | Version 0.3.0 stages 17 exact catalog services with fixed intake/delivery boundaries and exact-product checks | Run hosted paid/unpaid/replay/cancel/refund acceptance without a production charge |
 | P1-06 | Seven-day trial and free Directory membership link | IMPLEMENTED BUT NOT VERIFIED | Trial fields and fail-closed bridge exist; consent UI and two-host secret are absent | Add optional unselected consent UI; configure a 32+ byte shared secret outside Git; test two hosts |
-| P1-07 | Customer billing portal/invoices | MISSING | No complete runtime acceptance evidence | Verify Woo/Stripe portal, invoices, and paid-through cancellation in staging |
+| P1-07 | Customer billing portal/invoices | IMPLEMENTED BUT NOT VERIFIED | Read-only production audit verified native Orders, Payment Methods, and WP Swings subscription/cancel surfaces; backend now returns the correct native URLs and preserves cancelled AI access through the server-recorded paid-through boundary | Fix Cursor's ID-less custom order links, run hosted renewal/cancel/reactivation acceptance, and verify invoice/download behavior without a live charge |
 
 ## P2 — AI execution and customer value
 

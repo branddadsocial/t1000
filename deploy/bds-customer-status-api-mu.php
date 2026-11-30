@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Customer Status API
  * Description: Customer-owned account, entitlement, usage, and evidence-based monthly value reporting.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_CUSTOMER_STATUS_API_VERSION', '0.3.0' );
+define( 'BDS_CUSTOMER_STATUS_API_VERSION', '0.3.1' );
 
 function bds_customer_status_permission() {
 	return is_user_logged_in();
@@ -50,7 +50,9 @@ function bds_customer_status_response( $user_id ) {
 			'complete' => (bool) ( $onboarding['complete'] ?? false ),
 			'steps'    => (array) ( $onboarding['steps'] ?? array() ),
 		),
-		'billing_url' => function_exists( 'wc_get_account_endpoint_url' ) ? esc_url_raw( wc_get_account_endpoint_url( 'subscriptions' ) ) : '',
+		'billing_url' => function_exists( 'wc_get_account_endpoint_url' ) ? esc_url_raw( wc_get_account_endpoint_url( 'wps_subscriptions' ) ) : '',
+		'orders_url' => function_exists( 'wc_get_account_endpoint_url' ) ? esc_url_raw( wc_get_account_endpoint_url( 'orders' ) ) : '',
+		'payment_methods_url' => function_exists( 'wc_get_account_endpoint_url' ) ? esc_url_raw( wc_get_account_endpoint_url( 'payment-methods' ) ) : '',
 	);
 }
 

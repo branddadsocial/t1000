@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad AI Subscriptions
  * Description: BrandDad AI recurring billing safeguards and fail-closed FormWise entitlement lifecycle.
- * Version: 0.5.1
+ * Version: 0.5.2
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_AI_SUBSCRIPTIONS_VERSION', '0.5.1' );
+define( 'BDS_AI_SUBSCRIPTIONS_VERSION', '0.5.2' );
 
 /**
  * Approved offer configuration. Product ids are resolved by slug to preserve existing products.
@@ -302,6 +302,48 @@ function bds_ai_subscription_current_paid_order( $subscription_id ) {
 	return $order && $order->is_paid() && bds_ai_order_matches_subscription( $parent_id, $subscription_id ) ? $parent_id : 0;
 }
 
+/** Remove the one exact scheduled cancellation retry for a subscription. */
+function bds_ai_subscription_unschedule_cancel( $subscription_id ) {
+	$args      = array( absint( $subscription_id ) );
+	$scheduled = wp_next_scheduled( 'bds_ai_retry_cancel', $args );
+	if ( $scheduled ) {
+		wp_unschedule_event( $scheduled, 'bds_ai_retry_cancel', $args );
+	}
+}
+
+/**
+ * Refresh the paid-through boundary from WP Swings after a verified paid order.
+ *
+ * @param int $subscription_id WP Swings subscription id.
+ * @return int Future Unix timestamp, or zero when no trustworthy boundary exists.
+ */
+function bds_ai_subscription_refresh_paid_through( $subscription_id ) {
+	$subscription_id = absint( $subscription_id );
+	$paid_through    = absint( bds_ai_sfw_meta( $subscription_id, 'wps_next_payment_date' ) );
+	if ( ! $subscription_id || $paid_through <= time() ) {
+		return 0;
+	}
+	wps_sfw_update_meta_data( $subscription_id, '_bds_ai_paid_through', $paid_through );
+	wps_sfw_update_meta_data( $subscription_id, '_bds_ai_cancel_at_period_end', '' );
+	bds_ai_subscription_unschedule_cancel( $subscription_id );
+	return $paid_through;
+}
+
+/** Preserve one exact paid-through revocation event for a cancelled subscription. */
+function bds_ai_subscription_schedule_paid_through_revocation( $subscription_id, $paid_through ) {
+	$subscription_id = absint( $subscription_id );
+	$paid_through    = absint( $paid_through );
+	if ( ! $subscription_id || $paid_through <= time() ) {
+		return false;
+	}
+	wps_sfw_update_meta_data( $subscription_id, '_bds_ai_cancel_at_period_end', $paid_through );
+	$args = array( $subscription_id );
+	if ( ! wp_next_scheduled( 'bds_ai_retry_cancel', $args ) ) {
+		wp_schedule_single_event( $paid_through + MINUTE_IN_SECONDS, 'bds_ai_retry_cancel', $args );
+	}
+	return true;
+}
+
 /** Schedule a bounded provisioning retry for transient network/API failures. */
 function bds_ai_schedule_provision_retry( $order_id, $subscription_id ) {
 	$attempts = absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_provision_attempts' ) );
@@ -354,6 +396,7 @@ function bds_ai_provision_active_subscription( $order_id, $subscription_id ) {
 	if ( ! $plan || ! is_email( $email ) || empty( $plan['formwise_plan_id'] ) ) {
 		return false;
 	}
+	bds_ai_subscription_refresh_paid_through( $subscription_id );
 
 	$generation = absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_access_generation' ) );
 	$event_key  = hash( 'sha256', 'grant|' . $subscription_id . '|' . $order_id . '|' . $plan['formwise_plan_id'] . '|' . $generation );
@@ -485,6 +528,12 @@ function bds_ai_sfw_cancel_access( $subscription_id ) {
 	if ( ! in_array( $status, array( 'cancelled', 'expired', 'on-hold', 'paused' ), true ) || ! wp_is_uuid( $user_id ) || ! wp_is_uuid( $plan_id ) ) {
 		return;
 	}
+	if ( 'cancelled' === $status ) {
+		$paid_through = absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_paid_through' ) );
+		if ( $paid_through > time() && bds_ai_subscription_schedule_paid_through_revocation( $subscription_id, $paid_through ) ) {
+			return;
+		}
+	}
 	if ( '' !== (string) bds_ai_sfw_meta( $subscription_id, '_bds_ai_access_removed' ) ) {
 		do_action( 'bds_ai_access_revoked', $subscription_id, $status );
 		return;
@@ -509,6 +558,7 @@ function bds_ai_sfw_cancel_access( $subscription_id ) {
 			wps_sfw_update_meta_data( $subscription_id, '_bds_ai_last_event_key', '' );
 			wps_sfw_update_meta_data( $subscription_id, '_bds_ai_cancel_attempts', 0 );
 			wps_sfw_update_meta_data( $subscription_id, '_bds_ai_access_removed', gmdate( 'c' ) );
+			bds_ai_subscription_unschedule_cancel( $subscription_id );
 			do_action( 'bds_ai_access_revoked', $subscription_id, $status );
 			return;
 		}

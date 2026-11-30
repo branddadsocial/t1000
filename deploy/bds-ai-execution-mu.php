@@ -230,7 +230,7 @@ function bds_ai_exec_active_paid_plan( $user_id ) {
 		'limit'      => 50,
 		'meta_query' => array(
 			array( 'key' => 'wps_customer_id', 'value' => absint( $user_id ), 'compare' => '=' ),
-			array( 'key' => 'wps_subscription_status', 'value' => 'active', 'compare' => '=' ),
+			array( 'key' => 'wps_subscription_status', 'value' => array( 'active', 'cancelled' ), 'compare' => 'IN' ),
 		),
 	);
 	$hpos = class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' )
@@ -249,6 +249,10 @@ function bds_ai_exec_active_paid_plan( $user_id ) {
 	}
 	$catalog = function_exists( 'bds_ai_subscription_catalog' ) ? bds_ai_subscription_catalog() : array();
 	foreach ( $subscriptions as $subscription_id ) {
+		$status = sanitize_key( (string) wps_sfw_get_meta_data( $subscription_id, 'wps_subscription_status', true ) );
+		if ( 'cancelled' === $status && absint( wps_sfw_get_meta_data( $subscription_id, '_bds_ai_paid_through', true ) ) <= time() ) {
+			continue;
+		}
 		$plan_id = sanitize_text_field( (string) wps_sfw_get_meta_data( $subscription_id, '_bds_ai_formwise_plan_id', true ) );
 		foreach ( $catalog as $slug => $plan ) {
 			if ( $plan_id && hash_equals( (string) ( $plan['formwise_plan_id'] ?? '' ), $plan_id ) ) {

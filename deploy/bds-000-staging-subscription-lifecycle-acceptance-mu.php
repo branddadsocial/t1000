@@ -2,16 +2,16 @@
 /**
  * Plugin Name: BrandDad Staging Subscription Lifecycle Acceptance
  * Description: One-time, exact-host synthetic trial, renewal, revocation, and cleanup acceptance.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: BrandDad Social
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_VERSION', '0.1.1' );
+define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_VERSION', '0.1.2' );
 define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_HOST', 'staging-branddad-social.stackstaging.com' );
-define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REPORT', 'bds_staging_subscription_lifecycle_report_v2' );
-define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_MARKER', 'bds-stage-subscription-lifecycle-v2' );
+define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REPORT', 'bds_staging_subscription_lifecycle_report_v3' );
+define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_MARKER', 'bds-stage-subscription-lifecycle-v3' );
 define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REMOTE_USER', '5f45a2b1-9057-4fa1-b3c3-f1fda826a111' );
 
 /** Use the installed WordPress home URL rather than the caller-controlled Host header. */
@@ -130,6 +130,7 @@ function bds_staging_subscription_acceptance_save_report( $complete, $checks, $e
 		'paid_renewal_matches',
 		'first_paid_grant',
 		'first_allowance_cycle',
+		'paid_through_recorded',
 		'paid_plan_resolves',
 		'grant_replay_idempotent',
 		'second_renewal_grant',
@@ -140,7 +141,11 @@ function bds_staging_subscription_acceptance_save_report( $complete, $checks, $e
 		'duplicate_revocation_idempotent',
 		'same_order_reactivation',
 		'reactivation_no_credit_reset',
-		'cancellation_revokes',
+		'reactivation_clears_pending_cancel',
+		'cancellation_honors_paid_through',
+		'cancelled_paid_plan_resolves',
+		'paid_through_revokes_once',
+		'paid_through_retry_cleared',
 		'cancellation_preserves_trial_history',
 		'provider_failure_fails_closed',
 		'provider_failure_retry_bounded',
@@ -368,6 +373,8 @@ function bds_staging_subscription_acceptance_run() {
 		$subscription_id = absint( $subscription_id );
 		$start_time      = current_time( 'timestamp' ) - MINUTE_IN_SECONDS;
 		$trial_end       = $start_time + ( 7 * DAY_IN_SECONDS );
+		$period_one      = time() + ( 30 * DAY_IN_SECONDS );
+		$period_two      = time() + ( 60 * DAY_IN_SECONDS );
 		$subscription_meta = array(
 			'_bds_staging_subscription_acceptance'   => BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_MARKER,
 			'wps_customer_id'                         => $fixture_user_id,
@@ -409,11 +416,13 @@ function bds_staging_subscription_acceptance_run() {
 		$created_order_ids[] = $renewal_one->get_id();
 		bds_staging_subscription_acceptance_mark_renewal( $renewal_one->get_id(), $subscription_id );
 		wps_sfw_update_meta_data( $subscription_id, 'wps_wsp_last_renewal_order_id', $renewal_one->get_id() );
+		wps_sfw_update_meta_data( $subscription_id, 'wps_next_payment_date', $period_one );
 		$checks['paid_renewal_matches'] = bds_ai_order_matches_subscription( $renewal_one->get_id(), $subscription_id );
 		$checks['first_paid_grant'] = true === bds_ai_provision_active_subscription( $renewal_one->get_id(), $subscription_id )
 			&& BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REMOTE_USER === (string) bds_ai_sfw_meta( $subscription_id, '_bds_ai_formwise_user_id' );
 		$checks['first_allowance_cycle'] = 1 === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_allowance_cycle' ) )
 			&& $renewal_one->get_id() === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_allowance_order_id' ) );
+		$checks['paid_through_recorded'] = $period_one === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_paid_through' ) );
 		$paid_plan = bds_ai_exec_active_plan( $fixture_user_id );
 		$checks['paid_plan_resolves'] = $subscription_id === absint( $paid_plan['subscription_id'] ?? 0 )
 			&& 'paid' === (string) ( $paid_plan['access_mode'] ?? '' );
@@ -429,6 +438,7 @@ function bds_staging_subscription_acceptance_run() {
 		$created_order_ids[] = $renewal_two->get_id();
 		bds_staging_subscription_acceptance_mark_renewal( $renewal_two->get_id(), $subscription_id );
 		wps_sfw_update_meta_data( $subscription_id, 'wps_wsp_last_renewal_order_id', $renewal_two->get_id() );
+		wps_sfw_update_meta_data( $subscription_id, 'wps_next_payment_date', $period_two );
 		$checks['second_renewal_grant'] = true === bds_ai_provision_active_subscription( $renewal_two->get_id(), $subscription_id );
 		$checks['second_allowance_cycle_once'] = 2 === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_allowance_cycle' ) )
 			&& $renewal_two->get_id() === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_allowance_order_id' ) );
@@ -460,12 +470,23 @@ function bds_staging_subscription_acceptance_run() {
 			&& BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REMOTE_USER === (string) bds_ai_sfw_meta( $subscription_id, '_bds_ai_formwise_user_id' );
 		$checks['reactivation_no_credit_reset'] = $cycle_before_reactivation === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_allowance_cycle' ) )
 			&& $renewal_two->get_id() === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_allowance_order_id' ) );
+		$checks['reactivation_clears_pending_cancel'] = '' === (string) bds_ai_sfw_meta( $subscription_id, '_bds_ai_cancel_at_period_end' );
 
 		$deletes_before_cancel = absint( $http_state['deletes'] );
 		wps_sfw_update_meta_data( $subscription_id, 'wps_subscription_status', 'cancelled' );
 		bds_ai_sfw_cancel_access( $subscription_id );
-		$checks['cancellation_revokes'] = $deletes_before_cancel + 1 === absint( $http_state['deletes'] )
+		$checks['cancellation_honors_paid_through'] = $deletes_before_cancel === absint( $http_state['deletes'] )
+			&& '' === (string) bds_ai_sfw_meta( $subscription_id, '_bds_ai_access_removed' )
+			&& $period_two === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_cancel_at_period_end' ) )
+			&& false !== wp_next_scheduled( 'bds_ai_retry_cancel', array( $subscription_id ) );
+		$cancelled_plan = bds_ai_exec_active_plan( $fixture_user_id );
+		$checks['cancelled_paid_plan_resolves'] = $subscription_id === absint( $cancelled_plan['subscription_id'] ?? 0 )
+			&& 'paid' === (string) ( $cancelled_plan['access_mode'] ?? '' );
+		wps_sfw_update_meta_data( $subscription_id, '_bds_ai_paid_through', time() - MINUTE_IN_SECONDS );
+		bds_ai_sfw_cancel_access( $subscription_id );
+		$checks['paid_through_revokes_once'] = $deletes_before_cancel + 1 === absint( $http_state['deletes'] )
 			&& 2 === absint( bds_ai_sfw_meta( $subscription_id, '_bds_ai_access_generation' ) );
+		$checks['paid_through_retry_cleared'] = false === wp_next_scheduled( 'bds_ai_retry_cancel', array( $subscription_id ) );
 		$history_after_cancel = get_user_meta( $fixture_user_id, '_bds_ai_trial_history_v1', true );
 		$checks['cancellation_preserves_trial_history'] = is_array( $history_after_cancel )
 			&& $subscription_id === absint( $history_after_cancel['subscription_id'] ?? 0 );
@@ -547,7 +568,7 @@ function bds_staging_subscription_acceptance_run() {
 		delete_option( $lock );
 	}
 
-	$complete = 36 === count( $checks ) && 36 === count( array_filter( $checks ) ) && empty( $errors );
+	$complete = 41 === count( $checks ) && 41 === count( array_filter( $checks ) ) && empty( $errors );
 	bds_staging_subscription_acceptance_save_report( $complete, $checks, $errors );
 }
 add_action( 'init', 'bds_staging_subscription_acceptance_run', 120 );

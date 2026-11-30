@@ -197,3 +197,11 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Backend guard `deploy/00-bds-directory-import-retirement-guard-mu.php` `0.2.0` is staged and locally verified to return a constant cache-disabled HTTP 410 for either exact key before the legacy callbacks. It is not deployed and must remain out of Cursor frontend bundles.
 - No frontend should link to, submit, document, preserve, or test the legacy `bds_mc_leads` or `bds_seed` query paths. Any future import/seed tool needs a separately reviewed authenticated, nonce-protected, bounded admin workflow.
 - Deployment remains blocked until the mandatory final Rafter fast scan reviews the exact stable release revision; quota is still 16/16. Do not bypass this by editing protected live files or invoking the legacy URLs.
+
+## 2026-11-29 billing portal and paid-through handoff
+
+- Production read-only evidence shows the installed subscription endpoint is `/my-account/wps_subscriptions/`; `/my-account/subscriptions/` is a 404. Native `/my-account/orders/` and `/my-account/payment-methods/` work.
+- Customer Status API `0.3.1` now returns `billing_url`, `orders_url`, and `payment_methods_url` from WooCommerce. Consume these values instead of hardcoding endpoints.
+- The custom Account Hub purchase cards currently link every order to `/my-account/view-order/` without an order id. Native Woo order links contain the id and work. Cursor owns this frontend defect: bind each card to its customer-owned native order URL; do not expose another customer's id or accept a browser-supplied owner.
+- AI subscription lifecycle `0.5.2` preserves a cancelled customer's FormWise tier only until the future paid-through boundary copied from WP Swings after a verified paid order. On-hold, paused, expired, failed-renewal, and missing-boundary cases still fail closed.
+- Do not add a custom cancel or payment-method mutation endpoint. Keep native Woo/WP Swings nonce-protected actions. Hosted acceptance and the mandatory final Rafter fast scan remain required before deployment.

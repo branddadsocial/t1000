@@ -43,7 +43,9 @@ Each execution chooses exactly one source: `paid`, `trial`, or `directory_free`.
 
 ## Cancellation and failure
 
-- Cancellation/expiry/on-hold revokes the exact FormWise plan through the allowlisted subscription bridge.
+- A customer cancellation preserves the exact FormWise tier only through the future paid-through boundary copied from WP Swings after a verified paid order. One exact revocation event is scheduled just after that boundary.
+- A cancellation with no trustworthy future paid-through value fails closed and revokes immediately. Expired, on-hold, paused, failed-renewal, and refunded access do not receive the cancellation grace path.
+- Verified reactivation refreshes the boundary and removes the pending cancellation without resetting credits unless a new paid order starts a new allowance cycle.
 - Renewal success provisions/reconciles once; failed renewal removes access according to subscription state.
 - Historical orders, outputs, and audit records are preserved according to retention policy.
 

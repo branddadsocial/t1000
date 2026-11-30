@@ -110,7 +110,7 @@ Authenticated seven-day Business Essentials trial state. Response exposes only `
 
 ## GET `/account/status`
 
-Authenticated customer-owned summary containing access mode (`paid`, `trial`, `directory_free`, or `none`), safe plan slug, Directory listing id where eligible, allowance/used/pending/remaining counts, trial state, onboarding step states, and the authoritative Woo account subscriptions URL. Provider ids and internal ledger keys are excluded.
+Authenticated customer-owned summary containing access mode (`paid`, `trial`, `directory_free`, or `none`), safe plan slug, Directory listing id where eligible, allowance/used/pending/remaining counts, trial state, onboarding step states, and three native Woo account URLs: `billing_url` for the installed WP Swings `wps_subscriptions` endpoint, `orders_url`, and `payment_methods_url`. Provider ids, order/subscription ids, nonces, payment tokens, and internal ledger keys are excluded.
 
 ## GET `/reports/value?period=YYYY-MM`
 

@@ -985,3 +985,13 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Done-for-You still requires an accepted scope represented by an admin-created paid order; copied metadata cannot activate it.
 - Cancelled and fully refunded paid-task orders now add one private stop/review note while preserving completed-work evidence and order history.
 - Full local regression passes: 49 Node contract files, 25 PHP behavior files, and 72 deployment PHP lints.
+
+## 2026-11-29 — Billing portal and paid-through cancellation candidate
+
+- Verified production billing surfaces read-only: native Orders, Payment Methods, and WP Swings Subscriptions are present; the generic `subscriptions` endpoint is not installed.
+- Customer Status API `0.3.1` returns the correct three native account URLs without order ids, subscription ids, payment tokens, or nonces.
+- AI subscription lifecycle `0.5.2` records the authoritative future WP Swings next-payment boundary after a verified paid order, preserves access through that boundary on customer cancellation, schedules one exact revocation, and clears it on verified reactivation.
+- AI execution accepts a cancelled paid plan only while its server-owned paid-through timestamp remains in the future.
+- Staging lifecycle helper `0.1.2` now proves 41 unique lifecycle checks including paid-through recording, cancellation grace, due revocation, retry cleanup, and same-cycle reactivation behavior.
+- No live cancel, payment-method update, order, charge, refund, provider purchase, or customer mutation was performed.
+- Candidate remains undeployed pending hosted acceptance and the reserved final standard Rafter scan.
