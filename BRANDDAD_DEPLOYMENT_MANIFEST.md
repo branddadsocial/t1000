@@ -24,6 +24,13 @@ The current reporting-stage staging upload consists of exactly:
 
 Verify those two uploads against `STAGING_SHA256SUMS.txt`. The acceptance helper is test-only, must remain on the isolated staging host, and must never be installed on production.
 
+### Next staging-only AI retry-policy acceptance candidate
+
+- `deploy/bds-000-staging-ai-retry-acceptance-mu.php` version `0.1.0`
+- Canonical-LF SHA-256: `679A3B5490D34FEE44276726CCB182A48B5B3F87224EF6AB26A8EA753A971132`
+- Upload only to `staging-branddad-social.stackstaging.com` after the frozen standard scan and alongside AI execution `0.3.4`. It reuses the exact marked staging subscribers, creates four private marked AI jobs, proves owner isolation and retry gating, deletes only those exact records, restores user context, and exposes boolean-only evidence.
+- It performs no FormWise request, credit reservation/commit, product/order/payment/subscription mutation, message, or publishing action. Remove it after the hosted report and cleanup are recorded.
+
 ### Next staging-only storefront access candidate
 
 - `deploy/bds-000-staging-admin-storefront-access-mu.php` version `0.1.0`

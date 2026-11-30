@@ -7,6 +7,7 @@
 - Added a customer/tool/input HMAC fingerprint and request lock. An identical active or manual-review body is rejected server-side even when a caller changes the idempotency key; completed and definite pre-provider failures remain repeatable.
 - Advanced the local control plane to `0.1.1` so administrators can see whether the local AI retry policy is installed while generic replay remains unavailable.
 - Added secure-design, focused contract, and PHP runtime coverage. No payment, order, credit charge, provider request, message, post, cross-site request, secret, product, customer, or production runtime changed. Final standard Rafter and hosted isolation/state acceptance remain required.
+- Added a one-time exact-host staging acceptance helper that reuses only the existing marked fixture subscribers, creates four private marked jobs, proves owner/cross-owner behavior and all gate decisions, performs exact deletion, restores user context, and publishes boolean-only evidence. It is checksum-pinned and remains undeployed.
 
 ## 2026-11-30 — Directory external Event ticket CTA
 

@@ -6,8 +6,10 @@
 - `php tests/ai-retry-policy-test.php`: PASS — 19 runtime cases for pending/running, pre-provider failure, rate limit, inactive payment, network/provider uncertainty, metering review, unknown future code, completion/cancellation, malformed state/fingerprint, and server-side identical-request gating.
 - `node tests/control-plane-contract.mjs`: PASS — 38 assertions; local policy readiness is visible while generic replay, payment mutation, and cross-site requests remain absent.
 - Focused PHP syntax, runtime control-plane tests, and `git diff --check`: PASS. Canonical-LF hashes are control plane `0.1.1` `A50B0A526C3476981EFB5B8AFBB00E4EA94DE89966042B881448BBFA18F06458` and AI execution `0.3.4` `B287B022FEEBE6E3BC81D15C63FFB844307C86BCF61A0E704EAD93ADEA65AC6A`.
-- Full local regression: PASS — 58/58 Node contracts, 35/35 PHP behavior tests, 82/82 recursive deployment PHP lints, release/staging/asset checksum verification, and `git diff --check`. `rafter secrets .` found no secret and repeated only the known Betterleaks output-version warning.
+- Full local regression after adding the staging acceptance helper: PASS — 59/59 Node contracts, 35/35 PHP behavior tests, 83/83 recursive deployment PHP lints, release/staging/asset checksum verification, and `git diff --check`. `rafter secrets .` found no secret and repeated only the known Betterleaks output-version warning.
 - Production remains unchanged. Remote standard Rafter and hosted owner/isolation/failure-state acceptance remain required.
+- `node tests/staging-ai-retry-acceptance-contract.mjs`: PASS — 29 assertions covering exact host/one-time lock, marked non-admin fixtures, collision denial, private jobs, server HMACs, owner isolation, every retry gate, exact deletion, report-before-unlock ordering, minimized evidence, and absence of parameters/provider/credits/commerce.
+- `php -l deploy/bds-000-staging-ai-retry-acceptance-mu.php`: PASS. Canonical-LF staging hash: `679A3B5490D34FEE44276726CCB182A48B5B3F87224EF6AB26A8EA753A971132`.
 
 ## 2026-11-30 Directory external Event ticket CTA
 

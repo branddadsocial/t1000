@@ -251,6 +251,7 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Do not add a generic Retry button. Each owner-scoped AI job now returns `retry.disposition`: `wait`, `none`, `new_request_after_fix`, `new_request_after_backoff`, `resolve_payment`, or `manual_review`, plus a numeric `retry_after`. A new-request action is permitted only for the two explicit resubmission dispositions; payment, network uncertainty, ambiguous provider outcomes, and metering review must never trigger an automatic replay.
 - Never display a secret value, customer record, AI input/output, provider body, or administrator user ID from audit storage. The present API does not return those fields.
 - Before UI release, test local administrator, shop manager, customer, anonymous, missing/invalid nonce, 8 KB boundary, stale revision, simultaneous writers, all pause/resume states, 320/390/430 mobile, keyboard access, and rollback on both hosts.
+- Staging-only acceptance candidate: `deploy/bds-000-staging-ai-retry-acceptance-mu.php` `0.1.0`. After the final scan, upload it only to the isolated Social staging host alongside AI execution `0.3.4`; record its boolean report at `/wp-json/branddad/v1/staging/ai-retry-acceptance`, verify fixture cleanup, then remove it. Never install it on production.
 
 ## 2026-11-29 staged AI Video Jobs handoff
 
