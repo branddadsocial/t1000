@@ -11,6 +11,7 @@ $bds_sp_posts         = array();
 $bds_sp_logged_in     = true;
 $bds_sp_editable      = array();
 $bds_sp_current_user  = 17;
+$bds_sp_transients    = array();
 
 function add_action( $hook, $callback, $priority = 10 ) {
 	global $bds_sp_actions;
@@ -111,6 +112,21 @@ function delete_option( $key ) {
 	return true;
 }
 
+function get_transient( $key ) {
+	global $bds_sp_transients;
+	return $bds_sp_transients[ $key ] ?? false;
+}
+
+function set_transient( $key, $value, $expiration ) {
+	global $bds_sp_transients;
+	$bds_sp_transients[ $key ] = $value;
+	return true;
+}
+
+function wp_salt( $scheme = 'auth' ) {
+	return 'unit-test-only-fixed-salt-' . $scheme;
+}
+
 function absint( $value ) {
 	return abs( (int) $value );
 }
@@ -205,6 +221,24 @@ bds_sp_expect( 'owner_1234' === bds_smart_profile_listing_ref( 101 ), 'existing 
 $url = bds_smart_profile_public_url( 101 );
 bds_sp_expect( 'https://directory.branddad.social/go/playa-plumber/?ref=owner_1234' === $url, 'public URL is fixed to the Directory host and authoritative ref' );
 bds_sp_expect( false === strpos( $url, 'go.branddad.social' ), 'public URL never enables the separate go host' );
+$click_url = bds_smart_profile_click_url( 101, 0 );
+bds_sp_expect( 'https://directory.branddad.social/go/playa-plumber/out/0/' === $click_url, 'tracked click route is fixed to the owned Directory host and server index' );
+bds_sp_expect( '' === bds_smart_profile_click_url( 101, 5 ), 'out-of-range link index is refused' );
+
+$_SERVER['REMOTE_ADDR']     = '192.0.2.22';
+$_SERVER['HTTP_USER_AGENT'] = 'BrandDad focused test';
+bds_sp_expect( bds_smart_profile_record_metric( 101, 'view' ), 'first bounded view is aggregated' );
+bds_sp_expect( ! bds_smart_profile_record_metric( 101, 'view' ), 'same-client view is deduplicated inside the privacy window' );
+bds_sp_expect( bds_smart_profile_record_metric( 101, 'click', 0 ), 'first server-owned link tap is aggregated' );
+bds_sp_expect( ! bds_smart_profile_record_metric( 101, 'click', 0 ), 'same-client link tap is deduplicated inside the privacy window' );
+$metrics = bds_smart_profile_current_metrics( 101 );
+bds_sp_expect( 1 === $metrics['views'] && 1 === $metrics['clicks'] && 1 === $metrics['links'][0], 'owner metrics expose only bounded observed counts' );
+bds_sp_expect( ! bds_smart_profile_record_metric( 101, 'click', 5 ), 'invalid click index cannot mutate metrics' );
+$bds_sp_transients = array();
+$minute_rate_key = 'bds_sp_rate_' . hash( 'sha256', '101|view|' . gmdate( 'YmdHi' ) );
+$bds_sp_transients[ $minute_rate_key ] = 120;
+$_SERVER['REMOTE_ADDR'] = '192.0.2.23';
+bds_sp_expect( ! bds_smart_profile_record_metric( 101, 'view' ), 'per-profile minute cap bounds distributed write pressure' );
 
 $source = file_get_contents( dirname( __DIR__ ) . '/deploy/000-bds-directory-smart-profile-links-mu.php' );
 bds_sp_expect( false === strpos( $source, "admin_post_nopriv_bds_smart_profile_save_slug" ), 'source contains no anonymous write route' );
@@ -215,5 +249,6 @@ bds_sp_expect( false !== strpos( $source, "'POST' !== \$method" ), 'state-changi
 bds_sp_expect( false !== strpos( $source, '$content_length > 16384' ), 'state-changing request body has an early hard cap' );
 bds_sp_expect( false === strpos( $source, 'dangerouslySetInnerHTML' ), 'no raw client HTML rendering escape hatch exists' );
 bds_sp_expect( false !== strpos( $source, "'@type'            => 'Organization'" ), 'schema avoids unverified local-business claims' );
+bds_sp_expect( false !== strpos( $source, 'server-stored, HTTPS-only destination' ), 'external click redirect documents its server-owned allowlist boundary' );
 
 fwrite( STDOUT, "Directory Smart Profile link tests passed.\n" );

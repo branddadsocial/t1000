@@ -299,6 +299,107 @@ function bds_smart_profile_canonical_url( $listing_id ) {
 
 /**
  * @param int $listing_id Listing id.
+ * @param int $index      Configured link index.
+ * @return string
+ */
+function bds_smart_profile_click_url( $listing_id, $index ) {
+	$slug  = bds_smart_profile_listing_slug( $listing_id );
+	$index = absint( $index );
+	if ( '' === $slug || $index > 4 ) {
+		return '';
+	}
+	return 'https://directory.branddad.social/go/' . rawurlencode( $slug ) . '/out/' . $index . '/';
+}
+
+/**
+ * @param int    $listing_id Listing id.
+ * @param string $event      view|click.
+ * @param int    $index      Link index or -1.
+ * @return bool True only when a bounded aggregate was recorded.
+ */
+function bds_smart_profile_record_metric( $listing_id, $event, $index = -1 ) {
+	$listing_id = absint( $listing_id );
+	$event      = sanitize_key( $event );
+	$index      = (int) $index;
+	if ( ! bds_smart_profile_is_listing( $listing_id ) || ! in_array( $event, array( 'view', 'click' ), true ) ) {
+		return false;
+	}
+	if ( 'click' === $event && ( $index < 0 || $index > 4 ) ) {
+		return false;
+	}
+	$ip         = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : 'unknown';
+	$agent_raw  = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+	$agent      = function_exists( 'mb_substr' ) ? mb_substr( $agent_raw, 0, 200 ) : substr( $agent_raw, 0, 200 );
+	$client     = hash_hmac( 'sha256', $ip . "\n" . $agent, wp_salt( 'auth' ) );
+	$dedupe_key = 'bds_sp_seen_' . hash( 'sha256', $listing_id . '|' . $event . '|' . $index . '|' . $client );
+	if ( get_transient( $dedupe_key ) ) {
+		return false;
+	}
+	set_transient( $dedupe_key, 1, 'view' === $event ? 15 * 60 : 5 * 60 );
+	$rate_key = 'bds_sp_rate_' . hash( 'sha256', $listing_id . '|' . $event . '|' . gmdate( 'YmdHi' ) );
+	$rate     = absint( get_transient( $rate_key ) );
+	$rate_cap = 'view' === $event ? 120 : 60;
+	if ( $rate >= $rate_cap ) {
+		return false;
+	}
+	set_transient( $rate_key, $rate + 1, 2 * 60 );
+
+	$lock_key = 'bds_sp_metric_lock_' . $listing_id;
+	$now      = time();
+	if ( ! add_option( $lock_key, $now, '', false ) ) {
+		$locked_at = absint( get_option( $lock_key, 0 ) );
+		if ( $locked_at && $locked_at < $now - 10 ) {
+			delete_option( $lock_key );
+		}
+		if ( ! add_option( $lock_key, $now, '', false ) ) {
+			return false;
+		}
+	}
+	$month   = gmdate( 'Y-m' );
+	$metrics = get_post_meta( $listing_id, '_bds_smart_profile_metrics_v1', true );
+	$metrics = is_array( $metrics ) ? $metrics : array();
+	$current = isset( $metrics[ $month ] ) && is_array( $metrics[ $month ] ) ? $metrics[ $month ] : array();
+	$current['views']  = absint( $current['views'] ?? 0 );
+	$current['clicks'] = absint( $current['clicks'] ?? 0 );
+	$current['links']  = isset( $current['links'] ) && is_array( $current['links'] ) ? $current['links'] : array();
+	if ( 'view' === $event ) {
+		$current['views']++;
+	} else {
+		$current['clicks']++;
+		$current['links'][ $index ] = absint( $current['links'][ $index ] ?? 0 ) + 1;
+	}
+	$metrics[ $month ] = $current;
+	ksort( $metrics );
+	$metrics = array_slice( $metrics, -24, null, true );
+	$saved   = false !== update_post_meta( $listing_id, '_bds_smart_profile_metrics_v1', $metrics );
+	delete_option( $lock_key );
+	return $saved;
+}
+
+/**
+ * @param int $listing_id Listing id.
+ * @return array{views:int,clicks:int,links:array<int,int>}
+ */
+function bds_smart_profile_current_metrics( $listing_id ) {
+	$metrics = get_post_meta( (int) $listing_id, '_bds_smart_profile_metrics_v1', true );
+	$current = is_array( $metrics ) && isset( $metrics[ gmdate( 'Y-m' ) ] ) && is_array( $metrics[ gmdate( 'Y-m' ) ] )
+		? $metrics[ gmdate( 'Y-m' ) ]
+		: array();
+	$links = array();
+	foreach ( (array) ( $current['links'] ?? array() ) as $index => $count ) {
+		if ( absint( $index ) <= 4 ) {
+			$links[ absint( $index ) ] = absint( $count );
+		}
+	}
+	return array(
+		'views'  => absint( $current['views'] ?? 0 ),
+		'clicks' => absint( $current['clicks'] ?? 0 ),
+		'links'  => $links,
+	);
+}
+
+/**
+ * @param int $listing_id Listing id.
  * @return string
  */
 function bds_smart_profile_summary( $listing_id ) {
@@ -307,7 +408,7 @@ function bds_smart_profile_summary( $listing_id ) {
 		$summary = (string) get_post_field( 'post_content', $listing_id );
 	}
 	$summary = trim( wp_strip_all_tags( strip_shortcodes( $summary ), true ) );
-	return mb_substr( $summary, 0, 500 );
+	return function_exists( 'mb_substr' ) ? mb_substr( $summary, 0, 500 ) : substr( $summary, 0, 500 );
 }
 
 /**
@@ -349,6 +450,7 @@ function bds_smart_profile_render_public( $listing_id ) {
 	$name      = wp_strip_all_tags( get_the_title( $listing_id ), true );
 	$summary   = bds_smart_profile_summary( $listing_id );
 	$permalink = get_permalink( $listing_id );
+	bds_smart_profile_record_metric( $listing_id, 'view' );
 	status_header( 200 );
 	nocache_headers();
 	$GLOBALS['bds_smart_profile_public_listing'] = $listing_id;
@@ -369,8 +471,9 @@ function bds_smart_profile_render_public( $listing_id ) {
 	}
 	if ( ! empty( $config['links'] ) ) {
 		echo '<nav class="bds-smart-profile__links" aria-label="Business links">';
-		foreach ( $config['links'] as $link ) {
-			echo '<a class="bds-smart-profile__link" href="' . esc_url( $link['url'] ) . '" rel="nofollow noopener noreferrer">' . esc_html( $link['label'] ) . '</a>';
+		foreach ( $config['links'] as $index => $link ) {
+			$click_url = bds_smart_profile_click_url( $listing_id, $index );
+			echo '<a class="bds-smart-profile__link" href="' . esc_url( $click_url ) . '" rel="nofollow noopener noreferrer">' . esc_html( $link['label'] ) . '</a>';
 		}
 		echo '</nav>';
 	}
@@ -393,6 +496,19 @@ function bds_smart_profile_maybe_redirect() {
 	}
 	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
 	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+	if ( preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/out/([0-4])/?$#', $path, $click_matches ) ) {
+		$listing_id = bds_smart_profile_resolve_listing_id( $click_matches[1] );
+		$config     = $listing_id ? bds_smart_profile_config( $listing_id ) : array();
+		$index      = absint( $click_matches[2] );
+		$link       = ! empty( $config['enabled'] ) && isset( $config['links'][ $index ] ) ? $config['links'][ $index ] : array();
+		$target     = bds_smart_profile_external_url( $link['url'] ?? '' );
+		if ( '' === $target ) {
+			return;
+		}
+		bds_smart_profile_record_metric( $listing_id, 'click', $index );
+		wp_redirect( $target, 302, 'BrandDad Smart Profile' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- server-stored, HTTPS-only destination.
+		exit;
+	}
 	if ( ! preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/?$#', $path, $matches ) ) {
 		return;
 	}
@@ -560,9 +676,11 @@ function bds_smart_profile_render_owner_panel( $listing_id ) {
 	$slug   = bds_smart_profile_listing_slug( $listing_id );
 	$url    = bds_smart_profile_public_url( $listing_id );
 	$config = bds_smart_profile_config( $listing_id );
+	$metrics = bds_smart_profile_current_metrics( $listing_id );
 	echo '<section class="bds-smart-profile-link" data-bds-smart-profile="' . esc_attr( BDS_SMART_PROFILE_LINKS_VERSION ) . '">';
 	echo '<h2>Your BrandDad profile link</h2>';
 	echo '<p>Use one short link for your Directory profile. Your normal listing and city pages stay unchanged.</p>';
+	echo '<p><strong>This month:</strong> ' . esc_html( (string) $metrics['views'] ) . ' observed profile views and ' . esc_html( (string) $metrics['clicks'] ) . ' link taps. These are activity counts, not guaranteed unique people or customers.</p>';
 	if ( '' !== $url ) {
 		echo '<p><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a></p>';
 	}
