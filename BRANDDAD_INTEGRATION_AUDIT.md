@@ -46,7 +46,7 @@ Updated: 2026-11-28
 | Make | Prior documentation reports free-plan operations exhausted until reset | Blocked for new automation runs |
 | AutoTranslator | Present historically; latest Directory direction removed public translator clutter | Needs dedicated production verification |
 | Warpindex | Existing integration referenced | Authentication/current operation not reverified |
-| Vexp | Previously healthy on `branddad-seoestore`, repository limit reached | Development aid only |
+| Vexp | Daemon `2.6.3` is healthy, but its only indexed repository is the older `branddad-seoestore`; the current Codex workspace resolves incorrectly to `C:\Users\iamtd`, the one-repository limit is reached, and `vexp doctor` reports an expired license-token warning | Development aid only; do not spend limited calls on the wrong repository or reconfigure the user's global workspace during launch deployment |
 | Rafter | Existing scans; secure-design gate applied to this branch | Code review/scan required before release |
 | Make | 11 scenarios inventoried; all effectively paused/error; staging lead intake and video shell inspected | No production automation lane is currently proven active; execution-history connector returned `INVALID_ARGUMENT` |
 

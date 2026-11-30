@@ -2,6 +2,8 @@
 
 Prepared: 2026-11-20
 
+Final scanned staging bundles and archive hashes are recorded in `BRANDDAD_STAGING_BUNDLE_MANIFEST.md`.
+
 Source checksums refreshed: 2026-11-20
 
 This manifest describes the reviewed Codex backend artifacts. It does not authorize a production deployment or activation of paid/external services. Deploy to an isolated WordPress staging environment first. All files target `wp-content/mu-plugins/` unless noted otherwise.
@@ -27,7 +29,7 @@ Verify those two uploads against `STAGING_SHA256SUMS.txt`. The acceptance helper
 ### Next staging-only AI retry-policy acceptance candidate
 
 - `deploy/bds-000-staging-ai-retry-acceptance-mu.php` version `0.1.0`
-- Canonical-LF SHA-256: `679A3B5490D34FEE44276726CCB182A48B5B3F87224EF6AB26A8EA753A971132`
+- Canonical-LF SHA-256 after Rafter remediation: `235DD5C8E9F8A7D30FF5DA8021120B5EBA2D0A367E41A585593EFE7B65C2DAA2`
 - Upload only to `staging-branddad-social.stackstaging.com` after the frozen standard scan and alongside AI execution `0.3.4`. It reuses the exact marked staging subscribers, creates four private marked AI jobs, proves owner isolation and retry gating, deletes only those exact records, restores user context, and exposes boolean-only evidence.
 - It performs no FormWise request, credit reservation/commit, product/order/payment/subscription mutation, message, or publishing action. Remove it after the hosted report and cleanup are recorded.
 
@@ -157,7 +159,7 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 - PHP lint and local contract suites pass on the exact packaged files.
 - Local and MCP Rafter secret scans are clean.
-- Remote `rafter run --mode fast` passes after quota resets.
+- Remote `rafter run --mode fast` completed on exact code commit `e2b669009d546c0b602ce2814293c03e8918b8bf` as scan `5b226d14-5416-4063-a49c-335c4a12eb22`: 0 errors, with five documented false positives in `BRANDDAD_RAFTER_SCAN_TRIAGE.md`.
 - WordPress staging tests cover authentication, permissions, nonces, replay, rate limits, duplicate webhooks, provider outage, tenant isolation, and rollback.
 - A safe test purchase proves payment, provisioning, one successful AI result, one usage deduction, renewal, cancellation, and preserved free access.
 
@@ -174,7 +176,7 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 - `000-bds-directory-smart-profile-links-mu.php` `0.7.0`
 - Includes existing Directory-only Link-in-Bio, digital contact card, bounded aggregate metrics, owner-only aggregate CSV export/deletion, an owner-only no-cache print-ready media kit, progressive-enhancement QR display/download generated locally in the browser, and optional separately reported social statistics supplied only by the public consent projection of the staged analytics core.
-- Canonical-LF PHP SHA-256: `56DE5F234C3F8855F4C0C9704FDACEEF705E5A30BEB691F55C1AC8565BC24B60`.
+- Canonical-LF PHP SHA-256 after Rafter remediation: `0AC30174CEF6FC4A5180F5474DB613B641EBD4C94D635A87FA9DF25F8FE2695B`.
 - Pinned self-hosted QR assets and provenance are listed in `ASSET_SHA256SUMS.txt`; no CDN, QR API, upload, runtime package manager, or external request is used.
 - Deploy only to Directory staging after the exact standard Rafter scan. Test owner A, owner B, administrator, anonymous, logout, wrong nonce, wrong confirmation, CSV download, exact-key deletion, media-kit private-field exclusion, print layout, QR network behavior and real Android/iOS scans, listing/config preservation, 320/390/430 mobile layout, cache, and rollback.
 - Do not send profile URLs to a third-party QR or PDF service and do not advertise cross-platform metrics that are not connected.
@@ -191,7 +193,7 @@ Enable one capability at a time only after its staging acceptance tests, provide
 ## 2026-11-29 next Directory creator discovery candidate
 
 - `003-bds-directory-creator-discovery-mu.php` `0.1.0`
-- Canonical-LF SHA-256: `D6CD915CEEC114D241571EA63482A80CB37DC5421677C0E80BC79C325ABC58D7`.
+- Canonical-LF SHA-256 after Rafter remediation: `2D7B07091EB91C160F3EDDCEE525AA7C94674F67AD44C65F09C81F875FA20E3F`.
 - Extends existing published Directorist listings with owner-managed, explicitly opt-in creator profiles and bounded public filters. It adds no duplicate listing/account/billing system, provider fetch, upload, messaging, checkout, payout, or placement record.
 - Public social proof is accepted only from the staged consented analytics projection. Featured status defaults false and is supplied only by the existing entitlement boundary.
 - Keep `BDS_CREATOR_DISCOVERY_ENABLED` false until the final standard Rafter scan and Directory staging prove owner A/B isolation, opt-in/out, stale update handling, deletion, bounded search/filter pagination, Featured integration, responsive UI, and rollback.
@@ -223,7 +225,7 @@ Enable one capability at a time only after its staging acceptance tests, provide
 ## 2026-11-30 next Directory section-results routing candidate
 
 - `007-bds-directory-section-results-router-mu.php` `0.1.0`
-- Canonical-LF SHA-256: `3AE0BA1B74E414C308724D1C5EFB3B468046D7A8D1752A7B02BFAC802AAF7979`.
+- Canonical-LF SHA-256 after Rafter remediation: `3498AD7DD5712B509884EC0BDA699E0E86D37AFAA65DE6D7BB8118F49241327E`.
 - Fixes the verified case where the Events/Jobs/Classifieds presentation template replaces Directorist results after a valid location selection. It redirects only a valid GET from the specialized `all-listings` page to the existing same-origin `search-result` page.
 - Location is required; keyword is optional. Section, ids, keyword, category, and referral are bounded allowlists. Unknown values are dropped. There is no database write, remote request, authentication, commerce, or listing mutation.
 - Keep disabled until the final standard scan and Directory staging prove Events/Jobs/Classifieds location-only and keyword searches, truthful empty states, chosen-location visibility, back/forward, referral preservation, no loops, mobile 320/375/390/430, caching, logs, and rollback.
@@ -231,7 +233,7 @@ Enable one capability at a time only after its staging acceptance tests, provide
 ## 2026-11-30 next Directory Free RSVP candidate
 
 - `008-bds-directory-free-rsvp-mu.php` `0.2.0`
-- Canonical-LF SHA-256: `6A0D5BCFCF19237F809E22B757A19CBED0196624A85E55AFBE6E97F7BEDE9D6D`.
+- Canonical-LF SHA-256 after Rafter remediation: `48019D6CA64A542EA5974C148D76F1115C1423A66C6E2E16A87B0CBE5FBC1EC1`.
 - Default-off, account-required free RSVP core extending an existing Directorist Event: owner configuration, coarse availability, operations consent, HMAC idempotency, account rate cap, one active RSVP/account/event, event-locked capacity, customer list/cancel, private owner attendee list, and replay-safe check-in.
 - Event eligibility uses Directorist's supported taxonomy helper and requires exact type ID `162`, slug `events`, and matching `_directory_type` meta; missing or inconsistent state defaults deny. No guest input, email, export, QR, staff delegation, waitlist, hard deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, remote call, upload, or provider credential is included.
 - Keep disabled until the final standard scan and Directory staging owner/attendee isolation, nonce, capacity-race/failure, cancel/rebook/check-in, privacy, mobile/accessibility, logs, backup, and rollback acceptance pass.
