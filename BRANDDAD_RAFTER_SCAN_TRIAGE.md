@@ -81,3 +81,13 @@ One final standard fast scan may be run only after:
   named branch.
 - Usage after the successful scan is 18/30 fast, leaving 12; Plus remains unused
   at 0/1. No further scan is needed unless security-sensitive deployable code changes.
+
+## Directory free-listing retirement scan
+
+- Scan: `e14c6327-c17b-45bf-885d-b0cba65c057d`.
+- Exact remote branch commit: `8ff92c426fcd2db6381d792947668b02c87e97e6`.
+- Result: **0 errors, 3 warnings, 2 notes**.
+- The new Directory free-listing guard produced no finding.
+- The three nonce warnings, intentional HTML media-kit note, and bounded provider-output parser note are the same five fully traced false positives above; none is in the new guard.
+- A detached-worktree submission `cf6587c9-...` failed before analysis with `BRANCH_NOT_FOUND` and did not consume quota. The exact commit was then scanned through its pushed named branch.
+- Paid Plus remains unused. No further scan is needed for this exact revision.

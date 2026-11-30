@@ -1277,6 +1277,15 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The Concierge repair changes only the deferred iframe source. Existing 320/375/390/430 containment and navigation evidence remains applicable, and fresh desktop visual/DOM acceptance confirms the populated iframe, correct Directory-only identity, fixed owned origin, and non-overlapping popup. No assistant message or provider credit was used.
 - Completed a final bounded availability sweep: all four sampled Social launch routes, Directory All Categories, Directory Events, and the clean Directory homepage returned HTTP 200. One cache-bypassed Directory homepage request repeated the already-documented zero-byte cold timeout, so the StartHost database/PHP-worker stability incident remains the principal live infrastructure blocker and further heavy probing was stopped.
 
+## 2026-11-30 — Obsolete Directory Activation purchase retired
+
+- Audited the live plan journey and found that the older `$6.99` Activation option was still visibly purchasable despite the approved free-basic-listing model.
+- Added an exact-host additive guard without overwriting the protected Directory experience, membership, Featured, or revenue modules. The guard changes no product, order, price, entitlement, user, subscription, or historical accounting record.
+- Local validation passed 62 Node contracts, 37 PHP behavior suites, all 80 deploy PHP lints, checksum verification, diff checks, and local secret review.
+- Exact commit `8ff92c426fcd2db6381d792947668b02c87e97e6` passed Rafter fast scan `e14c6327-c17b-45bf-885d-b0cba65c057d` with 0 errors; the five remaining results are the same previously traced false positives in unchanged files. The new guard produced no finding.
+- Installed `010-bds-directory-free-listing-guard-mu.php` as one additive production file. StartHost read-back shows 4.29 KB, permissions `644`, and the exact production path. Removing this one file is the rollback.
+- Live visual/DOM acceptance shows no obsolete Activation card, comparison column, text, or purchase link. Anonymous boundary checks prove GET returns 302 and crafted POST returns 303 to `/add-listing/`; Pro and Elite checkout routes remain HTTP 200 with their existing prices. No order, payment, customer, entitlement, or subscription was created or changed.
+
 ## 2026-11-29 — Live blocker recheck and Directory device foundation
 
 - Reopened StartHost ticket `898665003` read-only. The latest staff message says only that a developer was asked to investigate; it does not report a StackProtect rule change, scheduler/PHP-mail restoration, whitelist/clean scan, cache repair, or database/PHP-worker root cause. No duplicate support message was sent.

@@ -1997,3 +1997,17 @@ No availability result was produced by bypassing a challenge or using an authent
 - Social Home, Services, Shop, and Done-for-You returned HTTP 200 in approximately 1.05–1.47 seconds on fresh cache-bypassed requests.
 - Directory All Categories and Events returned HTTP 200 in approximately 2.09–2.29 seconds. The clean Directory homepage returned HTTP 200 in 1.48 seconds.
 - One cache-bypassed Directory homepage request repeated the known zero-byte 15-second cold timeout. No further heavy probing was performed; the existing StartHost database/PHP-worker stability blocker remains open and is not concealed by the healthy cached request.
+
+## 2026-11-30 Directory free-listing retirement production acceptance
+
+| Check | Result |
+|---|---|
+| Exact deployed file | PASS — `010-bds-directory-free-listing-guard-mu.php`, 4.29 KB, permissions `644`; no protected file overwritten |
+| Rafter gate | PASS — scan `e14c6327-c17b-45bf-885d-b0cba65c057d` on exact commit `8ff92c426fcd2db6381d792947668b02c87e97e6`; 0 errors and no finding in the new file |
+| Plan presentation | PASS — no visible obsolete Activation card, comparison column, text, or `tier=activation` link; free-listing actions remain visible |
+| Anonymous retired GET | PASS — HTTP 302 to the existing `/add-listing/` flow |
+| Crafted retired POST | PASS — HTTP 303 to `/add-listing/`, preventing checkout-body replay |
+| Pro checkout | PASS — HTTP 200; existing from `$9.99/month` category pricing remains |
+| Elite checkout | PASS — HTTP 200; existing `$49/month` pricing remains |
+| Historical/customer data | PASS BY NON-MUTATION — no product, order, price, entitlement, user, subscription, payment, or accounting record is read or changed by the guard |
+| Rollback | PASS BY BOUNDARY — remove the single additive file; no database rollback is required |

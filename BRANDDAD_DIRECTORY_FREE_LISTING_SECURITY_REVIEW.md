@@ -28,4 +28,15 @@ Review baseline: OWASP Top 10 web application walk and ASVS L2 spot checks becau
 
 ## Findings and disposition
 
-The first draft guarded only GET. Manual business-logic review identified the unproven crafted-POST path. The final revision accepts only GET/POST, checks the tier from a scalar query or form field, and uses a 303 after POST. No open finding remains from the manual walk. Automated `rafter run --mode fast` on the exact committed revision remains mandatory before deployment.
+The first draft guarded only GET. Manual business-logic review identified the unproven crafted-POST path. The final revision accepts only GET/POST, checks the tier from a scalar query or form field, and uses a 303 after POST. No open finding remains from the manual walk.
+
+## Automated Rafter result
+
+- Exact reviewed commit: `8ff92c426fcd2db6381d792947668b02c87e97e6`.
+- Standard fast scan: `e14c6327-c17b-45bf-885d-b0cba65c057d`.
+- Result: 0 errors, 3 warnings, and 2 notes.
+- The new `deploy/010-bds-directory-free-listing-guard-mu.php` file produced no finding.
+- The five reported findings are the same previously traced false positives in the unchanged Smart Profile nonce/media-kit handlers and bounded AI provider-output parser. Their dispositions remain documented in `BRANDDAD_RAFTER_SCAN_TRIAGE.md`.
+- Local secret review found no secret. Paid Plus was not used.
+
+The automated review gate is closed for this exact revision. Any later security-sensitive change requires a new review.

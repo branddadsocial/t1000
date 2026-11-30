@@ -141,7 +141,8 @@
 
 ## Directory acceptance
 
-- [~] Public registration/plan copy and deployed policy confirm one free basic listing with no mandatory activation payment; focused tests pass. A fresh non-admin registration, verification, submission, moderation, and edit journey still requires action-time account-creation confirmation.
+- [x] Public plan presentation and the checkout boundary now enforce one free basic listing with no mandatory Activation purchase: the obsolete card, comparison column, and purchase links are removed client-side; direct anonymous GET returns 302 to `/add-listing/`; crafted POST returns 303; Pro and Elite remain HTTP 200. Historical Activation orders/entitlements are untouched.
+- [ ] A fresh non-admin registration, verification, listing submission, moderation, and edit journey still requires action-time account-creation confirmation.
 - [ ] Cross-site handoff reuses/creates the correct account and rejects replay/wrong host.
 - [x] Complete one-host hosted account-link acceptance for fixed hosts, signature/claims, replay, existing-user resolution, conflicting sessions, form safety, audit privacy, exact restoration, and production isolation.
 - [ ] Complete real two-host account-link POST/consume/cookie/session acceptance after isolated Directory staging and a shared production-like secret are available.
