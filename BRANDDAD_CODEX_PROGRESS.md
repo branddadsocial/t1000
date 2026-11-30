@@ -1035,3 +1035,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Live scope is accurate: the customer receives a plain-language prioritized AI plan; supported implementation is optional only after a secure website connection and customer approval; hosting upgrades, paid services, custom code, and unsupported work are separately quoted.
 - The free checker page no longer displays the old `$149` speed recommendation. Its after-check guidance routes to AI Business Essentials or all Services, and no visible FormWise/provider branding appears.
 - Verification was read-only. No checker URL, add-to-cart, checkout, order, or website credential was submitted.
+
+## 2026-11-30 — Expanded Social mobile/navigation acceptance
+
+- Completed a fresh 320/390/430 px matrix across Home, Services, Website Checker, Shop, Business Essentials, Social Growth, Lead Assistant, Local SEO, Done-for-You, and Review Appeal.
+- Every sampled route has one visible H1, no horizontal overflow, no broken/circular image artifact, no visible FormWise/provider branding, and no gift-card/travel/wallet subject leakage.
+- The Website Checker is not missing navigation: its compact Menu control opens the same six approved destinations without overflow. No duplicate menu implementation was added.
+- Existing priced-product actions resolve to the current product/trial/subscription destinations; Done-for-You remains written-scope/contact first. No cart, checkout, form, order, or financial state was submitted.
+- Reproduced the remaining Social Sales Assistant defect at 320 px: one launcher and one dialog exist, but the dialog has no iframe/conversation and exposes only manual contact links. The exact fixed-Suite restore remains the pinned release candidate; it was not deployed around the mandatory Rafter gate.
+- Re-ran the complete local suite: 49 Node contracts, 25 PHP behavior tests, and 72 deployment PHP lints pass.

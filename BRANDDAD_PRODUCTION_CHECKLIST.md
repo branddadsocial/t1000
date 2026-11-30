@@ -6,12 +6,13 @@
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.
 - [x] Verify one authoritative cart form and product ID on AI Website Improvement Plan, four bounded submission services, and AI Social Growth without adding anything to a cart.
 - [x] Stage and behavior-test exact product-page CTA labels for the four bounded submission services; prices, product IDs, checkout, and fulfillment are unchanged.
-- [x] Recheck live Social and Directory core public routes; all sampled routes return HTTP 200.
+- [!] Social core routes continue to return HTTP 200, but fresh anonymous Directory Home, All Categories, and Restaurants checks now receive a pre-WordPress StackProtect 401/noindex response. Ticket `898665003` contains the exact provider request and is `Awaiting Staff Reply`.
 - [x] Verify Social at 390px: no horizontal overflow, one AI launcher, polished recommendation form, and canonical `$19.99` AI Website Improvement Plan instead of the retired `$149` speed offer.
 - [x] Verify Directory at 320px and 390px: location-first discovery, one Concierge launcher, and no mixed listings before a location/category selection.
 - [x] Stage and behavior-test a Directory-only mobile navigation guard that keeps Search, Account, EN, ES, and Menu inside the viewport without overwriting `bds-dir-menu-chrome`.
 - [x] Deploy the additive Directory mobile navigation guard without overwriting the protected menu implementation; production serves version `0.1.0` and StartHost records the exact new file as completed.
 - [x] Complete the live 320/375/390/430px matrix on Home, Categories, Businesses, Events, Jobs, Classifieds, Add Listing/Registration, and Dashboard/Sign In: 32/32 combinations have no horizontal overflow, the production guard is active, and every visible Menu control remains inside the viewport. Registration and Sign In were corrected in `0.1.1` so their desktop Add Listing control cannot push Search, Account, or Menu off screen.
+- [x] Recheck Social Home, Services, Website Checker, Shop, Business Essentials, Social Growth, Lead Assistant, Local SEO, Done-for-You, and Review Appeal at 320/390/430px: no horizontal overflow, broken images, circular placeholders, visible provider branding, or gift/travel/wallet remnants. The Website Checker shares the same menu and exposes all six links after its mobile Menu control opens.
 
 ## Directory must-use consolidation gate
 

@@ -1619,3 +1619,16 @@ No availability result was produced by bypassing a challenge or using an authent
 | Production portal audit | PASS read-only — native order history, payment methods, subscription, next-payment, and cancel UI observed; no mutation submitted |
 | Hosted lifecycle acceptance | PENDING — no live cancel or financial test authorized/performed |
 | Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |
+
+## 2026-11-30 expanded Social mobile and navigation matrix
+
+| Check | Result |
+|---|---|
+| Widths | PASS — 320, 390, and 430 px |
+| Routes | PASS — Home, Services, Website Checker, Shop, Business Essentials, Social Growth, Lead Assistant, Local SEO, Done-for-You, and Review Appeal |
+| Layout | PASS — one visible H1 per route, no horizontal overflow, no broken images, and no circular placeholder artifacts |
+| Branding/subject integrity | PASS — no visible FormWise branding and no gift-card, travel-stay, or wallet remnants |
+| Website Checker menu | PASS — compact Menu control opens Services, Get Featured, Account, Contact, List my business free, and AI Business Essentials without overflow |
+| Product actions | PASS read-only — priced products expose their existing trial/subscription/cart destination; Done-for-You retains its written-scope contact path; no cart or checkout was submitted |
+| Social Sales Assistant | FAIL — at 320 px the existing launcher opens one dialog whose visible body contains only WhatsApp, consultation, and email links; no iframe/conversation is present |
+| Full local regression | PASS — 49 Node contracts, 25 PHP behavior tests, and 72 deployment PHP lints |
