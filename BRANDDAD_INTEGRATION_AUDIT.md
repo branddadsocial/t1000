@@ -165,9 +165,9 @@ acceptance remains separate.
 |---|---|---|
 | WordPress core sitemaps | Existing capability retained | Inventory and monitor `/wp-sitemap.xml`; no duplicate sitemap engine |
 | BrandDad news sitemap | Implemented locally | Recent eligible posts only, two-day window, 1,000 item cap, accurate publication metadata |
-| Google Search Console | Adapter implemented; authorization not verified | Fixed official analytics, URL Inspection and sitemap endpoints; no generic Google Indexing API |
+| Google Search Console | Adapter implemented; production authorization not verified | Fixed official analytics, URL Inspection and sitemap endpoints; no generic Google Indexing API. The currently signed-in Google profile reaches Search Console's welcome/add-website screen and exposes no website property; no property or OAuth permission was created. |
 | IndexNow | Adapter implemented; key not configured | Same-host inventoried URLs only; no submission without server-owned key and key location |
-| WarpIndex | Subscription/tier/site coverage unverified | Readiness remains unavailable until a documented supported adapter is supplied |
+| WarpIndex | Subscription/tier/site coverage unverified | The official dashboard reaches its login/account-choice flow but has no authenticated session. No Google account was selected because OAuth may create a new WarpIndex account; no permission or account was created. Readiness remains unavailable until the owner identifies the existing WarpIndex login and a documented supported adapter is supplied. |
 | Ranklytics | API/authorization unverified | Readiness remains unavailable until a documented supported adapter is supplied |
 | Money Robot | Existing product retained; no API claim | No automatic spam-link campaign or link-farm behavior |
 | FormWise | Existing execution layer detected when present | May support separately approved SEO assistance; never receives credentials or auto-publishes from this manager |
