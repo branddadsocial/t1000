@@ -208,11 +208,21 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 
 ## 2026-11-29 Smart Profile analytics privacy controls and owner media kit
 
-- Directory Smart Profile Links `0.5.0` adds authenticated owner-only forms to download the selected listing's aggregate 24-month profile activity as CSV, delete only that aggregate metrics key, or open a no-cache print-ready media kit for the exact listing.
+- Directory Smart Profile Links `0.7.0` adds authenticated owner-only forms to download the selected listing's aggregate 24-month profile activity as CSV, delete only that aggregate metrics key, or open a no-cache print-ready media kit for the exact listing.
 - The UI copy explicitly says views/taps are observed activity, not unique people, leads, customers, or sales. Do not relabel them as business outcomes.
 - Export/deletion use native `admin-post.php`, exact listing-bound nonces, and the existing `edit_post` capability boundary. Do not replace them with browser-supplied owner ids or a public REST mutation.
 - Deletion preserves the Directorist listing, slug, profile configuration, vCard, account, affiliate attribution, orders, subscriptions, and bounded audit history.
-- The media kit contains only approved public listing facts and bounded aggregate Directory views/taps, with explicit non-outcome wording. It has no email, private phone, order, provider, IP, user-agent, third-party renderer, or cross-platform metrics. QR remains separate: do not use a third-party QR endpoint that receives customer profile URLs, and do not invent cross-platform metrics while official provider analytics are unavailable.
+- The media kit contains approved public listing facts, bounded aggregate Directory views/taps, and—only when the staged analytics core supplies them—individually consented official-API platform metrics kept separate by provider. It has no email, private phone, order, token, IP, user-agent, or third-party renderer. QR is generated locally from the canonical Directory URL; do not add a third-party QR endpoint.
+
+## 2026-11-29 staged social analytics core handoff
+
+- Backend candidate: `deploy/002-bds-directory-social-analytics-mu.php` `0.1.0`. It defaults off and intentionally has no invented provider adapter.
+- Do not display a working social `Connect` button until the selected official provider adapter and callback route exist and pass real OAuth acceptance. Disabled/unavailable states must say the connection is not available, not simulate success.
+- Customer connection and metric views consume the authenticated routes documented in `BRANDDAD_SHARED_API_CONTRACTS.md`. Never accept or render access tokens, refresh tokens, provider external ids, encryption material, or raw provider errors.
+- Privacy UI must expose collection, public display, and personalized-recommendation consent separately. Public metric checkboxes are individually controlled; all public/recommendation choices default off.
+- Disconnect and Delete are different actions. Disconnect stops collection and removes local credentials. Delete additionally removes stored metric history after exact confirmation.
+- Smart Profile/media-kit frontend may show only `bds_social_public_metrics_for_listing()` output. Keep platforms separate, show the last successful update, omit unavailable metrics, and never combine follower counts as unique people.
+- Required production configuration is a dedicated random 32-byte base64 `BDS_SOCIAL_TOKEN_KEY_B64` outside Git plus provider-specific official OAuth credentials. Do not reuse `BDS_ACCOUNT_LINK_SECRET`, WordPress salts, Stripe, or FormWise credentials.
 
 ## 2026-11-30 final Social mobile and priced-product CTA handoff
 

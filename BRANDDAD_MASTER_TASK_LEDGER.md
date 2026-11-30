@@ -58,7 +58,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 |---|---|---|---|---|
 | P3-01 | Recover Cursor short-link implementation | IMPLEMENTED BUT NOT VERIFIED | Recovered design was narrowly adapted into `deploy/000-bds-directory-smart-profile-links-mu.php`; the hard no-op for `go.branddad.social` is enforced and no branch was cherry-picked | Include the exact file in the final standard Rafter scan, then stage with rollback |
 | P3-02 | Smart Profile architecture extending Directorist | IMPLEMENTED BUT NOT VERIFIED | Secure design, Directory-only slug foundation, capability checks, atomic uniqueness, focused tests, full regression, and manual review exist | Keep undeployed until final Rafter scan; then verify owner A/B, admin, draft/private, cache, and mobile in staging |
-| P3-03 | Profile blocks, themes, media kit, digital card, QR, analytics, privacy | IMPLEMENTED BUT NOT VERIFIED | Owner-enabled Link-in-Bio page, three themes, five bounded HTTPS links, canonical/OG/schema, optimistic writes, mobile layout, private aggregate views/link taps, HMAC dedupe, rate caps, 24-month retention, strict public-field vCard download, owner-only aggregate CSV export/deletion controls, an owner-only print-ready media kit, and a self-hosted browser-generated QR/download using only the canonical public Directory URL are staged | Stage-test owner isolation, SEO duplication, redirects, vCard privacy/content, export/deletion, media-kit privacy/print layout, QR scans/network behavior, metrics, cache, and mobile after the final scan |
+| P3-03 | Profile blocks, themes, media kit, digital card, QR, analytics, privacy | IMPLEMENTED BUT NOT VERIFIED | Smart Profile `0.7.0` includes owner-enabled Link-in-Bio, three themes, five bounded HTTPS links, canonical/OG/schema, optimistic writes, mobile layout, private aggregate views/link taps, HMAC dedupe, rate caps, 24-month retention, strict public-field vCard download, owner-only aggregate CSV export/deletion, a print-ready media kit, self-hosted canonical-URL QR, and an optional projection of individually consented official-API social metrics kept separate by platform | Stage-test owner isolation, SEO duplication, redirects, vCard privacy/content, export/deletion, media-kit privacy/print layout, QR scans/network behavior, social privacy projection, metrics, cache, and mobile after the final scan |
 | P3-04 | Partnero attribution integration | IMPLEMENTED BUT NOT VERIFIED | Existing referral bridge is live; API lifecycle and eligible events remain unverified | Preserve Partnero as ledger; test referral-to-eligible-paid conversion/refund/cancel in a safe account |
 | P3-05 | `go.branddad.social` | BLOCKED BY AUTHORITATIVE RULE | Earlier approved architecture requires a hard no-op | Keep disabled unless the owner explicitly replaces that rule after security and routing review |
 
@@ -75,8 +75,8 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P5-01 | Authorized social connections/publishing | BLOCKED BY EXTERNAL ACCESS | Official provider credentials/permissions and cost ceilings are incomplete | Verify each platform capability before public claims |
-| P5-02 | Analytics and media-kit metrics | MISSING | No cross-platform verified metrics pipeline found | Start with provider-returned metrics only; label unavailable data explicitly |
+| P5-01 | Authorized social connections/publishing | IN PROGRESS | A fail-closed Directory connection core now provides encrypted token envelopes, owner/listing isolation, consent, disconnect/deletion, and official-adapter interfaces; no OAuth provider adapter or publishing permission is claimed | Add each official provider adapter only after current documentation, credentials, minimal scopes, review, cost/rate limits, and real OAuth acceptance |
+| P5-02 | Analytics and media-kit metrics | IMPLEMENTED BUT NOT VERIFIED | A normalized private API-metric store, idempotent bounded observations, 24-month retention, individual public metric consent, owner-only API, public Smart Profile projection, and separate-platform media-kit output are staged; unavailable values are omitted | Final scan and WordPress staging isolation/privacy/retention acceptance, then one real official provider adapter and metric sync |
 | P5-03 | Influencer/creator discovery and marketplace | MISSING | No authoritative consented marketplace implementation found | Define opt-in data, search, disclosure, and moderation model before code |
 
 ## P6 — AI Video Studio
@@ -91,7 +91,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
 | P7-01 | Directory-backed digital business card | IMPLEMENTED BUT NOT VERIFIED | Directory-backed vCard uses only the enabled published profile, public listing name, verified public contact-key allowlist, and canonical Directory URL; no account email/private phone/filesystem asset | Include exact revision in the final standard Rafter scan, then verify download/import and privacy on iOS, Android, and desktop staging |
-| P7-02 | QR generation and tracking | IMPLEMENTED BUT NOT VERIFIED | Smart Profile `0.6.0` generates and downloads a QR locally in the browser with a pinned self-hosted MIT encoder; it encodes only `https://directory.branddad.social/go/{slug}/`, makes no external request, and reuses the existing privacy-conscious aggregate profile observations | Final standard Rafter scan, staging network inspection, real Android/iOS camera scans, responsive checks, and rollback verification remain required before production |
+| P7-02 | QR generation and tracking | IMPLEMENTED BUT NOT VERIFIED | Smart Profile `0.7.0` generates and downloads a QR locally in the browser with a pinned self-hosted MIT encoder; it encodes only `https://directory.branddad.social/go/{slug}/`, makes no external request, and reuses the existing privacy-conscious aggregate profile observations | Final standard Rafter scan, staging network inspection, real Android/iOS camera scans, responsive checks, and rollback verification remain required before production |
 
 ## P8 — NFC
 
@@ -103,7 +103,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P9-01 | BrandDad.co and HostTech integration | IMPLEMENTED BUT NOT VERIFIED | Public routes return HTTP 200; no unified backend proof | Preserve subject boundaries and add only explicit, measured handoffs |
+| P9-01 | BrandDad.co and HostTech integration | PAUSED BY OWNER | The owner explicitly paused BrandDad.co and HostTech expansion on 2026-11-29; existing public handoff links remain preserved | Do not expand or modify these properties until the owner resumes this scope |
 
 ## Current launch decision
 

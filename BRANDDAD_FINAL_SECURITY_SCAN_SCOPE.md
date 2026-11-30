@@ -19,7 +19,8 @@ The production set is the 33-file allowlist in `SHA256SUMS.txt`. It includes the
 - Directory privileged-trigger retirement guard.
 - Directory Smart Profile, digital card, owner-only print-ready media kit, aggregate analytics, export, and delete-my-activity controls.
 - Directory administrator-only future-device registry and stable NFC/QR routing foundation; no hardware is included.
-- Smart Profile `0.6.0` browser-only QR generation and download using a pinned self-hosted MIT encoder, strict owned-host URL grammar, no query parameters, and no external QR request.
+- Smart Profile `0.7.0` browser-only QR generation/download plus an optional individually consented official-API social metric media-kit projection; no external QR request or combined/invented metric.
+- Directory social analytics core `0.1.0`: authenticated owner/listing isolation, dedicated-key libsodium token envelopes, privacy choices, normalized API metrics, deletion, retention, and default-off provider adapter boundary.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.
@@ -57,7 +58,7 @@ Run from the clean worktree and require all commands to pass before consuming th
 1. Verify `git status --porcelain` is empty and record `git rev-parse HEAD`.
 2. Run all 49 `tests/*.mjs` Node contracts.
 3. Run all 27 `tests/*.php` PHP behavior tests.
-4. Lint all 74 committed deployment PHP files and verify all 3 pinned Smart Profile QR assets against `ASSET_SHA256SUMS.txt`.
+4. Lint all 75 committed deployment PHP files and verify all 3 pinned Smart Profile QR assets against `ASSET_SHA256SUMS.txt`.
 5. Run `node tests/release-checksums-contract.mjs`.
 6. Run `git diff --check`.
 7. Run local `rafter secrets .`; the known Betterleaks output-version warning is a tooling warning, not permission to ignore a detected secret.

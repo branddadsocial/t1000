@@ -1,5 +1,16 @@
 # BrandDad Codex test results
 
+## 2026-11-29 social analytics privacy core
+
+- `php -l deploy/002-bds-directory-social-analytics-mu.php`: PASS.
+- `php -l deploy/000-bds-directory-smart-profile-links-mu.php`: PASS.
+- `node tests/social-analytics-core-contract.mjs`: PASS — 57 assertions covering default-off state, provider/metric allowlists, private storage, dedicated-key AEAD, owner/listing authorization, token response exclusion, consent defaults/preservation, optimistic privacy, disconnect, exact-confirm deletion, metric idempotency/bounds, public projection, retention, scheduler uniqueness, and absence of invented providers/passwords/browser automation/raw responses.
+- `php tests/directory-smart-profile-links-test.php`: PASS, including absent-provider omission and the consented public social projection handoff.
+- `node tests/release-checksums-contract.mjs`: PASS with Smart Profile `0.7.0` hash `56DE5F234C3F8855F4C0C9704FDACEEF705E5A30BEB691F55C1AC8565BC24B60` and social core `0.1.0` hash `9F9DDF76F4A2E0BEDF77775689EC70DA66164443A7BD1DB18FEB1E9E07F5848D`.
+- Full local regression: PASS — 51/51 Node contracts, 27/27 PHP behavior tests, and 75/75 recursive deployment PHP lints.
+- `git diff --check` and `rafter secrets .`: PASS; no secret detected. The local scanner repeated its documented Betterleaks output-version warning.
+- Remote Rafter and hosted WordPress/provider acceptance remain pending. No live site, provider account, credential, customer, listing, or privacy choice changed.
+
 ## 2026-11-29 self-hosted Smart Profile QR
 
 - `php -l deploy/000-bds-directory-smart-profile-links-mu.php`: PASS.

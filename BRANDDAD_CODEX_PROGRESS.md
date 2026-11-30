@@ -1,10 +1,19 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Social analytics privacy core and media-kit projection
+
+- Added default-off Directory social analytics core `0.1.0` using existing WordPress identity and published Directorist listing permissions. It provides private connection/snapshot records, dedicated-key libsodium AEAD credential envelopes, normalized allowlisted `source=api` metrics, exact owner routes, optimistic privacy choices, disconnect, confirmed deletion, idempotent observations, and bounded retention.
+- Updated Smart Profile to `0.7.0` so its owner media kit can consume only the analytics core's individually public-consented metrics. Platforms remain separate, unavailable values are omitted, last successful update is shown, and cross-platform counts are never combined as unique people.
+- The core includes no invented OAuth URL/scope, provider credential, password collection, outbound provider call, public refresh route, raw provider response, publishing action, or authenticity claim. All provider adapters remain unavailable until separately reviewed against current official APIs and real acceptance.
+- Secure design and manual Rafter/OWASP web/API review are recorded in `BRANDDAD_SOCIAL_ANALYTICS_SECURE_DESIGN.md` and `BRANDDAD_SOCIAL_ANALYTICS_SECURITY_REVIEW.md`.
+- Focused contracts plus the full local regression pass: 51 Node contract files, 27 PHP behavior files, 75 recursive deployment PHP lints, production/staging/asset checksum verification, `git diff --check`, and local `rafter secrets .` with no detected secret.
+- Production remains unchanged. The exact consolidated remote Rafter scan, WordPress staging isolation/privacy/deletion/retention acceptance, server encryption key, and at least one real official provider adapter remain required.
+
 ## 2026-11-29 — Complete prompt-scope reconciliation
 
 - Reconciled the expanded Social, Directory, Smart Profile, analytics/creator, Video Studio, NFC, central-administration, and cross-property prompts against verified repository and hosted evidence.
 - Added `BRANDDAD_PROMPT_SCOPE_RECONCILIATION.md`, separating complete public work, built-but-unverified launch systems, external blockers, and genuinely unbuilt post-launch expansion.
-- Corrected the stale blocker text that still described QR as deferred; Smart Profile `0.6.0` and its pinned local assets remain staged, not production-live.
+- Corrected the stale blocker text that still described QR as deferred; the later Smart Profile `0.7.0` candidate and its pinned local assets remain staged, not production-live.
 - No product, checkout, payment, customer, listing, provider, credential, live page, or runtime configuration changed in this documentation-only batch. No Rafter credit was required or consumed.
 
 ## 2026-11-29 — Self-hosted Smart Profile QR

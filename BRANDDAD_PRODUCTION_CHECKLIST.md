@@ -6,6 +6,8 @@
 - [!] Keep Smart Profile `0.5.0` undeployed until the final Rafter scan and hosted owner A/B, anonymous, disabled/draft, cache, print, and 320/390/430 mobile acceptance pass.
 - [x] Stage a reviewed self-hosted Smart Profile QR encoder and browser renderer; exact assets are pinned in `ASSET_SHA256SUMS.txt`, profile URLs stay on-device, and no third-party QR service is called.
 - [ ] Before production activation, pass the final standard Rafter scan plus staging network inspection, real Android/iOS camera scans, responsive checks, and rollback verification for the Smart Profile QR.
+- [x] Stage a default-off social analytics core with dedicated-key encrypted token envelopes, exact owner/listing authorization, individual public metric consent, disconnect/deletion, bounded retention, and separate-platform Smart Profile media-kit projection.
+- [ ] Keep every social provider adapter and public Connect action unavailable until current official OAuth scopes/credentials, platform review, rate/cost ceilings, and real hosted connect/refresh/metric/revoke/delete acceptance pass.
 
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.

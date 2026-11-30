@@ -176,6 +176,38 @@ These are authenticated WordPress `admin-post.php` forms, not public REST APIs.
 
 Neither action has an anonymous registration or accepts a caller-selected metadata key.
 
+## Directory social connections and verified analytics (staged core)
+
+This core defaults off and has no provider OAuth adapter yet. Cursor must not show a working `Connect` action until the selected official adapter supplies a real authorization route and passes hosted acceptance. No route accepts access tokens, refresh tokens, external account ids, raw provider responses, provider URLs, or customer passwords.
+
+### GET `/branddad/v1/me/social-connections`
+
+Authenticated WordPress session/REST nonce. Returns at most 50 current-user connection summaries with opaque `reference`, owned `listing_id`, allowlisted `provider`, public username/account type, status, three consent states, enabled public metric names, last successful sync, and optimistic `version`. It returns no credential envelope, raw scope/token, provider account id, internal post id, or other customer data.
+
+### POST `/branddad/v1/me/social-connections/{reference}/privacy`
+
+Authenticated exact-owner action. Body is capped at 8 KiB and accepts only `version`, boolean `collection_consent`, `public_consent`, `recommendation_consent`, and an allowlisted `public_metrics` array. The domain layer rechecks native `edit_post` for the exact published Directorist listing. Version conflicts return 409. Public display requires both connection-level public consent and the exact metric name.
+
+### POST `/branddad/v1/me/social-connections/{reference}/disconnect`
+
+Authenticated exact-owner action. Requests the registered provider adapter to revoke access, then removes every local credential/external-id envelope, stops collection/public/recommendation consent, clears public metrics, and marks the connection disconnected. It returns only `{ "status": "disconnected" }`.
+
+### DELETE `/branddad/v1/me/social-connections/{reference}`
+
+Authenticated exact-owner deletion with body `confirm=delete_social_data`. It deletes the connection's private metric snapshots in bounded batches and refuses to delete the parent if that cleanup is incomplete. It then removes the private connection record. Missing/foreign records return the same 404.
+
+### GET `/branddad/v1/me/social-metrics`
+
+Authenticated owner-only normalized metrics. Each item stays separated by provider connection and contains only allowlisted metric name, numeric value, reporting period, `source=api`, and collection time. Unavailable data is omitted, never returned as zero.
+
+### Internal provider adapter contract
+
+- `bds_social_connection_upsert( $user_id, $listing_id, $provider, $verified )` is server-only. It requires feature enablement, an approved provider, exact listing permission, and the dedicated 32-byte `BDS_SOCIAL_TOKEN_KEY_B64`. It stores tokens and provider external id only in versioned libsodium AEAD envelopes.
+- `bds_social_metric_record( $reference, $observation )` is server-only. It accepts an active consented connection plus one allowlisted `source=api` observation, performs bounds/idempotency checks, and stores a private snapshot with bounded retention.
+- `bds_social_public_metrics_for_listing( $listing_id )` is the only public projection. It returns only enabled metric names from active, public-consented connections on one published Directorist listing. Smart Profile media kits consume this function and keep platforms separate.
+
+Provider adapters must define current official OAuth endpoints/scopes, state+PKCE handling, TLS/redirect policy, schema/size limits, rate/backoff rules, refresh/revoke behavior, and platform-specific retention/display restrictions. The core does not invent these values.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`

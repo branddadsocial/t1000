@@ -12,6 +12,7 @@ The 2026-11-29 directive adds Smart Profiles/Link-in-Bio, media kits, digital ca
 
 - BrandDad Social: sales, subscriptions, AI Studio, ongoing business services, specialty fulfillment.
 - BrandDad Directory: free registration/listing, discovery, memberships, Featured advertising, limited free AI, events/jobs/classifieds.
+- BrandDad.co and HostTech expansion are paused by the owner as of 2026-11-29; preserve existing handoffs but do not add new integration work until resumed.
 - Cursor owns public pages and dashboard presentation. Codex owns shared backend, payment lifecycle, entitlements, FormWise execution, workers, integrations, tests, and operational security.
 - Directorist, WooCommerce, Subscriptions for WooCommerce, WordPress accounts, Stripe, FormWise, and Partnero remain authoritative in their existing domains. Do not duplicate them.
 

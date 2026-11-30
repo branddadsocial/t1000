@@ -45,8 +45,8 @@ These are real remaining requirements, mostly post-launch product expansion rath
 
 ### Social connections, analytics, and creators
 
-- Official OAuth adapters for Instagram, Facebook Pages, TikTok, YouTube, LinkedIn, X, and other approved platforms.
-- Encrypted token lifecycle, permission status, refresh/reconnect, normalized provider metrics, adaptive refresh workers, and per-metric display/recommendation consent.
+- The shared encrypted connection, normalized metric, privacy, deletion, retention, and media-kit projection core is now staged and defaults off. Official OAuth adapters for Instagram, Facebook Pages, TikTok, YouTube, LinkedIn, X, and other approved platforms remain unimplemented pending current credentials/scopes and real acceptance.
+- Provider-specific permission status, refresh/reconnect workers, and platform restrictions remain to be implemented in each official adapter; the core already enforces per-metric public/recommendation consent and omits unavailable data.
 - Creator-specific public media kits using only authorized API metrics.
 - Opt-in influencer/creator discovery with niche, location, platform, language, collaboration, availability, price, inquiry, moderation, and featured-placement controls.
 - A complete Partnero affiliate dashboard showing verified clicks, registrations, qualified referrals, sales, commissions, earnings, and payout history.
@@ -62,7 +62,7 @@ These are real remaining requirements, mostly post-launch product expansion rath
 
 - The complete internal administration console described in the prompt. Individual finance, lifecycle, device, featured-placement, and service records exist, but one unified control surface with global pause/retry/configuration and every requested aggregate does not.
 - Physical NFC dropshipping, supplier API, branded hardware, per-item encoding, fulfillment, shipping, returns, and replacement.
-- Full cross-property recommendation/identity expansion for BrandDad.co and HostTech beyond the existing verified public handoff links.
+- Full cross-property recommendation/identity expansion for BrandDad.co and HostTech is paused at the owner's explicit direction. Existing verified public handoff links remain unchanged.
 - Any native Directory ticket checkout, seller payout onboarding, paid RSVP accounting, or marketplace escrow that has not been separately approved and tested. External ticket/registration links remain the safe baseline.
 - Advanced autonomous customer social publishing, WhatsApp messaging, email handling, and cross-platform comment/DM execution beyond the default-off, consent-gated backend foundations.
 

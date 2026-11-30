@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Smart Profile Links
  * Description: Directory-owned /go/{slug} links and owner controls for one existing Directorist listing.
- * Version: 0.6.0
+ * Version: 0.7.0
  *
  * Deploy only to directory.branddad.social/wp-content/mu-plugins/ after the
  * required security gate. This file intentionally does not serve the separate
@@ -17,7 +17,7 @@ if ( defined( 'BDS_SMART_PROFILE_LINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.6.0' );
+define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.7.0' );
 define( 'BDS_SMART_PROFILE_LISTING_TYPE', 'at_biz_dir' );
 define( 'BDS_SMART_PROFILE_HOUSE_REF', 'mcdqf8t1iinf' );
 
@@ -751,7 +751,31 @@ function bds_smart_profile_media_kit_data( $listing_id ) {
 		'profile' => $contact['profile_url'],
 		'history' => $history,
 		'totals'  => $totals,
+		'social'  => function_exists( 'bds_social_public_metrics_for_listing' ) ? bds_social_public_metrics_for_listing( $listing_id ) : array(),
 	);
+}
+
+/** @param string $name Metric key. @return string */
+function bds_smart_profile_metric_label( $name ) {
+	$labels = array(
+		'followers'       => 'Followers',
+		'subscribers'     => 'Subscribers',
+		'following'       => 'Following',
+		'total_posts'     => 'Total posts',
+		'recent_posts'    => 'Recent posts',
+		'likes'           => 'Likes',
+		'comments'        => 'Comments',
+		'shares'          => 'Shares',
+		'saves'           => 'Saves',
+		'views'           => 'Views',
+		'average_views'   => 'Average views',
+		'reach'           => 'Reach',
+		'impressions'     => 'Impressions',
+		'engagement_rate' => 'Engagement rate',
+		'follower_growth' => 'Follower growth',
+	);
+	$name = sanitize_key( (string) $name );
+	return $labels[ $name ] ?? '';
 }
 
 /** Emit a no-cache, print-ready media kit for the exact authorized owner. */
@@ -796,7 +820,45 @@ function bds_smart_profile_media_kit() {
 		}
 		echo '</tbody></table>';
 	}
-	echo '</section><p class="bds-kit__print">Use your browser’s Print command to print this page or save it as a PDF. BrandDad does not store the generated document.</p></main></body></html>';
+	echo '</section>';
+	if ( ! empty( $data['social'] ) && is_array( $data['social'] ) ) {
+		echo '<section><h2>Connected platform statistics</h2><p>Only statistics the profile owner chose to display are shown. Each platform is reported separately and was last updated at the time shown.</p>';
+		foreach ( array_slice( $data['social'], 0, 12 ) as $platform ) {
+			if ( ! is_array( $platform ) ) {
+				continue;
+			}
+			$provider = sanitize_key( (string) ( $platform['provider'] ?? '' ) );
+			$username = sanitize_text_field( (string) ( $platform['username'] ?? '' ) );
+			$updated  = sanitize_text_field( (string) ( $platform['last_successful_sync'] ?? '' ) );
+			$metrics  = is_array( $platform['metrics'] ?? null ) ? array_slice( $platform['metrics'], 0, 15 ) : array();
+			if ( '' === $provider || ! $metrics ) {
+				continue;
+			}
+			echo '<article><h3>' . esc_html( ucfirst( $provider ) . ( '' !== $username ? ' — @' . $username : '' ) ) . '</h3><div class="bds-kit__metrics">';
+			foreach ( $metrics as $metric ) {
+				if ( ! is_array( $metric ) ) {
+					continue;
+				}
+				$key   = sanitize_key( (string) ( $metric['metric_name'] ?? '' ) );
+				$label = bds_smart_profile_metric_label( $key );
+				$value = $metric['metric_value'] ?? null;
+				if ( '' === $label || ! is_numeric( $value ) || (float) $value < 0 ) {
+					continue;
+				}
+				$display = 'engagement_rate' === $key
+					? number_format( (float) $value, 2 ) . '%'
+					: number_format( (float) $value, (float) $value === floor( (float) $value ) ? 0 : 2 );
+				echo '<div class="bds-kit__card"><span class="bds-kit__number">' . esc_html( $display ) . '</span>' . esc_html( $label ) . '</div>';
+			}
+			echo '</div>';
+			if ( '' !== $updated ) {
+				echo '<p><small>Last successful update: ' . esc_html( $updated ) . '</small></p>';
+			}
+			echo '</article>';
+		}
+		echo '<p class="bds-kit__note">Platform statistics come from supported official API data when connected. Missing statistics are omitted, and numbers from different platforms are not combined or treated as unique people.</p></section>';
+	}
+	echo '<p class="bds-kit__print">Use your browser’s Print command to print this page or save it as a PDF. BrandDad does not store the generated document.</p></main></body></html>';
 	exit;
 }
 

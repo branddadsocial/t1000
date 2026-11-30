@@ -13,6 +13,7 @@ $bds_sp_editable      = array();
 $bds_sp_current_user  = 17;
 $bds_sp_transients    = array();
 $bds_sp_scripts       = array();
+$bds_sp_social        = array();
 
 function add_action( $hook, $callback, $priority = 10 ) {
 	global $bds_sp_actions;
@@ -75,6 +76,11 @@ function wp_enqueue_script( $handle, $src, $deps = array(), $version = false, $i
 		'version'   => $version,
 		'in_footer' => $in_footer,
 	);
+}
+
+function bds_social_public_metrics_for_listing( $listing_id ) {
+	global $bds_sp_social;
+	return $bds_sp_social[ (int) $listing_id ] ?? array();
 }
 
 function wp_parse_url( $url, $component = -1 ) {
@@ -204,7 +210,7 @@ bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_sav
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_export_metrics'] ), 'no anonymous analytics export exists' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_delete_metrics'] ), 'no anonymous analytics deletion exists' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_media_kit'] ), 'no anonymous media-kit route exists' );
-bds_sp_expect( '0.6.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy, media-kit, and self-hosted QR tools have an explicit release version' );
+bds_sp_expect( '0.7.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy, media-kit, self-hosted QR, and consented social projections have an explicit release version' );
 
 $_SERVER['HTTP_HOST'] = 'directory.branddad.social';
 bds_sp_expect( bds_smart_profile_is_directory_host(), 'the Directory host is accepted' );
@@ -346,7 +352,18 @@ bds_sp_expect( $history === $media_kit['history'], 'media kit reuses the normali
 $expected_views  = array_sum( array_column( $history, 'views' ) );
 $expected_clicks = array_sum( array_column( $history, 'clicks' ) );
 bds_sp_expect( $expected_views === $media_kit['totals']['views'] && $expected_clicks === $media_kit['totals']['clicks'], 'media kit totals only the normalized aggregate counts' );
+bds_sp_expect( array() === $media_kit['social'], 'media kit omits social statistics when no verified consented analytics provider is connected' );
 bds_sp_expect( ! isset( $media_kit['email'] ) && ! isset( $media_kit['phone'] ) && ! isset( $media_kit['orders'] ) && ! isset( $media_kit['provider'] ), 'media kit excludes private contact, commerce, and provider data' );
+$bds_sp_social[101] = array(
+	array(
+		'provider' => 'instagram',
+		'username' => 'playa-plumbing',
+		'metrics' => array( array( 'metric_name' => 'followers', 'metric_value' => 1200, 'source' => 'api' ) ),
+		'last_successful_sync' => '2026-11-29T18:00:00+00:00',
+	),
+);
+$media_kit = bds_smart_profile_media_kit_data( 101 );
+bds_sp_expect( 1200 === $media_kit['social'][0]['metrics'][0]['metric_value'], 'media kit includes only the public consented social projection supplied by the analytics core' );
 $bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'no';
 bds_sp_expect( array() === bds_smart_profile_media_kit_data( 101 ), 'disabled profile cannot produce a media kit' );
 $bds_sp_meta[101]['_bds_smart_profile_enabled'] = 'yes';

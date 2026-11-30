@@ -158,12 +158,21 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 ## 2026-11-29 next Directory Smart Profile candidate
 
-- `000-bds-directory-smart-profile-links-mu.php` `0.6.0`
-- Includes existing Directory-only Link-in-Bio, digital contact card, bounded aggregate metrics, owner-only aggregate CSV export/deletion, an owner-only no-cache print-ready media kit, and progressive-enhancement QR display/download generated locally in the browser from the canonical public profile URL.
-- Canonical-LF PHP SHA-256: `49FD4D1CE7D4727019D377565B02C25B376AC7A3022833F4B2E14921241D4660`.
+- `000-bds-directory-smart-profile-links-mu.php` `0.7.0`
+- Includes existing Directory-only Link-in-Bio, digital contact card, bounded aggregate metrics, owner-only aggregate CSV export/deletion, an owner-only no-cache print-ready media kit, progressive-enhancement QR display/download generated locally in the browser, and optional separately reported social statistics supplied only by the public consent projection of the staged analytics core.
+- Canonical-LF PHP SHA-256: `56DE5F234C3F8855F4C0C9704FDACEEF705E5A30BEB691F55C1AC8565BC24B60`.
 - Pinned self-hosted QR assets and provenance are listed in `ASSET_SHA256SUMS.txt`; no CDN, QR API, upload, runtime package manager, or external request is used.
 - Deploy only to Directory staging after the exact standard Rafter scan. Test owner A, owner B, administrator, anonymous, logout, wrong nonce, wrong confirmation, CSV download, exact-key deletion, media-kit private-field exclusion, print layout, QR network behavior and real Android/iOS scans, listing/config preservation, 320/390/430 mobile layout, cache, and rollback.
 - Do not send profile URLs to a third-party QR or PDF service and do not advertise cross-platform metrics that are not connected.
+
+## 2026-11-29 next Directory social analytics core candidate
+
+- `002-bds-directory-social-analytics-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `9F9DDF76F4A2E0BEDF77775689EC70DA66164443A7BD1DB18FEB1E9E07F5848D`.
+- Provides private owner/listing-scoped connection records, dedicated-key libsodium token envelopes, normalized `source=api` metric observations, separate collection/public/recommendation consent, individual public metric choices, disconnect/deletion, 24-month retention, and one public projection for Smart Profiles/creator tools.
+- Defaults off and contains no invented OAuth endpoint, client credential, provider API call, public refresh trigger, password collection, raw provider response, or publishing capability.
+- Deploy only after the final standard Rafter scan and WordPress staging proves nonce/session handling, owner A/B isolation, exact listing permissions, encryption failure, concurrent privacy versioning, disconnect, exact-confirm deletion, retention, and no credential/private-metric exposure.
+- It is not operational social analytics until at least one separately reviewed official provider adapter passes real OAuth, refresh, metrics, rate-limit, public-display, disconnect, and deletion acceptance.
 
 ## 2026-11-29 next Directory device-routing candidate
 
