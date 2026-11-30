@@ -4,16 +4,16 @@ Source of truth: `deploy/bds-ai-commercial-catalog-mu.php` plus verified Woo pro
 
 | Product | Intended price | Backend state |
 |---|---:|---|
-| AI Business Essentials | $29.99/mo, 7-day trial | Woo product and FormWise 75-credit paid plan verified; runtime trial uses a separate 25-credit ledger and grants the paid tier only after verified renewal; staging/live E2E still required |
+| AI Business Essentials | $29.99/mo, 7-day trial | Live Woo product `53760`, FormWise 75-credit paid plan, non-empty cart, and checkout presentation verified. Checkout shows account creation/login, seven-day trial, Stripe, privacy, terms, and Place Order. Runtime trial uses a separate 25-credit ledger and hosted no-gateway subscription acceptance passes 41/41; a separately authorized real Stripe test-mode lifecycle is still required. |
 | AI Studio Starter | $14.99/mo, 50 credits | FormWise plan verified; launch candidate after lifecycle test |
 | AI Studio Growth | $29.99/mo, 150 credits | FormWise plan verified; launch candidate after lifecycle test |
 | AI Studio Pro | $49.99/mo, 400 credits | FormWise plan verified; launch candidate after lifecycle test |
 | AI Local SEO | $19.99/mo, 60 credits | Plan and SEO action flow verified; recommendation workflow only, not automatic site changes |
 | AI Lead Assistant | $19.99/mo, 80 credits | Plan verified; BrandDad acquisition pipeline plus customer-owned inquiry form/inbox/status and real counts implemented default-off; Cursor form/inbox, staging isolation, AI summaries, and verified notifications remain |
-| AI Social Growth | $29.99/mo, 150 credits | Plan and draft flow verified; publishing adapter not yet production-ready |
+| AI Social Growth | $29.99/mo, 150 credits | Live Woo product `53757`, non-empty cart, FormWise plan, and draft flow verified. Customer-specific publishing remains separate and is not claimed by this product until official account authorization and runtime acceptance pass. |
 | AI Review Assistant | $9.99/mo | Draft workflow available; standalone plan mapping remains staged |
-| Airbnb Review Appeal Assistant — One Review | $9.99 one time | Published white-labeled FormWise workflow and one-paid-order/one-case backend implemented; public checkout remains staged until payment → result → no-reuse → refund acceptance passes |
-| AI Website Improvement Plan | $19.99 one time | Exact Woo product `branddad-smartsites-website-optimizer` (the previous `/product/website-speed-optimization/` route redirects to it); one paid, unrefunded line grants one run of the published white-labeled website-plan flow. Customer workspace and optional implementation request are implemented. It does not silently edit a site; a secure connection, exact approval, verification, and rollback are required before supported changes. |
+| Airbnb Review Appeal Assistant — One Review | $9.99 one time | Live Woo product `53640` reaches a non-empty cart. Published white-labeled FormWise workflow plus hosted no-gateway one-order/one-case acceptance passes 26/26; paid-task/replay/refund boundaries pass 18/18 and 30/30. A real Stripe test-mode payment remains the final financial gate. |
+| AI Website Improvement Plan | $19.99 one time | Live Woo product `53645` reaches a non-empty cart. Exact slug is `branddad-smartsites-website-optimizer` (the previous `/product/website-speed-optimization/` route redirects to it); one paid, unrefunded line grants one run of the published white-labeled website-plan flow. Customer workspace and optional implementation request are implemented. It does not silently edit a site; a secure connection, exact approval, verification, and rollback are required before supported changes. |
 | AI Business Monitoring | $9.99/mo | SSRF-resistant daily availability worker and actual monthly counters implemented default-off; standalone plan mapping, real-host acceptance, and verified failure alerts remain staged |
 | AI Website Chatbot | $29.99/mo | Blocked by observed reply cost and customer knowledge automation |
 | AI Sales Assistant Plus | $39.99/mo | Blocked by observed reply cost; BrandDad's own assistant has a separate capped proxy |
@@ -39,3 +39,5 @@ Website-check recommendations are AI-first where the work is genuinely analysis,
 | Press Release Submission — One Submission Round | $39.99 one time | BrandDad submits one approved no-fee destination submission or small targeted media-pitch round | Paid wire and placement fees are separate; coverage is not guaranteed |
 
 These are submission services, not approval or placement guarantees. No product includes customer password collection or automatic third-party spending.
+
+Live cart acceptance on 2026-11-30 also verified exact non-empty carts for IMDb Submission Service product `53796`, Billboard Vendor Submission product `53798`, and Press Release Submission product `53797`. No order or payment was submitted.
