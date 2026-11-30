@@ -459,3 +459,18 @@ Scope: `bds-ai-subscriptions-mu.php` `0.5.2`, paid-plan selection in `bds-ai-exe
 - **API10 third-party handling:** Woo/WP Swings is the local billing authority; FormWise revocation accepts only stored UUID identities and remains idempotent through the removal marker, shared lock, and exact scheduled args.
 - **Behavior evidence:** PHP lint passes for all four sources; focused lifecycle/execution/status/staging contracts pass; the staging contract has 48 assertions over 41 unique runtime checks. Production portal inspection was read-only.
 - **Residual gate:** hosted cancellation/reactivation/invoice acceptance and `rafter run --mode fast` on the exact release revision remain required. Fast quota is 16/16; paid Plus is not authorized, so this candidate is staged and not declared production-complete.
+
+## 2026-11-29 Smart Profile analytics privacy review
+
+Scope: owner-only aggregate CSV export and exact-key deletion added to Directory Smart Profile Links `0.4.0`.
+
+- **A01 access control:** only authenticated `admin-post` actions are registered (`deploy/000-bds-directory-smart-profile-links-mu.php:24-27`). Both actions require POST, a nonce bound to the exact listing, the Directorist post type, and `edit_post` capability (`:85-89,605-622`). Cross-owner access returns the same 404-style response.
+- **A02/A07 crypto/authentication:** WordPress owns session and nonce verification. No credential, token, password, payment, account-link, or custom crypto behavior is added.
+- **A03 injection/output:** stored month keys are strict `YYYY-MM`; counts are integer-normalized; link indexes are strict `0..4`; at most 24 rows are emitted (`:574-597`). CSV headers are fixed and cells are month/numeric only, preventing formula injection. The filename uses the existing bounded slug and no filesystem path.
+- **A04 insecure design/deletion safety:** deletion requires exact `confirm_delete=delete_metrics` and calls `delete_post_meta` with one literal key (`:663-673`). There is no dynamic key, bulk id, listing delete, user delete, order delete, wildcard query, or anonymous action. Configuration, vCard, account, affiliate, order, and audit data remain.
+- **A05 misconfiguration:** response is attachment-only, no-cache, no-sniff CSV; errors are stable and bounded. UI labels counts as observed activity rather than unique people, leads, sales, or revenue (`:997-1007`).
+- **A06/A08 dependencies and integrity:** no dependency, remote script, QR renderer, network call, or provider integration was added. The exact source checksum is pinned in `SHA256SUMS.txt`.
+- **A09 privacy/logging:** export contains no IP, agent, contact, URL, referrer, user id, listing id, nonce, or affiliate value. Existing audit stores actor/listing/action/time plus a hash of the constant purpose label, not deleted counts.
+- **A10 SSRF:** no URL is fetched or submitted to another service.
+- **Resource/abuse controls:** request body is capped at 4 KiB, one listing is processed, one meta value is read/deleted, export is capped at 24 rows, and no queue/provider action occurs.
+- **Evidence:** focused PHP behavior and syntax tests pass; the complete local regression passes 49 Node contracts, 25 PHP behavior tests, 72 deployment PHP lints, checksum verification, diff hygiene, and the local secret scan. The exact candidate still requires the final standard Rafter scan and Directory staging owner-isolation/mobile acceptance before deployment.

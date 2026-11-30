@@ -205,3 +205,11 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - The custom Account Hub purchase cards currently link every order to `/my-account/view-order/` without an order id. Native Woo order links contain the id and work. Cursor owns this frontend defect: bind each card to its customer-owned native order URL; do not expose another customer's id or accept a browser-supplied owner.
 - AI subscription lifecycle `0.5.2` preserves a cancelled customer's FormWise tier only until the future paid-through boundary copied from WP Swings after a verified paid order. On-hold, paused, expired, failed-renewal, and missing-boundary cases still fail closed.
 - Do not add a custom cancel or payment-method mutation endpoint. Keep native Woo/WP Swings nonce-protected actions. Hosted acceptance and the mandatory final Rafter fast scan remain required before deployment.
+
+## 2026-11-29 Smart Profile analytics privacy controls
+
+- Directory Smart Profile Links `0.4.0` adds authenticated owner-only forms to download the selected listing's aggregate 24-month profile activity as CSV or delete only that aggregate metrics key.
+- The UI copy explicitly says views/taps are observed activity, not unique people, leads, customers, or sales. Do not relabel them as business outcomes.
+- Export/deletion use native `admin-post.php`, exact listing-bound nonces, and the existing `edit_post` capability boundary. Do not replace them with browser-supplied owner ids or a public REST mutation.
+- Deletion preserves the Directorist listing, slug, profile configuration, vCard, account, affiliate attribution, orders, subscriptions, and bounded audit history.
+- QR and media-kit work remain separate. Do not use a third-party QR endpoint that receives customer profile URLs, and do not invent cross-platform metrics while official provider analytics are unavailable.

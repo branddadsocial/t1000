@@ -143,3 +143,10 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Activation order: staging helper first, then the three production candidates on staging, run the exact-host report, inspect scheduler and error log, and remove the helper after evidence capture.
 - Do not activate on production until the exact revision passes the final standard Rafter scan and hosted acceptance. No protected live module is replaced by this candidate.
 
+## 2026-11-29 next Directory Smart Profile candidate
+
+- `000-bds-directory-smart-profile-links-mu.php` `0.4.0`
+- Includes existing Directory-only Link-in-Bio, digital contact card, bounded aggregate metrics, plus owner-only aggregate CSV export/deletion.
+- Deploy only to Directory staging after the exact standard Rafter scan. Test owner A, owner B, administrator, anonymous, logout, wrong nonce, wrong confirmation, CSV download, exact-key deletion, listing/config preservation, 320/390/430 mobile layout, cache, and rollback.
+- Do not send profile URLs to a third-party QR service and do not advertise cross-platform metrics that are not connected.
+

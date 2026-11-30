@@ -1555,6 +1555,18 @@ Updated: 2026-11-28
 | Release checksums | PASS — production manifest refreshed for the exact 0.3.0 source |
 | Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |
 
+## 2026-11-29 Smart Profile analytics privacy controls
+
+| Check | Result |
+|---|---|
+| PHP syntax | PASS — Directory Smart Profile Links `0.4.0` |
+| Focused behavior | PASS — authenticated-only registrations, capability boundary, 24-month normalization, invalid month/index rejection, aggregate semantics |
+| Deletion surface | PASS — exact confirmation and fixed `_bds_smart_profile_metrics_v1` key; no listing/user deletion primitive |
+| External disclosure | PASS — no provider, fetch, QR service, or cross-platform analytics added |
+| Full local regression | PASS — 49 Node contracts, 25 PHP behavior tests, 72 deployment PHP lints, checksum contract, diff check, and local secret scan |
+| Hosted owner A/B/admin/mobile acceptance | PENDING — candidate is undeployed |
+| Remote Rafter | BLOCKED — standard quota remains 16/16; paid Plus not authorized |
+
 ## 2026-11-29 billing portal and paid-through cancellation
 
 | Check | Result |

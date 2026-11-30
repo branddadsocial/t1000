@@ -166,7 +166,12 @@ require dirname( __DIR__ ) . '/deploy/000-bds-directory-smart-profile-links-mu.p
 
 bds_sp_expect( isset( $bds_sp_actions['template_redirect'][0] ), 'public redirect is registered at the start of template routing' );
 bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_save_slug'][10] ), 'slug save is authenticated admin-post only' );
+bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_export_metrics'][10] ), 'analytics export is authenticated admin-post only' );
+bds_sp_expect( isset( $bds_sp_actions['admin_post_bds_smart_profile_delete_metrics'][10] ), 'analytics deletion is authenticated admin-post only' );
 bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_save_slug'] ), 'no anonymous slug-save handler exists' );
+bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_export_metrics'] ), 'no anonymous analytics export exists' );
+bds_sp_expect( ! isset( $bds_sp_actions['admin_post_nopriv_bds_smart_profile_delete_metrics'] ), 'no anonymous analytics deletion exists' );
+bds_sp_expect( '0.4.0' === BDS_SMART_PROFILE_LINKS_VERSION, 'privacy tools have an explicit release version' );
 
 $_SERVER['HTTP_HOST'] = 'directory.branddad.social';
 bds_sp_expect( bds_smart_profile_is_directory_host(), 'the Directory host is accepted' );
@@ -274,6 +279,21 @@ $bds_sp_transients[ $minute_rate_key ] = 120;
 $_SERVER['REMOTE_ADDR'] = '192.0.2.23';
 bds_sp_expect( ! bds_smart_profile_record_metric( 101, 'view' ), 'per-profile minute cap bounds distributed write pressure' );
 
+$history_fixture = array();
+for ( $month = 1; $month <= 25; $month++ ) {
+	$key = gmdate( 'Y-m', strtotime( '2024-01-01 +' . ( $month - 1 ) . ' months' ) );
+	$history_fixture[ $key ] = array( 'views' => $month, 'clicks' => $month * 2, 'links' => array( 0 => $month, 4 => $month + 1 ) );
+}
+$history_fixture['bad-month'] = array( 'views' => 999, 'clicks' => 999, 'links' => array( 0 => 999 ) );
+$history_fixture['2026-01']['links']['bad-index'] = 888;
+$history_fixture['2026-01']['links'][-1] = 777;
+$bds_sp_meta[101]['_bds_smart_profile_metrics_v1'] = $history_fixture;
+$history = bds_smart_profile_metrics_history( 101 );
+bds_sp_expect( 24 === count( $history ), 'analytics export normalizes and caps history at 24 months' );
+bds_sp_expect( ! isset( $history['bad-month'] ), 'invalid month keys cannot enter analytics export' );
+bds_sp_expect( ! isset( $history['2026-01']['links'][888] ) && 888 !== ( $history['2026-01']['links'][0] ?? 0 ), 'invalid link indexes cannot be remapped into export data' );
+bds_sp_expect( 25 === $history['2026-01']['views'] && 50 === $history['2026-01']['clicks'], 'export retains only normalized aggregate counts' );
+
 $source = file_get_contents( dirname( __DIR__ ) . '/deploy/000-bds-directory-smart-profile-links-mu.php' );
 bds_sp_expect( false === strpos( $source, "admin_post_nopriv_bds_smart_profile_save_slug" ), 'source contains no anonymous write route' );
 bds_sp_expect( false === strpos( $source, "get_post_field( 'post_author'" ), 'source contains no post-author authorization fallback' );
@@ -286,5 +306,10 @@ bds_sp_expect( false !== strpos( $source, "'@type'            => 'Organization'"
 bds_sp_expect( false !== strpos( $source, 'server-stored, HTTPS-only destination' ), 'external click redirect documents its server-owned allowlist boundary' );
 bds_sp_expect( false !== strpos( $source, "array( '_whatsapp', '_bds_whatsapp', 'whatsapp', '_website', 'website', '_address' )" ), 'digital contact projection has a fixed public field allowlist' );
 bds_sp_expect( false === strpos( $source, "'_email'" ), 'digital contact card does not read a listing email field' );
+bds_sp_expect( false !== strpos( $source, "delete_post_meta( \$listing_id, '_bds_smart_profile_metrics_v1' )" ), 'deletion targets one fixed aggregate metrics key only' );
+bds_sp_expect( false !== strpos( $source, "'delete_metrics' === \$confirm" ), 'deletion requires the exact explicit confirmation value' );
+bds_sp_expect( false !== strpos( $source, "check_admin_referer( sanitize_key( \$action ) . '_' . \$listing_id )" ), 'analytics actions require a nonce bound to the exact listing' );
+bds_sp_expect( false === strpos( $source, 'delete_post(' ), 'privacy action cannot delete the Directorist listing' );
+bds_sp_expect( false === strpos( $source, 'wp_delete_user(' ), 'privacy action cannot delete a customer account' );
 
 fwrite( STDOUT, "Directory Smart Profile link tests passed.\n" );

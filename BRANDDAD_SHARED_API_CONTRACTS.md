@@ -166,3 +166,12 @@ Source POST `wp-admin/admin-post.php` action `bds_account_link_start` with WordP
 The adapter recognizes only `bds-feat-local`, `bds-feat-regional`, `bds-feat-national`, and `bds-feat-global`. The add-to-cart request must carry `listing={published_claimed_listing_id}` or `_bds_feat_listing_id`. The authenticated customer must be the Directorist author and approved claimant; the adapter persists both listing and owner on the order item and rechecks them at every activation/renewal.
 
 Cursor must provide `bds_featured_listing_geo` with `{ country, lat, lng }` from authoritative listing data. Country is required for non-global lanes; valid coordinates are also required for Local/Regional. Missing geography fails closed. Activation uses an active WPS subscription, a paid matching parent/renewal order, and the authoritative next-payment date. Renewal extends the same grant, failure pauses it, cancellation preserves paid-through display until its end, expiry ends it, and refund revokes it without deleting history.
+
+## Smart Profile analytics privacy actions
+
+These are authenticated WordPress `admin-post.php` forms, not public REST APIs.
+
+- `bds_smart_profile_export_metrics`: POST with `listing_id` and the exact `bds_smart_profile_export_metrics_{listing_id}` nonce. Requires `edit_post` on that Directorist listing. Returns a no-cache CSV with at most 24 normalized monthly aggregate rows: observed views, observed taps, and link-index 1–5 taps. It returns no contact, client, referral, user, listing, nonce, or URL data.
+- `bds_smart_profile_delete_metrics`: POST with `listing_id`, the exact `bds_smart_profile_delete_metrics_{listing_id}` nonce, and `confirm_delete=delete_metrics`. Requires the same ownership capability. It deletes only `_bds_smart_profile_metrics_v1`, retains the listing/profile/configuration/orders/account/audit history, and redirects to the owner panel with a bounded status.
+
+Neither action has an anonymous registration or accepts a caller-selected metadata key.

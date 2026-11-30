@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Smart Profile Links
  * Description: Directory-owned /go/{slug} links and owner controls for one existing Directorist listing.
- * Version: 0.3.0
+ * Version: 0.4.0
  *
  * Deploy only to directory.branddad.social/wp-content/mu-plugins/ after the
  * required security gate. This file intentionally does not serve the separate
@@ -17,12 +17,14 @@ if ( defined( 'BDS_SMART_PROFILE_LINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.3.0' );
+define( 'BDS_SMART_PROFILE_LINKS_VERSION', '0.4.0' );
 define( 'BDS_SMART_PROFILE_LISTING_TYPE', 'at_biz_dir' );
 define( 'BDS_SMART_PROFILE_HOUSE_REF', 'mcdqf8t1iinf' );
 
 add_action( 'template_redirect', 'bds_smart_profile_maybe_redirect', 0 );
 add_action( 'admin_post_bds_smart_profile_save_slug', 'bds_smart_profile_save_slug' );
+add_action( 'admin_post_bds_smart_profile_export_metrics', 'bds_smart_profile_export_metrics' );
+add_action( 'admin_post_bds_smart_profile_delete_metrics', 'bds_smart_profile_delete_metrics' );
 add_action( 'add_meta_boxes', 'bds_smart_profile_add_meta_box' );
 add_filter( 'directorist_dashboard_tabs', 'bds_smart_profile_dashboard_tab', 39 );
 
@@ -551,8 +553,9 @@ function bds_smart_profile_current_metrics( $listing_id ) {
 		: array();
 	$links = array();
 	foreach ( (array) ( $current['links'] ?? array() ) as $index => $count ) {
-		if ( absint( $index ) <= 4 ) {
-			$links[ absint( $index ) ] = absint( $count );
+		$index = is_scalar( $index ) ? (string) $index : '';
+		if ( preg_match( '/^[0-4]$/', $index ) ) {
+			$links[ (int) $index ] = absint( $count );
 		}
 	}
 	return array(
@@ -560,6 +563,118 @@ function bds_smart_profile_current_metrics( $listing_id ) {
 		'clicks' => absint( $current['clicks'] ?? 0 ),
 		'links'  => $links,
 	);
+}
+
+/**
+ * Return the bounded normalized aggregate history for one listing.
+ *
+ * @param int $listing_id Listing id.
+ * @return array<string,array{views:int,clicks:int,links:array<int,int>}>
+ */
+function bds_smart_profile_metrics_history( $listing_id ) {
+	$stored = get_post_meta( absint( $listing_id ), '_bds_smart_profile_metrics_v1', true );
+	$rows   = array();
+	foreach ( is_array( $stored ) ? $stored : array() as $month => $raw ) {
+		$month = is_scalar( $month ) ? (string) $month : '';
+		if ( ! preg_match( '/^20\d{2}-(?:0[1-9]|1[0-2])$/', $month ) || ! is_array( $raw ) ) {
+			continue;
+		}
+		$links = array();
+		foreach ( (array) ( $raw['links'] ?? array() ) as $index => $count ) {
+			$index = is_scalar( $index ) ? (string) $index : '';
+			if ( preg_match( '/^[0-4]$/', $index ) ) {
+				$links[ (int) $index ] = absint( $count );
+			}
+		}
+		$rows[ $month ] = array(
+			'views'  => absint( $raw['views'] ?? 0 ),
+			'clicks' => absint( $raw['clicks'] ?? 0 ),
+			'links'  => $links,
+		);
+	}
+	ksort( $rows );
+	return array_slice( $rows, -24, null, true );
+}
+
+/**
+ * Verify one owner-only, POST-only analytics action.
+ *
+ * @param string $action Nonce action prefix.
+ * @return int Authorized listing id.
+ */
+function bds_smart_profile_analytics_action_listing( $action ) {
+	if ( ! is_user_logged_in() ) {
+		wp_die( 'Sign in required.', 'Forbidden', array( 'response' => 403 ) );
+	}
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : '';
+	if ( 'POST' !== $method ) {
+		wp_die( 'Method not allowed.', 'Method not allowed', array( 'response' => 405 ) );
+	}
+	$content_length = isset( $_SERVER['CONTENT_LENGTH'] ) ? absint( $_SERVER['CONTENT_LENGTH'] ) : 0;
+	if ( $content_length > 4096 ) {
+		wp_die( 'Request too large.', 'Request too large', array( 'response' => 413 ) );
+	}
+	$listing_id = isset( $_POST['listing_id'] ) ? absint( $_POST['listing_id'] ) : 0;
+	check_admin_referer( sanitize_key( $action ) . '_' . $listing_id );
+	if ( ! bds_smart_profile_can_manage( $listing_id ) ) {
+		wp_die( 'This profile is not available.', 'Not found', array( 'response' => 404 ) );
+	}
+	return $listing_id;
+}
+
+/** Export only aggregate Smart Profile activity owned by the current user. */
+function bds_smart_profile_export_metrics() {
+	$listing_id = bds_smart_profile_analytics_action_listing( 'bds_smart_profile_export_metrics' );
+	$slug       = bds_smart_profile_listing_slug( $listing_id );
+	$slug       = '' !== $slug ? $slug : 'profile';
+	$history    = bds_smart_profile_metrics_history( $listing_id );
+
+	status_header( 200 );
+	nocache_headers();
+	header( 'Content-Type: text/csv; charset=UTF-8' );
+	header( 'Content-Disposition: attachment; filename="branddad-' . $slug . '-profile-analytics.csv"' );
+	header( 'X-Content-Type-Options: nosniff' );
+	$output = fopen( 'php://output', 'wb' );
+	if ( false === $output ) {
+		wp_die( 'Export is unavailable.', 'Export unavailable', array( 'response' => 500 ) );
+	}
+	fputcsv( $output, array( 'month', 'observed_profile_views', 'observed_link_taps', 'link_1_taps', 'link_2_taps', 'link_3_taps', 'link_4_taps', 'link_5_taps' ) );
+	foreach ( $history as $month => $row ) {
+		fputcsv(
+			$output,
+			array(
+				$month,
+				$row['views'],
+				$row['clicks'],
+				$row['links'][0] ?? 0,
+				$row['links'][1] ?? 0,
+				$row['links'][2] ?? 0,
+				$row['links'][3] ?? 0,
+				$row['links'][4] ?? 0,
+			)
+		);
+	}
+	fclose( $output );
+	bds_smart_profile_record_audit( get_current_user_id(), $listing_id, 'analytics_exported', 'aggregate-v1' );
+	exit;
+}
+
+/** Delete only aggregate Smart Profile metrics after an exact confirmation. */
+function bds_smart_profile_delete_metrics() {
+	$listing_id = bds_smart_profile_analytics_action_listing( 'bds_smart_profile_delete_metrics' );
+	$confirm    = isset( $_POST['confirm_delete'] ) ? sanitize_key( wp_unslash( $_POST['confirm_delete'] ) ) : '';
+	$status     = 'delete_not_confirmed';
+	if ( 'delete_metrics' === $confirm ) {
+		delete_post_meta( $listing_id, '_bds_smart_profile_metrics_v1' );
+		bds_smart_profile_record_audit( get_current_user_id(), $listing_id, 'analytics_deleted', 'aggregate-v1' );
+		$status = 'metrics_deleted';
+	}
+	$back = wp_get_referer();
+	if ( ! is_string( $back ) || '' === $back ) {
+		$back = admin_url( 'post.php?post=' . $listing_id . '&action=edit' );
+	}
+	wp_safe_redirect( add_query_arg( 'bds_profile_status', $status, $back ) );
+	exit;
 }
 
 /**
@@ -882,5 +997,13 @@ function bds_smart_profile_render_owner_panel( $listing_id ) {
 	echo '</fieldset>';
 	echo '<p><button type="submit">Save profile link</button></p>';
 	echo '<p><small>Affiliate tracking is managed through your BrandDad affiliate settings. No payment or commission record is stored here.</small></p>';
-	echo '</form></section>';
+	echo '</form>';
+	echo '<div class="bds-smart-profile-link__privacy"><h3>Your profile activity</h3><p>Download or remove the aggregate profile-view and link-tap counts stored for this listing. These counts do not identify people and are not sales or lead totals.</p>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="bds_smart_profile_export_metrics"><input type="hidden" name="listing_id" value="' . esc_attr( (string) $listing_id ) . '">';
+	wp_nonce_field( 'bds_smart_profile_export_metrics_' . $listing_id );
+	echo '<p><button type="submit">Download activity CSV</button></p></form>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="bds_smart_profile_delete_metrics"><input type="hidden" name="listing_id" value="' . esc_attr( (string) $listing_id ) . '">';
+	wp_nonce_field( 'bds_smart_profile_delete_metrics_' . $listing_id );
+	echo '<p><label><input type="checkbox" name="confirm_delete" value="delete_metrics" required> I understand this permanently removes this listing\'s stored profile activity counts.</label></p><p><button type="submit">Delete activity counts</button></p></form></div>';
+	echo '</section>';
 }

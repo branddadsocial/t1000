@@ -995,3 +995,11 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Staging lifecycle helper `0.1.2` now proves 41 unique lifecycle checks including paid-through recording, cancellation grace, due revocation, retry cleanup, and same-cycle reactivation behavior.
 - No live cancel, payment-method update, order, charge, refund, provider purchase, or customer mutation was performed.
 - Candidate remains undeployed pending hosted acceptance and the reserved final standard Rafter scan.
+
+## 2026-11-29 — Smart Profile privacy tools candidate
+
+- Directory Smart Profile Links `0.4.0` now provides owner-only CSV export of at most 24 months of aggregate profile views/taps and an explicit delete-my-activity action.
+- Export re-normalizes stored month/count/index data and contains no IP, agent, contact data, URLs, ids, nonces, or affiliate values.
+- Deletion targets only `_bds_smart_profile_metrics_v1`; the listing, profile configuration, digital card, account, orders, and audit history remain.
+- No external QR renderer, analytics provider, dependency, network call, or cross-platform performance claim was introduced.
+- Candidate is locally tested and remains undeployed pending the final standard Rafter scan and Directory staging owner-isolation/mobile acceptance.
