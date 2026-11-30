@@ -256,6 +256,40 @@ Only `ai_execution`, `social_analytics`, `creator_discovery`, `video_jobs`, and 
 
 There is deliberately no generic retry route. Cursor must show “retry unavailable” unless the relevant subsystem publishes a separately reviewed idempotent retry contract. Do not simulate a retry by resubmitting a payment, provider call, message, post, or fulfillment request.
 
+## AI Video Jobs core
+
+All routes require an authenticated WordPress session and remain unavailable unless `BDS_VIDEO_STUDIO_ENABLED` is explicitly enabled, the local `video_jobs` control is not paused, and a server entitlement adapter can reserve usage.
+
+### POST `/branddad/v1/video/jobs`
+
+Requires a 16–64 character `Idempotency-Key`. Body maximum is 24 KB. Accepted server allowlists are:
+
+- `mode`: `prompt`, `website`, `blog`, `product`, `directory-listing`
+- `style`: `brand-story`, `educational`, `faceless`, `product-demo`, `social-short`
+- `aspect_ratio`: `9:16`, `1:1`, `16:9`
+- `duration_seconds`: `15`, `30`, `60`
+- `language`: `en`, `es`, `fr`, `pt`, `de`, `it`
+- bounded plain-text `title` and `prompt`
+- optional credential-free HTTPS `source_url`; required outside prompt mode, stored as a reference, never fetched by the core
+
+The browser cannot choose provider, model, endpoint, cost, or credit value. The server reservation adapter must return a bounded opaque reference, approved currency, credit cost, and maximum minor-unit cost before the private job exists. A successful create returns 202 and a private status URL.
+
+### GET `/branddad/v1/video/jobs`
+
+Returns only the authenticated customer's private jobs, 20 per page and at most page 100. Output is private no-store.
+
+### GET `/branddad/v1/video/jobs/{id}`
+
+Returns one job only when its private post author matches the current customer. It exposes normalized spec, state, customer credit cost, bounded customer-facing result, generic error code, and timestamps—not provider references, reservation references, cost ledgers, raw responses, credentials, or signed delivery URLs.
+
+### Internal adapter contracts
+
+- `bds_video_usage_reserve` must atomically authorize/reserve usage and return a validated reservation. `bds_video_usage_release` releases definitive pre-provider failures. `bds_video_usage_commit` must return literal `true`; otherwise the job enters metering review.
+- `bds_video_provider_adapter` returns a callable selected by the server. Accepted submissions must return an opaque provider reference, `submitted` or `completed`, and actual cost not exceeding the reserved ceiling.
+- `bds_video_provider_complete()` is server-only for a separately authenticated provider adapter. No public callback route exists in the core.
+
+Cursor must keep Video Studio sales/creation UI disabled until provider, cost, entitlement, callback, secure delivery, retention/deletion, and real sandbox acceptance pass. Do not label this foundation as a renderer.
+
 ## Directory device routes
 
 ### GET `/t/{public_token}/`

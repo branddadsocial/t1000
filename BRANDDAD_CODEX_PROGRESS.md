@@ -1,5 +1,13 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — AI Video Studio provider/job foundation
+
+- Added default-off AI Video Jobs core `0.1.0` for prompt, website, blog, product, and Directory-listing briefs with fixed styles, formats, durations, and languages. It is a private job/cost boundary, not a renderer or public product.
+- Reused WordPress identity and the local `video_jobs` emergency pause. Customer reads are owner-scoped and private no-store; source references are HTTPS-only and the core never fetches them.
+- Added HMAC-bound idempotency, stale-safe creation locks, server-only entitlement/cost reservation, server-selected provider adapters, strict actual-cost ceilings, private asynchronous state, bounded output, and internal provider completion.
+- Provider uncertainty is never automatically retried. Metering must explicitly confirm a usage commit or the job moves to metering review. No provider endpoint/key, upload, download, publishing, public callback, purchase, or new price was added.
+- Secure design and manual Rafter/OWASP review are recorded. Production and the existing unpublished FormWise Video Director remain unchanged pending the final scan, a licensed provider/entitlement adapter, real sandbox acceptance, secure delivery/retention, and Cursor UI.
+
 ## 2026-11-29 — Local administration control-plane foundation
 
 - Added a shared `0.1.0` control-plane component that is deployed independently to Social and Directory; it does not merge their WordPress installs, databases, customers, orders, or sessions.

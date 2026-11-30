@@ -12,6 +12,8 @@
 - [ ] Before creator discovery is enabled publicly, pass the final Rafter scan and staging owner A/B, anonymous, opt-in/out, stale edit, delete, pagination/filter, featured-entitlement, mobile, and rollback acceptance.
 - [x] Stage one local administrator-only control-plane contract for each separate WordPress install with private readiness, deny-only revisioned pause switches, bounded audit/aggregate data, and no unsafe generic retry.
 - [ ] Before deploying control-plane controls, pass the final Rafter scan and hosted Social+Directory administrator/ordinary-user/nonce/oversize/stale/concurrent/pause/resume/aggregate/rollback acceptance.
+- [x] Stage a default-off private AI Video Jobs foundation with owner isolation, bounded creative briefs, HTTPS source references without fetch, HMAC idempotency, server-only entitlement/provider selection, cost ceilings, uncertain-result review, and explicit metering confirmation.
+- [ ] Keep Video Studio checkout and customer UI unavailable until the final scan, licensed provider/rights/cost approval, reservation/provider/callback/delivery adapters, real sandbox job/failure/metering/deletion acceptance, and rollback pass.
 
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.

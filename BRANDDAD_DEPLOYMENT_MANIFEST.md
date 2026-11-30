@@ -190,6 +190,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - This candidate also advances `bds-ai-execution-mu.php` to `0.3.3` and social analytics to `0.1.1` so new AI work and optional social collection honor the local pause gate. Already accepted AI jobs continue through the existing idempotent worker.
 - Keep undeployed until the final scan and staging administrator/ordinary-user/nonce/concurrency/pause/resume/aggregate/rollback tests pass on both installations. There is intentionally no generic retry endpoint.
 
+## 2026-11-29 next AI Video Jobs core candidate
+
+- `005-bds-ai-video-jobs-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `E2230A7F9EAD258A1B89DA5F0384A014A3D1746ED8CDD2F6CF24E2E070FFBA7E`.
+- Provides default-off private owner-scoped job creation/status, fixed creative formats, HTTPS references without fetch, HMAC idempotency, server-only usage reservation/provider adapters, cost ceilings, uncertain-result review, explicit metering confirmation, and internal completion.
+- Contains no provider endpoint/key/model/price, upload/download, public webhook, social publishing, checkout, or product activation. It does not make the unpublished FormWise Video Director operational.
+- Keep undeployed until the final scan and an approved licensed provider plus entitlement, callback, secure delivery, retention/deletion, real sandbox failure/cost/metering, and rollback acceptance pass.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`

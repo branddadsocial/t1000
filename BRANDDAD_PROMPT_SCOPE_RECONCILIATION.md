@@ -53,7 +53,8 @@ These are real remaining requirements, mostly post-launch product expansion rath
 
 ### AI Video Studio and publishing
 
-- A verified production provider abstraction and one cost-bounded render job.
+- A default-off private job foundation now covers fixed prompt/website/blog/product/Directory briefs, owner isolation, HMAC idempotency, entitlement/provider abstractions, cost ceilings, uncertain-result review, and explicit metering confirmation. It is not a renderer.
+- A licensed production provider, entitlement/callback/delivery adapters, and one real cost-bounded sandbox render job remain required; the FormWise Video Director remains unpublished.
 - Uploads, timeline editing, trim/split/reorder, captions, overlays, transitions, audio, silence removal, reframing, aspect conversion, B-roll, scene/highlight detection, and preview/final rendering.
 - Website/blog/product/listing-to-video, faceless/cartoon/presenter modes, recurring characters, multilingual audio, and licensed media handling.
 - Official per-platform publishing, approval/autopilot controls, publishing calendar, retry/deduplication, and provider-confirmed analytics.

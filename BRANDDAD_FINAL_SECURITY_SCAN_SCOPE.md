@@ -23,6 +23,7 @@ The production set is the 33-file allowlist in `SHA256SUMS.txt`. It includes the
 - Directory social analytics core `0.1.0`: authenticated owner/listing isolation, dedicated-key libsodium token envelopes, privacy choices, normalized API metrics, deletion, retention, and default-off provider adapter boundary.
 - Directory creator discovery `0.1.0`: native listing authorization, explicit public opt-in, bounded profile/filter data, HTTPS-only public portfolios, consented social metric projection, concurrency controls, and confirmed deletion.
 - Local control plane `0.1.0` plus AI execution `0.3.3` and social analytics `0.1.1`: administrator-only local readiness, deny-only feature pauses, bounded audit/aggregates, and no generic retry or cross-site request.
+- AI Video Jobs core `0.1.0`: private owner-scoped jobs, bounded/SSRF-resistant source references, HMAC idempotency, server entitlement/provider adapters, cost ceilings, explicit metering confirmation, and no provider credential/upload/publishing endpoint.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.

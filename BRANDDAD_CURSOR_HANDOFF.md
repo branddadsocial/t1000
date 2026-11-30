@@ -252,6 +252,16 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Never display a secret value, customer record, AI input/output, provider body, or administrator user ID from audit storage. The present API does not return those fields.
 - Before UI release, test local administrator, shop manager, customer, anonymous, missing/invalid nonce, 8 KB boundary, stale revision, simultaneous writers, all pause/resume states, 320/390/430 mobile, keyboard access, and rollback on both hosts.
 
+## 2026-11-29 staged AI Video Jobs handoff
+
+- Backend candidate: `deploy/005-bds-ai-video-jobs-mu.php` `0.1.0`; default off, undeployed, and not connected to a renderer.
+- Do not expose a customer creation form or checkout yet. The provider, usage reservation, callback, deliverable, rights, cost, retention, and real sandbox gates are still open.
+- When those gates pass, use the documented POST/list/single-job contracts. Keep the server allowlists exact and send a fresh idempotency key per intentional request.
+- Never add provider/model/cost selectors, credentials, raw responses, signed delivery URLs, or upload fields to the current contract.
+- Label `submitted`, `completed`, `failed`, `failed_review`, and `*_metering_review` distinctly. Do not show uncertain provider or metering work as completed.
+- A later delivery UI must be separately reviewed for URL expiry, ownership, malware/media validation, download authorization, and retention before displaying files.
+- Required responsive states eventually include brief form, confirmation, processing, provider-review, metering-review, completed, empty, and unavailable at 320/375/390/430/768/1024 plus keyboard/screen-reader acceptance.
+
 ## 2026-11-30 complete Shop inventory handoff
 
 - Live Shop pagination currently says `Showing 17–32 of 48 results` on page 2, but page 2 contains only 15 product cards; the complete rendered total is 47, not 48.

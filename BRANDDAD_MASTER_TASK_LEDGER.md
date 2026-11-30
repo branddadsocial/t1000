@@ -83,7 +83,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P6-01 | Provider abstraction, rendering jobs, credits, delivery | IMPLEMENTED BUT NOT VERIFIED | Video Director provider asset exists but is unpublished; Make shell is paused | Keep behind revenue priorities; price providers and test one bounded job before sale |
+| P6-01 | Provider abstraction, rendering jobs, credits, delivery | IMPLEMENTED BUT NOT VERIFIED | Default-off private job core now provides fixed briefs/formats, HMAC idempotency, server entitlement/cost reservation, provider abstraction, uncertain-result review, explicit metering confirmation, and owner-only status; Video Director remains unpublished and no provider/delivery adapter is claimed | Final scan; approve licensed provider/costs; implement reservation/provider/callback/delivery adapters; run one real bounded sandbox job before sale |
 | P6-02 | Editor, auto-clip, captions, publishing | MISSING | No accepted end-to-end implementation | Implement phased MVP only after P0-P4 launch gates |
 
 ## P7 — Digital cards and QR

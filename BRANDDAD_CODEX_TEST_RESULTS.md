@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-29 AI Video Jobs foundation
+
+- `php -l deploy/005-bds-ai-video-jobs-mu.php`: PASS.
+- `node tests/video-jobs-contract.mjs`: PASS — 44 assertions covering default-off/control-plane gating, private storage, owner isolation, input/URL/SSRF limits, HMAC idempotency, reservation/cost ceilings, server provider selection, failure/review behavior, explicit metering confirmation, private output, and absence of provider credentials/uploads/publishing.
+- `php tests/video-jobs-test.php`: PASS — invalid source rejection, exactly-once reservation under duplicate requests, server-provider completion, sanitized output, exactly-once processing, explicit metering review, and foreign-owner denial.
+- `node tests/release-checksums-contract.mjs`: PASS with canonical-LF hash `E2230A7F9EAD258A1B89DA5F0384A014A3D1746ED8CDD2F6CF24E2E070FFBA7E`.
+- Full local regression: PASS — 54/54 Node contracts, 30/30 PHP behavior tests, and 78/78 recursive deployment PHP lints; `git diff --check` passed with notices limited to preserved dirty files.
+- Manual Rafter/OWASP review corrected metering confirmation and hardened source hosts. Remote Rafter, licensed provider, real cost/entitlement adapter, hosted asynchronous acceptance, secure delivery/deletion, and Cursor UI remain pending; production was not changed.
+
 ## 2026-11-29 local control-plane foundation
 
 - `php -l deploy/004-bds-local-control-plane-mu.php`, `deploy/002-bds-directory-social-analytics-mu.php`, and `deploy/bds-ai-execution-mu.php`: PASS.
