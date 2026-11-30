@@ -92,4 +92,3 @@ function bds_directory_concierge_restore_markup() {
 	<?php
 }
 add_action( 'wp_footer', 'bds_directory_concierge_restore_markup', PHP_INT_MAX );
-

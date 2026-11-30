@@ -40,7 +40,7 @@ This file is not part of either production archive. After the exact stable revis
 ### Next Directory Concierge restore candidate
 
 - `deploy/zzzzzzzzzzzzzz-bds-directory-concierge-restore-mu.php` version `0.1.0`
-- Canonical-LF SHA-256: `8E7E0F1FF2D76F21027EC31ED2A174EE6D8CAB622774E1693AC96A65982D0719`
+- Canonical-LF SHA-256: `423F700EA0A0F013AC96D8CE8BD3F9177861D663D99A2620F29C8A2E3E54BBC7`
 
 The live Directory launcher opens the correct floating dialog, but its one deferred iframe remains blank because no activation behavior copies the approved source into `src`. This Directory-host-only additive candidate reuses that exact dialog and iframe, pins the existing origin-restricted white-label Directory Concierge Suite, and grants only clipboard access. It creates no duplicate UI, server request, credential, account, listing, provider execution, payment, order, or customer write. Keep it undeployed until the final standard Rafter scan and Directory staging prove one working Directory-only conversation at desktop and 320/375/390/430 widths, keyboard close/focus behavior, no provider branding, fixed network origin, and exact-file rollback.
 
