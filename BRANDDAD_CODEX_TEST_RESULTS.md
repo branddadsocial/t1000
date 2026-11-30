@@ -2073,3 +2073,15 @@ No availability result was produced by bypassing a challenge or using an authent
 | Directory production activation | PASS — 111 URLs tracked; 11 checked; dashboard jobs show 8 completed and 527 pending; automation active |
 | Public/private smoke | PASS — both dedicated news sitemaps and core sitemaps HTTP 200; sampled public routes HTTP 200; both anonymous private summaries HTTP 401 |
 | External provider cost | NONE — Search Console, IndexNow, WarpIndex, and Ranklytics remain unconfigured/fail-closed; no provider quota or charge consumed |
+
+### Directory performance-protection check
+
+| Check | Result |
+|---|---|
+| Directory SEO automation | PAUSED — reviewed administrator control; dashboard confirms paused state and exposes Resume |
+| Data preservation | PASS — URL inventory, findings, and queued work retained; Social remains active |
+| Pre-pause bounded sample | Home 1.48s total; All Categories 2.00s / about 1.54 MB HTML; location-scoped search 4.46s total |
+| Page-weight signal | 108 scripts, 38 stylesheet links, 61 inline style blocks, and 69 inline script blocks on All Categories |
+| Cache signal | Cloudflare `cf-cache-status: DYNAMIC` despite public cache-control headers |
+| Post-pause public smoke | HTTP 200, but Home reproduced 18.26s TTFB / 20.98s total; scoped search 4.84s TTFB / 5.14s total |
+| Diagnosis | OPEN HOST/PHP/DATABASE PERFORMANCE INCIDENT — pausing SEO did not resolve latency and therefore rules it out as the primary cause |
