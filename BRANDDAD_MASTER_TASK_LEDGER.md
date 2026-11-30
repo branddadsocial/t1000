@@ -1,0 +1,108 @@
+# BrandDad master task ledger
+
+Authoritative recovery date: 2026-11-29. This ledger records verified state, not intended marketing claims. It supplements the existing progress, blocker, test, contract, catalog, entitlement, and production-checklist files; it does not replace their evidence.
+
+## Status vocabulary
+
+- **COMPLETE AND VERIFIED** — implemented and supported by recorded test or live acceptance evidence.
+- **IMPLEMENTED BUT NOT VERIFIED** — code or provider asset exists, but required runtime or end-to-end proof is missing.
+- **IN PROGRESS** — active work with a defined next action.
+- **BROKEN** — a verified regression or unavailable customer journey.
+- **MISSING** — no authoritative implementation was found.
+- **BLOCKED BY EXTERNAL ACCESS** — safe progress requires a provider, credential, approval, quota reset, or hosting action outside the repository.
+
+## P0 — Recover and stabilize the existing business
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P0-01 | Preserve Social and Directory as separate WordPress installs | COMPLETE AND VERIFIED | Existing production and repository audit; same-email membership remains the account story | Reject any proposal that merges databases or billing authorities |
+| P0-02 | Preserve protected live modules and Cursor work | COMPLETE AND VERIFIED | Protected module versions and dirty Cursor files inventoried; no overwrite performed | Commit only explicitly selected files |
+| P0-03 | Social public conversion surfaces and mobile navigation | COMPLETE AND VERIFIED | 192 internal destinations, core pages, 320/390 mobile checks, and checkout presentation recorded | Recheck only after a related deployment |
+| P0-04 | Directory public navigation and location-first discovery | COMPLETE AND VERIFIED | 32/32 mobile matrix; city gate and local result behavior accepted | Recheck only after a related deployment |
+| P0-05 | Directory host/database/PHP-worker stability | BROKEN | Repeated zero-byte timeouts, intermittent database errors, full OPcache/interned strings; StartHost ticket 898665003 open | Await provider telemetry; do not load-test production |
+| P0-06 | StartHost scheduler and PHP-mail restriction | BLOCKED BY EXTERNAL ACCESS | Panel has no host cron; provider false-positive flag remains; support ticket open | Keep the single GitHub fallback; disable it before any host cron activation |
+| P0-07 | Social staging storefront | BROKEN | Product fixtures exist, but cart and checkout render WooCommerce Coming soon | Restore a private testable storefront mode without exposing staging publicly |
+| P0-08 | Final security release gate | BLOCKED BY EXTERNAL ACCESS | Required Rafter fast quota is 16/16 until 2026-12-23; Plus is not authorized | Consolidate one stable revision and run one standard scan after reset |
+| P0-09 | Directory legacy privileged trigger guards | IMPLEMENTED BUT NOT VERIFIED | Fail-closed 410 guard and tests exist locally | Include exact guard in the final scanned revision, then deploy with rollback |
+| P0-10 | Social Sales Assistant visible chat restore | IMPLEMENTED BUT NOT VERIFIED | Additive fixed-suite restore passes local review; live chat body is still regressed | Include exact restore in the final scanned revision, then verify one mobile launcher/dialog |
+| P0-11 | Public SEO integrity repair | IMPLEMENTED BUT NOT VERIFIED | Additive canonical/description/H1 correction passes local tests | Include exact file in the final scanned revision before deployment |
+| P0-12 | Quote-only purchase guard and catalog grounding | IMPLEMENTED BUT NOT VERIFIED | Native stock safeguard is live; code defense and assistant stock grounding are staged | Scan and deploy the exact reviewed files; do not alter historical orders |
+
+## P1 — Payments, provisioning, and fulfillment
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P1-01 | Authoritative catalog, prices, and entitlements | COMPLETE AND VERIFIED | Product catalog and entitlement files; live product/card/cart audit | Keep one product, one name, and one buy path |
+| P1-02 | Stripe/Woo live connection | IMPLEMENTED BUT NOT VERIFIED | Existing account reconnected; live webhook configuration rebuilt; no charge made | Use test mode or an explicitly approved safe transaction only |
+| P1-03 | Business Essentials full payment lifecycle | IMPLEMENTED BUT NOT VERIFIED | Product, trial presentation, provisioning code, and synthetic acceptance exist | After P0-07/P0-08, prove signed webhook through fulfillment, renewal, refund, cancel, and portal |
+| P1-04 | One-time AI service paid-task boundary | IMPLEMENTED BUT NOT VERIFIED | Confirmed-payment/atomic-claim code and local tests exist | Prove one paid event creates exactly one private task; unpaid/replay creates none |
+| P1-05 | Installed AI service onboarding tasks | IMPLEMENTED BUT NOT VERIFIED | Version 0.2.5 staged with paid-order/renewal idempotency | Include in final scan and hosted lifecycle acceptance |
+| P1-06 | Seven-day trial and free Directory membership link | IMPLEMENTED BUT NOT VERIFIED | Trial fields and fail-closed bridge exist; consent UI and two-host secret are absent | Add optional unselected consent UI; configure a 32+ byte shared secret outside Git; test two hosts |
+| P1-07 | Customer billing portal/invoices | MISSING | No complete runtime acceptance evidence | Verify Woo/Stripe portal, invoices, and paid-through cancellation in staging |
+
+## P2 — AI execution and customer value
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P2-01 | White-label FormWise Sales and Directory assistants | COMPLETE AND VERIFIED | Origin-restricted Suites live; public provider branding checks pass | Preserve current assets and rollback agents |
+| P2-02 | FormWise execution credential separation | BLOCKED BY EXTERNAL ACCESS | Provider UI exposes broad access without endpoint scopes | Obtain provider-supported execution-only and provisioning-only credential method |
+| P2-03 | Customer AI metering and job isolation | IMPLEMENTED BUT NOT VERIFIED | Local/hosted synthetic ownership and idempotency evidence exists | Prove one real paid execution, one deduction, failure release, and result ownership |
+| P2-04 | Website monitoring, SEO, social, inquiries, and follow-up workers | IMPLEMENTED BUT NOT VERIFIED | Default-off adapters and focused acceptance exist | Keep disabled until consent UI, sender, provider permissions, scheduler, and runtime tests pass |
+| P2-05 | Automated monthly value reports | IMPLEMENTED BUT NOT VERIFIED | Tenant-isolated reporting code exists | Connect only verified completed activity; never infer outcomes |
+
+## P3 — Smart Profiles, Link-in-Bio, media kits, and affiliate identity
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P3-01 | Recover Cursor short-link implementation | IMPLEMENTED BUT NOT VERIFIED | `origin/cursor/directory-go-profile-panel-1206` has Directory `/go/{username}` MU plugin; it conflicts with the hard no-op rule for `go.branddad.social` | Adapt only the Directory-host route after secure design; do not cherry-pick the branch wholesale |
+| P3-02 | Smart Profile architecture extending Directorist | IN PROGRESS | Secure design is documented in `BRANDDAD_SMART_PROFILES_SECURE_DESIGN.md` | Implement the smallest Directory-owned profile/slug foundation after P0/P1 gates |
+| P3-03 | Profile blocks, themes, media kit, digital card, QR, analytics, privacy | MISSING | No authoritative full implementation found | Deliver in independently testable increments using existing listing ownership |
+| P3-04 | Partnero attribution integration | IMPLEMENTED BUT NOT VERIFIED | Existing referral bridge is live; API lifecycle and eligible events remain unverified | Preserve Partnero as ledger; test referral-to-eligible-paid conversion/refund/cancel in a safe account |
+| P3-05 | `go.branddad.social` | BLOCKED BY AUTHORITATIVE RULE | Earlier approved architecture requires a hard no-op | Keep disabled unless the owner explicitly replaces that rule after security and routing review |
+
+## P4 — BrandDad sales engine
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P4-01 | Verified product recommendation engine | IMPLEMENTED BUT NOT VERIFIED | Catalog grounding, cost caps, and hostile-output tests exist | Deploy only with P0-08 exact revision and verify current stock/checkout links |
+| P4-02 | Consent-based lead funnel and follow-up | IMPLEMENTED BUT NOT VERIFIED | Default-off lead/follow-up backend and tests exist | Add separate privacy acknowledgment/email consent and verify sender/unsubscribe before enablement |
+| P4-03 | Event-driven outbox, dedupe, and stop rules | IMPLEMENTED BUT NOT VERIFIED | Local lifecycle and idempotency logic exists | Verify Woo hook ordering and real conversion stop behavior on staging |
+| P4-04 | Make orchestration | BLOCKED BY EXTERNAL ACCESS | Existing scenarios are paused/error and operation allowance is constrained | Do not edit LinkedIn scenario 1717130; create a new bounded scenario only after provider reset/approval |
+
+## P5 — Social analytics, creator tools, and discovery
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P5-01 | Authorized social connections/publishing | BLOCKED BY EXTERNAL ACCESS | Official provider credentials/permissions and cost ceilings are incomplete | Verify each platform capability before public claims |
+| P5-02 | Analytics and media-kit metrics | MISSING | No cross-platform verified metrics pipeline found | Start with provider-returned metrics only; label unavailable data explicitly |
+| P5-03 | Influencer/creator discovery and marketplace | MISSING | No authoritative consented marketplace implementation found | Define opt-in data, search, disclosure, and moderation model before code |
+
+## P6 — AI Video Studio
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P6-01 | Provider abstraction, rendering jobs, credits, delivery | IMPLEMENTED BUT NOT VERIFIED | Video Director provider asset exists but is unpublished; Make shell is paused | Keep behind revenue priorities; price providers and test one bounded job before sale |
+| P6-02 | Editor, auto-clip, captions, publishing | MISSING | No accepted end-to-end implementation | Implement phased MVP only after P0-P4 launch gates |
+
+## P7 — Digital cards and QR
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P7-01 | Directory-backed digital business card | MISSING | Must reuse listing/profile identity | Build after P3 profile ownership and canonical URL are stable |
+| P7-02 | QR generation and tracking | MISSING | Requires safe redirect/event model | Use server-owned URLs and privacy-conscious counters; never put secrets in QR URLs |
+
+## P8 — NFC
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P8-01 | NFC products, encoding, fulfillment, and replacement | MISSING | Supplier, unit economics, and fulfillment rights are unverified | Keep off sale until supplier/contract approval and a fulfilled test order |
+
+## P9 — Cross-site growth properties
+
+| ID | Work item | Status | Evidence / dependency | Exact next action |
+|---|---|---|---|---|
+| P9-01 | BrandDad.co and HostTech integration | IMPLEMENTED BUT NOT VERIFIED | Public routes return HTTP 200; no unified backend proof | Preserve subject boundaries and add only explicit, measured handoffs |
+
+## Current launch decision
+
+The public sites can continue serving existing approved pages, but the complete ecosystem is **not production-ready for unattended paid AI fulfillment**. The shortest defensible path is: resolve staging storefront mode, obtain the single final Rafter fast pass after quota reset, deploy the exact reviewed security/conversion bundle with rollback, run one safe end-to-end paid lifecycle, then enable only the products whose fulfillment evidence passes.

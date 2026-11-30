@@ -1,6 +1,10 @@
 # BrandDad master requirements
 
-Authoritative directive: 2026-11-19 BrandDad Social + BrandDad Directory final backend implementation.
+Authoritative directives: 2026-11-19 BrandDad Social + BrandDad Directory final backend implementation, reconciled with the 2026-11-29 complete master execution prompt.
+
+The 2026-11-29 directive adds Smart Profiles/Link-in-Bio, media kits, digital cards, QR, Partnero-aware identity, a deterministic sales engine, social analytics/creator discovery, video, NFC, and cross-property growth work. It does not cancel the earlier recovery, payment, fulfillment, security, hosting, and subject-boundary requirements. Revenue and stability gates remain first priority.
+
+`BRANDDAD_MASTER_TASK_LEDGER.md` is the status authority for this expanded scope. A feature is complete only when that ledger says **COMPLETE AND VERIFIED** and links to supporting evidence.
 
 ## Product boundaries
 
@@ -22,6 +26,9 @@ Discover -> understand -> register/link -> trial or pay -> provision -> onboard 
 - Every external action is fail-closed, allowlisted, metered, idempotent where applicable, and auditable.
 - No product becomes publicly sellable until price, checkout, provisioning, execution, usage, renewal, cancellation, and rollback tests pass.
 - No mock, draft, recommendation-only, or unconnected dashboard is reported as operational.
+- `go.branddad.social` remains a hard no-op unless a later explicit owner decision replaces that rule after routing and security review. The recovered Cursor short-link work may be adapted to the Directory host, but must not be cherry-picked wholesale or silently enable the go host.
+- JustAnotherPanel is outside the current implementation scope and must not be accessed, configured, ordered from, or used as a workaround.
+- Exactly one recurring WordPress cron runner remains active. The GitHub fallback stays in place until a host-native runner is deliberately activated, and the fallback must be disabled first.
 
 ## Required persistent evidence
 

@@ -26,3 +26,11 @@ See `BRANDDAD_CURSOR_PROGRESS.md`. No production deploy. No customer billing cha
 FormWise execution, subscription provisioning, Stripe/Woo lifecycle, shared metering, SEO execution, social publishing, WhatsApp, video providers, and security-critical workers. Cursor did not build replacements.
 
 The account hub calls `bds_mt_user_tier()` and `bds_dir_free_ai_status()` when those functions are loaded. It does not invent a balance when they are absent. Studio boards are disabled until Codex exposes an authorized job API. Affiliate amounts stay in Partnero at `https://affiliates.branddad.social/`.
+
+## 2026-11-29 recovery and expanded-scope handoff
+
+- Use `BRANDDAD_MASTER_TASK_LEDGER.md` as the exact status and priority map. Do not infer completion from code volume or public copy.
+- Smart Profiles secure design is recorded in `BRANDDAD_SMART_PROFILES_SECURE_DESIGN.md`. The feature extends Directorist ownership and WordPress identity; it does not create another profile/account/billing system.
+- Cursor branch `origin/cursor/directory-go-profile-panel-1206` contains a useful `/go/{username}` starting point, but its `go.branddad.social` host behavior conflicts with the approved hard no-op and its author-id fallback is not the final authorization rule. Adapt narrowly; do not merge or cherry-pick the branch wholesale.
+- Current shortest launch path: restore private staging cart/checkout, obtain the one final standard Rafter pass after quota reset, deploy the exact reviewed security/conversion bundle with rollback, then prove one safe signed payment-to-fulfillment lifecycle.
+- Do not touch JustAnotherPanel. Do not run paid Rafter Plus. Do not start a second cron runner. Do not expose FormWise branding or secrets.
