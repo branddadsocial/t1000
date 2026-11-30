@@ -11,6 +11,7 @@ const checks = [
   ['foreign, unpaid, and invalid requests share one generic denial', /bds_receipt_unavailable[\s\S]*Receipt unavailable\./],
   ['receipt contains no billing contact or address accessors', !/get_billing_(?:email|phone|address|city|state|postcode|country)/.test(source)],
   ['no payment token or gateway transaction identifier is rendered', !/get_transaction_id|payment_intent|client_secret|stripe_customer/.test(source)],
+  ['complete document has a final explicit HTML allowlist', /function bds_paid_order_receipt_allowed_html[\s\S]*echo wp_kses\( bds_paid_order_receipt_html\( \$order \), bds_paid_order_receipt_allowed_html\(\) \)/.test(source)],
   ['download is private and attachment-only', /Content-Disposition: attachment[\s\S]*X-Robots-Tag: noindex, nofollow/],
   ['no new dependency, external request, or write exists', !/wp_remote_|curl_|file_put_contents|update_post_meta|add_option|update_option|wp_insert|require_once\s+.*vendor/.test(source)],
 ];

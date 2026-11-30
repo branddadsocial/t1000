@@ -110,6 +110,34 @@ function bds_paid_order_receipt_html( $order ) {
 	return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BrandDad receipt ' . esc_html( $order_number ) . '</title><style>body{font:16px/1.5 Arial,sans-serif;color:#101828;max-width:760px;margin:40px auto;padding:0 20px}h1{font-size:30px;margin-bottom:4px}.muted{color:#667085}table{width:100%;border-collapse:collapse;margin:28px 0}th,td{text-align:left;border-bottom:1px solid #d0d5dd;padding:12px 8px}th:last-child,td:last-child{text-align:right}.total{font-size:20px;font-weight:700;text-align:right}.notice{background:#f2f4f7;border-radius:10px;padding:12px 16px;margin-top:28px}@media print{body{margin:0}.notice{border:1px solid #d0d5dd}}</style></head><body><header><strong>BrandDad Social</strong><h1>Payment receipt</h1><div class="muted">Order #' . esc_html( $order_number ) . ( '' !== $date_label ? ' &middot; ' . esc_html( $date_label ) : '' ) . '</div></header><table><thead><tr><th>Service</th><th>Quantity</th><th>Total</th></tr></thead><tbody>' . $rows . '</tbody></table><p class="total">Paid total: ' . wp_kses_post( $total ) . '</p>' . ( '' !== $payment ? '<p>Payment method: ' . esc_html( $payment ) . '</p>' : '' ) . '<p class="notice">This confirms payment for the order shown above. It is a receipt, not a jurisdiction-specific tax invoice.</p></body></html>';
 }
 
+/**
+ * Final allowlist for the fixed receipt document. Dynamic fields are escaped
+ * during construction and the complete document is filtered again here.
+ *
+ * @return array<string,array<string,bool>>
+ */
+function bds_paid_order_receipt_allowed_html() {
+	return array(
+		'html'   => array( 'lang' => true ),
+		'head'   => array(),
+		'meta'   => array( 'charset' => true, 'name' => true, 'content' => true ),
+		'title'  => array(),
+		'style'  => array(),
+		'body'   => array(),
+		'header' => array(),
+		'strong' => array(),
+		'h1'     => array(),
+		'div'    => array( 'class' => true ),
+		'table'  => array(),
+		'thead'  => array(),
+		'tbody'  => array(),
+		'tr'     => array(),
+		'th'     => array(),
+		'td'     => array(),
+		'p'      => array( 'class' => true ),
+	);
+}
+
 /** Send a generic denial without revealing order existence or status. */
 function bds_paid_order_receipt_deny() {
 	if ( function_exists( 'nocache_headers' ) ) {
@@ -139,7 +167,7 @@ function bds_paid_order_receipt_download() {
 	header( 'Referrer-Policy: no-referrer' );
 	header( 'X-Content-Type-Options: nosniff' );
 	header( 'X-Robots-Tag: noindex, nofollow' );
-	echo bds_paid_order_receipt_html( $order ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- renderer escapes every dynamic field.
+	echo wp_kses( bds_paid_order_receipt_html( $order ), bds_paid_order_receipt_allowed_html() );
 	exit;
 }
 add_action( 'admin_post_bds_download_order_receipt', 'bds_paid_order_receipt_download' );
