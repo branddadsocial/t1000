@@ -91,3 +91,13 @@ One final standard fast scan may be run only after:
 - The three nonce warnings, intentional HTML media-kit note, and bounded provider-output parser note are the same five fully traced false positives above; none is in the new guard.
 - A detached-worktree submission `cf6587c9-...` failed before analysis with `BRANCH_NOT_FOUND` and did not consume quota. The exact commit was then scanned through its pushed named branch.
 - Paid Plus remains unused. No further scan is needed for this exact revision.
+
+## Social paid-order receipt scan
+
+- Initial scan `51c99be3-f0eb-4060-a262-44d290ec3d2b` started while the new commit was still being pushed and was not accepted as exact-revision evidence. It returned only the five already-triaged repository findings.
+- First exact receipt scan `ca405511-cc74-4cc0-8bfe-196a361ea8d2` reviewed remote commit `3a9a1028d1784214ed0083abcf5c2c7f10ac1132`. It found one new output warning because the full HTML document reached `echo`; the implementation was changed to pass the complete document through an explicit `wp_kses()` element/attribute allowlist.
+- Final scan `db8b03c1-16cd-4903-8266-dd5748a04003` reviewed exact remote commit `66e714149ac454298e77f4017858c0b1f683cada`. Result: **0 errors, 3 previously traced nonce warnings, and 3 notes**.
+- The receipt produced no remaining warning. Its one new note is a false positive: `admin-post.php?action=bds_download_order_receipt` is not AJAX and is not a JSON response. It intentionally sends a no-cache `text/html` attachment after session, exact-order ownership/admin, paid-state, order-bound nonce, output-escaping, and final `wp_kses()` checks. JSON would break the customer download contract.
+- The other five findings are the same centralized Smart Profile nonce warnings, intentional owner-only HTML media-kit note, and bounded provider-output parser note already traced above.
+- Full regression after remediation passes 64 Node contracts, 37 PHP behavior tests (excluding the unrelated dirty Cursor-owned customer-hub test), 88 deploy PHP lints, `git diff --check`, and local secret scanning.
+- Usage after the exact final scan is 22/30 fast, leaving 8; Plus remains unused at 0/1. No further scan is needed for this exact revision.

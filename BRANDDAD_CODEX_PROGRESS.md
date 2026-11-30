@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — customer paid-order receipt candidate
+
+- Live read-only WooCommerce audit confirms Stripe is enabled in live mode and its test-mode switch is off; no charge or order was created. WP Swings subscription engine, customer self-cancellation, and subscription logging are enabled.
+- Added an owner-scoped paid-order receipt download candidate for Social. It uses existing Woo/WordPress sessions, creates no new billing authority or record, exposes no private contact/card data, and labels the artifact as a receipt rather than a statutory tax invoice.
+- Secure design, ASVS L2/web-app review, focused/full tests, local secret scan, and exact standard Rafter review pass. The production file is checksum-pinned and ready for a protected upload plus authenticated paid-order acceptance; production remains unchanged in this entry.
+- Real Stripe lifecycle acceptance remains blocked because production Stripe is live, not test mode. A live charge was not used as a test.
+
 ## 2026-11-30 — Social mobile navigation production repair
 
 - A live 390-pixel acceptance pass found the protected Social navigation's native mobile `details` control closed while its link panel remained visually expanded. The page did not overflow horizontally, but five 44-pixel navigation rows were occupying the header before the visitor opened the menu.

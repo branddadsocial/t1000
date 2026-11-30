@@ -1,5 +1,15 @@
 # BrandDad Codex test results
 
+## 2026-11-30 — paid-order receipt release candidate
+
+- Added a Social-only `Download receipt` action for paid WooCommerce orders. Authorization is rechecked server-side against the authenticated exact owner or `manage_woocommerce`, paid state, and an order-bound nonce.
+- Receipt output is an attachment-only HTML document with no contact/address/card/gateway identifiers; every dynamic field is escaped and the complete document is filtered through an explicit `wp_kses()` allowlist.
+- Focused behavior: PASS — paid owner and shop administrator allowed; foreign owner, unpaid order, invalid nonce, and logged-out request denied with one generic result.
+- Contract: PASS — 12 boundary assertions for host, session, ownership, paid state, nonce, minimization, final output allowlist, response headers, and absence of write/fetch/dependency surface.
+- Full regression: PASS — 64 Node contracts, 37 standalone PHP behavior tests excluding the unrelated dirty Cursor-owned customer-hub test, 88 recursive deploy PHP lints, `git diff --check`, and `rafter secrets .`.
+- Final standard Rafter scan `db8b03c1-16cd-4903-8266-dd5748a04003` on exact commit `66e714149ac454298e77f4017858c0b1f683cada`: 0 errors, no new warning, and one new documented non-applicable HTML-attachment note. Plus was not used.
+- Candidate SHA-256: `48C2513354C33C39EBC9B8DA429174BC54BB75CCE0B786B22B995143AC7A2FB9`.
+
 ## 2026-11-30 — Social mobile menu production acceptance
 
 - `node tests/social-mobile-menu-guard-contract.mjs`: PASS.

@@ -210,6 +210,16 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Public social proof is accepted only from the staged consented analytics projection. Featured status defaults false and is supplied only by the existing entitlement boundary.
 - Keep `BDS_CREATOR_DISCOVERY_ENABLED` false until the final standard Rafter scan and Directory staging prove owner A/B isolation, opt-in/out, stale update handling, deletion, bounded search/filter pagination, Featured integration, responsive UI, and rollback.
 
+## 2026-11-30 Social paid-order receipt candidate
+
+- `012-bds-paid-order-receipt-mu.php` `0.1.0`
+- Canonical SHA-256: `48C2513354C33C39EBC9B8DA429174BC54BB75CCE0B786B22B995143AC7A2FB9`.
+- Social-only additive My Account action for downloading a minimized HTML receipt from an already-paid WooCommerce order. The server rechecks the logged-in exact owner (or `manage_woocommerce`), paid state, and an order-bound nonce; foreign/unpaid/invalid/logged-out requests share one generic 404.
+- The receipt includes only order number/date, item names, quantity, totals, and payment-method label. It omits email, phone, address, private notes, transaction ids, card data, raw metadata, and credentials. Dynamic output is escaped and the whole document passes an explicit `wp_kses()` allowlist.
+- It creates no order, payment, subscription, task, event, log, option, outbound request, external dependency, or accounting/tax representation. It is explicitly a payment receipt, not a statutory invoice.
+- Standard scan `db8b03c1-16cd-4903-8266-dd5748a04003` reviewed exact commit `66e714149ac454298e77f4017858c0b1f683cada` with 0 errors and no new warning. The HTML content-type note is non-applicable because this is an attachment download, not AJAX/JSON.
+- Deployment: back up the target path if present, upload this one additive file to Social MU plugins, compare exact SHA-256, verify public Home/Services/Product/Checkout remain healthy, then authenticate as a staging or authorized customer with a paid fixture and prove owner download, foreign denial, unpaid denial, logout denial, receipt minimization, and mobile opening. Removing this one file is rollback.
+
 ## 2026-11-30 next local control-plane and AI retry-policy candidate
 
 - `004-bds-local-control-plane-mu.php` `0.1.1`
