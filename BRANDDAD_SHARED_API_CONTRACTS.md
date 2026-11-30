@@ -175,3 +175,17 @@ These are authenticated WordPress `admin-post.php` forms, not public REST APIs.
 - `bds_smart_profile_delete_metrics`: POST with `listing_id`, the exact `bds_smart_profile_delete_metrics_{listing_id}` nonce, and `confirm_delete=delete_metrics`. Requires the same ownership capability. It deletes only `_bds_smart_profile_metrics_v1`, retains the listing/profile/configuration/orders/account/audit history, and redirects to the owner panel with a bounded status.
 
 Neither action has an anonymous registration or accepts a caller-selected metadata key.
+
+## Directory device routes
+
+### GET `/t/{public_token}/`
+
+Anonymous read-only redirect on `directory.branddad.social`. `public_token` is exactly 32 base64url characters generated server-side from 192 random bits. It is a routing identifier, not a management credential.
+
+The router returns a 302 only when the private device record is active and assigned to an enabled published Directorist Smart Profile. The destination is the server-owned Smart Profile URL; callers cannot provide a redirect target. Missing, malformed, inactive, hash-mismatched, draft, or disabled resources return the same no-cache 404 with `noindex,nofollow`.
+
+The route records at most a bounded monthly aggregate tap after HMAC transient deduplication and a per-device minute cap. It does not persist raw IP addresses, user agents, customer contact data, or cross-platform analytics.
+
+### POST `wp-admin/admin-post.php?action=bds_directory_device_save`
+
+Administrator-only WordPress form action. Requires the server session, `manage_options`, exact action nonce, POST, and a 4 KB body ceiling. The allowlisted operations are `create`, `reassign`, and `deactivate`; product type and Directorist listing are revalidated in the domain layer. There is no customer self-service activation, supplier order, checkout, payment, file upload, or public write endpoint in this revision.

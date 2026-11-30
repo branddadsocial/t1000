@@ -164,3 +164,12 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Deploy only to Directory staging after the exact standard Rafter scan. Test owner A, owner B, administrator, anonymous, logout, wrong nonce, wrong confirmation, CSV download, exact-key deletion, media-kit private-field exclusion, print layout, listing/config preservation, 320/390/430 mobile layout, cache, and rollback.
 - Do not send profile URLs to a third-party QR or PDF service and do not advertise cross-platform metrics that are not connected. QR is not part of this release.
 
+## 2026-11-29 next Directory device-routing candidate
+
+- `001-bds-directory-device-router-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `96FED3EA7995EAA6E5A74D6EB188A9C54D324ED3E3CB4DA2518BD4ED2C0D7521`.
+- Provides a private administrator-only registry and stable `https://directory.branddad.social/t/{opaque-token}/` route for future approved NFC/QR items. It uses the existing enabled published Smart Profile and stores only bounded assignment audit plus 24 months of aggregate taps.
+- It does not sell, encode, order, ship, or activate third-party hardware; it adds no supplier, checkout, payment, customer self-activation, external analytics, or QR-rendering dependency.
+- Deploy only after the exact final standard Rafter scan and a rollback-safe Directory staging test covering create, reassign/reactivate, deactivate/lost device, wrong type, invalid token, owner A/B, tap dedupe/rate cap, mobile redirect, and uniform 404 behavior.
+- Do not market NFC/QR products until supplier rights, compatible physical samples, landed costs, returns, and one fulfilled test order are separately approved and verified.
+

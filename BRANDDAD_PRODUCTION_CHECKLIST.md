@@ -360,3 +360,13 @@ Nothing unchecked above may be described as fully operational.
 - [x] Pass PHP syntax, 13 focused restore checks, 49 Node contracts, 21 PHP behavior tests, 62 deployment PHP lints, release checksums, existing frontend regression, secure design, and manual review.
 - [!] Do not deploy until the exact revision passes `rafter run --mode fast`; quota is 16/16 and paid Plus is not authorized.
 - [ ] After the gate passes, deploy with rollback, then verify desktop and 320/375/390/430 px: one launcher, one dialog, visible chat, correct Directory-independent assistant identity, no provider branding, readable light-on-dark contrast, preserved contact links, and no horizontal overflow.
+
+## 2026-11-29 Directory future-device routing gate
+
+- [x] Design an administrator-only stable `/t/{opaque-token}/` route that reuses enabled published Smart Profiles and gives public tokens no management authority.
+- [x] Implement exact create, reassign/reactivate, lost-device deactivate, uniform 404, bounded audit, aggregate tap, dedupe, and rate-cap behavior without a supplier or external fetch.
+- [x] Add focused lifecycle/privacy/security behavior tests, manual secure-design evidence, manual OWASP review, shared contracts, and canonical checksum.
+- [x] Add the exact `001-bds-directory-device-router-mu.php` candidate to the one final standard scan manifest.
+- [!] Keep the candidate undeployed until the final Rafter fast pass and rollback-safe Directory staging acceptance.
+- [ ] After the scan, prove active/inactive/reassigned/invalid token behavior, owner A/B isolation, aggregate tap bounds, mobile redirect, error logs, and rollback on Directory staging.
+- [ ] Keep NFC/QR hardware off sale until a supplier/contract, compatible physical samples, encoding procedure, landed cost, returns, replacement workflow, and one fulfilled test order are separately approved and verified.

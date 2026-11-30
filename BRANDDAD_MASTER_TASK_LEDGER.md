@@ -97,7 +97,7 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P8-01 | NFC products, encoding, fulfillment, and replacement | MISSING | Supplier, unit economics, and fulfillment rights are unverified | Keep off sale until supplier/contract approval and a fulfilled test order |
+| P8-01 | NFC products, encoding, fulfillment, and replacement | IMPLEMENTED BUT NOT VERIFIED | Admin-only private device registry, 192-bit stable public route, enabled Smart Profile redirect, reassignment/reactivation, lost-device deactivation, bounded audit, and aggregate tap foundation are staged; supplier, hardware encoding, unit economics, checkout, fulfillment, and replacement remain unverified | Include `001-bds-directory-device-router-mu.php` in the one final scan, prove the software route on Directory staging, and keep hardware off sale until supplier/contract approval plus a fulfilled physical test order |
 
 ## P9 — Cross-site growth properties
 

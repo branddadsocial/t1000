@@ -14,10 +14,11 @@ Purpose: spend one standard Rafter fast scan only after every currently known re
 
 ## Exact committed release sets
 
-The production set is the 32-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
+The production set is the 33-file allowlist in `SHA256SUMS.txt`. It includes the core authenticated AI/payment/entitlement services plus these final additive candidates:
 
 - Directory privileged-trigger retirement guard.
 - Directory Smart Profile, digital card, owner-only print-ready media kit, aggregate analytics, export, and delete-my-activity controls.
+- Directory administrator-only future-device registry and stable NFC/QR routing foundation; no hardware or QR renderer is included.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.
@@ -54,8 +55,8 @@ Run from the clean worktree and require all commands to pass before consuming th
 
 1. Verify `git status --porcelain` is empty and record `git rev-parse HEAD`.
 2. Run all 49 `tests/*.mjs` Node contracts.
-3. Run all 26 `tests/*.php` PHP behavior tests.
-4. Lint all 73 committed deployment PHP files.
+3. Run all 27 `tests/*.php` PHP behavior tests.
+4. Lint all 74 committed deployment PHP files.
 5. Run `node tests/release-checksums-contract.mjs`.
 6. Run `git diff --check`.
 7. Run local `rafter secrets .`; the known Betterleaks output-version warning is a tooling warning, not permission to ignore a detected secret.
@@ -75,6 +76,8 @@ If counts change before the scan because a reviewed test or deployment file is d
 - `BRANDDAD_SMART_PROFILE_ANALYTICS_PRIVACY_SECURE_DESIGN.md`
 - `BRANDDAD_STAGING_STOREFRONT_SECURITY_REVIEW.md`
 - `BRANDDAD_RETIRED_PRODUCT_CATALOG_SECURITY_REVIEW.md`
+- `BRANDDAD_NFC_ROUTER_SECURE_DESIGN.md`
+- `BRANDDAD_NFC_ROUTER_SECURITY_REVIEW.md`
 
 The final scanner output must be reconciled against these reviews rather than treated as a substitute for them.
 

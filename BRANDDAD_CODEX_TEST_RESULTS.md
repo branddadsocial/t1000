@@ -1704,3 +1704,24 @@ No availability result was produced by bypassing a challenge or using an authent
 | Line-ending policy | FIXED — `.gitattributes` requests LF and the checksum contract canonicalizes only CRLF to LF before hashing; no other byte is ignored |
 | Scan consumption | NONE — only local contracts and `rafter secrets .` ran; no remote fast or paid Plus scan was used |
 | Final clean preflight | PASS at `38eed849f883bda2e31e17779a0db7d79a4b2b10` — 49 Node, 26 PHP behavior, 73 deployment PHP lints, checksum contract, diff check, and local secret scan all pass with a clean worktree |
+
+## 2026-11-29 live blocker and Directory device-router verification
+
+| Check | Result |
+|---|---|
+| StartHost ticket | OPEN — latest staff reply only says a developer was asked to investigate; no remediation or root cause was supplied |
+| Signed-in Directory Home | PASS read-only — location-first hero and real listing count render |
+| Signed-in All Categories | PASS read-only — country/region/city/category sequence and one Concierge render |
+| Signed-in Restaurants | PASS read-only — location precedes business type and no businesses render before location |
+| Anonymous Directory access | STILL BLOCKED — authenticated rendering does not supersede the independent StackProtect 401/noindex evidence |
+| Social lead consent at 390px | PASS — privacy is mandatory and email follow-up is a separate optional unchecked choice |
+| Social Sales Assistant at 390px | FAIL — launcher body contains only WhatsApp, consultation, and email; no conversation surface |
+| Device token | PASS — 192-bit CSPRNG output, exact 32-character base64url grammar, atomic non-autoload index, stored hash comparison |
+| Device control plane | PASS locally — administrator capability, POST, 4 KB ceiling, nonce, explicit operation/type/listing allowlists |
+| Device lifecycle | PASS locally — create/activate, exact resolve, reassign/reactivate, deactivate/lost-device, uniform invalid/inactive failure |
+| Device privacy | PASS locally — no customer contact/commerce copy; bounded assignment audit, HMAC transient dedupe, 24-month aggregate taps only |
+| Redirect/SSRF | PASS locally — server-owned enabled Smart Profile URL only; no caller URL, outbound fetch, supplier, or QR service |
+| Focused PHP syntax/behavior | PASS — `directory-device-router-test.php` |
+| Full local regression | PASS — 49 Node contracts, 27 PHP behavior tests, 74 deployment PHP lints, checksum contract, and `git diff --check` |
+| Local secret review | PASS — `rafter secrets .` reports no secret; known Betterleaks output-version warning remains |
+| Remote Rafter | PENDING/BLOCKED — candidate is reserved for the single final standard scan; quota remains exhausted and paid Plus is not authorized |
