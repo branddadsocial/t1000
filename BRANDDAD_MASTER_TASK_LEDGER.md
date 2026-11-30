@@ -54,8 +54,8 @@ Authoritative recovery date: 2026-11-29. This ledger records verified state, not
 
 | ID | Work item | Status | Evidence / dependency | Exact next action |
 |---|---|---|---|---|
-| P3-01 | Recover Cursor short-link implementation | IMPLEMENTED BUT NOT VERIFIED | `origin/cursor/directory-go-profile-panel-1206` has Directory `/go/{username}` MU plugin; it conflicts with the hard no-op rule for `go.branddad.social` | Adapt only the Directory-host route after secure design; do not cherry-pick the branch wholesale |
-| P3-02 | Smart Profile architecture extending Directorist | IN PROGRESS | Secure design is documented in `BRANDDAD_SMART_PROFILES_SECURE_DESIGN.md` | Implement the smallest Directory-owned profile/slug foundation after P0/P1 gates |
+| P3-01 | Recover Cursor short-link implementation | IMPLEMENTED BUT NOT VERIFIED | Recovered design was narrowly adapted into `deploy/000-bds-directory-smart-profile-links-mu.php`; the hard no-op for `go.branddad.social` is enforced and no branch was cherry-picked | Include the exact file in the final standard Rafter scan, then stage with rollback |
+| P3-02 | Smart Profile architecture extending Directorist | IMPLEMENTED BUT NOT VERIFIED | Secure design, Directory-only slug foundation, capability checks, atomic uniqueness, focused tests, full regression, and manual review exist | Keep undeployed until final Rafter scan; then verify owner A/B, admin, draft/private, cache, and mobile in staging |
 | P3-03 | Profile blocks, themes, media kit, digital card, QR, analytics, privacy | MISSING | No authoritative full implementation found | Deliver in independently testable increments using existing listing ownership |
 | P3-04 | Partnero attribution integration | IMPLEMENTED BUT NOT VERIFIED | Existing referral bridge is live; API lifecycle and eligible events remain unverified | Preserve Partnero as ledger; test referral-to-eligible-paid conversion/refund/cancel in a safe account |
 | P3-05 | `go.branddad.social` | BLOCKED BY AUTHORITATIVE RULE | Earlier approved architecture requires a hard no-op | Keep disabled unless the owner explicitly replaces that rule after security and routing review |

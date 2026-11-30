@@ -1,5 +1,16 @@
 # BrandDad Codex test results
 
+## 2026-11-29 Smart Profile foundation
+
+- `php tests/directory-smart-profile-links-test.php`: PASS.
+- `php -l deploy/000-bds-directory-smart-profile-links-mu.php`: PASS.
+- `php -l tests/directory-smart-profile-links-test.php`: PASS.
+- Full local regression: 49 Node contract files, 24 PHP behavior tests, 71 recursive deployment PHP lints, zero failures.
+- `git diff --check`: PASS (only pre-existing line-ending warnings on dirty Cursor files).
+- `rafter secrets .`: PASS, no secrets detected; tool emitted a Betterleaks output-format version warning. No tool update was performed.
+- Manual Rafter/OWASP web review: PASS with one documented residual risk (WordPress option audit is bounded but not external append-only storage).
+- Required remote `rafter run`: NOT RUN. Standard quota is reserved for the final stable release; this blocks deployment/completion classification.
+
 ## 2026-11-28 Public/mobile navigation acceptance
 
 - Public destination crawl: 192/192 real internal destinations extracted from ten core Social/Directory pages return successful responses; zero broken destinations and zero unexpected final hosts. BrandDad.co website CTAs, HostTech hosting CTAs, and the `312-428-7008` WhatsApp route also return HTTP 200.

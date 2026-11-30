@@ -1,5 +1,15 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Master recovery ledger and Smart Profile foundation
+
+- Reconciled the expanded master execution directive with the existing verified work and created `BRANDDAD_MASTER_TASK_LEDGER.md`. The ledger separates complete, unverified, broken, missing, and externally blocked work and keeps stability/payment/fulfillment ahead of later product expansion.
+- Completed the secure design for Directory Smart Profiles/Link-in-Bio without creating a second account, listing, billing, or affiliate ledger. The current authoritative rule keeps `go.branddad.social` disabled.
+- Audited Cursor branch `origin/cursor/directory-go-profile-panel-1206` and recovered only the safe product intent. The branch was not merged or cherry-picked because its host allow rule and author-id authorization fallback conflict with approved architecture.
+- Implemented a Directory-only Smart Profile short-link foundation locally: exact-host `/go/{slug}` routing, published-listing resolution, WordPress `edit_post` authorization, POST+nonce writes, strict slugs, atomic uniqueness, canonical-listing collision defense, server-owned referral lookup, and bounded content-free audit evidence.
+- Focused tests, PHP syntax, 49 Node contracts, 24 PHP behavior tests, 71 recursive deploy PHP lints, `git diff --check`, and local Rafter secret scanning pass. Manual OWASP review is in `BRANDDAD_SMART_PROFILES_SECURITY_REVIEW.md`.
+- The code remains undeployed and **IMPLEMENTED BUT NOT VERIFIED**. The required remote Rafter run is intentionally reserved for the exact final stable revision after the standard quota resets; paid Plus was not used.
+- Staging checkout repair remains blocked by external access: the authenticated StartHost overview redirects File Manager to a fresh sign-in, while the staging WordPress host is behind a browser safety interstitial that was not bypassed.
+
 ## 2026-11-28 — Final public/mobile navigation audit
 
 - Completed a read-only destination audit from ten core public entry pages. All 192 real internal Social/Directory destinations return a successful response, no destination leaves the intended BrandDad hosts unexpectedly, and the primary BrandDad.co, HostTech, and WhatsApp routes return HTTP 200. JavaScript template strings and Cloudflare placeholders were excluded from the customer-link result rather than misreported as broken pages.
