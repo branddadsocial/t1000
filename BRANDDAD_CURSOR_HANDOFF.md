@@ -290,8 +290,8 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 
 ## 2026-11-30 Free RSVP backend handoff
 
-- Backend candidate: `deploy/008-bds-directory-free-rsvp-mu.php` `0.1.0`; default off, undeployed, and account-required. It creates no Event listing and does not alter Directorist fields.
-- Cursor must keep every RSVP UI hidden/unavailable until `BDS_DIRECTORY_FREE_RSVP_ENABLED` is true and the separately reviewed `bds_directory_rsvp_event_eligible` adapter authorizes the exact Event.
+- Backend candidate: `deploy/008-bds-directory-free-rsvp-mu.php` `0.2.0`; default off, undeployed, and account-required. It creates no Event listing and does not alter Directorist fields.
+- Cursor must keep every RSVP UI hidden/unavailable until `BDS_DIRECTORY_FREE_RSVP_ENABLED` is true and the built-in fail-closed adapter authorizes the exact Event. The adapter requires Directorist's supported listing-type taxonomy helper, type ID `162`, slug `events`, and matching `_directory_type` meta.
 - Public availability exposes only `available`, `not_open`, `closed`, `full`, or `unavailable`, plus maximum party size only when available. Do not show an exact attendee/reserved count.
 - RSVP create requires the signed-in account, party size, exact event-operations consent, and a new 16–64 character idempotency key. This is not marketing consent. Explain that the organizer can see the account name/email for event operations.
 - Customer UI states: sign in, unavailable, not open, closed, full, consent, creating, confirmed, cancelled, conflict, and checked-in cancellation denial. Customer list/cancel is owner scoped.

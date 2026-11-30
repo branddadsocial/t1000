@@ -26,7 +26,7 @@ The production set is the 40-file allowlist in `SHA256SUMS.txt`. It includes the
 - AI Video Jobs core `0.1.0`: private owner-scoped jobs, bounded/SSRF-resistant source references, HMAC idempotency, server entitlement/provider adapters, cost ceilings, explicit metering confirmation, and no provider credential/upload/publishing endpoint.
 - Video Editor Projects core `0.1.0`: private owner-scoped timeline metadata, fixed bounded schemas, deny-by-default media authorization, HMAC idempotency, storage cap, optimistic concurrency, confirmed deletion, and no upload/fetch/render/export/publish surface.
 - Directory Section Results Router `0.1.0`: default-off same-origin GET transition from completed location-first Events/Jobs/Classifieds landing requests to the existing Directorist results page, with scalar/section/id/length allowlists and no write or fetch.
-- Directory Free RSVP core `0.1.0`: default-off account-required owner configuration, coarse public availability, explicit operations consent, HMAC idempotency, event-locked capacity, private customer/organizer isolation, cancellation, and replay-safe check-in; no guest/email/export/QR/payment/order/payout surface.
+- Directory Free RSVP core `0.2.0`: default-off account-required owner configuration, authoritative fail-closed Directorist Event-type adapter, coarse public availability, explicit operations consent, HMAC idempotency, event-locked capacity, private customer/organizer isolation, cancellation, and replay-safe check-in; no guest/email/export/QR/payment/order/payout surface.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.

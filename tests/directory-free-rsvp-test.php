@@ -2,12 +2,14 @@
 
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'MINUTE_IN_SECONDS', 60 );
+define( 'ATBDP_DIRECTORY_TYPE', 'atbdp_listing_types' );
 
 $bds_rsvp_actions      = array();
 $bds_rsvp_types        = array();
 $bds_rsvp_routes       = array();
 $bds_rsvp_meta         = array();
 $bds_rsvp_filters      = array();
+$bds_rsvp_directory_types = array( 1620 => 162 );
 $bds_rsvp_options      = array();
 $bds_rsvp_transients   = array();
 $bds_rsvp_posts        = array(
@@ -86,7 +88,9 @@ function absint( $value ) { return abs( (int) $value ); }
 function get_post_type( $id ) { global $bds_rsvp_posts; return $bds_rsvp_posts[ (int) $id ]['post_type'] ?? ''; }
 function get_post_status( $id ) { global $bds_rsvp_posts; return $bds_rsvp_posts[ (int) $id ]['post_status'] ?? ''; }
 function get_post_field( $field, $id ) { global $bds_rsvp_posts; return $bds_rsvp_posts[ (int) $id ][ $field ] ?? ''; }
-function apply_filters( $name, $value, ...$args ) { global $bds_rsvp_filters; return isset( $bds_rsvp_filters[ $name ] ) ? $bds_rsvp_filters[ $name ]( $value, ...$args ) : $value; }
+function apply_filters( $name, $value, ...$args ) { global $bds_rsvp_filters; if ( empty( $bds_rsvp_filters[ $name ] ) ) { return $value; } ksort( $bds_rsvp_filters[ $name ] ); foreach ( $bds_rsvp_filters[ $name ] as $callback ) { $value = $callback( $value, ...$args ); } return $value; }
+function directorist_get_listings_directory_type( $listing_id = 0 ) { global $bds_rsvp_directory_types; return $bds_rsvp_directory_types[ (int) $listing_id ] ?? 0; }
+function get_term( $term_id, $taxonomy = '' ) { if ( 162 === (int) $term_id && 'atbdp_listing_types' === $taxonomy ) { return (object) array( 'term_id' => 162, 'slug' => 'events' ); } return false; }
 function is_user_logged_in() { return true; }
 function get_current_user_id() { global $bds_rsvp_current_user; return $bds_rsvp_current_user; }
 function current_user_can( $capability, $id = 0 ) { return 'edit_post' === $capability && 99 === get_current_user_id() && 1620 === (int) $id; }
@@ -116,6 +120,7 @@ function bds_rsvp_expect( $condition, $message ) {
 
 bds_directory_rsvp_register_type();
 bds_directory_rsvp_register_routes();
+$bds_rsvp_meta[1620]['_directory_type'] = 162;
 
 bds_rsvp_expect( isset( $bds_rsvp_types['bds_event_rsvp'] ), 'private RSVP post type is registered' );
 bds_rsvp_expect( false === $bds_rsvp_types['bds_event_rsvp']['public'], 'RSVP records are not public' );
@@ -124,9 +129,13 @@ bds_rsvp_expect( isset( $bds_rsvp_routes['branddad/v1/events/(?P<event_id>\d+)/r
 bds_rsvp_expect( isset( $bds_rsvp_routes['branddad/v1/me/events/(?P<event_id>\d+)/attendees'] ), 'private organizer attendee route exists' );
 bds_rsvp_expect( ! bds_directory_rsvp_enabled(), 'feature defaults off' );
 bds_rsvp_expect( bds_directory_rsvp_is_directory_site(), 'configured Directory host is authoritative' );
-bds_rsvp_expect( ! bds_directory_rsvp_event_eligible( 1620 ), 'event adapter defaults deny' );
-$bds_rsvp_filters['bds_directory_rsvp_event_eligible'] = static fn( $allowed, $event_id ) => 1620 === (int) $event_id;
-bds_rsvp_expect( bds_directory_rsvp_event_eligible( 1620 ), 'exact separately supplied event adapter can allow one event' );
+bds_rsvp_expect( bds_directory_rsvp_event_eligible( 1620 ), 'authoritative Directorist adapter allows the exact Events listing' );
+$bds_rsvp_meta[1620]['_directory_type'] = 161;
+bds_rsvp_expect( ! bds_directory_rsvp_event_eligible( 1620 ), 'taxonomy and meta mismatch fails closed' );
+$bds_rsvp_meta[1620]['_directory_type'] = 162;
+$bds_rsvp_filters['bds_directory_rsvp_event_eligible'][20] = static fn( $allowed, $event_id ) => false;
+bds_rsvp_expect( ! bds_directory_rsvp_event_eligible( 1620 ), 'policy filter can further restrict an authoritative Event' );
+unset( $bds_rsvp_filters['bds_directory_rsvp_event_eligible'] );
 $bds_rsvp_current_user = 99;
 bds_rsvp_expect( bds_directory_rsvp_can_manage_event( 1620 ), 'event owner permission is evaluated on exact event' );
 $bds_rsvp_current_user = 7;

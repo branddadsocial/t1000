@@ -335,7 +335,7 @@ Cursor must keep the selected location visible on the destination, provide Chang
 
 ## Directory Free RSVP core
 
-The component is available only on `directory.branddad.social`, only when `BDS_DIRECTORY_FREE_RSVP_ENABLED` is literal `true`, and only for exact published Directorist listings authorized by the server filter `bds_directory_rsvp_event_eligible`. The filter defaults false. `BDS_DIRECTORY_FREE_RSVP_PAUSED=true` denies new configuration, RSVP, and check-in writes while owner/customer reads and customer cancellation remain available.
+The component is available only on `directory.branddad.social`, only when `BDS_DIRECTORY_FREE_RSVP_ENABLED` is literal `true`, and only for exact published Directorist listings proven by the built-in adapter. The adapter requires Directorist's supported taxonomy helper, type ID `162`, slug `events`, and matching `_directory_type` meta; missing or inconsistent state defaults false. The `bds_directory_rsvp_event_eligible` filter runs only after proof and can restrict but cannot enable another listing. `BDS_DIRECTORY_FREE_RSVP_PAUSED=true` denies new configuration, RSVP, and check-in writes while owner/customer reads and customer cancellation remain available.
 
 ### GET `/branddad/v1/events/{event_id}/rsvp-availability`
 

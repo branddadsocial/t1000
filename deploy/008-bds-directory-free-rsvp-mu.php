@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Free RSVP Core
  * Description: Private account-based free RSVP, attendee, cancellation, and check-in foundation for eligible Directorist events.
- * Version: 0.1.0
+ * Version: 0.2.0
  *
  * Default off. This core has no guest RSVP, email, export, QR, payment, ticket,
  * payout, marketing consent, or external provider integration.
@@ -16,9 +16,10 @@ if ( defined( 'BDS_DIRECTORY_FREE_RSVP_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_DIRECTORY_FREE_RSVP_VERSION', '0.1.0' );
+define( 'BDS_DIRECTORY_FREE_RSVP_VERSION', '0.2.0' );
 define( 'BDS_DIRECTORY_FREE_RSVP_POST_TYPE', 'bds_event_rsvp' );
 define( 'BDS_DIRECTORY_FREE_RSVP_CONSENT_VERSION', '2026-11-30' );
+define( 'BDS_DIRECTORY_FREE_RSVP_EVENT_TYPE_ID', 162 );
 
 add_action( 'init', 'bds_directory_rsvp_register_type' );
 add_action( 'rest_api_init', 'bds_directory_rsvp_register_routes' );
@@ -56,13 +57,47 @@ function bds_directory_rsvp_is_directory_site() {
 	return 'directory.branddad.social' === $host;
 }
 
-/** Event eligibility is supplied by a separately accepted Directorist adapter and defaults deny. */
+/**
+ * Authoritative Directorist Event adapter.
+ *
+ * Directorist's own setter writes both the listing-type taxonomy and the
+ * _directory_type meta value. Requiring both prevents a stale or partial
+ * association from enabling RSVP on the wrong listing. The term id and slug
+ * are verified together so a recycled id also fails closed.
+ */
+function bds_directory_rsvp_directorist_event_eligible( $event_id ) {
+	$event_id = absint( $event_id );
+	if (
+		! $event_id
+		|| ! function_exists( 'directorist_get_listings_directory_type' )
+		|| ! defined( 'ATBDP_DIRECTORY_TYPE' )
+		|| 'atbdp_listing_types' !== ATBDP_DIRECTORY_TYPE
+	) {
+		return false;
+	}
+
+	$type_id = BDS_DIRECTORY_FREE_RSVP_EVENT_TYPE_ID;
+	$term    = get_term( $type_id, ATBDP_DIRECTORY_TYPE );
+	if ( ! $term || is_wp_error( $term ) || 'events' !== (string) $term->slug ) {
+		return false;
+	}
+
+	$taxonomy_type = absint( directorist_get_listings_directory_type( $event_id ) );
+	$meta_type     = absint( get_post_meta( $event_id, '_directory_type', true ) );
+
+	return $type_id === $taxonomy_type && $type_id === $meta_type;
+}
+
+/** Event eligibility defaults deny; filters may restrict but cannot bypass the adapter. */
 function bds_directory_rsvp_event_eligible( $event_id ) {
 	$event_id = absint( $event_id );
 	if ( ! $event_id || 'at_biz_dir' !== get_post_type( $event_id ) || 'publish' !== get_post_status( $event_id ) ) {
 		return false;
 	}
-	return true === apply_filters( 'bds_directory_rsvp_event_eligible', false, $event_id );
+	if ( ! bds_directory_rsvp_directorist_event_eligible( $event_id ) ) {
+		return false;
+	}
+	return true === apply_filters( 'bds_directory_rsvp_event_eligible', true, $event_id );
 }
 
 /** @return bool */

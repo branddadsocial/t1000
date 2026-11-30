@@ -5,13 +5,17 @@ import process from 'node:process';
 const source = fs.readFileSync(path.resolve('deploy/008-bds-directory-free-rsvp-mu.php'), 'utf8');
 
 const checks = [
-  ['version is explicit', source.includes("define( 'BDS_DIRECTORY_FREE_RSVP_VERSION', '0.1.0' )")],
+  ['version is explicit', source.includes("define( 'BDS_DIRECTORY_FREE_RSVP_VERSION', '0.2.0' )")],
   ['feature defaults off', /defined\( 'BDS_DIRECTORY_FREE_RSVP_ENABLED' \)[\s\S]*true === BDS_DIRECTORY_FREE_RSVP_ENABLED/.test(source)],
   ['emergency pause denies writes only', /BDS_DIRECTORY_FREE_RSVP_PAUSED[\s\S]*bds_directory_rsvp_writes_enabled/.test(source)],
   ['RSVP records use a private post type', /register_post_type[\s\S]*'public'\s*=>\s*false[\s\S]*'show_in_rest'\s*=>\s*false/.test(source)],
   ['configured Directory host is authoritative', /wp_parse_url\( home_url\( '\/' \), PHP_URL_HOST \)/.test(source)],
   ['event records must be published Directorist listings', /'at_biz_dir' !== get_post_type[\s\S]*'publish' !== get_post_status/.test(source)],
-  ['event eligibility adapter defaults deny', /apply_filters\( 'bds_directory_rsvp_event_eligible', false/.test(source)],
+  ['event eligibility adapter defaults deny', /if \( ! bds_directory_rsvp_directorist_event_eligible\( \$event_id \) \)[\s\S]*return false/.test(source)],
+  ['event policy filter cannot bypass authoritative adapter', /bds_directory_rsvp_directorist_event_eligible\( \$event_id \)[\s\S]*apply_filters\( 'bds_directory_rsvp_event_eligible', true/.test(source)],
+  ['Event adapter uses Directorist supported taxonomy helper', /function_exists\( 'directorist_get_listings_directory_type' \)[\s\S]*directorist_get_listings_directory_type\( \$event_id \)/.test(source)],
+  ['Event adapter binds exact id and slug', /BDS_DIRECTORY_FREE_RSVP_EVENT_TYPE_ID', 162[\s\S]*'events' !== \(string\) \$term->slug/.test(source)],
+  ['Event adapter requires taxonomy and meta agreement', /\$type_id === \$taxonomy_type && \$type_id === \$meta_type/.test(source)],
   ['organizer requires exact edit_post permission', /current_user_can\( 'edit_post', \$event_id \)/.test(source)],
   ['attendee routes require authentication', /is_user_logged_in\(\) && get_current_user_id\(\) > 0/.test(source)],
   ['public endpoint exposes availability only', source.includes('/rsvp-availability')],

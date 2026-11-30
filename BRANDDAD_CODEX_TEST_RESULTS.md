@@ -3,12 +3,12 @@
 ## 2026-11-30 Directory Free RSVP core
 
 - `php -l deploy/008-bds-directory-free-rsvp-mu.php` and `php -l tests/directory-free-rsvp-test.php`: PASS.
-- `node tests/directory-free-rsvp-contract.mjs`: PASS — 49 assertions covering default-off/host/event gates, owner/customer isolation, fixed input, consent, capacity/party/time bounds, optimistic config, HMAC idempotency, rate cap, event locks, read-after-write verification, cancellation, check-in, privacy, and absence of payment/network/upload/export/QR/deletion surfaces.
-- `php tests/directory-free-rsvp-test.php`: PASS — private routes/type, event adapter default deny, first create, exact replay, capacity denial, cancel/release/reuse, cross-attendee cancellation denial, exact-event organizer list, check-in replay, and checked-in cancellation denial.
-- Canonical-LF source hash: `739411A8B45F90F83E436E0A946FCE956AC0ED67076BEF9401930ADCBD8E7ADC`.
+- `node tests/directory-free-rsvp-contract.mjs`: PASS — 53 assertions covering default-off/host/event gates, supported Directorist helper use, exact Event id/slug and taxonomy/meta agreement, non-bypassable policy restriction, owner/customer isolation, fixed input, consent, capacity/party/time bounds, optimistic config, HMAC idempotency, rate cap, event locks, read-after-write verification, cancellation, check-in, privacy, and absence of payment/network/upload/export/QR/deletion surfaces.
+- `php tests/directory-free-rsvp-test.php`: PASS — private routes/type, authoritative Event allow, taxonomy/meta mismatch denial, restrict-only policy denial, first create, exact replay, capacity denial, cancel/release/reuse, cross-attendee cancellation denial, exact-event organizer list, check-in replay, and checked-in cancellation denial.
+- Canonical-LF source hash: `6A0D5BCFCF19237F809E22B757A19CBED0196624A85E55AFBE6E97F7BEDE9D6D`.
 - Full local regression: PASS — 57/57 Node contracts, 33/33 PHP behavior tests, 81/81 recursive deployment PHP lints, release/staging/asset checksum verification, and `git diff --check`.
 - `rafter secrets .`: PASS with no detected secret; the scanner repeated its documented Betterleaks output-version warning.
-- Manual Rafter web/API review is recorded in `BRANDDAD_DIRECTORY_FREE_RSVP_SECURITY_REVIEW.md`. Remote standard Rafter, authoritative Event adapter, and hosted acceptance remain required; production was not changed.
+- Manual Rafter web/API review is recorded in `BRANDDAD_DIRECTORY_FREE_RSVP_SECURITY_REVIEW.md`. The authoritative fail-closed Directorist Event adapter is implemented and focused mismatch tests pass. Remote standard Rafter and hosted acceptance remain required; production was not changed.
 
 ## 2026-11-30 Directory section results and Event schema
 

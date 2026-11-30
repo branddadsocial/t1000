@@ -2,9 +2,9 @@
 
 ## 2026-11-30 — Directory Free RSVP private core
 
-- Added default-off `008-bds-directory-free-rsvp-mu.php` `0.1.0` for account-required free event reservations while preserving Directorist as the Event/owner source of truth.
+- Added default-off `008-bds-directory-free-rsvp-mu.php` `0.2.0` for account-required free event reservations while preserving Directorist as the Event/owner source of truth.
 - Implemented owner optimistic configuration, coarse public availability, explicit event-operations consent, 8 KB fixed-shape input, HMAC idempotency, account rate cap, one active RSVP/account/event, event-locked capacity, read-after-write verification, customer list/cancel, owner-only private attendees, and replay-safe check-in.
-- Event eligibility defaults deny until an authoritative Directorist adapter is staged. No guest RSVP, email, export, QR, staff delegation, waitlist, retention deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, upload, fetch, or provider credential was added.
+- Added an authoritative fail-closed Event adapter after read-only production admin inspection and public Directorist source verification. It requires the supported taxonomy helper, exact type ID `162`, slug `events`, and matching `_directory_type` meta. No request parameter can select eligibility. No guest RSVP, email, export, QR, staff delegation, waitlist, retention deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, upload, fetch, or provider credential was added.
 - Focused runtime behavior covers creation/replay, capacity denial, cancellation/reuse, foreign cancellation denial, owner list, check-in replay, and checked-in cancellation denial. Production remains unchanged pending the final scan and hosted isolation/race/privacy/mobile acceptance.
 
 ## 2026-11-30 — Directory location-result routing and Event field audit

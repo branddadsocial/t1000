@@ -14,7 +14,7 @@ Directorist remains authoritative for the event and ownership. The RSVP service 
 
 - The plugin defaults off unless `BDS_DIRECTORY_FREE_RSVP_ENABLED` is literal `true`.
 - The local control-plane `event_rsvp` pause, when available, denies new configuration/RSVP/check-in writes. Owner/customer reads and customer cancellation remain available during a pause.
-- Event eligibility defaults to deny through `bds_directory_rsvp_event_eligible`; a separately reviewed adapter must return literal `true` for the exact Directorist Event record. The browser cannot choose a post type or organizer.
+- Event eligibility defaults deny through the built-in adapter, which requires Directorist's supported `directorist_get_listings_directory_type()` taxonomy helper, exact type ID `162`, term slug `events`, and matching `_directory_type` meta. Missing helpers, missing terms, recycled IDs, or taxonomy/meta disagreement deny access. The `bds_directory_rsvp_event_eligible` filter runs only after that proof and can further restrict but cannot opt in a listing. The browser cannot choose a post type, directory type, or organizer.
 - Organizer operations additionally require server `edit_post` permission for the exact event.
 
 ## Identity and consent
@@ -71,4 +71,4 @@ Directorist remains authoritative for the event and ownership. The RSVP service 
 
 - Transactional email, guest RSVP, QR tickets, export, staff delegation, waitlists, deletion/retention automation, event cancellation, and messaging require separate design and acceptance.
 - Paid tickets/deposits/payouts remain entirely separate and disabled pending Stripe Connect/commercial/legal approval.
-- Required gates: focused tests; full regression; local secret scan; final frozen standard Rafter scan; Directory staging event adapter; owner A/B and attendee A/B isolation; nonce/auth; capacity race; idempotency; cancel/rebook; check-in replay; privacy; mobile/accessibility; rollback.
+- Required gates: focused tests; full regression; local secret scan; final frozen standard Rafter scan; Directory staging verification against real Event records; owner A/B and attendee A/B isolation; nonce/auth; capacity race; idempotency; cancel/rebook; check-in replay; privacy; mobile/accessibility; rollback.

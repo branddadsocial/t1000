@@ -2,7 +2,7 @@
 
 ## 2026-11-30 Free RSVP activation
 
-- The default-off Free RSVP core is implemented and locally tested, but its Event eligibility adapter intentionally defaults deny until the real Directorist listing-type association is confirmed from authoritative runtime data. Do not guess a private meta key.
+- The default-off Free RSVP core and authoritative Directorist Event adapter are implemented and locally tested. The adapter requires Directorist's supported taxonomy helper, exact type ID `162`, slug `events`, and matching `_directory_type` meta; any missing or inconsistent association denies access. It remains undeployed pending final Rafter and hosted acceptance.
 - Activation also remains blocked on the final standard Rafter scan and Directory staging owner A/B, attendee A/B, nonce/auth, last-seat race, failure injection, cancellation/rebooking, check-in, privacy/cache, mobile/accessibility, logs, backup, and rollback evidence.
 - Transactional email, guest RSVP, QR, exports, staff delegation, waitlists, retention deletion, and event-cancellation workflows are separate incomplete features. Paid ticketing/payouts remain approval-blocked and were not mixed into the free core.
 

@@ -216,11 +216,11 @@ Enable one capability at a time only after its staging acceptance tests, provide
 
 ## 2026-11-30 next Directory Free RSVP candidate
 
-- `008-bds-directory-free-rsvp-mu.php` `0.1.0`
-- Canonical-LF SHA-256: `739411A8B45F90F83E436E0A946FCE956AC0ED67076BEF9401930ADCBD8E7ADC`.
+- `008-bds-directory-free-rsvp-mu.php` `0.2.0`
+- Canonical-LF SHA-256: `6A0D5BCFCF19237F809E22B757A19CBED0196624A85E55AFBE6E97F7BEDE9D6D`.
 - Default-off, account-required free RSVP core extending an existing Directorist Event: owner configuration, coarse availability, operations consent, HMAC idempotency, account rate cap, one active RSVP/account/event, event-locked capacity, customer list/cancel, private owner attendee list, and replay-safe check-in.
-- Event eligibility adapter defaults deny. No guest input, email, export, QR, staff delegation, waitlist, hard deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, remote call, upload, or provider credential is included.
-- Keep disabled until the final standard scan, authoritative Event adapter, and Directory staging owner/attendee isolation, nonce, capacity-race/failure, cancel/rebook/check-in, privacy, mobile/accessibility, logs, backup, and rollback acceptance pass.
+- Event eligibility uses Directorist's supported taxonomy helper and requires exact type ID `162`, slug `events`, and matching `_directory_type` meta; missing or inconsistent state defaults deny. No guest input, email, export, QR, staff delegation, waitlist, hard deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, remote call, upload, or provider credential is included.
+- Keep disabled until the final standard scan and Directory staging owner/attendee isolation, nonce, capacity-race/failure, cancel/rebook/check-in, privacy, mobile/accessibility, logs, backup, and rollback acceptance pass.
 
 ## 2026-11-29 next Directory device-routing candidate
 
