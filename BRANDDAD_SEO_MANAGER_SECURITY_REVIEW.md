@@ -1,7 +1,7 @@
 # BrandDad SEO Manager 0.1.2 security review
 
-Date: 2026-11-30  
-Reviewed commit: `f2aab36b6048ffc6ed4b736a263d8db6f8aa72e4`  
+Date: 2026-11-30
+Reviewed commit: `f2aab36b6048ffc6ed4b736a263d8db6f8aa72e4`
 Rafter fast scan: `26cca142-8eca-4beb-a117-473979551fc3`
 
 ## Review result
