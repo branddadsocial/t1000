@@ -27,6 +27,7 @@ The production set is the 40-file allowlist in `SHA256SUMS.txt`. It includes the
 - Video Editor Projects core `0.1.0`: private owner-scoped timeline metadata, fixed bounded schemas, deny-by-default media authorization, HMAC idempotency, storage cap, optimistic concurrency, confirmed deletion, and no upload/fetch/render/export/publish surface.
 - Directory Section Results Router `0.1.0`: default-off same-origin GET transition from completed location-first Events/Jobs/Classifieds landing requests to the existing Directorist results page, with scalar/section/id/length allowlists and no write or fetch.
 - Directory Free RSVP core `0.2.0`: default-off account-required owner configuration, authoritative fail-closed Directorist Event-type adapter, coarse public availability, explicit operations consent, HMAC idempotency, event-locked capacity, private customer/organizer isolation, cancellation, and replay-safe check-in; no guest/email/export/QR/payment/order/payout surface.
+- Directory external Event CTA `0.1.0`: default-off exact Event-type proof, bounded native `custom-url` read, external HTTPS validation, duplicate raw-field suppression, escaped disclosed CTA, responsive local CSS, and no fetch/write/account/attendee/commerce surface.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.
@@ -90,6 +91,8 @@ If counts change before the scan because a reviewed test or deployment file is d
 - `BRANDDAD_DIRECTORY_SECTION_RESULTS_ROUTER_SECURITY_REVIEW.md`
 - `BRANDDAD_DIRECTORY_FREE_RSVP_SECURE_DESIGN.md`
 - `BRANDDAD_DIRECTORY_FREE_RSVP_SECURITY_REVIEW.md`
+- `BRANDDAD_DIRECTORY_EXTERNAL_TICKET_SECURE_DESIGN.md`
+- `BRANDDAD_DIRECTORY_EXTERNAL_TICKET_SECURITY_REVIEW.md`
 
 The final scanner output must be reconciled against these reviews rather than treated as a substitute for them.
 

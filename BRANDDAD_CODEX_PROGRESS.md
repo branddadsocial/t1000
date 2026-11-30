@@ -1,5 +1,12 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Directory external Event ticket CTA
+
+- Added default-off `009-bds-directory-external-ticket-cta-mu.php` `0.1.0` using the existing Directorist Event `custom-url` field; no duplicate field, ticket seller, checkout, payment, order, attendee, or payout system was added.
+- The adapter requires the configured Directory host, a published `at_biz_dir`, Directorist's supported listing-type helper, exact Event type ID `162`, slug `events`, and matching `_directory_type` meta. The policy filter can restrict but cannot opt in another listing.
+- Only a scalar, bounded, WordPress-validated external HTTPS URL without embedded credentials or a nonstandard port is accepted. The raw native Event field is suppressed to prevent duplication, and one escaped CTA discloses that the organizer/provider controls pricing, availability, payment, refunds, and terms.
+- Focused contract/runtime tests and PHP syntax pass. Production remains unchanged pending the final standard Rafter scan and a staging Event fixture/mobile/keyboard/one-CTA/rollback acceptance.
+
 ## 2026-11-30 — Directory Free RSVP private core
 
 - Added default-off `008-bds-directory-free-rsvp-mu.php` `0.2.0` for account-required free event reservations while preserving Directorist as the Event/owner source of truth.

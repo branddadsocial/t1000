@@ -222,6 +222,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Event eligibility uses Directorist's supported taxonomy helper and requires exact type ID `162`, slug `events`, and matching `_directory_type` meta; missing or inconsistent state defaults deny. No guest input, email, export, QR, staff delegation, waitlist, hard deletion, payment, Woo order, Stripe/Connect, ticket, refund, payout, remote call, upload, or provider credential is included.
 - Keep disabled until the final standard scan and Directory staging owner/attendee isolation, nonce, capacity-race/failure, cancel/rebook/check-in, privacy, mobile/accessibility, logs, backup, and rollback acceptance pass.
 
+## 2026-11-30 next Directory external Event CTA candidate
+
+- `009-bds-directory-external-ticket-cta-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `31B5A68E1B657740D08C68B7207DED08F95EF0A1B19CCE469CAEE087630AEBCA`.
+- Default-off presentation adapter for the existing Directorist Event `custom-url` field. It proves exact Event type ID `162`/slug `events`/taxonomy-meta agreement, accepts only a bounded validated external HTTPS destination, suppresses the duplicate raw native URL, and renders one disclosed responsive CTA.
+- No database write, remote fetch, redirect service, account, attendee, checkout, order, payment, refund, payout, upload, email, or provider credential is included.
+- Keep disabled until the final standard scan and Directory staging Event/non-Event/invalid/empty, one-CTA/no-duplicate, disclosure, desktop/mobile/keyboard/contrast/cache/log/rollback acceptance pass.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`

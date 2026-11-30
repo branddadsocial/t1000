@@ -1,5 +1,13 @@
 # BrandDad Codex test results
 
+## 2026-11-30 Directory external Event ticket CTA
+
+- `node tests/directory-external-ticket-cta-contract.mjs`: PASS — 26 assertions covering default-off/host/type gates, exact Directorist Event binding, native field reuse, URL bounds/HTTPS/credentials/port/host validation, duplicate suppression, disclosure, escaping, responsive output, and absence of request trust, writes, fetches, commerce, uploads, or deletion.
+- `php tests/directory-external-ticket-cta-test.php`: PASS — exact Event allow, non-Event/draft denial, current and legacy field reads, unsafe URL denial, native-field suppression, unrelated-field preservation, one marked CTA, external-control disclosure, safe link relationship, non-Event omission, and mobile CSS.
+- `php -l deploy/009-bds-directory-external-ticket-cta-mu.php`: PASS.
+- Canonical-LF source hash: `31B5A68E1B657740D08C68B7207DED08F95EF0A1B19CCE469CAEE087630AEBCA`.
+- Full local regression: PASS — 58/58 Node contracts, 34/34 PHP behavior tests, 82/82 recursive deployment PHP lints, release/staging/asset checksum verification, `git diff --check`, and local `rafter secrets .` with no detected secret. Production remains unchanged; remote standard Rafter and hosted acceptance remain required.
+
 ## 2026-11-30 Directory Free RSVP core
 
 - `php -l deploy/008-bds-directory-free-rsvp-mu.php` and `php -l tests/directory-free-rsvp-test.php`: PASS.

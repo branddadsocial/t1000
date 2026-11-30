@@ -47,9 +47,9 @@ Audited: 2026-11-30, read-only, against the signed-in production Directorist Eve
 
 - Do not create a second external ticket or registration URL field.
 - Reuse the native `custom-url` submission field.
-- Public ticket CTA code must additionally prove that the listing belongs to the Events directory type, that the stored URL is an absolute HTTPS URL, and that the final output clearly says the visitor is continuing to the organizer's external provider.
+- Candidate `deploy/009-bds-directory-external-ticket-cta-mu.php` now proves that the listing belongs to exact Events type ID `162`/slug `events` with taxonomy/meta agreement, accepts only a bounded WordPress-validated external HTTPS URL, suppresses the duplicate raw field, and clearly says the visitor is continuing to the organizer's external provider.
 - Do not fetch, validate by request, proxy, iframe, shorten, or rewrite the organizer URL. Validation is syntactic and output is a direct escaped link with `rel="noopener noreferrer nofollow"`.
-- No public CTA is activated until a real published Event record containing this field is available for a rollback-safe staging acceptance. The current public sample did not provide that proof, so guessing a Directorist storage key or listing-type association would be unsafe.
+- No public CTA is activated until a real published Event record containing this field is available for rollback-safe staging acceptance. Directorist public source confirms the native field lookup (`_custom-url`, then legacy `custom-url`) and supported listing-type taxonomy helper; the candidate remains default off until hosted proof.
 - Native paid tickets, deposits, refunds, attendee identities, and organizer payouts remain out of scope until the separately documented Stripe Connect, legal, privacy, and lifecycle approvals exist.
 
 ## Separate live defect found
