@@ -1226,6 +1226,7 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Trial and paid execution now use the shared resolver. Product, order, seven-day term, paid-through, plan UUID, renewal, cancellation, and provider controls are unchanged.
 - The one-time lifecycle helper was advanced to a new report/fixture generation so the corrected code can be exercised without reusing old results.
 - Local validation passes 60 Node contract suites, 36 PHP behavior suites, focused PHP syntax, release checksums, and `git diff --check`. The revised exact commit still requires one standard Rafter fast scan, followed by a staging redeploy and hosted 41/41 lifecycle rerun.
+- Exact pushed commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866` passed Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors. Its remaining 3 warnings and 2 notes are the same five fully traced false positives from the prior final scan. The security gate is closed for this revision; revised staging deployment and hosted rerun remain.
 
 ## 2026-11-29 — Live blocker recheck and Directory device foundation
 

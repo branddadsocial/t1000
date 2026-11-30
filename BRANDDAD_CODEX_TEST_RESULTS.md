@@ -1896,4 +1896,5 @@ No availability result was produced by bypassing a challenge or using an authent
 | PHP behavior tests | PASS — 36/36 suites |
 | Release integrity | PASS — canonical-LF production and staging checksum manifests match the modified files |
 | Production/customer action | NONE — no production file, order, subscription, payment, customer, or FormWise record changed |
-| Remaining gate | PENDING — one exact-revision Rafter fast scan, revised staging deploy, and hosted 41/41 rerun |
+| Rafter fast scan | PASS — `af3b86f8-b836-49e8-9bbd-b671003931f6` on exact commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866`; 0 errors and only the same five fully traced false positives |
+| Remaining gate | PENDING — revised staging deploy and hosted 41/41 rerun |

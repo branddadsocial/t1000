@@ -66,3 +66,18 @@ One final standard fast scan may be run only after:
 - The remaining array note is the fixed-key, single-argument, text-sanitizing provider-output parser described above, not argument unpacking or deserialization.
 - No further scan was run. Usage after completion is 17/30 fast, leaving 13 fast scans; Plus remains unused at 0/1.
 - A later documentation-only commit records this result. It does not change the scanned `deploy/` or `tests/` trees and therefore does not invalidate the code review.
+
+## Dual-storage compatibility scan
+
+- Scan: `af3b86f8-b836-49e8-9bbd-b671003931f6`
+- Exact remote branch commit: `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866`
+- Result: **0 errors, 3 warnings, 2 notes**.
+- The three nonce warnings, one intentional HTML media-kit note, and one bounded
+  provider-output parser note are the same five fully traced false positives above.
+  The new dual-storage entitlement resolver produced no finding.
+- Detached-worktree submission `d2f66482-ec5b-47a4-963e-6f727249cadc` failed
+  before analysis with `BRANCH_NOT_FOUND`, was marked non-retryable in that context,
+  and did not consume quota. The exact commit was then scanned through its pushed
+  named branch.
+- Usage after the successful scan is 18/30 fast, leaving 12; Plus remains unused
+  at 0/1. No further scan is needed unless security-sensitive deployable code changes.

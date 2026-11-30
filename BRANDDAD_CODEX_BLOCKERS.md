@@ -156,8 +156,8 @@ Updated: 2026-11-28
 ### 2026-11-30 current staging result
 
 - The first hosted no-gateway lifecycle run completed safely but exposed a dual-storage lookup defect: HPOS was enabled while the synthetic WP Swings subscription was stored as a `wps_subscriptions` post, leaving 4 of 41 entitlement assertions false.
-- The bounded fail-closed repair now passes the complete local suite. This replaces the old quota blocker: the account currently has standard scans available, and exactly one new fast scan is reserved for the final combined revision.
-- Production activation remains blocked until that exact scan passes and the revised hosted lifecycle report returns all 41 checks true with cleanup confirmed. No live charge is required for this staging gate.
+- The bounded fail-closed repair passes the complete local suite and exact-revision Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors. The scan returned only the same five fully traced false positives already documented.
+- Production activation remains blocked until the revised hosted lifecycle report returns all 41 checks true with cleanup confirmed. No live charge is required for this staging gate.
 
 ## Live Sales Assistant regression
 
