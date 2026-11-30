@@ -213,3 +213,11 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - Export/deletion use native `admin-post.php`, exact listing-bound nonces, and the existing `edit_post` capability boundary. Do not replace them with browser-supplied owner ids or a public REST mutation.
 - Deletion preserves the Directorist listing, slug, profile configuration, vCard, account, affiliate attribution, orders, subscriptions, and bounded audit history.
 - QR and media-kit work remain separate. Do not use a third-party QR endpoint that receives customer profile URLs, and do not invent cross-platform metrics while official provider analytics are unavailable.
+
+## 2026-11-30 final Social mobile and priced-product CTA handoff
+
+- Fresh 320/390/430 px acceptance passed on Home, Services, Website Checker, Shop, Business Essentials, Social Growth, Lead Assistant, Local SEO, Done-for-You, and Review Appeal: one visible H1, no horizontal overflow, no broken/circular images, and no visible FormWise/gift-card/travel/wallet remnants.
+- The Website Checker does share the approved navigation. On mobile its visible `Menu` summary opens Services, Get Featured, Account, Contact, List my business free, and AI Business Essentials without overflow. Do not add a second menu.
+- AI Local SEO still exposes `Talk before buying` inside the shared service-detail policy links even though it is a fixed-price subscription with a working `Subscribe monthly` path. The approved frontend rule is to remove consultation CTAs from ordinary priced products while retaining them on human/quote-first Instagram Story Boost, creator/influencer work, and the global footer.
+- Cursor owns this public-page correction. Reconcile it in the current shared service-detail renderer without overwriting protected catalog/launch modules, removing refund/terms links, changing the $19.99 price, altering checkout, or affecting the explicit human-service exceptions.
+- The live Sales Assistant regression remains separate: one launcher/dialog exists, but no iframe/conversation body is visible. Use the already-reviewed fixed-Suite restore candidate after its mandatory security gate; do not rebuild the popup or create another floating control.
