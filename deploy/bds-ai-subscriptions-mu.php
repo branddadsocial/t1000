@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad AI Subscriptions
  * Description: BrandDad AI recurring billing safeguards and fail-closed FormWise entitlement lifecycle.
- * Version: 0.5.2
+ * Version: 0.5.3
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_AI_SUBSCRIPTIONS_VERSION', '0.5.2' );
+define( 'BDS_AI_SUBSCRIPTIONS_VERSION', '0.5.3' );
 
 /**
  * Approved offer configuration. Product ids are resolved by slug to preserve existing products.
@@ -261,6 +261,96 @@ function bds_ai_plan_from_order( $order ) {
  */
 function bds_ai_sfw_meta( $object_id, $key ) {
 	return function_exists( 'wps_sfw_get_meta_data' ) ? wps_sfw_get_meta_data( absint( $object_id ), $key, true ) : '';
+}
+
+/**
+ * Resolve one customer's WP Swings subscriptions across both supported stores.
+ *
+ * WooCommerce HPOS may be enabled while WP Swings retains subscription records
+ * as `wps_subscriptions` posts. Discovery therefore checks both representations,
+ * but authorization never trusts either query: every id is revalidated through
+ * the WP Swings metadata accessor before it can influence an entitlement.
+ *
+ * @param int      $user_id  WordPress customer id.
+ * @param string[] $statuses Optional fixed subscription-status allowlist.
+ * @param int      $limit    Maximum validated ids returned.
+ * @return int[]
+ */
+function bds_ai_subscription_ids_for_user( $user_id, $statuses = array(), $limit = 100 ) {
+	$user_id = absint( $user_id );
+	$limit   = min( 100, max( 1, absint( $limit ) ) );
+	if ( ! $user_id || ! function_exists( 'wps_sfw_get_meta_data' ) ) {
+		return array();
+	}
+
+	$allowed_statuses  = array( 'active', 'cancelled', 'expired', 'on-hold', 'paused', 'pending' );
+	$requested_statuses = array_values( array_unique( array_map( 'sanitize_key', is_array( $statuses ) ? $statuses : array() ) ) );
+	$statuses          = array_values( array_intersect( $allowed_statuses, $requested_statuses ) );
+	if ( count( $statuses ) !== count( $requested_statuses ) ) {
+		return array();
+	}
+	$meta_query       = array(
+		array( 'key' => 'wps_customer_id', 'value' => $user_id, 'compare' => '=' ),
+	);
+	if ( $statuses ) {
+		$meta_query[] = array( 'key' => 'wps_subscription_status', 'value' => $statuses, 'compare' => 'IN' );
+	}
+
+	$candidates = array();
+	if ( function_exists( 'wc_get_orders' ) ) {
+		try {
+			$rows = wc_get_orders(
+				array(
+					'type'       => 'wps_subscriptions',
+					'return'     => 'ids',
+					'limit'      => $limit,
+					'meta_query' => $meta_query,
+				)
+			);
+			if ( is_array( $rows ) ) {
+				foreach ( $rows as $row ) {
+					$candidates[] = is_object( $row ) && method_exists( $row, 'get_id' ) ? absint( $row->get_id() ) : absint( $row );
+				}
+			}
+		} catch ( Throwable $error ) {
+			// A storage adapter failure must never widen access; try the other store.
+		}
+	}
+
+	try {
+		$rows = get_posts(
+			array(
+				'post_type'      => 'wps_subscriptions',
+				'post_status'    => 'any',
+				'posts_per_page' => $limit,
+				'fields'         => 'ids',
+				'meta_query'     => $meta_query,
+			)
+		);
+		if ( is_array( $rows ) ) {
+			$candidates = array_merge( $candidates, array_map( 'absint', $rows ) );
+		}
+	} catch ( Throwable $error ) {
+		// Return only candidates already discovered and validated from the other store.
+	}
+
+	$candidates = array_values( array_unique( array_filter( array_map( 'absint', $candidates ) ) ) );
+	sort( $candidates, SORT_NUMERIC );
+	$validated = array();
+	foreach ( $candidates as $subscription_id ) {
+		if ( $user_id !== absint( bds_ai_sfw_meta( $subscription_id, 'wps_customer_id' ) ) ) {
+			continue;
+		}
+		$status = sanitize_key( (string) bds_ai_sfw_meta( $subscription_id, 'wps_subscription_status' ) );
+		if ( $statuses && ! in_array( $status, $statuses, true ) ) {
+			continue;
+		}
+		$validated[] = $subscription_id;
+		if ( count( $validated ) >= $limit ) {
+			break;
+		}
+	}
+	return $validated;
 }
 
 /**

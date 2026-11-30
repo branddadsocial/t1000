@@ -6,7 +6,7 @@ const exec = fs.readFileSync('deploy/bds-ai-execution-mu.php', 'utf8');
 const onboarding = fs.readFileSync('deploy/bds-onboarding-api-mu.php', 'utf8');
 
 const checks = [
-  ['trial version is explicit', /BDS_AI_TRIAL_VERSION', '0\.1\.1'/.test(trial)],
+  ['trial version is explicit', /BDS_AI_TRIAL_VERSION', '0\.1\.2'/.test(trial)],
   ['only the approved Essentials product can create trial access', /BDS_AI_TRIAL_PRODUCT_SLUG', 'ai-business-essentials'/.test(trial)],
   ['trial has a bounded 25-credit allowance', /BDS_AI_TRIAL_CREDITS', 25/.test(trial)],
   ['trial uses the plugin authoritative misspelled end metadata', /wps_susbcription_trial_end/.test(trial)],
@@ -17,6 +17,7 @@ const checks = [
   ['repeat add-to-cart is blocked for signed-in customers', /woocommerce_add_to_cart_validation/.test(trial) && /'eligible' !== \$state\['status'\]/.test(trial)],
   ['AI checkout requires a linked account', /woocommerce_checkout_registration_required/.test(trial)],
   ['trial API requires authenticated WordPress session', /return is_user_logged_in\(\)/.test(trial)],
+  ['trial discovery uses the shared dual-store ownership resolver', /bds_ai_subscription_ids_for_user\( \$user_id, array\(\), 100 \)/.test(trial)],
   ['paid access is preferred over trial access', /bds_ai_exec_active_paid_plan[\s\S]*bds_ai_trial_plan/.test(exec)],
   ['trial ledger cannot collide with paid renewal ledger', /\? '_trial' : ''/.test(exec)],
   ['trial tool allowlist is enforced server-side', /trial_tool_unavailable/.test(exec)],

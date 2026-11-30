@@ -1879,3 +1879,21 @@ No availability result was produced by bypassing a challenge or using an authent
 | Local secret review | PASS — no secret detected; known Betterleaks output-version warning remains |
 | Manual security review | PASS — `BRANDDAD_DIRECTORY_CONCIERGE_RESTORE_SECURITY_REVIEW.md` |
 | Remote Rafter | BLOCKED/PENDING — standard quota exhausted; paid Plus not authorized; candidate remains undeployed |
+
+## 2026-11-30 hosted billing/trial acceptance and dual-storage repair
+
+| Check | Result |
+|---|---|
+| Staging site TLS/root | PASS — canonical Stack staging host returned HTTP 200 with normal certificate verification |
+| AI retry acceptance | PASS — 14/14 checks; fixture cleanup confirmed |
+| Subscription lifecycle first run | PARTIAL — 37/41 checks; synthetic cleanup confirmed; no real gateway or provider request |
+| Failure concentration | CONFIRMED — only trial state, trial plan, paid plan, and cancelled paid-through plan lookup failed |
+| Root cause | CONFIRMED — global Woo HPOS setting selected only the Woo store while WP Swings retained the subscription in `wps_subscriptions` post storage |
+| Compatibility repair | PASS locally — both stores are queried within fixed bounds and every candidate is revalidated by exact owner and fixed status |
+| Fail-closed behavior | PASS locally — invalid user/status input, absent provider accessor, invalid ownership, and storage exceptions cannot grant access |
+| PHP syntax | PASS — subscriptions, trial, execution, and lifecycle acceptance files |
+| Node contracts | PASS — 60/60 suites |
+| PHP behavior tests | PASS — 36/36 suites |
+| Release integrity | PASS — canonical-LF production and staging checksum manifests match the modified files |
+| Production/customer action | NONE — no production file, order, subscription, payment, customer, or FormWise record changed |
+| Remaining gate | PENDING — one exact-revision Rafter fast scan, revised staging deploy, and hosted 41/41 rerun |

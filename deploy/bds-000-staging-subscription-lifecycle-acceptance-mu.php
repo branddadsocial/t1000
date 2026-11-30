@@ -2,16 +2,16 @@
 /**
  * Plugin Name: BrandDad Staging Subscription Lifecycle Acceptance
  * Description: One-time, exact-host synthetic trial, renewal, revocation, and cleanup acceptance.
- * Version: 0.1.2
+ * Version: 0.1.3
  * Author: BrandDad Social
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_VERSION', '0.1.2' );
+define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_VERSION', '0.1.3' );
 define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_HOST', 'staging-branddad-social.stackstaging.com' );
-define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REPORT', 'bds_staging_subscription_lifecycle_report_v3' );
-define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_MARKER', 'bds-stage-subscription-lifecycle-v3' );
+define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REPORT', 'bds_staging_subscription_lifecycle_report_v4' );
+define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_MARKER', 'bds-stage-subscription-lifecycle-v4' );
 define( 'BDS_STAGING_SUBSCRIPTION_ACCEPTANCE_REMOTE_USER', '5f45a2b1-9057-4fa1-b3c3-f1fda826a111' );
 
 /** Use the installed WordPress home URL rather than the caller-controlled Host header. */
@@ -283,6 +283,7 @@ function bds_staging_subscription_acceptance_run() {
 			'bds_ai_sfw_renewal_order_status_changed',
 			'bds_ai_reconcile_one_subscription',
 			'bds_ai_subscription_current_paid_order',
+			'bds_ai_subscription_ids_for_user',
 			'bds_ai_trial_record_activation',
 			'bds_ai_trial_state',
 			'bds_ai_trial_plan',

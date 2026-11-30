@@ -153,6 +153,12 @@ Updated: 2026-11-28
 - Backend corrections are staged, but hosted acceptance must still prove renewal records the boundary, early cancellation preserves access, due cancellation revokes exactly once, reactivation clears the pending event without resetting same-cycle credits, and invoice/download behavior works.
 - Do not submit a live cancel, payment method, charge, or refund merely to close this gate. The final exact revision also requires the reserved standard Rafter scan.
 
+### 2026-11-30 current staging result
+
+- The first hosted no-gateway lifecycle run completed safely but exposed a dual-storage lookup defect: HPOS was enabled while the synthetic WP Swings subscription was stored as a `wps_subscriptions` post, leaving 4 of 41 entitlement assertions false.
+- The bounded fail-closed repair now passes the complete local suite. This replaces the old quota blocker: the account currently has standard scans available, and exactly one new fast scan is reserved for the final combined revision.
+- Production activation remains blocked until that exact scan passes and the revised hosted lifecycle report returns all 41 checks true with cleanup confirmed. No live charge is required for this staging gate.
+
 ## Live Sales Assistant regression
 
 - Fresh 390px production evidence confirms the launcher opens but the assistant body is absent; the dialog contains only manual contact links.

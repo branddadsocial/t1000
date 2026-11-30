@@ -4,7 +4,7 @@ import process from 'node:process';
 const source = fs.readFileSync('deploy/bds-ai-execution-mu.php', 'utf8');
 
 const checks = [
-  ['version is pinned', /BDS_AI_EXECUTION_VERSION', '0\.3\.4'/],
+  ['version is pinned', /BDS_AI_EXECUTION_VERSION', '0\.3\.5'/],
   ['provider origin is fixed', /https:\/\/builder\.formwise\.ai\/api\/v1\/flows\//],
   ['only verified workflow UUIDs are in the catalog', /0cc9b6ff-309a-49f7-9a47-dd66c926208a[\s\S]*86c87c94-2054-4641-87e1-2a70a0a9b1d4[\s\S]*2e9921a0-5996-4bc9-a053-49fab3a7fc58[\s\S]*571f6f9c-7f7a-4b44-9e32-5d5b2fe11c6e/],
   ['provider key is server-only', /defined\( 'BDS_FORMWISE_EXECUTION_KEY' \)/],
@@ -13,7 +13,7 @@ const checks = [
   ['inputs use explicit per-tool allowlists', /function bds_ai_exec_validate_inputs[\s\S]*foreach \( \$tool\['fields'\]/],
   ['request bodies are capped', /strlen\( \$encoded \) > 32768/],
   ['raw REST body size is capped before execution', /CONTENT_LENGTH[\s\S]*> 65536/],
-  ['active paid access comes from server-side subscription metadata', /wps_customer_id[\s\S]*wps_subscription_status[\s\S]*array\( 'active', 'cancelled' \)[\s\S]*wps_subscriptions/],
+  ['active paid access comes from bounded server-side subscription metadata', /bds_ai_subscription_ids_for_user\( \$user_id, array\( 'active', 'cancelled' \), 50 \)/],
   ['cancelled subscriptions retain access only through the server-owned paid-through boundary', /'cancelled' === \$status[\s\S]*_bds_ai_paid_through[\s\S]*<= time\(\)[\s\S]*continue/],
   ['plan identity comes from provisioned FormWise metadata', /_bds_ai_formwise_plan_id/],
   ['paid credits are reserved atomically', /function bds_ai_exec_paid_reserve[\s\S]*bds_ai_exec_lock/],

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad AI Execution API
  * Description: Authenticated, metered, fail-closed execution of allowlisted BrandDad FormWise tools.
- * Version: 0.3.4
+ * Version: 0.3.5
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_AI_EXECUTION_VERSION', '0.3.4' );
+define( 'BDS_AI_EXECUTION_VERSION', '0.3.5' );
 
 /**
  * Published workflows verified in the BrandDad Social FormWise workspace.
@@ -223,30 +223,11 @@ function bds_ai_exec_validate_inputs( $tool, $raw ) {
 
 /** Find one active, locally provisioned AI subscription owned by the user. */
 function bds_ai_exec_active_paid_plan( $user_id ) {
-	if ( ! function_exists( 'wps_sfw_get_meta_data' ) ) {
+	$user_id = absint( $user_id );
+	if ( ! $user_id || ! function_exists( 'wps_sfw_get_meta_data' ) || ! function_exists( 'bds_ai_subscription_ids_for_user' ) ) {
 		return array();
 	}
-	$args = array(
-		'limit'      => 50,
-		'meta_query' => array(
-			array( 'key' => 'wps_customer_id', 'value' => absint( $user_id ), 'compare' => '=' ),
-			array( 'key' => 'wps_subscription_status', 'value' => array( 'active', 'cancelled' ), 'compare' => 'IN' ),
-		),
-	);
-	$hpos = class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' )
-		&& \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
-	if ( $hpos && function_exists( 'wc_get_orders' ) ) {
-		$args['type'] = 'wps_subscriptions';
-		$rows = wc_get_orders( $args );
-		$subscriptions = array_map( static fn( $row ) => $row instanceof WC_Order ? $row->get_id() : absint( $row ), is_array( $rows ) ? $rows : array() );
-	} else {
-		$args['post_type']      = 'wps_subscriptions';
-		$args['post_status']    = 'any';
-		$args['posts_per_page'] = 50;
-		$args['fields']         = 'ids';
-		unset( $args['limit'] );
-		$subscriptions = get_posts( $args );
-	}
+	$subscriptions = bds_ai_subscription_ids_for_user( $user_id, array( 'active', 'cancelled' ), 50 );
 	$catalog = function_exists( 'bds_ai_subscription_catalog' ) ? bds_ai_subscription_catalog() : array();
 	foreach ( $subscriptions as $subscription_id ) {
 		$status = sanitize_key( (string) wps_sfw_get_meta_data( $subscription_id, 'wps_subscription_status', true ) );

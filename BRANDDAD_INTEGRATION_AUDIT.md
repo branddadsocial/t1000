@@ -78,3 +78,77 @@ No installed plugin or subscription was treated as proof of API readiness.
 - The native subscription UI exposes next payment and a nonce-protected Cancel action. No cancel, payment method, order, charge, or refund was submitted during the audit.
 - The custom Account Hub purchase cards omit the order id from their view-order URLs; the backend status API previously returned the absent generic subscription endpoint. The backend URL contract is corrected locally; Cursor owns the custom-card binding.
 - Paid-through FormWise access is now modeled from the server-owned WP Swings next-payment timestamp after a verified paid order. Hosted renewal/cancel/reactivation and invoice/download acceptance remain required before production activation.
+
+## WP Swings dual-storage entitlement design — 2026-11-30
+
+Staging proved that WooCommerce HPOS can be enabled while WP Swings subscription
+records still exist as the plugin's `wps_subscriptions` custom posts. Selecting a
+single storage path from the global HPOS setting therefore denies valid trial and
+paid access.
+
+Security design decisions:
+
+- Identity remains the authenticated WordPress user id supplied by server-side
+  session state. No request parameter selects another customer.
+- Authorization remains resource ownership plus entitlement attributes: every
+  candidate subscription must be re-read through the WP Swings metadata accessor,
+  and `wps_customer_id` must exactly equal the requested positive user id.
+- The resolver queries both supported storage representations, limits each query,
+  deduplicates positive integer ids, sorts deterministically, and returns at most
+  the configured bound. A query failure in one store does not expand access; only
+  candidates that pass the authoritative ownership and fixed-status checks survive.
+- Paid plan identity remains a server-owned FormWise plan UUID compared with
+  `hash_equals`; cancelled access remains bounded by the server-owned paid-through
+  timestamp. Trial product, term, and order checks are unchanged.
+- No new endpoint, credential, payment mutation, gateway call, customer record, or
+  cross-site identity mechanism is introduced.
+
+Trust-boundary sketch:
+
+`WordPress session user -> entitlement resolver -> {Woo order store, WP post store}
+-> WP Swings metadata accessor -> trial/paid entitlement decision`.
+
+STRIDE/abuse review:
+
+- Spoofing/elevation: a subscription id from either store cannot grant access
+  unless its stored customer id equals the session-derived user id.
+- Tampering: query metadata is treated only as discovery; ownership, status, plan,
+  and paid-through values are re-read before access is returned.
+- Repudiation: existing lifecycle and provisioning event ledgers remain unchanged.
+- Disclosure: the helper returns ids internally and adds no customer-facing output.
+- Denial of service: both store queries and the merged result are bounded; exceptions
+  fail closed for the affected store.
+- Abuse twin: planting another customer's subscription in a query result still
+  fails the exact ownership check.
+
+Residual risk: a provider update could introduce a third storage representation.
+The safe result would be denied access until its supported accessor is added and
+tested; it must not silently grant access.
+
+Manual security review (OWASP web application / ASVS L2):
+
+- A01/V4 access control: `deploy/bds-ai-subscriptions-mu.php:279-352`
+  accepts only a positive customer id, bounds both discovery paths, rejects unknown
+  statuses, and rechecks exact ownership; paid access then rechecks the status,
+  paid-through boundary, and allowlisted plan UUID in
+  `deploy/bds-ai-execution-mu.php:225-249`.
+- A02/V6 cryptography: no credential, token, password, random value, or new
+  cryptographic primitive is introduced. Existing constant-time plan comparison is
+  retained at `deploy/bds-ai-execution-mu.php:239`.
+- A03/V5 injection: no SQL, shell, deserialization, output rendering, or caller-built
+  query string was introduced. WordPress/Woo query APIs receive fixed keys and
+  sanitized scalar/allowlisted status values.
+- A04/V1 design: the trust boundary and abuse case are documented above; query
+  discovery is deliberately separated from authorization revalidation.
+- A05 configuration: both storage adapters fail closed; no debug mode, default
+  credential, CORS, header, or environment change exists in the diff.
+- A06 dependencies: no dependency or manifest was added or changed.
+- A07 authentication: WordPress session behavior is unchanged; user identity is not
+  accepted from a public request by this helper.
+- A08 integrity: canonical release checksums cover every changed deployable file.
+- A09 logging: existing lifecycle/provisioning event records remain authoritative;
+  the resolver adds no sensitive log output.
+- A10 SSRF: no URL, redirect, DNS, or outbound network behavior was introduced.
+
+Manual finding result: no unresolved security finding in this compatibility diff.
+The required automated Rafter fast review remains a release gate.

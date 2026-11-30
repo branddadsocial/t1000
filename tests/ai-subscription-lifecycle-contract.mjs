@@ -4,7 +4,7 @@ import process from 'node:process';
 const source = fs.readFileSync('deploy/bds-ai-subscriptions-mu.php', 'utf8');
 
 const checks = [
-  ['version is 0.5.2', /BDS_AI_SUBSCRIPTIONS_VERSION', '0\.5\.2'/],
+  ['version is 0.5.3', /BDS_AI_SUBSCRIPTIONS_VERSION', '0\.5\.3'/],
   ['launch subscription identity comes from the server-side catalog', /function bds_ai_cart_has_launch_subscription[\s\S]*bds_ai_subscription_catalog\(\)[\s\S]*get_post_field\( 'post_name'/],
   ['only customer plans with FormWise tier ids enter the live lane', /'customer' === \( \$plan\['audience'\][\s\S]*wp_is_uuid\( \(string\) \( \$plan\['formwise_plan_id'\]/],
   ['launch subscription checkout is Stripe only and fails closed', /return isset\( \$gateways\['stripe'\] \) \? array\( 'stripe' => \$gateways\['stripe'\] \) : array\(\)/],
@@ -12,6 +12,11 @@ const checks = [
   ['recurring engine accepts the installed WP Swings constant', /defined\( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION' \)[\s\S]*defined\( 'WPS_SFW_VERSION' \)[\s\S]*function_exists\( 'wps_sfw_get_meta_data' \)/],
   ['grants require recurring engine, server key, and enable flag', /'ready'\s*=>\s*\$recurring\s*&&\s*\$api_key\s*&&\s*\$enabled/],
   ['revocation remains available when grants are disabled', /return \$state\['recurring_engine'\]\s*&&\s*\$state\['formwise_key'\]/],
+  ['customer subscription discovery checks both Woo and post stores', /function bds_ai_subscription_ids_for_user[\s\S]*wc_get_orders[\s\S]*get_posts/],
+  ['dual-store discovery is bounded', /function bds_ai_subscription_ids_for_user[\s\S]*min\( 100, max\( 1, absint\( \$limit \) \) \)[\s\S]*count\( \$validated \) >= \$limit/],
+  ['discovered subscriptions are re-authorized by exact customer ownership', /\$user_id !== absint\( bds_ai_sfw_meta\( \$subscription_id, 'wps_customer_id' \) \)/],
+  ['unknown status filters fail closed', /count\( \$statuses \) !== count\( \$requested_statuses \)[\s\S]*return array\(\)/],
+  ['status-filtered discovery revalidates the fixed status allowlist', /\$allowed_statuses\s*= array\([\s\S]*array_intersect[\s\S]*! in_array\( \$status, \$statuses, true \)/],
   ['provisioning requires active status and a paid order', /'active' !== \$status\s*\|\|\s*! \$order\s*\|\|\s*! \$order->is_paid\(\)/],
   ['zero-dollar trial authorization cannot grant a full paid plan', /wps_sfw_subscription_free_trial_number[\s\S]*wps_susbcription_trial_end[\s\S]*\$trial_end > current_time\( 'timestamp' \)[\s\S]*! \$is_renewal/],
   ['provisioning verifies the order belongs to the subscription', /bds_ai_order_matches_subscription\( \$order_id, \$subscription_id \)/],

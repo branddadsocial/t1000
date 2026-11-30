@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad AI Trial
  * Description: Fail-closed seven-day AI Business Essentials trial lifecycle and customer status API.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_AI_TRIAL_VERSION', '0.1.1' );
+define( 'BDS_AI_TRIAL_VERSION', '0.1.2' );
 define( 'BDS_AI_TRIAL_PRODUCT_SLUG', 'ai-business-essentials' );
 define( 'BDS_AI_TRIAL_CREDITS', 25 );
 
@@ -22,29 +22,10 @@ function bds_ai_trial_permission() {
 /** Return subscription ids owned by one WordPress customer. */
 function bds_ai_trial_subscriptions_for_user( $user_id ) {
 	$user_id = absint( $user_id );
-	if ( ! $user_id || ! function_exists( 'wps_sfw_get_meta_data' ) ) {
+	if ( ! $user_id || ! function_exists( 'bds_ai_subscription_ids_for_user' ) ) {
 		return array();
 	}
-	$args = array(
-		'limit'      => 100,
-		'meta_query' => array(
-			array( 'key' => 'wps_customer_id', 'value' => $user_id, 'compare' => '=' ),
-		),
-	);
-	$hpos = class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' )
-		&& \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
-	if ( $hpos && function_exists( 'wc_get_orders' ) ) {
-		$args['type']   = 'wps_subscriptions';
-		$args['return'] = 'ids';
-		$rows = wc_get_orders( $args );
-		return array_values( array_filter( array_map( 'absint', is_array( $rows ) ? $rows : array() ) ) );
-	}
-	$args['post_type']      = 'wps_subscriptions';
-	$args['post_status']    = 'any';
-	$args['posts_per_page'] = 100;
-	$args['fields']         = 'ids';
-	unset( $args['limit'] );
-	return array_values( array_filter( array_map( 'absint', get_posts( $args ) ) ) );
+	return bds_ai_subscription_ids_for_user( $user_id, array(), 100 );
 }
 
 /** Resolve the parent order and require the exact approved trial product. */

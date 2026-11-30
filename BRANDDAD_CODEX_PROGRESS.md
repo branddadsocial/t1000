@@ -1217,6 +1217,16 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Clean commit `38eed849f883bda2e31e17779a0db7d79a4b2b10` passes 49/49 Node contracts, 26/26 PHP behavior tests, 73/73 deployment PHP lints, release checksums, `git diff --check`, and local `rafter secrets .`; the worktree remains clean.
 - No remote fast scan or paid Plus scan was used. `BRANDDAD_FINAL_SECURITY_SCAN_SCOPE.md` remains the exact one-pass procedure after the standard quota resets.
 
+## 2026-11-30 — Hosted subscription storage compatibility repair
+
+- Installed the first scanned billing/trial bundle on isolated Social staging only, after exact-file backup and overwrite confirmation. Production was untouched.
+- Hosted AI retry acceptance passed all 14 checks and removed its synthetic fixture state.
+- Hosted subscription lifecycle acceptance passed 37 of 41 checks and safely cleaned its synthetic no-gateway orders, subscription, events, schedules, and user history. The four failures all traced to one cause: HPOS was enabled, while the installed WP Swings subscription remained in the plugin's `wps_subscriptions` post store.
+- Added one shared bounded resolver that discovers candidates from both Woo and post storage, deduplicates them, and then re-authorizes every id through the WP Swings accessor using exact customer ownership and a fixed status allowlist. Invalid user ids or status filters return no access.
+- Trial and paid execution now use the shared resolver. Product, order, seven-day term, paid-through, plan UUID, renewal, cancellation, and provider controls are unchanged.
+- The one-time lifecycle helper was advanced to a new report/fixture generation so the corrected code can be exercised without reusing old results.
+- Local validation passes 60 Node contract suites, 36 PHP behavior suites, focused PHP syntax, release checksums, and `git diff --check`. The revised exact commit still requires one standard Rafter fast scan, followed by a staging redeploy and hosted 41/41 lifecycle rerun.
+
 ## 2026-11-29 — Live blocker recheck and Directory device foundation
 
 - Reopened StartHost ticket `898665003` read-only. The latest staff message says only that a developer was asked to investigate; it does not report a StackProtect rule change, scheduler/PHP-mail restoration, whitelist/clean scan, cache repair, or database/PHP-worker root cause. No duplicate support message was sent.
