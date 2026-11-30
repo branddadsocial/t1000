@@ -15,7 +15,7 @@
 
 ## 2026-11-30 Directory specialized results and Event acceptance
 
-- A live Events location selection currently returns to the custom `all-listings` section template, which replaces the Directorist archive with the original location gate. The additive default-off `0.1.0` router is implemented, checksum-pinned, and locally tested; it remains undeployed until the frozen standard Rafter scan and rollback-safe Directory staging/mobile acceptance.
+- A live Events location selection currently returns to the custom `all-listings` section template, which replaces the Directorist archive with the original location gate. The additive default-off `0.1.0` router is implemented, checksum-pinned, locally tested, and included in final Rafter scan `5b226d14-5416-4063-a49c-335c4a12eb22` with 0 errors. It remains undeployed because safe activation requires a backed-up Directory host configuration change plus rollback-controlled desktop/mobile acceptance; do not edit `wp-config.php` blindly.
 - The authoritative native Event ticket URL form input is now confirmed as `custom-url`. A public external-ticket CTA is intentionally not guessed into production because no real published Event record containing that field was available for end-to-end proof. Create one owner-authorized staging fixture, prove Events-type association and HTTPS/disclosure behavior, then activate it after the security gate.
 - Free RSVP still requires transactional email readiness, privacy/retention/export/check-in acceptance, and organizer isolation. Paid tickets/deposits/payouts still require approved Stripe Connect, fee, country, tax, refund/dispute, and test-lifecycle decisions.
 

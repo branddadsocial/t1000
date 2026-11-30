@@ -27,7 +27,8 @@
 - [ ] Run final standard Rafter; then stage owner A/B, attendee A/B, nonce/auth, 8 KB bound, rate, last-seat race, persistence failure, cancel/rebook, checked-in cancellation denial, privacy/cache, 320/375/390/430, accessibility, logs, and rollback tests before enabling.
 - [x] Reproduce the specialized-section location bug: `all-listings` retains the landing gate after valid `in_loc`, while the existing `search-result` path renders Directorist archive output.
 - [x] Implement default-off same-origin section-results router `0.1.0` with exact section/location allowlists, optional bounded keyword/category/referral preservation, no writes/fetches, and focused tests.
-- [ ] Include router `0.1.0` in the frozen standard Rafter scan, then prove Events/Jobs/Classifieds location-only, keyword, empty, back/forward, and 320/375/390/430 mobile behavior on Directory staging before production activation.
+- [x] Include router `0.1.0` in the exact final standard Rafter revision; scan `5b226d14-5416-4063-a49c-335c4a12eb22` returned 0 errors.
+- [ ] Upload the unchanged router, enable only its reviewed constant through a backed-up host configuration, then prove Events/Jobs/Classifieds location-only, keyword, empty, back/forward, and 320/375/390/430 mobile behavior before retaining production activation.
 
 - [x] Crawl real internal destinations from ten core Social/Directory entry pages: 192/192 pass, with no unexpected final host.
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.
