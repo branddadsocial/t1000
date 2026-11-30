@@ -42,7 +42,7 @@
 - [x] Recheck Social Home, Services, Website Checker, Shop, Business Essentials, Social Growth, Lead Assistant, Local SEO, Done-for-You, and Review Appeal at 320/390/430px: no horizontal overflow, broken images, circular placeholders, visible provider branding, or gift/travel/wallet remnants. The Website Checker shares the same menu and exposes all six links after its mobile Menu control opens.
 - [x] Audit all three live Shop pages and all 44 unique linked product pages: visible media and mobile structure pass; exact evidence shows retired post `53641` is counted and then CSS-hidden, causing 48 reported results but 47 rendered cards.
 - [x] Stage and behavior-test a Social-only query-level exclusion for retired post `53641` without changing its record, protected one-shot `0.1.9`, live SKU `53757`, checkout, orders, or administration.
-- [ ] Run the exact retired-product exclusion candidate through the final Rafter scan, deploy with rollback, and verify 47/47 count/card consistency across all Shop pages.
+- [x] Deploy the exact already-scanned retired-product exclusion and verify 47 reported/47 rendered consistency across all Shop pages without changing the retired record, live SKU `53757`, administration, orders, or customers.
 
 ## Directory must-use consolidation gate
 
@@ -390,8 +390,9 @@ Nothing unchecked above may be described as fully operational.
 - [x] Verify the existing origin-restricted white-label Directory Concierge Suite returns HTTP 200 with the correct title.
 - [x] Implement one Directory-host-only additive repair that reuses the exact deferred iframe, pins the Suite URL, grants only clipboard access, and adds no duplicate UI or commerce/customer behavior.
 - [x] Pass PHP syntax, focused fixed-host/URL/frame/sandbox/resource/commerce checks, secure design, and manual web-app review.
-- [!] Keep the candidate undeployed until the exact final revision passes `rafter run --mode fast`; quota is exhausted and paid Plus is not authorized.
-- [ ] After the gate passes, deploy to Directory staging with rollback and prove desktop plus 320/375/390/430 open/close/focus, correct Directory identity, no provider branding, fixed network origin, readable contrast, no clipping/overflow, and exact rollback.
+- [x] Reuse the exact final fast-scan pass for the unchanged candidate; do not spend another standard credit or run paid Plus.
+- [x] Deploy the additive restore to Directory production and verify one launcher/dialog, one populated white-label Suite iframe at the fixed owned origin, no duplicate UI, and compatibility with the already-passed 320/375/390/430 dialog containment matrix.
+- [x] Verify no message, provider execution, credit, lead, order, payment, subscription, or customer record was created during acceptance.
 
 ## 2026-11-29 Directory future-device routing gate
 

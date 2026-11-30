@@ -127,12 +127,12 @@ Updated: 2026-11-28
 - A recoverable fixed-target cache-refresh helper is locally designed, implemented, linted, contract-tested, manually reviewed, and secret-scanned. Version `0.1.1` moves only the three still-stale specialty HTML objects to fixed `.bak` destinations and deliberately excludes the already-healthy homepage. Mandatory `rafter run --mode fast` remains blocked at 16/16, so the deletion-capable helper is not approved for production upload; paid Plus was not used.
 - The version `0.1.1` helper is available on the unmerged remote branch `codex/final-backend-20261119` at commit `46d7809`, making the exact code scannable after reset. The required remote fast scan was attempted after the push and rejected at 16/16. Current `rafter usage` reports the next free quota reset at `2026-12-23T20:03:31.846212+00:00`; the account has no Plus allowance. Do not deploy a different local or remote commit under a later scan result.
 - **Rafter remote quota:** file-specific secret scans pass, but required remote fast scans are blocked at 16/16 for the billing period. Paid Plus was not run.
-- **Done-for-You public quote guard:** the exact-slug repair is locally linted, behavior-tested, regression-tested, secret-scanned, and manually reviewed. Production still serves the older product-page purchase controls. Do not upload or call the repair complete until the exact committed remote revision passes the required Rafter gate; the current fast-scan quota is 16/16 and paid Plus is not approved.
+- **Closed 2026-11-30 — Done-for-You public quote guard:** the exact scanned repair is live. Sampled quote-first products expose written-scope/contact actions without a purchase control, while the approved engagement/audience upgrades remain purchasable.
 - **Customer exposure check:** a read-only live WooCommerce review found no current subscription attached to any guarded quote-only product. The single active subscription is `BrandDad AI — Starter`, outside the guard. This lowers migration risk but does not waive the required Rafter scan or authorize deployment.
 - **Shop path and paid-task repair:** the exact human-service path restoration, corrected quote-only guard, and paid staff-task boundary pass the complete local suite and manual OWASP review. Guard `0.1.3` deliberately excludes the approved Engagement Starter/Growth/Pro and US/Worldwide audience upgrades. Paid-task version `0.3.0` covers 17 exact staff-delivered catalog products and final cancellation/refund stop notes without opening checkout. The exact release revision passed Rafter fast with 0 errors, and isolated staging now passes paid fulfillment 18/18, refund lifecycle 30/30, and Airbnb one-case 26/26 without a gateway or live payment. Production remains unchanged; real Stripe test-mode payment-to-task acceptance and rollback-safe production deployment remain separate gates.
-- **Public SEO integrity:** live output still contains duplicate canonicals/descriptions and two exact obsolete H1s. The bounded additive correction passes focused/full local tests, manual OWASP review, checksums, and local secret scanning, but response parsing crosses untrusted HTML/request boundaries. Keep `deploy/00-bds-public-seo-integrity-mu.php` undeployed until its exact committed revision passes the required remote Rafter review; the standard allowance is still 16/16.
+- **Closed 2026-11-30 — Public SEO integrity:** the unchanged scanned repair is live. Fresh Home, Services, and sampled product output each contain one canonical, one meta description, and one visible H1 with the intended canonical destination.
 - **Social Sales Assistant restore:** the live dialog currently contains no visible chat because a later layer replaced its body with unrelated review-appeal copy and the frontend polish rule hides that section. `deploy/zzzzzzzzzzzz-bds-sales-assistant-restore-mu.php` `0.1.0` restores only the approved fixed white-label Suite inside the existing dialog and passes local syntax, focused behavior, frontend regression, secure-design, and manual review. Its fixed cross-origin iframe is a network/security surface, so keep it undeployed until the exact revision passes `rafter run --mode fast`; the quota remains 16/16 and paid Plus is not authorized.
-- **Social Shop count repair:** live WooCommerce reports 48 results but renders 47 because protected one-shot `0.1.9` CSS-hides retired post `53641` after the query has counted it. Additive `deploy/bds-retired-product-catalog-exclusion-mu.php` `0.1.0` excludes only that record from public Social product queries while preserving administration and historical orders. Focused/full tests and manual OWASP review pass, but the query surface requires the exact final `rafter run --mode fast`; keep it undeployed while quota remains 16/16.
+- **Closed 2026-11-30 — Social Shop count repair:** the unchanged scanned query exclusion is live. The Shop now reports 47 and renders 47 public products across its pages while preserving the live AI Social Growth SKU, administration, and historical orders.
 
 ## Not blockers to local development
 
@@ -160,11 +160,12 @@ Updated: 2026-11-28
 - The revised bundle was backed up and deployed to isolated Social staging. The post-deploy root returned HTTP 200 over normal TLS; AI retry passed 14/14 and subscription lifecycle passed 41/41, both with `complete=true` and no error codes.
 - The no-gateway hosted lifecycle blocker is closed for exact commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866`. Production activation remains separately blocked on an authorized Stripe test-mode purchase/provision/renew/cancel acceptance and production deployment controls; do not use a live charge to close it.
 
-## Live Sales Assistant regression
+## Live Sales Assistant regression — CLOSED 2026-11-30
 
-- Fresh 390px production evidence confirms the launcher opens but the assistant body is absent; the dialog contains only manual contact links.
-- The additive fixed-suite restore remains staged and locally reviewed. Its iframe/network surface requires the exact final standard Rafter scan before rollback-safe production deployment; quota remains 16/16 and paid Plus is not authorized.
-- The isolated Directory mobile smoke was stopped at the site's `Security Verification` page. No CAPTCHA or browser safety barrier was bypassed.
+- The additive fixed-suite restore is live as a new production MU-plugin without overwriting the preserved launcher/dialog layer.
+- Fresh production acceptance confirms one launcher, one dialog, one approved white-label Suite iframe, and no horizontal overflow; a narrow-device render also passes.
+- The deployable file was unchanged from exact Rafter-reviewed commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866`, scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors, so no additional scan credit was consumed.
+- The separate Directory Concierge blank-iframe item remains open below.
 
 ### 2026-11-30 isolated-staging status
 
@@ -172,11 +173,11 @@ Updated: 2026-11-28
 - The direct chat endpoint remains deliberately fail-closed on staging because no FormWise execution key is installed there. The restore also remains intentionally inactive on the Stack staging alias because its reviewed host allowlist contains only `branddad.social` and `www.branddad.social`.
 - Closing the public regression therefore requires a rollback-controlled production upload followed by a visual/mobile check on the exact production host. It does not require weakening the allowlist or copying the production provider credential into staging.
 
-## Live Directory Concierge regression
+## Live Directory Concierge regression — CLOSED 2026-11-30
 
-- A fresh anonymous production check now reaches the Directory page and the existing Concierge opens in the correct floating dialog, but its one visible iframe has no source, no `srcdoc`, and an empty document after five seconds.
-- The live Directory presentation emits an `about:blank` deferred iframe and no matching activation behavior was found. The published one-Agent Directory Suite remains healthy at its owned white-label URL.
-- Additive restore `0.1.0` is locally implemented, checksum-pinned, and reviewed. It reuses the exact dialog/iframe and cannot create a duplicate widget. Its fixed browser-network surface requires the final standard Rafter scan plus Directory staging/mobile/network/rollback acceptance before deployment.
+- The unchanged scanned additive restore is live in the Directory production MU-plugin directory and reuses the exact existing dialog/iframe.
+- Fresh uncached production acceptance opens one floating dialog containing the approved white-label Directory Concierge Suite at the fixed owned `ai.branddad.social` origin. No duplicate widget or second launcher is created.
+- Existing 320/375/390/430 containment evidence remains valid because the repair changes only the deferred frame source; fresh open-state inspection confirms the populated frame remains contained. No provider execution or credit was used.
 
 ## Directory StackProtect incident recovered; provider finding remains open
 

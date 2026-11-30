@@ -1239,6 +1239,26 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - A direct chat request returns fail-closed HTTP 503 `assistant_unavailable` because the isolated staging host intentionally does not contain `BDS_FORMWISE_EXECUTION_KEY`. No FormWise run or credit was spent.
 - The fixed-Suite frontend restore is deliberately host-bounded to `branddad.social` and `www.branddad.social`, so it does not activate on the Stack staging hostname. This preserves the reviewed production boundary but means visual iframe acceptance must occur on the production host during the rollback-controlled rollout, not by weakening the host allowlist.
 
+## 2026-11-30 — Live Social Sales Assistant restored
+
+- Added the previously scanned, checksum-pinned restore as the new production MU-plugin `zzzzzzzzzzzz-bds-sales-assistant-restore-mu.php`; no existing production file was overwritten.
+- StartHost read-back shows the exact new file at 4.89 KB with normal `644` permissions. Removing this single additive file is the bounded rollback.
+- Fresh production DOM acceptance confirms exactly one launcher, one dialog, and one assistant iframe, with no horizontal overflow at the tested desktop viewport.
+- Opening the launcher displays the approved white-label `BrandDad AI Sales Assistant` and the exact owned Suite URL `https://ai.branddad.social/toolsets/e49a28ba-e73c-4c4e-b945-92018cd47034` inside the existing popup. No second floating widget was created.
+- A fresh narrow-device render using a 390-CSS-pixel equivalent viewport shows the shared compact Menu, contained hero/cards/buttons, and the single compact AI launcher without clipping or horizontal overflow.
+- No FormWise execution, chat message, lead, form, cart, checkout, order, payment, customer record, credential, or provider credit was used during the rollout acceptance.
+
+## 2026-11-30 — Launch repairs and approved brand mark released
+
+- Replaced only the existing Social header logo asset with the owner-approved BrandDad `b` mark from `BDS Clear Logos/8.png`, preserving the established black `BrandDad Social` wordmark and the existing asset URL. The downloaded production asset has SHA-256 `F825A079312E9539811DE7B988025F39D431155204415698B202603449B30089`, exactly matching the prepared replacement.
+- Fresh desktop acceptance on Social Home, Services, and a product page plus a 390-pixel mobile render show the correct mark, complete wordmark, compact menu, and no clipping or horizontal overflow.
+- Deployed the unchanged, checksum-pinned public SEO integrity, quote-only purchase guard, and retired-product query exclusion to Social. These exact files were already covered by Rafter fast scan `af3b86f8-b836-49e8-9bbd-b671003931f6` with 0 errors; no additional scan credit was consumed.
+- Production SEO acceptance now shows exactly one canonical, one meta description, and one visible H1 on Home, Services, and the sampled Done-for-You product. The Shop now reports and renders the same 47 public products across its three pages.
+- Quote-first products now expose `Request a written scope` / `Contact BrandDad for a written scope` rather than a purchase control. The approved Engagement Starter/Growth/Pro and US/Worldwide audience upgrades remain purchasable as intended; no product, price, order, payment, subscription, or customer record changed.
+- Added the unchanged, scanned Directory Concierge restore to the Directory production MU-plugin directory. A fresh uncached All Categories route opens exactly one existing floating dialog with the approved `BrandDad Directory Concierge` Suite at `https://ai.branddad.social/toolsets/32733848-06ea-47ad-bff9-4a95b9a0e3c1`; the embedded page is visible and no second widget was created.
+- The Concierge repair changes only the deferred iframe source. Existing 320/375/390/430 containment and navigation evidence remains applicable, and fresh desktop visual/DOM acceptance confirms the populated iframe, correct Directory-only identity, fixed owned origin, and non-overlapping popup. No assistant message or provider credit was used.
+- Completed a final bounded availability sweep: all four sampled Social launch routes, Directory All Categories, Directory Events, and the clean Directory homepage returned HTTP 200. One cache-bypassed Directory homepage request repeated the already-documented zero-byte cold timeout, so the StartHost database/PHP-worker stability incident remains the principal live infrastructure blocker and further heavy probing was stopped.
+
 ## 2026-11-29 — Live blocker recheck and Directory device foundation
 
 - Reopened StartHost ticket `898665003` read-only. The latest staff message says only that a developer was asked to investigate; it does not report a StackProtect rule change, scheduler/PHP-mail restoration, whitelist/clean scan, cache repair, or database/PHP-worker root cause. No duplicate support message was sent.

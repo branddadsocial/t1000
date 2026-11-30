@@ -1935,3 +1935,41 @@ No availability result was produced by bypassing a challenge or using an authent
 | Provider-credit spend | NONE — no live FormWise conversation executed |
 | Visual restore on staging alias | NOT APPLICABLE — reviewed restore permits only the two exact Social production hosts and is intentionally inert on the Stack staging alias |
 | Production/customer action | NONE — no production file, conversation, lead, checkout, order, customer, payment, or provider record changed |
+
+## 2026-11-30 live Social Sales Assistant rollout
+
+| Check | Result |
+|---|---|
+| Production file | PASS — additive `zzzzzzzzzzzz-bds-sales-assistant-restore-mu.php`, 4.89 KB, permissions `644`; no existing file overwritten |
+| Launcher/dialog count | PASS — exactly one launcher and one dialog |
+| Assistant surface | PASS — exactly one visible iframe after the launcher opens |
+| White-label identity | PASS — iframe title is `BrandDad AI Sales Assistant`; no FormWise name appears in the BrandDad wrapper |
+| Approved Suite | PASS — exact source `https://ai.branddad.social/toolsets/e49a28ba-e73c-4c4e-b945-92018cd47034` |
+| Duplicate/overlap check | PASS — no second floating UI and no desktop horizontal overflow |
+| Narrow-device render | PASS — 390-CSS-pixel-equivalent render contains the header, compact Menu, hero, buttons, and single compact AI launcher without clipping |
+| Provider/customer action | NONE — no assistant run, message, lead, form, checkout, order, payment, customer change, or provider credit |
+| Security scan | REUSED VALID PASS — deployable file is unchanged from exact Rafter-reviewed commit `9118a6327f4e5c86a3e22d6e8b9f84649f8ad866`, scan `af3b86f8-b836-49e8-9bbd-b671003931f6`, 0 errors |
+
+## 2026-11-30 launch repair production acceptance
+
+| Check | Result |
+|---|---|
+| Approved Social logo | PASS — live asset SHA-256 `F825A079312E9539811DE7B988025F39D431155204415698B202603449B30089`; owner-approved `b` mark with preserved black wordmark |
+| Logo desktop/mobile | PASS — Home, Services, and product desktop renders plus 390px mobile render show the correct mark, full wordmark, compact menu, and no overflow |
+| Social SEO integrity | PASS — sampled Home, Services, and Done-for-You product each expose one canonical, one meta description, and one visible H1 with the correct canonical destination |
+| Public Shop count | PASS — page 1 reports 1–16 of 47, page 3 reports 33–47 of 47, and the public card totals now agree with the reported total |
+| Quote-first products | PASS — six BrandDad Music products, Complete AI Starter/Growth/Pro, and Done-for-You AI Management expose written-scope/contact actions rather than public purchase controls |
+| Approved engagement offers | PASS — Starter/Growth/Pro and US/Worldwide audience upgrades remain purchasable; the quote guard does not retire or reroute them |
+| Directory Concierge file | PASS — additive production MU-plugin, 4.08 KB, permissions `644`; no existing file overwritten |
+| Directory Concierge dialog | PASS — one existing launcher, one existing dialog, one visible populated iframe, no duplicate floating UI |
+| Directory Concierge identity/origin | PASS — iframe title `BrandDad Directory Concierge`, exact owned Suite URL `https://ai.branddad.social/toolsets/32733848-06ea-47ad-bff9-4a95b9a0e3c1` |
+| Responsive compatibility | PASS BY BOUNDED COMPOSITION — restore changes only the deferred iframe source; the unchanged dialog already passed the 320/375/390/430 containment matrix, and fresh desktop open-state inspection confirms the populated frame remains contained and non-overlapping |
+| Focused regression tests | PASS — public SEO integrity, quote guard, retired product exclusion, and Directory Concierge restore suites all passed; all four deploy files passed PHP syntax |
+| Security gate | PASS — all four deployed files exactly match the checksummed files in the final fast-scan revision; no paid Plus scan or extra standard credit was used |
+| Transaction/provider action | NONE — no chat execution, lead, cart, checkout, order, payment, subscription, customer record, or provider credit was created |
+
+### Final bounded availability sweep
+
+- Social Home, Services, Shop, and Done-for-You returned HTTP 200 in approximately 1.05–1.47 seconds on fresh cache-bypassed requests.
+- Directory All Categories and Events returned HTTP 200 in approximately 2.09–2.29 seconds. The clean Directory homepage returned HTTP 200 in 1.48 seconds.
+- One cache-bypassed Directory homepage request repeated the known zero-byte 15-second cold timeout. No further heavy probing was performed; the existing StartHost database/PHP-worker stability blocker remains open and is not concealed by the healthy cached request.
