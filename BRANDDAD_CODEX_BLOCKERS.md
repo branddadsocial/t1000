@@ -135,4 +135,5 @@ Updated: 2026-11-28
 
 - Anonymous Directory Home, All Categories, and Restaurants category checks receive HTTP 401 before WordPress, with `x-stackprotect-id`, `noindex,nofollow`, and a `Security Verification` page. A separate external fetch received 403 for Home.
 - This is host/WAF behavior and cannot be corrected safely in the WordPress release without provider evidence. It is a launch blocker for public discovery and indexing.
-- The exact narrow support request is prepared in `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md`. It is unsent; sending external communication requires action-time confirmation.
+- The exact narrow support request in `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` was sent through authenticated ticket `898665003` at 02:04:28 on 2026-11-30. The ticket is `Awaiting Staff Reply`.
+- Await StartHost's rule/threshold finding and bounded public-route remediation before treating Directory anonymous access or indexing as production-ready. Do not bypass the security challenge or weaken sensitive-route protection as a workaround.

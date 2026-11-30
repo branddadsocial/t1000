@@ -1,5 +1,7 @@
 # StartHost request — public Directory blocked by StackProtect
 
+Status: **SENT** through authenticated StartHost ticket `898665003` on 2026-11-30 at 02:04:28 (ticket time). The ticket read-back shows this exact message and is now **Awaiting Staff Reply**.
+
 Subject: Public BrandDad Directory URLs return 401 Security Verification
 
 Hello StartHost team,

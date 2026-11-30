@@ -1025,7 +1025,8 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - The Directory response is issued before WordPress by StartHost/StackProtect and includes `x-stackprotect-id`, a short-lived `__Host-stackprotect_state` cookie, `x-robots-tag: noindex, nofollow`, and the HTML title `Security Verification`.
 - A separate external fetch returned 403 for Directory Home; its cached copy of the Restaurants page shows that the content itself existed previously.
 - No challenge, CAPTCHA, browser warning, login, cookie, or security control was bypassed.
-- Prepared `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` with a narrow request to preserve sensitive-route protection while restoring ordinary anonymous/indexable public pages. It has not been sent.
+- Sent the confirmed `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` request through authenticated StartHost ticket `898665003` at 02:04:28 on 2026-11-30. Ticket read-back contains the exact StackProtect id and bounded request, and the ticket changed to `Awaiting Staff Reply`.
+- The request preserves admin/login/checkout/account/form and abusive-traffic protections; it asks only for public Directory routes to stop receiving a blanket 401/noindex response. No billing, DNS, WordPress data, customer account, or Social-site change was authorized or performed.
 
 ## 2026-11-30 — Live website-checker/product reconciliation
 
