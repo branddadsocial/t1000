@@ -5,7 +5,7 @@ const design = fs.readFileSync(new URL('../BRANDDAD_SEO_MANAGER_SECURE_DESIGN.md
 const auditFunction = source.slice(source.indexOf('function bds_seoim_audit'), source.indexOf('function bds_seoim_url_hash'));
 
 const checks = [
-  ['version and six private data stores exist', /BDS_SEOIM_VERSION', '0\.1\.0'/.test(source) && /bds_seo_(sites|urls|links|metrics|jobs|audit)/.test(source)],
+  ['version and six private data stores exist', /BDS_SEOIM_VERSION', '0\.1\.1'/.test(source) && /bds_seo_(sites|urls|links|metrics|jobs|audit)/.test(source)],
   ['canonical host is derived from home_url', /wp_parse_url\( home_url\( '\/' \), PHP_URL_HOST \)/.test(source)],
   ['public URL policy rejects credentials, IP literals, and nonstandard ports', /isset\( \$parts\['user'\] \).*isset\( \$parts\['pass'\] \)/s.test(source) && /FILTER_VALIDATE_IP/.test(source) && /8443/.test(fs.readFileSync(new URL('./seo-intelligence-manager-test.php', import.meta.url), 'utf8'))],
   ['same-host fetch is capped and redirect-free', /limit_response_size'\s*=>\s*BDS_SEOIM_MAX_HTML/.test(source) && /'redirection'\s*=>\s*0/.test(source) && /bds_seoim_safe_public_url\( \$row\['url'\], \$row\['host'\] \)/.test(source)],

@@ -2,18 +2,24 @@
 /**
  * Plugin Name: BrandDad Staging SEO Manager Acceptance
  * Description: Exact-host, one-time database/authz/idempotency acceptance for the SEO Intelligence Manager without provider calls.
- * Version: 0.1.0
+ * Version: 0.1.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_STAGING_SEOIM_VERSION', '0.1.0' );
+define( 'BDS_STAGING_SEOIM_VERSION', '0.1.1' );
 define( 'BDS_STAGING_SEOIM_HOST', 'staging-branddad-social.stackstaging.com' );
-define( 'BDS_STAGING_SEOIM_REPORT', 'bds_staging_seoim_acceptance_v1' );
-define( 'BDS_STAGING_SEOIM_MARKER', 'seoim-acceptance-v1' );
+define( 'BDS_STAGING_SEOIM_REPORT', 'bds_staging_seoim_acceptance_v2' );
+define( 'BDS_STAGING_SEOIM_MARKER', 'seoim-acceptance-v2' );
 
 function bds_staging_seoim_is_host() {
 	return BDS_STAGING_SEOIM_HOST === strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+}
+
+/** Grant only the two pre-existing, exact-marked staging fixtures an entitlement during this acceptance run. */
+function bds_staging_seoim_entitle_fixture( $allowed, $user_id ) {
+	$marker = (string) get_user_meta( absint( $user_id ), '_bds_staging_auth_fixture', true );
+	return in_array( $marker, array( 'a', 'b' ), true ) ? true : (bool) $allowed;
 }
 
 function bds_staging_seoim_checks() {
@@ -87,7 +93,7 @@ function bds_staging_seoim_run() {
 	if ( ! bds_staging_seoim_is_host() || get_option( BDS_STAGING_SEOIM_REPORT, false ) ) {
 		return;
 	}
-	$lock = 'bds_staging_seoim_lock_v1';
+	$lock = 'bds_staging_seoim_lock_v2';
 	if ( ! add_option( $lock, time(), '', false ) ) {
 		if ( absint( get_option( $lock, 0 ) ) >= time() - 300 ) {
 			return;
@@ -101,6 +107,7 @@ function bds_staging_seoim_run() {
 	$errors        = array();
 	$original_user = get_current_user_id();
 	$site_id       = 0;
+	$entitlement_filter_added = false;
 	try {
 		$checks['exact_staging_host'] = bds_staging_seoim_is_host();
 		$checks['dependencies_loaded'] = function_exists( 'bds_seoim_summary' ) && function_exists( 'bds_seoim_enqueue' ) && function_exists( 'bds_seoim_rest_me_summary' );
@@ -141,6 +148,8 @@ function bds_staging_seoim_run() {
 		$wpdb->insert( $tables['urls'], array( 'site_id' => $site_id, 'url_hash' => hash( 'sha256', 'https://seoim-acceptance.invalid/' ), 'url' => 'https://seoim-acceptance.invalid/', 'source_type' => BDS_STAGING_SEOIM_MARKER, 'source_id' => 0, 'content_type' => 'home', 'last_discovered_at' => $now ), array( '%d', '%s', '%s', '%s', '%d', '%s', '%s' ) );
 		$url_id = absint( $wpdb->insert_id );
 
+		add_filter( 'bds_seoim_user_entitled', 'bds_staging_seoim_entitle_fixture', 10, 2 );
+		$entitlement_filter_added = true;
 		wp_set_current_user( $user_a_id );
 		$owner_request = new WP_REST_Request( 'GET', '/branddad/v1/me/seo/summary' );
 		$owner_request->set_param( 'site_id', $site_id );
@@ -168,6 +177,9 @@ function bds_staging_seoim_run() {
 	} catch ( Throwable $throwable ) {
 		$errors[] = $throwable->getMessage();
 	} finally {
+		if ( $entitlement_filter_added ) {
+			remove_filter( 'bds_seoim_user_entitled', 'bds_staging_seoim_entitle_fixture', 10 );
+		}
 		$checks['fixture_records_cleaned'] = ! $site_id || bds_staging_seoim_cleanup( $site_id );
 		wp_set_current_user( $original_user );
 		$checks['current_user_restored'] = get_current_user_id() === $original_user;

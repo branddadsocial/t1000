@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad SEO Intelligence & Indexing Manager
  * Description: Private multi-site SEO inventory, verified search intelligence, safe indexing notifications, and bounded technical monitoring.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: BrandDad Social
  */
 
@@ -12,7 +12,7 @@ if ( defined( 'BDS_SEOIM_VERSION' ) ) {
 	return;
 }
 
-define( 'BDS_SEOIM_VERSION', '0.1.0' );
+define( 'BDS_SEOIM_VERSION', '0.1.1' );
 define( 'BDS_SEOIM_SCHEMA_VERSION', '1' );
 define( 'BDS_SEOIM_MAX_BODY', 8192 );
 define( 'BDS_SEOIM_MAX_HTML', 524288 );
@@ -1576,6 +1576,7 @@ function bds_seoim_news_sitemap_request() {
 	$types = apply_filters( 'bds_seoim_news_post_types', array( 'post' ) );
 	$types = array_values( array_intersect( array_map( 'sanitize_key', (array) $types ), get_post_types( array( 'public' => true ), 'names' ) ) );
 	$posts = get_posts( array( 'post_type' => $types ?: array( 'post' ), 'post_status' => 'publish', 'posts_per_page' => 1000, 'date_query' => array( array( 'after' => '48 hours ago', 'inclusive' => true ) ), 'orderby' => 'date', 'order' => 'DESC', 'no_found_rows' => true ) );
+	status_header( 200 );
 	header( 'Content-Type: application/xml; charset=UTF-8' );
 	header( 'X-Content-Type-Options: nosniff' );
 	header( 'Cache-Control: public, max-age=300' );

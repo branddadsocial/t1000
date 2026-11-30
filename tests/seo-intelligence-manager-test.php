@@ -29,6 +29,9 @@ function seoim_expect( $condition, $message ) {
 
 require dirname( __DIR__ ) . '/deploy/013-bds-seo-intelligence-manager-mu.php';
 
+$seoim_source = file_get_contents( dirname( __DIR__ ) . '/deploy/013-bds-seo-intelligence-manager-mu.php' );
+seoim_expect( false !== strpos( $seoim_source, "status_header( 200 );" ), 'news sitemap explicitly replaces the WordPress 404 status' );
+
 seoim_expect( 'branddad.social' === bds_seoim_host(), 'configured canonical host is used' );
 seoim_expect( bds_seoim_allowed_host(), 'BrandDad Social is allowlisted' );
 seoim_expect( 'https://branddad.social/path?a=1' === bds_seoim_normalize_url( 'https://branddad.social/path?a=1#fragment' ), 'fragment is removed and URL is normalized' );
