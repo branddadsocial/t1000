@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-29 optional Directory membership checkout consent
+
+- `node tests/directory-membership-bridge-contract.mjs`: PASS, including exact-product server-cart scope, default-off optional UI, shared-secret fail-closed behavior, no hidden affirmative value, no-charge/non-marketing copy, fixed consent copy version, and unchanged signed bridge controls.
+- `php -l deploy/bds-directory-membership-bridge-mu.php`: PASS.
+- Full local regression: 49/49 Node contracts, 26/26 PHP behavior tests, and 73/73 recursive deployment PHP lints; zero failures.
+- `node tests/release-checksums-contract.mjs`: PASS with canonical-LF bridge hash `F3320AC591D18F42AF058B122DDD1B18925D43FAFF2F37AD56EAA83E45871DC2`.
+- `git diff --check` and local `rafter secrets .`: PASS; no secret detected. Manual web/API review is recorded in `BRANDDAD_CHECKOUT_CONSENT_SECURE_DESIGN.md`.
+- Remote Rafter and hosted checkout/cross-host acceptance remain required; no secret was invented and no live order, customer, payment, or membership changed.
+
 ## 2026-11-29 Smart Profile owner media kit
 
 - `php tests/directory-smart-profile-links-test.php`: PASS, including authenticated-only route registration, disabled-profile denial, normalized 24-month aggregates, private-field exclusion, exact-listing nonce, CSP, non-outcome wording, and no third-party QR/PDF dependency.

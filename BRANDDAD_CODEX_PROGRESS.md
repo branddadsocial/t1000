@@ -1,5 +1,13 @@
 # BrandDad Codex progress
 
+## 2026-11-29 — Optional free Directory checkout consent
+
+- Upgraded the existing Social-to-Directory membership bridge to `0.2.0` and added the missing classic WooCommerce checkout choice for the exact AI Business Essentials cart.
+- The choice is optional, unchecked, purpose-specific, no-charge, and explicitly does not authorize marketing email or create a public listing. It is hidden when the existing two-host secret is unavailable and is revalidated against the authoritative order plan before consent evidence is saved.
+- Affirmative evidence stores only `yes`, UTC time, and fixed copy version on the order. Paid subscription activation, the signed/replay-safe bridge, same-email account reuse, private subscriber role, and separate listing verification remain unchanged.
+- Focused contract, 49 Node contracts, 26 PHP behavior tests, 73 deployment PHP lints, release checksum verification, `git diff --check`, manual Rafter/OWASP review, and local secret scanning pass.
+- The candidate remains undeployed until the one final standard Rafter scan, authorized shared-secret configuration outside Git, and hosted unchecked/checked/replay/failure plus 320/375/390/430 classic-checkout acceptance. Woo Blocks support is not claimed.
+
 ## 2026-11-29 — Owner-only Smart Profile media kit
 
 - Extended Directory Smart Profile Links to `0.5.0` with an authenticated owner-only, POST-only print-ready media kit for one enabled published listing.

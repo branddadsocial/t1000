@@ -104,7 +104,8 @@
 - [x] Verify Business Essentials checkout at 390px and 320px with no horizontal overflow and usable billing, order review, and Place order controls.
 - [ ] Restore the isolated staging storefront from WooCommerce Coming soon to a private/testable checkout state before using it for payment-lifecycle acceptance; do not expose staging publicly or substitute a production charge.
 - [x] Trial runtime uses authoritative WPS start/end/status fields, a separate 25-credit ledger, and blocks full paid provisioning before renewal.
-- [ ] Cursor checkout displays optional free Directory consent and the signed bridge succeeds/replays safely in staging.
+- [x] Implement exact-product classic-checkout optional free Directory consent locally; keep it unchecked, purpose-specific, no-charge, and separate from marketing permission.
+- [ ] After the final scan and two-host secret setup, prove the consent UI at 320/375/390/430 and the signed bridge unchecked/checked/replay/failure paths in staging.
 - [ ] Safe checkout creates one order/subscription and no duplicate charge.
 - [ ] One active subscription grants exactly one FormWise plan.
 - [ ] First authenticated AI job completes and deducts the correct customer allowance once.
@@ -140,7 +141,8 @@
 - [x] Sales assistant recommends only verified products and server-owned links under per-client/global cost caps in isolated hosted acceptance.
 - [x] Implement private, deduplicated lead capture and verified lifecycle stage backend with separate email consent and bounded retention.
 - [x] Exercise the exact-host sales-lead acceptance harness for origin/rates, validation, deduplication, consent, lifecycle, unsubscribe suppression, fixture-only retention, cleanup, state restoration, and automatic return to disabled (34/34 runtime checks passed).
-- [ ] Connect Cursor's form with mandatory privacy acknowledgment and optional unselected email consent; test origin/rates/deduplication/admin denial/unsubscribe/retention before enabling.
+- [x] Social lead form exposes mandatory privacy acknowledgment and a separate optional unchecked email-consent choice.
+- [ ] Test origin/rates/deduplication/admin denial/authorized sender/unsubscribe/retention before enabling the follow-up worker.
 - [ ] SEO/social/WhatsApp/video/music adapters have provider-specific permissions, costs, retries, and proof.
 - [x] Implement paid-entitlement website availability checks with customer authorization, SSRF controls, bounded queues, actual counters, and no unverified alerts.
 - [ ] Run authorized real-host monitor acceptance across DNS/private-IP rejection/redirect/timeout/manual/daily/plan-loss/URL-change/report cases before enabling.

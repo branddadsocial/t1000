@@ -3,10 +3,17 @@ import process from 'node:process';
 
 const source = fs.readFileSync('deploy/bds-directory-membership-bridge-mu.php', 'utf8');
 const checks = [
-  ['bridge is versioned', /BDS_DIRECTORY_MEMBERSHIP_BRIDGE_VERSION', '0\.1\.1'/.test(source)],
+  ['bridge is versioned', /BDS_DIRECTORY_MEMBERSHIP_BRIDGE_VERSION', '0\.2\.0'/.test(source)],
   ['bridge requires the existing 32-byte shared secret', /strlen\( \$secret \) >= 32/.test(source)],
   ['membership signatures use a protocol-specific derived key', /branddad-directory-membership-v1/.test(source) && /bds_directory_membership_hmac_key\(\)/.test(source)],
   ['only explicit checkout consent is recorded', /bds_directory_membership_consent[\s\S]*array\( '1', 'yes', 'true', 'on' \)/.test(source)],
+  ['consent UI is hooked before submit and remains optional', /woocommerce_review_order_before_submit[\s\S]*bds_directory_membership_render_consent/.test(source) && !/required[^\n]*bds_directory_membership_consent/.test(source)],
+  ['consent UI is exact-product and server-cart scoped', /function bds_directory_membership_cart_eligible[\s\S]*bds_ai_subscription_catalog[\s\S]*'ai-business-essentials' === \$slug/.test(source)],
+  ['consent is unavailable without the shared secret', /function bds_directory_membership_cart_eligible[\s\S]*'' === bds_directory_membership_secret\(\)/.test(source) && /function bds_directory_membership_capture_consent[\s\S]*'' === bds_directory_membership_secret\(\)/.test(source)],
+  ['consent copy states no charge and no marketing enrollment', /adds no charge, and does not enroll me in marketing email/.test(source)],
+  ['consent does not create a public listing', /public business listing is created only if you choose to add or claim one/.test(source)],
+  ['consent evidence stores a fixed copy version', /BDS_DIRECTORY_MEMBERSHIP_CONSENT_COPY_VERSION[\s\S]*_bds_directory_membership_consent_copy/.test(source)],
+  ['no hidden affirmative consent default exists', !/type="hidden"[^>]+name="bds_directory_membership_consent"/.test(source)],
   ['only Business Essentials is eligible', /'ai-business-essentials' !== \( \$plan\['slug'\] \?\? '' \)/.test(source)],
   ['sender is pinned to BrandDad Social', /'branddad\.social' !== bds_directory_membership_host\(\)/.test(source)],
   ['receiver is pinned to the Directory host', /'directory\.branddad\.social' !== bds_directory_membership_host\(\)/.test(source)],

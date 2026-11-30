@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Membership Bridge
  * Description: Consented, signed, idempotent free Directory account provisioning from BrandDad Social checkout.
- * Version: 0.1.1
+ * Version: 0.2.0
  * Author: BrandDad Social
  */
 
@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_DIRECTORY_MEMBERSHIP_BRIDGE_VERSION', '0.1.1' );
+define( 'BDS_DIRECTORY_MEMBERSHIP_BRIDGE_VERSION', '0.2.0' );
+define( 'BDS_DIRECTORY_MEMBERSHIP_CONSENT_COPY_VERSION', 'directory-free-v1' );
 
 function bds_directory_membership_secret() {
 	$secret = defined( 'BDS_ACCOUNT_LINK_SECRET' ) ? trim( (string) BDS_ACCOUNT_LINK_SECRET ) : '';
@@ -27,9 +28,47 @@ function bds_directory_membership_host() {
 	return strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
 }
 
+/** Resolve checkout eligibility from the server-side cart and exact catalog slug. */
+function bds_directory_membership_cart_eligible() {
+	if ( 'branddad.social' !== bds_directory_membership_host() || '' === bds_directory_membership_secret() || ! function_exists( 'WC' ) || ! WC()->cart || ! function_exists( 'bds_ai_subscription_catalog' ) ) {
+		return false;
+	}
+	$catalog = bds_ai_subscription_catalog();
+	$plan    = $catalog['ai-business-essentials'] ?? null;
+	if ( ! is_array( $plan ) || 'customer' !== ( $plan['audience'] ?? '' ) ) {
+		return false;
+	}
+	foreach ( WC()->cart->get_cart() as $item ) {
+		$product_id = ! empty( $item['variation_id'] ) ? absint( $item['variation_id'] ) : absint( $item['product_id'] ?? 0 );
+		$product    = $product_id ? wc_get_product( $product_id ) : false;
+		if ( ! $product ) {
+			continue;
+		}
+		$parent_id = $product->get_parent_id();
+		$slug      = get_post_field( 'post_name', $parent_id ? $parent_id : $product->get_id() );
+		if ( 'ai-business-essentials' === $slug ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** Render one purpose-specific, optional and unchecked checkout choice. */
+function bds_directory_membership_render_consent() {
+	if ( ! bds_directory_membership_cart_eligible() ) {
+		return;
+	}
+	echo '<fieldset class="bds-directory-membership-consent" style="margin:1rem 0;padding:1rem;border:1px solid #d7e2ee;border-radius:12px">';
+	echo '<legend style="padding:0 .35rem;font-weight:700">' . esc_html__( 'Free BrandDad Directory membership', 'branddad' ) . '</legend>';
+	echo '<label style="display:flex;align-items:flex-start;gap:.65rem;line-height:1.45"><input type="checkbox" name="bds_directory_membership_consent" value="yes" style="width:auto;min-width:1.15rem;height:1.15rem;margin-top:.2rem"> <span>' . esc_html__( 'Yes, create or link my free BrandDad Directory account using this checkout email. This is optional, adds no charge, and does not enroll me in marketing email.', 'branddad' ) . '</span></label>';
+	echo '<p style="margin:.65rem 0 0;color:#52606d;font-size:.92rem">' . esc_html__( 'Your Directory account stays free after the AI trial or subscription ends. A public business listing is created only if you choose to add or claim one.', 'branddad' ) . '</p>';
+	echo '</fieldset>';
+}
+add_action( 'woocommerce_review_order_before_submit', 'bds_directory_membership_render_consent', 8 );
+
 /** Capture only an explicit checkbox from an eligible Essentials checkout. */
 function bds_directory_membership_capture_consent( $order, $data ) {
-	if ( ! $order instanceof WC_Order || ! function_exists( 'bds_ai_plan_from_order' ) ) {
+	if ( 'branddad.social' !== bds_directory_membership_host() || '' === bds_directory_membership_secret() || ! $order instanceof WC_Order || ! function_exists( 'bds_ai_plan_from_order' ) ) {
 		return;
 	}
 	$plan = bds_ai_plan_from_order( $order );
@@ -40,6 +79,7 @@ function bds_directory_membership_capture_consent( $order, $data ) {
 	if ( in_array( $value, array( '1', 'yes', 'true', 'on' ), true ) ) {
 		$order->update_meta_data( '_bds_directory_membership_consent', 'yes' );
 		$order->update_meta_data( '_bds_directory_membership_consent_at', gmdate( DATE_ATOM ) );
+		$order->update_meta_data( '_bds_directory_membership_consent_copy', BDS_DIRECTORY_MEMBERSHIP_CONSENT_COPY_VERSION );
 	}
 }
 add_action( 'woocommerce_checkout_create_order', 'bds_directory_membership_capture_consent', 20, 2 );

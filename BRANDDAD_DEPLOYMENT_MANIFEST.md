@@ -6,6 +6,13 @@ Source checksums refreshed: 2026-11-20
 
 This manifest describes the reviewed Codex backend artifacts. It does not authorize a production deployment or activation of paid/external services. Deploy to an isolated WordPress staging environment first. All files target `wp-content/mu-plugins/` unless noted otherwise.
 
+## 2026-11-29 Directory membership consent candidate
+
+- `bds-directory-membership-bridge-mu.php` `0.2.0`; canonical-LF SHA-256 `F3320AC591D18F42AF058B122DDD1B18925D43FAFF2F37AD56EAA83E45871DC2`.
+- Deploy to Social and Directory staging only after the final standard Rafter scan and authorized `BDS_ACCOUNT_LINK_SECRET` setup outside Git on both hosts.
+- On Social staging, verify the exact Business Essentials classic checkout at 320/375/390/430, unchecked checkout, checked checkout, no extra charge, and no marketing-email consent. On Directory staging, verify same-email private subscriber reuse/creation, replay safety, no public listing, and clean failure/retry behavior.
+- Do not add a duplicate Cursor field, invent a shared secret, or claim Woo Blocks support before a separate reviewed integration.
+
 ## Release currency
 
 The current production-only archives are the immutable 2026-11-20 packages documented below. They are built from the exact reviewed files under `deploy/`, contain no staging acceptance helpers, and include package-local SHA-256 manifests. The 2026-11-19 archives remain historical and must not be deployed.

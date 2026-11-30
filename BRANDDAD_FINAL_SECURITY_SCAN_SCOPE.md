@@ -21,6 +21,7 @@ The production set is the 32-file allowlist in `SHA256SUMS.txt`. It includes the
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.
+- Business Essentials optional free-Directory checkout consent and signed membership bridge.
 - Done-for-You official-promotion compatibility hotfix.
 - Done-for-You/retired-product quote guard.
 - Social Sales Assistant fixed-Suite restore.
