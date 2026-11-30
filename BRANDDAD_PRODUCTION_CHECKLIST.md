@@ -2,6 +2,8 @@
 
 ## Public/mobile finalization
 
+- [x] Keep Social's protected navigation links intact while fixing the mobile `details` panel: exact additive guard is live, closed/open states pass at 320/375/390/430, every visible menu target is at least 44 pixels high, and no horizontal overflow or AI-widget overlap remains.
+
 - [x] Implement and locally verify an owner-only print-ready Smart Profile media kit using approved public listing facts and bounded Directory aggregate activity only.
 - [!] Keep Smart Profile `0.5.0` undeployed until the final Rafter scan and hosted owner A/B, anonymous, disabled/draft, cache, print, and 320/390/430 mobile acceptance pass.
 - [x] Stage a reviewed self-hosted Smart Profile QR encoder and browser renderer; exact assets are pinned in `ASSET_SHA256SUMS.txt`, profile URLs stay on-device, and no third-party QR service is called.

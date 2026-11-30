@@ -8,6 +8,12 @@ Source checksums refreshed: 2026-11-20
 
 This manifest describes the reviewed Codex backend artifacts. It does not authorize a production deployment or activation of paid/external services. Deploy to an isolated WordPress staging environment first. All files target `wp-content/mu-plugins/` unless noted otherwise.
 
+## 2026-11-30 Social mobile menu presentation guard
+
+- `011-bds-social-mobile-menu-guard-mu.php` `0.1.0`; canonical SHA-256 `1E66673E3B907ADEEAF0829131270E69BD49722C1B6410EDA4D8E00D1C2B90CA`.
+- Production-installed only on the Social WordPress host. It does not replace protected navigation `0.1.11`, rebuild menus, change URLs, process requests, read customer data, or alter authentication/checkout.
+- Rollback is removal of this one additive file. Live closed/open behavior is accepted at 320/375/390/430 as recorded in `BRANDDAD_CODEX_TEST_RESULTS.md`.
+
 ## 2026-11-29 Directory membership consent candidate
 
 - `bds-directory-membership-bridge-mu.php` `0.2.0`; canonical-LF SHA-256 `F3320AC591D18F42AF058B122DDD1B18925D43FAFF2F37AD56EAA83E45871DC2`.

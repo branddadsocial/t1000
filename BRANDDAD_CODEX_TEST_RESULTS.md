@@ -1,5 +1,14 @@
 # BrandDad Codex test results
 
+## 2026-11-30 — Social mobile menu production acceptance
+
+- `node tests/social-mobile-menu-guard-contract.mjs`: PASS.
+- `php -l deploy/011-bds-social-mobile-menu-guard-mu.php`: PASS.
+- Exact live file: `011-bds-social-mobile-menu-guard-mu.php`, 2.45 KB, mode 0644, canonical SHA-256 `1E66673E3B907ADEEAF0829131270E69BD49722C1B6410EDA4D8E00D1C2B90CA`.
+- Closed-menu acceptance at 320/375/390/430: PASS — guard loaded, native details closed, link panel `display:none`, 44-pixel Menu summary, no horizontal overflow, one 48-pixel AI launcher, and no open AI dialog.
+- Open-menu acceptance at 390: PASS — five exact links, each 270 by 44 pixels, in a bounded 288-pixel panel; no horizontal overflow.
+- Repository regression after the repair: PASS — 63 Node contracts, 36 standalone PHP behavior tests excluding the owner's unrelated dirty customer-hub test, 87 recursive deployment PHP lints, and `git diff --check`.
+
 ## 2026-11-30 — consolidated hosted acceptance and full regression
 
 - Queried every installed exact-host staging acceptance report without using a payment gateway. Nineteen suites are complete: account link 30/30, AI failure 9/9, AI retry 14/14, Airbnb one-case 26/26, authentication 9/9, customer API 17/17, customer inquiries 34/34, Featured billing 28/28, follow-up consent 26/26, lifecycle 12/12, lifecycle boundary 15/15, paid fulfillment 18/18, provider cost 24/24, report stages 10/10, sales assistant 31/31, sales lead 34/34, subscription lifecycle 41/41, website monitoring 27/27, and Woo refund 30/30.

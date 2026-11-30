@@ -1,5 +1,13 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Social mobile navigation production repair
+
+- A live 390-pixel acceptance pass found the protected Social navigation's native mobile `details` control closed while its link panel remained visually expanded. The page did not overflow horizontally, but five 44-pixel navigation rows were occupying the header before the visitor opened the menu.
+- Added a separate Social-host-only presentation guard instead of editing or replacing protected `000-bds-nav-fix-mu.php` `0.1.11`. The guard changes only the closed/open CSS state and leaves every link, destination, referral parameter, account rule, product, and protected navigation file untouched.
+- Published exact source `011-bds-social-mobile-menu-guard-mu.php` `0.1.0` from commit `61edfda3e81a8516eb5b892ebab5fe0840aa41ea`; canonical SHA-256 is `1E66673E3B907ADEEAF0829131270E69BD49722C1B6410EDA4D8E00D1C2B90CA`.
+- Live 320/375/390/430 acceptance now proves a 44-pixel compact Menu summary, a hidden closed panel, no horizontal overflow, one 48-pixel BrandDad AI launcher, and no open assistant dialog. At 390 pixels, opening the native menu produces five 44-pixel touch targets in a bounded 288-pixel panel with no overflow.
+- Full local regression passes 63 Node contracts, 36 standalone PHP behavior tests excluding the owner's unrelated dirty customer-hub test, 87 recursive deployment PHP lints, and `git diff --check`.
+
 ## 2026-11-30 — consolidated non-video launch acceptance
 
 - Reconciled every installed Social staging acceptance endpoint. Nineteen exact-host suites pass completely, including authentication, account linking, tenant isolation, paid-task idempotency, subscription renewal/cancellation/reactivation, refunds, provider-cost accounting, sales recommendations, lead consent, monitoring, AI retry/failure behavior, and cleanup.
