@@ -322,3 +322,14 @@ Do not deploy this branch over newer Cursor public-page files. Merge only the ba
 - A fresh 390 px sweep of all 44 linked product pages confirms the shared compact menu and footer are already consistent. Do not add another menu or footer layer.
 - The six BrandDad Music products and Complete AI Starter/Growth/Pro currently expose a visible `Buy this service` link whose destination is the same product page. These are quote-first products, so the label is misleading even though it does not enter checkout.
 - Do not create a second frontend workaround. The staged `zzzzzz-bds-dfy-quote-guard-mu.php` exact-slug guard is the approved single repair and changes the action to `Request a written scope` after the final security gate. Preserve prices, records, historical orders, and product URLs.
+
+## 2026-11-30 SEO Intelligence frontend handoff
+
+- Backend candidate: `deploy/013-bds-seo-intelligence-manager-mu.php` `0.1.0`. It installs independently on Social and Directory; do not merge their WordPress databases or invent a cross-site secret.
+- Administrator access is initially **Tools → BrandDad SEO**. REST contracts are documented in `BRANDDAD_SEO_MANAGER_API_CONTRACT.md` under `branddad/v1`.
+- Admin UI may consume `/admin/seo/summary`, `/admin/seo/urls`, `/admin/seo/opportunities`, `/admin/seo/controls`, and `/admin/seo/run`; every response is private/no-store and the server requires `manage_options`.
+- Customer UI may consume `/me/seo/sites` and `/me/seo/summary`; the server derives the owner from the WordPress session, requires an eligible existing SEO plan for writes/reports, permits at most five sites, and never returns provider configuration.
+- Display unknown indexing state as **Unknown**, never as **Not indexed**. Search metrics must preserve their verified Google Search Console source. Do not invent search volume, difficulty, traffic, rankings, backlinks, conversions, or provider status.
+- Customer site connection requires an explicit `authorization_confirmed: true` acknowledgment and supports `monitor` or `recommend` only. Do not add CMS-password fields or promise automatic fixes; a future write connector needs separate secure design and rollback.
+- Public news sitemap is `/branddad-news-sitemap.xml`. Do not add another news sitemap or overwrite WordPress core `/wp-sitemap.xml`.
+- Keep provider readiness visible and honest: Google/IndexNow/WarpIndex/Ranklytics remain not configured until the corresponding verified authorization/adapter exists.

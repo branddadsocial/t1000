@@ -412,3 +412,17 @@ Nothing unchecked above may be described as fully operational.
 - [!] Keep the candidate undeployed until the final Rafter fast pass and rollback-safe Directory staging acceptance.
 - [ ] After the scan, prove active/inactive/reassigned/invalid token behavior, owner A/B isolation, aggregate tap bounds, mobile redirect, error logs, and rollback on Directory staging.
 - [ ] Keep NFC/QR hardware off sale until a supplier/contract, compatible physical samples, encoding procedure, landed cost, returns, replacement workflow, and one fulfilled test order are separately approved and verified.
+
+## 2026-11-30 SEO Intelligence release gate
+
+- [x] Audit existing SEO, sitemap, monitoring, analytics, product, provider, and two-install boundaries.
+- [x] Complete secure design, API contract, private schema, authz, SSRF controls, budgets, queues, schedules, retention, and reversible pause controls.
+- [x] Implement fail-closed Search Console, URL Inspection, sitemap-status/optional-submit, and IndexNow adapters without the restricted Google Indexing API.
+- [x] Implement verified-data opportunity logic, editorial fingerprints, local link graph, client owner scope, entitlement checks, and recurring bounded monitoring.
+- [x] Pin core and staging helper canonical-LF checksums; exclude the helper from production manifest.
+- [ ] Run the single standard Rafter scan on the exact clean committed revision; do not use paid Plus.
+- [ ] Upload exact core + helper to isolated Social staging and record the boolean acceptance report, REST authz, tables, schedules, news sitemap, normal site smoke, error log, and exact rollback.
+- [ ] Configure no provider during structural acceptance; prove zero provider call and zero external charge.
+- [ ] After acceptance, deploy core only to Social and Directory independently with exact-file/database backups and verify each local dashboard.
+- [ ] Verify Search Console property/OAuth and IndexNow ownership before enabling provider calls; verify WarpIndex/Ranklytics documentation before adding their adapters.
+- [ ] Keep automatic remote customer-site fixes disabled until a separately reviewed scoped/revocable CMS connector and rollback acceptance exist.

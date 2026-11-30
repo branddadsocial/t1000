@@ -1,5 +1,18 @@
 # BrandDad Codex test results
 
+## 2026-11-30 — hosted paid receipt acceptance and production smoke
+
+| Check | Result |
+|---|---|
+| Hosted staging acceptance | PASS — HTTP 200, `complete=true`, all 17 boolean checks true, no error codes |
+| Authorization | PASS — paid exact owner and temporary shop manager allowed; foreign owner, unpaid owner, logged-out, and invalid nonce denied |
+| Financial isolation | PASS — synthetic local Woo fixtures only; no gateway, card, charge, provider, email, or customer order |
+| Cleanup | PASS — marked product/orders removed and temporary capability restored in `finally` |
+| Production bytes | PASS — exact SHA-256 `48C2513354C33C39EBC9B8DA429174BC54BB75CCE0B786B22B995143AC7A2FB9` uploaded |
+| Production denial | PASS — anonymous invalid receipt request returns 404 |
+| Production smoke | PASS — Home, Services, Shop, Cart, account handoff, and REST index behaved as expected |
+| Standard security scan | PASS WITH TRIAGED NON-ERROR FINDINGS — `d5d4e236-8551-45c4-9282-b2d997e0ae3d`; no new receipt/harness issue |
+
 ## 2026-11-30 — paid-order receipt release candidate
 
 - Added a Social-only `Download receipt` action for paid WooCommerce orders. Authorization is rechecked server-side against the authenticated exact owner or `manage_woocommerce`, paid state, and an order-bound nonce.
@@ -2030,3 +2043,19 @@ No availability result was produced by bypassing a challenge or using an authent
 | Elite checkout | PASS — HTTP 200; existing `$49/month` pricing remains |
 | Historical/customer data | PASS BY NON-MUTATION — no product, order, price, entitlement, user, subscription, payment, or accounting record is read or changed by the guard |
 | Rollback | PASS BY BOUNDARY — remove the single additive file; no database rollback is required |
+
+## 2026-11-30 SEO Intelligence & Indexing Manager local candidate
+
+| Check | Result |
+|---|---|
+| Core PHP syntax | PASS — `013-bds-seo-intelligence-manager-mu.php` |
+| Focused behavior | PASS — URL normalization, credential/IP/port denial, parser bounds, same-origin links, technical issue codes, fail-closed providers, publication hook |
+| Core static contract | PASS — 24/24 including authz, SSRF, fixed providers, budgets, schedules, tenant scope, entitlement, news sitemap, controls, and no JAP reference |
+| Staging helper syntax | PASS — `bds-000-staging-seo-manager-acceptance-mu.php` |
+| Staging helper contract | PASS — 11/11 including exact host, fixed fixtures, no provider/worker call, exact cleanup, and minimized report |
+| Complete local regression | PASS — 67/67 Node contracts, 38/38 PHP behavior tests excluding the unrelated dirty Cursor-owned customer-hub test, 85/85 deploy PHP lints, and `git diff --check` |
+| Local secret review | PASS — `rafter secrets .` detected no secret; the known Betterleaks output-version warning remains informational |
+| Canonical checksums | PASS — core `F372BD5635FFE84DE2A792D44955CE38BBF35634440C4F52F75864D7BFB184EE`; helper `69763BEF70CFD64788B981B948F065FD878FB28719323D1D04C17D84F246D446` |
+| Hosted WordPress acceptance | PENDING — isolated staging only after the exact committed revision passes the single standard Rafter scan |
+| Live provider execution | NOT RUN — credentials/site ownership are not verified; no provider charge or quota was consumed |
+| Production deployment | NOT YET CLAIMED — requires hosted acceptance, rollback verification, then exact core-only deployment to each independent install |

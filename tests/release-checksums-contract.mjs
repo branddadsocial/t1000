@@ -76,6 +76,8 @@ assert.match(stagingRows, /bds-customer-status-api-mu\.php/);
 assert.match(stagingRows, /bds-000-staging-admin-storefront-access-mu\.php/);
 assert.match(stagingRows, /bds-000-staging-subscription-lifecycle-acceptance-mu\.php/);
 assert.match(stagingRows, /bds-000-staging-report-stages-acceptance-mu\.php/);
+assert.match(stagingRows, /013-bds-seo-intelligence-manager-mu\.php/);
+assert.match(stagingRows, /bds-000-staging-seo-manager-acceptance-mu\.php/);
 assert.match(productionRows, /00-bds-directory-import-retirement-guard-mu\.php/);
 assert.match(productionRows, /000-bds-directory-preloader-release-mu\.php/);
 assert.match(productionRows, /000-bds-directory-smart-profile-links-mu\.php/);
@@ -89,12 +91,18 @@ assert.match(productionRows, /006-bds-video-editor-projects-mu\.php/);
   assert.match(productionRows, /010-bds-directory-free-listing-guard-mu\.php/);
 assert.match(productionRows, /001-bds-directory-device-router-mu\.php/);
 assert.match(productionRows, /002-bds-directory-social-analytics-mu\.php/);
+assert.match(productionRows, /013-bds-seo-intelligence-manager-mu\.php/);
 assert.match(productionRows, /zzzzz-bds-dfy-official-promotion-hotfix-mu\.php/);
 assert.match(productionRows, /bds-retired-product-catalog-exclusion-mu\.php/);
 assert.doesNotMatch(
 	productionRows,
   /bds-000-staging-report-stages-acceptance-mu\.php/,
   'staging-only acceptance helper must not enter the production checksum manifest',
+);
+assert.doesNotMatch(
+  productionRows,
+  /bds-000-staging-seo-manager-acceptance-mu\.php/,
+  'SEO staging-only acceptance helper must not enter the production checksum manifest',
 );
 assert.doesNotMatch(productionRows, /bds-000-staging-[a-z0-9-]+\.php/, 'staging-only helper must not enter the production checksum manifest');
 

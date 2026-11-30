@@ -101,3 +101,12 @@ One final standard fast scan may be run only after:
 - The other five findings are the same centralized Smart Profile nonce warnings, intentional owner-only HTML media-kit note, and bounded provider-output parser note already traced above.
 - Full regression after remediation passes 64 Node contracts, 37 PHP behavior tests (excluding the unrelated dirty Cursor-owned customer-hub test), 88 deploy PHP lints, `git diff --check`, and local secret scanning.
 - Usage after the exact final scan is 22/30 fast, leaving 8; Plus remains unused at 0/1. No further scan is needed for this exact revision.
+
+## Hosted receipt acceptance revision scan
+
+- Scan `d5d4e236-8551-45c4-9282-b2d997e0ae3d` reviewed the exact hosted-acceptance revision on 2026-11-30.
+- Result: six non-error findings and no new defect in the receipt or staging harness.
+- Three warnings are the previously traced Smart Profile hook-registration nonce false positives; the centralized handler performs the matching action/listing nonce and native capability checks.
+- Two HTML content-type notes are intentional attachment responses (owner-only media kit and paid-order receipt), not AJAX/JSON endpoints. Both are escaped/allowlisted and send restrictive no-cache/security headers.
+- The remaining note is the existing bounded provider-output parser false positive; it uses a fixed response-key allowlist, strips HTML, and caps output.
+- Plus was not run. Do not spend another scan on these unchanged bytes; the next standard scan is reserved for one coherent final SEO security-surface batch.

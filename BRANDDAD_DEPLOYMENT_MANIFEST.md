@@ -285,3 +285,13 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - Deploy only after the exact final standard Rafter scan and a rollback-safe Directory staging test covering create, reassign/reactivate, deactivate/lost device, wrong type, invalid token, owner A/B, tap dedupe/rate cap, mobile redirect, and uniform 404 behavior.
 - Do not market NFC/QR products until supplier rights, compatible physical samples, landed costs, returns, and one fulfilled test order are separately approved and verified.
 
+## 2026-11-30 SEO Intelligence & Indexing Manager candidate
+
+- `013-bds-seo-intelligence-manager-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `F372BD5635FFE84DE2A792D44955CE38BBF35634440C4F52F75864D7BFB184EE`.
+- Install independently on Social and Directory only after the exact revision passes the single standard Rafter scan and isolated WordPress acceptance. It provides local private inventory/metrics/jobs/audit/editorial tables, safe same-host technical monitoring, verified-data opportunities, bounded schedules/budgets/retention, admin controls, client owner scope, core/news sitemap support, and fail-closed Search Console/IndexNow adapters.
+- It does not change pricing, checkout, orders, subscriptions, public content, URLs, redirects, robots/noindex, account identity, or customer CMS data. It does not use Google's restricted Indexing API or automate Money Robot backlinks.
+- Server-only optional constants: `BDS_SEO_GSC_PROPERTY`, either `BDS_SEO_GSC_ACCESS_TOKEN` or the refresh-token trio, `BDS_SEO_INDEXNOW_KEY`, and `BDS_SEO_INDEXNOW_KEY_LOCATION`. Never add them to Git or frontend JavaScript. `BDS_SEO_GSC_ALLOW_SITEMAP_SUBMIT` defaults off.
+- Staging-only helper: `bds-000-staging-seo-manager-acceptance-mu.php` `0.1.0`, canonical-LF SHA-256 `69763BEF70CFD64788B981B948F065FD878FB28719323D1D04C17D84F246D446`. It belongs only on `staging-branddad-social.stackstaging.com`, invokes no provider/worker/gateway, cleans exact fixtures, and must never enter production.
+- Rollback: pause crawl/providers, remove the additive core, restore the database backup only if rollback policy requires removal of new private tables; never delete customer/order/subscription/lifecycle data. Removing the helper after acceptance requires no customer-data rollback.
+

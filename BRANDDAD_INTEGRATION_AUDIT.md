@@ -158,3 +158,20 @@ staging deployment, normal-TLS acceptance passed AI retry 14/14 and subscription
 lifecycle 41/41 with no error codes. The compatibility diff's security and
 no-gateway hosted acceptance gates are closed; real Stripe test-mode lifecycle
 acceptance remains separate.
+
+## 2026-11-30 SEO Intelligence integration audit
+
+| System | Verified integration state | Release behavior |
+|---|---|---|
+| WordPress core sitemaps | Existing capability retained | Inventory and monitor `/wp-sitemap.xml`; no duplicate sitemap engine |
+| BrandDad news sitemap | Implemented locally | Recent eligible posts only, two-day window, 1,000 item cap, accurate publication metadata |
+| Google Search Console | Adapter implemented; authorization not verified | Fixed official analytics, URL Inspection and sitemap endpoints; no generic Google Indexing API |
+| IndexNow | Adapter implemented; key not configured | Same-host inventoried URLs only; no submission without server-owned key and key location |
+| WarpIndex | Subscription/tier/site coverage unverified | Readiness remains unavailable until a documented supported adapter is supplied |
+| Ranklytics | API/authorization unverified | Readiness remains unavailable until a documented supported adapter is supplied |
+| Money Robot | Existing product retained; no API claim | No automatic spam-link campaign or link-farm behavior |
+| FormWise | Existing execution layer detected when present | May support separately approved SEO assistance; never receives credentials or auto-publishes from this manager |
+| Make / MyMarky | Separate systems retained | No scenario/account is claimed connected by this release |
+| Existing AI SEO products | Preserved | Owner-scoped monitoring reuses eligible plan slugs; no duplicate product or price |
+
+The two WordPress installs remain independent. Central cross-site aggregation stays fail closed until an approved signed protocol exists; no account-link secret was invented.

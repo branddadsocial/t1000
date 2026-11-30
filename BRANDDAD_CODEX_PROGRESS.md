@@ -1,5 +1,13 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — paid receipt production release and SEO manager start
+
+- Isolated staging acceptance for the paid-order receipt completed with every allowlisted check true: paid owner/shop manager success; foreign owner, unpaid owner, invalid nonce, and logged-out denial; minimized output; no gateway; full fixture/capability cleanup.
+- Deployed the identical checksum-pinned receipt (`48C2513354C33C39EBC9B8DA429174BC54BB75CCE0B786B22B995143AC7A2FB9`) to Social production. Anonymous invalid access returns 404; Home, Services, Shop, Cart, account handoff, and REST index remained healthy. No charge, gateway call, customer order, or provider execution occurred.
+- Standard Rafter scan `d5d4e236-8551-45c4-9282-b2d997e0ae3d` found no new receipt or acceptance-harness defect. Its six non-error findings are the already-traced Smart Profile nonce warnings, intentional attachment HTML responses, and bounded provider-output parser note.
+- Added the owner-authorized SEO Intelligence & Indexing Manager as workstream P12. Initial audit preserves working WordPress sitemaps, public SEO integrity, AI SEO offers, website monitoring, lifecycle analytics, and existing provider assets; the missing shared indexing/history/intelligence layer is now in secure design and implementation.
+- AI Video remains deferred and JustAnotherPanel remains untouched.
+
 ## 2026-11-30 — customer paid-order receipt candidate
 
 - Live read-only WooCommerce audit confirms Stripe is enabled in live mode and its test-mode switch is off; no charge or order was created. WP Swings subscription engine, customer self-cancellation, and subscription logging are enabled.
@@ -1311,3 +1319,12 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Secure design and manual OWASP review are recorded in `BRANDDAD_NFC_ROUTER_SECURE_DESIGN.md` and `BRANDDAD_NFC_ROUTER_SECURITY_REVIEW.md`. The candidate is checksum-pinned inside the one final scan set and remains undeployed.
 - The exact consolidated working revision passes 49 Node contracts, 27 PHP behavior tests, 74 deployment PHP lints, release checksum verification, `git diff --check`, and local `rafter secrets .`. The secret scanner repeated its known Betterleaks output-version warning and reported no secret.
 - Commit `d5e6c7c71b5de6a2c5134f37a396f212aba42e3e` is pushed to `origin/codex/final-backend-20261119`. A detached clean worktree at that commit independently passed the same 49/27/74 preflight, checksum contract, diff check, and local secret scan with `CLEAN=True`; no remote Rafter credit was consumed.
+
+## 2026-11-30 — SEO Intelligence & Indexing Manager release candidate
+
+- Audited the existing WordPress SEO, lifecycle, monitoring, catalog, and provider boundaries and preserved both independent WordPress installs. No shared login, pricing, product, checkout, customer record, or public URL was replaced.
+- Added `deploy/013-bds-seo-intelligence-manager-mu.php` `0.1.0`: private per-install URL/link/search-metric/job/audit/editorial stores, incremental discovery, safe same-host technical checks, link graph, verified Search Console opportunity calculations, owner-scoped customer monitoring, recurring schedules, per-site daily budgets, retention, emergency pauses, a two-day news sitemap, and fail-closed official Search Console/IndexNow adapters.
+- Added a customer foundation for existing eligible SEO plans only: exact owner checks, current entitlement checks, explicit website-authorization confirmation, five-site ceiling, ten writes per minute, monitor/recommend permission levels, private no-store summaries, and recurring bounded home-page monitoring. It accepts no customer CMS credential and cannot mutate a remote site.
+- Added `deploy/bds-000-staging-seo-manager-acceptance-mu.php` `0.1.0`, pinned to the isolated Stackstaging host. It creates and removes one exact-marker `.invalid` fixture and one non-executed job to prove schema, owner isolation, minimized output, unsafe-URL denial, idempotency, and cleanup without calling a provider, gateway, email, or worker.
+- Google Search Console property/OAuth, IndexNow key, WarpIndex tier/site coverage, Ranklytics adapter, and consented first-party organic-conversion attribution remain external blockers. Missing connections report not configured; no metric or indexing status is fabricated.
+- AI Video remains deferred by the owner. JustAnotherPanel and its service IDs remain untouched.

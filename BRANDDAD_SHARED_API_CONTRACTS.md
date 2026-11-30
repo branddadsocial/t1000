@@ -1,5 +1,7 @@
 # BrandDad shared API contracts
 
+The SEO Intelligence & Indexing Manager contracts are maintained in `BRANDDAD_SEO_MANAGER_API_CONTRACT.md`. They preserve local ownership on each WordPress install; no cross-site credential or merged backend is introduced.
+
 ## FormWise server credential split
 
 - `BDS_FORMWISE_EXECUTION_KEY` is a server-only FormWise organization key restricted to `agents:execute`, `flows:execute`, and `apps:execute`. The current runtime calls known published IDs directly and does not require Agent, Flow, App, Team, or knowledgebase write access.
