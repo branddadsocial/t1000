@@ -1,0 +1,4 @@
+deploy/*.php text eol=lf
+SHA256SUMS.txt text eol=lf
+STAGING_SHA256SUMS.txt text eol=lf
+

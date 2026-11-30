@@ -1675,3 +1675,14 @@ No availability result was produced by bypassing a challenge or using an authent
 | Quote-first live controls | FAIL — six BrandDad Music products and Complete AI Starter/Growth/Pro expose `Buy this service` links that point back to their own product page rather than checkout or a written-scope flow |
 | Correct repair | STAGED — existing exact-slug quote guard replaces these controls with `Request a written scope`; no second implementation is needed |
 | Financial/customer action | NOT PERFORMED — no form, cart, checkout, order, payment, account, quote, or contact request was submitted |
+
+## 2026-11-30 clean-worktree checksum reproducibility
+
+| Check | Result |
+|---|---|
+| Dirty-worktree isolation | PASS — detached scan-preparation worktree contains none of the primary worktree's Cursor modifications, screenshots, or rollback artifacts |
+| First clean preflight | CAUGHT — fresh checkout exposed checkout-dependent CRLF translation and two manifest rows generated from noncanonical working bytes |
+| Canonical hash reconciliation | FIXED — AI Commercial Catalog and AI Launch Pages hashes now match the committed LF blobs |
+| Line-ending policy | FIXED — `.gitattributes` pins direct deployment PHP plus both checksum manifests to LF |
+| Scan consumption | NONE — only local contracts and `rafter secrets .` ran; no remote fast or paid Plus scan was used |
+| Final clean preflight | PENDING — update the detached worktree to the correction commit and rerun all gates before freezing the scan revision |
