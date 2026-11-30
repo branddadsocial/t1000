@@ -2,7 +2,7 @@
 
 Prepared: 2026-11-30
 
-Purpose: spend one standard Rafter fast scan only after every currently known release candidate is committed, checksum-pinned, locally tested, and frozen.
+Purpose: record the frozen release gate. The original release passed on 2026-11-30; any later deployable is scanned on its own exact committed revision before deployment.
 
 ## Non-negotiable scan rule
 
@@ -28,6 +28,7 @@ The production set is the 41-file allowlist in `SHA256SUMS.txt`. It includes the
 - Directory Section Results Router `0.1.0`: default-off same-origin GET transition from completed location-first Events/Jobs/Classifieds landing requests to the existing Directorist results page, with scalar/section/id/length allowlists and no write or fetch.
 - Directory Free RSVP core `0.2.0`: default-off account-required owner configuration, authoritative fail-closed Directorist Event-type adapter, coarse public availability, explicit operations consent, HMAC idempotency, event-locked capacity, private customer/organizer isolation, cancellation, and replay-safe check-in; no guest/email/export/QR/payment/order/payout surface.
 - Directory external Event CTA `0.1.0`: default-off exact Event-type proof, bounded native `custom-url` read, external HTTPS validation, duplicate raw-field suppression, escaped disclosed CTA, responsive local CSS, and no fetch/write/account/attendee/commerce surface.
+- Directory free-listing retirement guard `0.1.0`: exact-host/path/tier public guard that removes the obsolete new-customer Activation purchase path, points customers to free listing creation, preserves all historical products/orders/entitlements, and leaves Pro/Elite/Featured/account/order paths unchanged.
 - Public SEO integrity repair.
 - Human specialty Shop path repair.
 - Confirmed-payment staff-task boundary.

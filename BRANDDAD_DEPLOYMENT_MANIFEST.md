@@ -252,6 +252,14 @@ Enable one capability at a time only after its staging acceptance tests, provide
 - No database write, remote fetch, redirect service, account, attendee, checkout, order, payment, refund, payout, upload, email, or provider credential is included.
 - Keep disabled until the final standard scan and Directory staging Event/non-Event/invalid/empty, one-CTA/no-duplicate, disclosure, desktop/mobile/keyboard/contrast/cache/log/rollback acceptance pass.
 
+## 2026-11-30 Directory free-listing retirement guard
+
+- `010-bds-directory-free-listing-guard-mu.php` `0.1.0`
+- Canonical-LF SHA-256: `31452BF125A28C53602517BA81D4B56879F855376C51D45C6FD83BAC527381BC`.
+- Additive Directory-only guard for the approved free basic listing model. It intercepts only a public GET to exact `/membership-checkout/?tier=activation` and temporarily redirects to the existing free `/add-listing/` path. On Select Your Plan and Featured Advertising it replaces retired Activation calls to action and removes the obsolete new-purchase card/comparison column.
+- It does not edit the protected Directory experience, membership, Featured, or revenue modules and does not change/delete a product, order, entitlement, user, subscription, price, or historical accounting record. Pro, Elite, Featured, account, and order paths remain unchanged.
+- Deploy only after focused/full tests, `rafter-code-review`, and one standard fast scan of the exact commit. Verify direct retired path, free listing, Pro/Elite/Featured links, existing-member account/order access, and 320/375/390/430 layouts with exact-file rollback.
+
 ## 2026-11-29 next Directory device-routing candidate
 
 - `001-bds-directory-device-router-mu.php` `0.1.0`
