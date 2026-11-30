@@ -53,7 +53,7 @@ function bds_directory_section_results_scalar( $key ) {
  */
 function bds_directory_section_results_positive_id( $raw ) {
 	$value = is_scalar( $raw ) ? trim( (string) $raw ) : '';
-	if ( ! preg_match( '/^[1-9][0-9]{0,9}$/', $value ) ) {
+	if ( 1 !== preg_match( '/^[1-9][0-9]{0,9}$/', $value ) ) {
 		return 0;
 	}
 	$number = (int) $value;
@@ -109,7 +109,7 @@ function bds_directory_section_results_target() {
 	}
 
 	$ref = bds_directory_section_results_scalar( 'ref' );
-	if ( preg_match( '/^[A-Za-z0-9._~-]{1,80}$/', $ref ) ) {
+	if ( 1 === preg_match( '/^[A-Za-z0-9._~-]{1,80}$/', $ref ) ) {
 		$args['ref'] = $ref;
 	}
 

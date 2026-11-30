@@ -1,0 +1,58 @@
+# BrandDad Rafter Scan Triage
+
+Date: 2026-11-30
+
+Scan: `aafa05a2-a315-420d-891f-4fca71d94111`
+
+Mode: standard fast (not Plus)
+
+Scanned commit: `3a4c40285b0779d3f7d8a5a310f33c96ab7ddb7c`
+
+## Quota discipline
+
+- The scan consumed exactly one paid fast scan.
+- The earlier detached-worktree attempt `e6b33df5-98d7-460c-ae8d-a848c7f15c10` failed with `BRANCH_NOT_FOUND` before analysis and did not reduce the remaining quota.
+- No additional scan is permitted until the complete local regression, checksum verification, diff review, and local secret scan pass on the final candidate.
+- Paid Plus is not authorized and must not be run.
+
+## Result and disposition
+
+The scan reported 25 errors, 3 warnings, and 9 notes across six rule families. The findings were grouped and traced rather than rescanned piecemeal.
+
+### REST permission callbacks — fixed
+
+- 24 error findings reported literal `permission_callback => '__return_true'`; one additional error reported the intentionally public sales-chat POST as a public write.
+- Every literal `__return_true` permission callback was removed from `deploy/`.
+- Public creator discovery, public RSVP availability, and the sales catalog now have named GET-only permission callbacks.
+- Every staging acceptance report now repeats its exact configured-host predicate in `permission_callback`; these routes remain GET-only, parameter-free, minimized reports.
+- The anonymous sales chat remains intentionally public, but its named permission callback now enforces POST, configured-provider readiness, the owned-origin browser policy, and the 16 KiB request ceiling before the handler runs. The handler still enforces serialized per-client/global rate limits, a bounded message, a fixed provider endpoint, no redirects, a bounded response, link stripping, and authoritative server-side offers.
+- Contract: `tests/rafter-rest-hardening-contract.mjs` prevents reintroduction of the literal bypass.
+
+### Smart Profile admin-post nonces — reviewed false positives
+
+The three warnings point at hook registration lines for export, delete, and media-kit actions. They are not nonce-free handlers. All three call `bds_smart_profile_analytics_action_listing()`, which requires POST, bounds the request, resolves the exact listing id, calls `check_admin_referer()` with an action and listing-bound nonce, and then requires native `edit_post` authority. The originating forms use matching `wp_nonce_field()` values. No anonymous `admin_post_nopriv_*` hook exists.
+
+### `preg_match` comparisons — fixed
+
+All seven reported comparisons were changed to explicit `1 === preg_match(...)` or fail-closed `1 !== preg_match(...)`. The same strict comparison was applied to the remaining validation branches in the touched files so a regex error cannot be interpreted as a match.
+
+### Media-kit HTML content type — reviewed false positive
+
+The reported response is not AJAX and does not return JSON. It is an owner-authorized, print-ready HTML media kit, so `text/html; charset=UTF-8` is the correct content type. Dynamic values are context-escaped. The response is no-cache and includes `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and a restrictive CSP with no scripts, forms, frames, or remote resources.
+
+### Provider-output extraction — reviewed false positive
+
+`bds_ai_exec_extract_output()` receives one ordinary array argument and recursively inspects a fixed list of documented provider response keys. It is not variadic, does not unpack arguments, does not deserialize executable data, strips HTML, and bounds the returned text to 12,000 characters. The reported "only argument" pattern is not applicable.
+
+## Rescan gate
+
+One final standard fast scan may be run only after:
+
+1. all focused and full local tests pass;
+2. every changed deployable lints;
+3. release and staging checksums pass from a clean checkout;
+4. `git diff --check` passes;
+5. `rafter secrets .` reports no secret;
+6. the exact candidate commit is pushed to the named remote branch.
+
+The final scan result must be appended here before deployment approval.

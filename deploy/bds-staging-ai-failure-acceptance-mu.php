@@ -174,7 +174,7 @@ function bds_staging_ai_failure_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_ai_failure_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_ai_failure_is_host',
 		)
 	);
 }

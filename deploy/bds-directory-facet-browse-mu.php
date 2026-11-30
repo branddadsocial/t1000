@@ -274,14 +274,14 @@ function bds_facet_browse_loc_alias_slug( $term ) {
 		if ( $name === $alias || $slug === $alias ) {
 			return (string) $canon;
 		}
-		if ( preg_match( '/\b' . preg_quote( $alias, '/' ) . '\b/', $hay ) ) {
+		if ( 1 === preg_match( '/\b' . preg_quote( $alias, '/' ) . '\b/', $hay ) ) {
 			return (string) $canon;
 		}
 		$words = array_filter( explode( ' ', $alias ) );
 		if ( count( $words ) >= 2 ) {
 			$all = true;
 			foreach ( $words as $w ) {
-				if ( strlen( $w ) < 3 || ! preg_match( '/\b' . preg_quote( $w, '/' ) . '\b/', $hay ) ) {
+				if ( strlen( $w ) < 3 || 1 !== preg_match( '/\b' . preg_quote( $w, '/' ) . '\b/', $hay ) ) {
 					$all = false;
 					break;
 				}
@@ -672,7 +672,7 @@ function bds_facet_browse_loc_term() {
 	}
 	if ( ! $resolved ) {
 		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) parse_url( (string) $_SERVER['REQUEST_URI'], PHP_URL_PATH ) : '';
-		if ( preg_match( '#/single-location/([^/]+)/?#i', $path, $m ) ) {
+		if ( 1 === preg_match( '#/single-location/([^/]+)/?#i', $path, $m ) ) {
 			$t = get_term_by( 'slug', sanitize_title( $m[1] ), 'at_biz_dir-location' );
 			$resolved = ( $t instanceof WP_Term ) ? $t : null;
 		}

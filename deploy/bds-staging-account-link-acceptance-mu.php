@@ -295,7 +295,7 @@ function bds_staging_account_link_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_account_link_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_account_link_is_host',
 		)
 	);
 }

@@ -277,7 +277,7 @@ function bds_creator_update_profile( WP_REST_Request $request ) {
 			$currency = 'USD';
 		}
 		$raw_price = is_scalar( $payload['starting_price_cents'] ?? null ) ? (string) $payload['starting_price_cents'] : '0';
-		$price     = preg_match( '/^\d{1,9}$/', $raw_price ) ? min( 10000000, (int) $raw_price ) : 0;
+		$price     = 1 === preg_match( '/^\d{1,9}$/', $raw_price ) ? min( 10000000, (int) $raw_price ) : 0;
 		$bio   = bds_creator_text_limit( $payload['bio'] ?? '', 500 );
 		$urls  = bds_creator_normalize_portfolio_urls( $payload['portfolio_urls'] ?? array() );
 		$discoverable_requested = true === ( $payload['discoverable'] ?? false ) || 1 === ( $payload['discoverable'] ?? false ) || '1' === ( $payload['discoverable'] ?? false );
@@ -414,6 +414,11 @@ function bds_creator_discovery( WP_REST_Request $request ) {
 	);
 }
 
+/** Public discovery is deliberately read-only. */
+function bds_creator_discovery_public_read_permission( WP_REST_Request $request ) {
+	return 'GET' === strtoupper( $request->get_method() );
+}
+
 add_action(
 	'rest_api_init',
 	static function () {
@@ -423,7 +428,7 @@ add_action(
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => 'bds_creator_discovery',
-				'permission_callback' => '__return_true',
+				'permission_callback' => 'bds_creator_discovery_public_read_permission',
 			)
 		);
 		register_rest_route(

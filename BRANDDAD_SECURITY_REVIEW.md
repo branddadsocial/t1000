@@ -1,5 +1,9 @@
 # BrandDad backend security review
 
+## 2026-11-30 — Rafter fast-scan remediation
+
+Standard fast scan `aafa05a2-a315-420d-891f-4fca71d94111` was completed against commit `3a4c40285b0779d3f7d8a5a310f33c96ab7ddb7c`. All literal public REST bypass callbacks were removed, staging reports now repeat their exact-host gate, public read surfaces use named GET-only gates, and anonymous sales chat validates method, provider readiness, browser origin, and request size before handler execution. Reported regex checks were made strict. Three centralized nonce warnings and two unrelated pattern notes were manually traced as false positives with compensating evidence. Full grouping and rescan controls are recorded in `BRANDDAD_RAFTER_SCAN_TRIAGE.md`.
+
 ## 2026-11-29 — Expanded paid staff-task registry
 
 The existing confirmed-payment task boundary now covers 17 exact staff-delivered Social products without changing their prices, checkout availability, or delivery promises. Product identity is resolved from the actual Woo order item, Done-for-You remains admin-created quote-first, and one atomic claim prevents duplicate payment events from creating duplicate tasks. Cancelled and fully refunded orders add one idempotent private stop/review note without erasing history; partial refunds do not automatically stop the order. The full review and remaining hosted gates are in `BRANDDAD_PAID_STAFF_TASK_SECURITY_REVIEW.md`. Local regression and secret scanning pass; the standard remote Rafter scan remains reserved for the final stable release because the free quota is exhausted.

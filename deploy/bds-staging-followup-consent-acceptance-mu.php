@@ -280,7 +280,7 @@ function bds_staging_followup_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_followup_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_followup_is_host',
 		)
 	);
 }

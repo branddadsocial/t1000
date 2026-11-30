@@ -294,7 +294,7 @@ function bds_staging_paid_task_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_paid_task_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_paid_task_is_host',
 		)
 	);
 }

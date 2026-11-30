@@ -76,7 +76,7 @@ function bds_lifecycle_record( $type, $user_id, $object_type, $object_id, $data,
 		update_post_meta( $post_id, '_bds_event_object_id', $object_id );
 		$data = is_array( $data ) ? $data : array();
 		$currency = strtoupper( sanitize_text_field( (string) ( $data['currency'] ?? '' ) ) );
-		if ( ! preg_match( '/^[A-Z]{3}$/', $currency ) ) {
+		if ( 1 !== preg_match( '/^[A-Z]{3}$/', $currency ) ) {
 			$currency = '';
 		}
 		$allowed = array(
@@ -224,7 +224,7 @@ function bds_lifecycle_admin_permission() {
 
 function bds_lifecycle_period( $value ) {
 	$value = sanitize_text_field( (string) $value );
-	if ( ! preg_match( '/^(20\d{2})-(0[1-9]|1[0-2])$/', $value ) ) {
+	if ( 1 !== preg_match( '/^(20\d{2})-(0[1-9]|1[0-2])$/', $value ) ) {
 		return new WP_Error( 'invalid_period', 'Period must use YYYY-MM.', array( 'status' => 400 ) );
 	}
 	$requested = DateTimeImmutable::createFromFormat( '!Y-m', $value, new DateTimeZone( 'UTC' ) );
@@ -260,13 +260,13 @@ function bds_lifecycle_admin_summary( WP_REST_Request $request ) {
 		}
 		if ( 'payment_confirmed' === $type ) {
 			$currency = strtoupper( sanitize_text_field( (string) get_post_meta( $event_id, '_bds_event_currency', true ) ) );
-			if ( preg_match( '/^[A-Z]{3}$/', $currency ) ) {
+			if ( 1 === preg_match( '/^[A-Z]{3}$/', $currency ) ) {
 				$gross[ $currency ] = absint( $gross[ $currency ] ?? 0 ) + absint( get_post_meta( $event_id, '_bds_event_amount_minor', true ) );
 			}
 		}
 		if ( 'payment_refunded' === $type ) {
 			$currency = strtoupper( sanitize_text_field( (string) get_post_meta( $event_id, '_bds_event_currency', true ) ) );
-			if ( preg_match( '/^[A-Z]{3}$/', $currency ) ) {
+			if ( 1 === preg_match( '/^[A-Z]{3}$/', $currency ) ) {
 				$refunds[ $currency ] = absint( $refunds[ $currency ] ?? 0 ) + absint( get_post_meta( $event_id, '_bds_event_amount_minor', true ) );
 			}
 		}

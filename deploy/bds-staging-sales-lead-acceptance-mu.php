@@ -458,7 +458,7 @@ function bds_staging_leads_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_leads_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_leads_is_host',
 		)
 	);
 }

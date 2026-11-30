@@ -215,7 +215,7 @@ function bds_staging_customer_api_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_customer_api_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_customer_api_is_host',
 		)
 	);
 }

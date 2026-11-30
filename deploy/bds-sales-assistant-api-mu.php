@@ -41,7 +41,7 @@ function bds_sales_assistant_b64url_encode( $value ) {
 }
 
 function bds_sales_assistant_b64url_decode( $value ) {
-	if ( ! is_string( $value ) || ! preg_match( '/^[A-Za-z0-9_-]+$/', $value ) ) {
+	if ( ! is_string( $value ) || 1 !== preg_match( '/^[A-Za-z0-9_-]+$/', $value ) ) {
 		return false;
 	}
 	$padding = strlen( $value ) % 4;
@@ -241,8 +241,33 @@ function bds_sales_assistant_chat( WP_REST_Request $request ) {
 	);
 }
 
+/** Public catalog access is deliberately read-only. */
+function bds_sales_assistant_catalog_permission( WP_REST_Request $request ) {
+	return 'GET' === strtoupper( $request->get_method() );
+}
+
+/**
+ * Anonymous questions are intentional, but only through the bounded,
+ * origin-aware POST surface backed by a configured sales agent.
+ */
+function bds_sales_assistant_chat_permission( WP_REST_Request $request ) {
+	if ( 'POST' !== strtoupper( $request->get_method() ) ) {
+		return new WP_Error( 'method_not_allowed', 'Method not allowed.', array( 'status' => 405 ) );
+	}
+	if ( ! bds_sales_assistant_ready() ) {
+		return new WP_Error( 'assistant_unavailable', 'The BrandDad assistant is temporarily unavailable.', array( 'status' => 503 ) );
+	}
+	if ( ! bds_sales_assistant_origin_allowed() ) {
+		return new WP_Error( 'origin_not_allowed', 'This request origin is not allowed.', array( 'status' => 403 ) );
+	}
+	if ( isset( $_SERVER['CONTENT_LENGTH'] ) && absint( $_SERVER['CONTENT_LENGTH'] ) > 16384 ) {
+		return new WP_Error( 'request_too_large', 'The request is too large.', array( 'status' => 413 ) );
+	}
+	return bds_sales_assistant_ready() && bds_sales_assistant_origin_allowed();
+}
+
 function bds_sales_assistant_register_routes() {
-	register_rest_route( 'branddad/v1', '/sales/catalog', array( 'methods' => 'GET', 'callback' => 'bds_sales_assistant_catalog', 'permission_callback' => '__return_true' ) );
-	register_rest_route( 'branddad/v1', '/sales/chat', array( 'methods' => 'POST', 'callback' => 'bds_sales_assistant_chat', 'permission_callback' => '__return_true' ) );
+	register_rest_route( 'branddad/v1', '/sales/catalog', array( 'methods' => 'GET', 'callback' => 'bds_sales_assistant_catalog', 'permission_callback' => 'bds_sales_assistant_catalog_permission' ) );
+	register_rest_route( 'branddad/v1', '/sales/chat', array( 'methods' => 'POST', 'callback' => 'bds_sales_assistant_chat', 'permission_callback' => 'bds_sales_assistant_chat_permission' ) );
 }
 add_action( 'rest_api_init', 'bds_sales_assistant_register_routes' );

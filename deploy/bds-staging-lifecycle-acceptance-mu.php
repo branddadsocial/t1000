@@ -191,7 +191,7 @@ function bds_staging_lifecycle_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_lifecycle_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_lifecycle_is_host',
 		)
 	);
 }

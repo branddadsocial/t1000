@@ -358,7 +358,7 @@ function bds_staging_truncation_report() {
 
 function bds_staging_truncation_register_route() {
 	if ( bds_staging_truncation_is_host() ) {
-		register_rest_route( 'branddad/v1', '/staging/lifecycle-truncation-acceptance', array( 'methods' => 'GET', 'callback' => 'bds_staging_truncation_report', 'permission_callback' => '__return_true' ) );
+		register_rest_route( 'branddad/v1', '/staging/lifecycle-truncation-acceptance', array( 'methods' => 'GET', 'callback' => 'bds_staging_truncation_report', 'permission_callback' => 'bds_staging_truncation_is_host' ) );
 	}
 }
 add_action( 'rest_api_init', 'bds_staging_truncation_register_route' );

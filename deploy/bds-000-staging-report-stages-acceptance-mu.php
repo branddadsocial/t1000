@@ -112,7 +112,7 @@ function bds_staging_report_stages_get() {
 
 function bds_staging_report_stages_route() {
 	if ( bds_staging_report_stages_is_host() ) {
-		register_rest_route( 'branddad/v1', '/staging/report-stages-acceptance', array( 'methods' => 'GET', 'callback' => 'bds_staging_report_stages_get', 'permission_callback' => '__return_true' ) );
+		register_rest_route( 'branddad/v1', '/staging/report-stages-acceptance', array( 'methods' => 'GET', 'callback' => 'bds_staging_report_stages_get', 'permission_callback' => 'bds_staging_report_stages_is_host' ) );
 	}
 }
 add_action( 'rest_api_init', 'bds_staging_report_stages_route' );

@@ -52,7 +52,7 @@ function bds_smart_profile_normalize_slug( $raw ) {
 	if ( strlen( $slug ) < 3 || strlen( $slug ) > 40 ) {
 		return '';
 	}
-	if ( ! preg_match( '/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/', $slug ) ) {
+	if ( 1 !== preg_match( '/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/', $slug ) ) {
 		return '';
 	}
 	$reserved = array(
@@ -97,11 +97,11 @@ function bds_smart_profile_can_manage( $listing_id ) {
  */
 function bds_smart_profile_sanitize_ref( $raw ) {
 	$raw = is_scalar( $raw ) ? trim( (string) $raw ) : '';
-	if ( preg_match( '#[?&]ref=([a-zA-Z0-9_-]{4,64})(?:&|$)#', $raw, $matches ) ) {
+	if ( 1 === preg_match( '#[?&]ref=([a-zA-Z0-9_-]{4,64})(?:&|$)#', $raw, $matches ) ) {
 		$raw = $matches[1];
 	}
 	$raw = strtolower( $raw );
-	return preg_match( '/^[a-z0-9_-]{4,64}$/', $raw ) ? $raw : '';
+	return 1 === preg_match( '/^[a-z0-9_-]{4,64}$/', $raw ) ? $raw : '';
 }
 
 /**
@@ -345,7 +345,7 @@ function bds_smart_profile_whatsapp_number( $raw ) {
 		return '';
 	}
 	$candidate = $raw;
-	if ( preg_match( '#^https?://#i', $raw ) ) {
+	if ( 1 === preg_match( '#^https?://#i', $raw ) ) {
 		$host = strtolower( (string) wp_parse_url( $raw, PHP_URL_HOST ) );
 		$path = trim( (string) wp_parse_url( $raw, PHP_URL_PATH ), '/' );
 		if ( in_array( $host, array( 'wa.me', 'www.wa.me' ), true ) ) {
@@ -600,7 +600,7 @@ function bds_smart_profile_current_metrics( $listing_id ) {
 	$links = array();
 	foreach ( (array) ( $current['links'] ?? array() ) as $index => $count ) {
 		$index = is_scalar( $index ) ? (string) $index : '';
-		if ( preg_match( '/^[0-4]$/', $index ) ) {
+		if ( 1 === preg_match( '/^[0-4]$/', $index ) ) {
 			$links[ (int) $index ] = absint( $count );
 		}
 	}
@@ -622,13 +622,13 @@ function bds_smart_profile_metrics_history( $listing_id ) {
 	$rows   = array();
 	foreach ( is_array( $stored ) ? $stored : array() as $month => $raw ) {
 		$month = is_scalar( $month ) ? (string) $month : '';
-		if ( ! preg_match( '/^20\d{2}-(?:0[1-9]|1[0-2])$/', $month ) || ! is_array( $raw ) ) {
+		if ( 1 !== preg_match( '/^20\d{2}-(?:0[1-9]|1[0-2])$/', $month ) || ! is_array( $raw ) ) {
 			continue;
 		}
 		$links = array();
 		foreach ( (array) ( $raw['links'] ?? array() ) as $index => $count ) {
 			$index = is_scalar( $index ) ? (string) $index : '';
-			if ( preg_match( '/^[0-4]$/', $index ) ) {
+			if ( 1 === preg_match( '/^[0-4]$/', $index ) ) {
 				$links[ (int) $index ] = absint( $count );
 			}
 		}
@@ -968,7 +968,7 @@ function bds_smart_profile_maybe_redirect() {
 	}
 	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
 	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
-	if ( preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/contact\.vcf$#', $path, $card_matches ) ) {
+	if ( 1 === preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/contact\.vcf$#', $path, $card_matches ) ) {
 		$listing_id = bds_smart_profile_resolve_listing_id( $card_matches[1] );
 		$config     = $listing_id ? bds_smart_profile_config( $listing_id ) : array();
 		if ( ! empty( $config['enabled'] ) ) {
@@ -976,7 +976,7 @@ function bds_smart_profile_maybe_redirect() {
 		}
 		return;
 	}
-	if ( preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/out/([0-4])/?$#', $path, $click_matches ) ) {
+	if ( 1 === preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/out/([0-4])/?$#', $path, $click_matches ) ) {
 		$listing_id = bds_smart_profile_resolve_listing_id( $click_matches[1] );
 		$config     = $listing_id ? bds_smart_profile_config( $listing_id ) : array();
 		$index      = absint( $click_matches[2] );
@@ -989,7 +989,7 @@ function bds_smart_profile_maybe_redirect() {
 		wp_redirect( $target, 302, 'BrandDad Smart Profile' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- server-stored, HTTPS-only destination.
 		exit;
 	}
-	if ( ! preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/?$#', $path, $matches ) ) {
+	if ( 1 !== preg_match( '#^/go/([a-zA-Z0-9-]{3,40})/?$#', $path, $matches ) ) {
 		return;
 	}
 	$listing_id = bds_smart_profile_resolve_listing_id( $matches[1] );

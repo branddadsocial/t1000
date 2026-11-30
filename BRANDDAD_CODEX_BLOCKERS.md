@@ -1,5 +1,11 @@
 # BrandDad Codex blockers
 
+## 2026-11-30 Rafter quota and final-gate status
+
+- Current status supersedes the older exhausted-quota notes below: paid fast capacity was added successfully. The first successful standard scan consumed one scan and returned actionable findings; it was not treated as approval.
+- All findings are now grouped, fixed or evidence-triaged, and locally regression-tested. One additional standard fast scan is reserved exclusively for the final clean pushed remediation commit. No exploratory rescans and no paid Plus scan are authorized.
+- Security review is therefore no longer blocked by purchase/reset timing. Production activation still requires a passing final scan plus the applicable hosted staging, backup, rollback, account-isolation, checkout, payment, and mobile acceptance gates described below.
+
 ## 2026-11-30 Free RSVP activation
 
 - The default-off Free RSVP core and authoritative Directorist Event adapter are implemented and locally tested. The adapter requires Directorist's supported taxonomy helper, exact type ID `162`, slug `events`, and matching `_directory_type` meta; any missing or inconsistent association denies access. It remains undeployed pending final Rafter and hosted acceptance.

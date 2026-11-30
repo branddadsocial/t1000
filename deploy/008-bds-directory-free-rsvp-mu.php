@@ -113,7 +113,11 @@ function bds_directory_rsvp_can_manage_event( $event_id ) {
 		&& current_user_can( 'edit_post', $event_id );
 }
 
-/** Register private and public routes. */
+/** Public availability is deliberately read-only. */
+function bds_directory_rsvp_availability_permission( WP_REST_Request $request ) {
+	return 'GET' === strtoupper( $request->get_method() );
+}
+
 function bds_directory_rsvp_register_routes() {
 	register_rest_route(
 		'branddad/v1',
@@ -121,7 +125,7 @@ function bds_directory_rsvp_register_routes() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_directory_rsvp_availability_route',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_directory_rsvp_availability_permission',
 		)
 	);
 	register_rest_route(
@@ -224,7 +228,7 @@ function bds_directory_rsvp_payload( $request, $allowed_keys ) {
 /** Exact positive integer parsing without permissive PHP casts. */
 function bds_directory_rsvp_positive_int( $raw, $minimum, $maximum ) {
 	$value = is_int( $raw ) ? (string) $raw : ( is_string( $raw ) ? trim( $raw ) : '' );
-	if ( ! preg_match( '/^[1-9][0-9]*$/', $value ) ) {
+	if ( 1 !== preg_match( '/^[1-9][0-9]*$/', $value ) ) {
 		return 0;
 	}
 	$number = (int) $value;
@@ -298,7 +302,7 @@ function bds_directory_rsvp_reference() {
 
 /** @param string $reference Exact normalized reference. @param int $author_id Optional author. @param int $event_id Optional event. */
 function bds_directory_rsvp_find( $reference, $author_id = 0, $event_id = 0 ) {
-	if ( ! preg_match( '/^[A-Za-z0-9_-]{32}$/', (string) $reference ) ) {
+	if ( 1 !== preg_match( '/^[A-Za-z0-9_-]{32}$/', (string) $reference ) ) {
 		return 0;
 	}
 	$meta_query = array(
@@ -446,7 +450,7 @@ function bds_directory_rsvp_create_route( $request ) {
 	$config = bds_directory_rsvp_config( $event_id );
 	$party  = bds_directory_rsvp_positive_int( $payload['party_size'] ?? 0, 1, min( 10, max( 1, $config['max_party_size'] ) ) );
 	$key    = trim( (string) $request->get_header( 'Idempotency-Key' ) );
-	if ( ! $party || ! preg_match( '/^[A-Za-z0-9._:-]{16,64}$/', $key ) ) {
+	if ( ! $party || 1 !== preg_match( '/^[A-Za-z0-9._:-]{16,64}$/', $key ) ) {
 		return new WP_Error( 'bds_rsvp_invalid_request', 'Party size or idempotency key is invalid.', array( 'status' => 400 ) );
 	}
 	if ( ! bds_directory_rsvp_rate_limit( $user_id ) ) {

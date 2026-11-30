@@ -383,7 +383,7 @@ function bds_staging_sales_acceptance_register_route() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'bds_staging_sales_acceptance_report',
-			'permission_callback' => '__return_true',
+			'permission_callback' => 'bds_staging_sales_acceptance_is_host',
 		)
 	);
 }

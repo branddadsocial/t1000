@@ -1,5 +1,14 @@
 # BrandDad Codex progress
 
+## 2026-11-30 — Paid Rafter scan remediation
+
+- Purchased fast capacity was verified at 15 remaining before the first successful scan. Exactly one standard fast scan was consumed; Plus was not used.
+- Scan `aafa05a2-a315-420d-891f-4fca71d94111` reviewed exact pushed commit `3a4c40285b0779d3f7d8a5a310f33c96ab7ddb7c` and reported 25 errors, 3 warnings, and 9 notes.
+- Removed every literal `__return_true` REST permission callback. Public reads now use named GET-only callbacks, staging acceptance reports repeat exact-host gates, and anonymous sales chat performs method/readiness/origin/body checks in its permission callback while preserving its rate/cost protections.
+- Converted every reported regex decision, plus the remaining validation branches in touched files, to strict fail-closed comparisons.
+- Traced the three Smart Profile nonce warnings to their shared exact-listing POST/nonce/capability gate; traced the HTML content-type and provider-array notes as non-applicable. Details are in `BRANDDAD_RAFTER_SCAN_TRIAGE.md`.
+- Local regression passes at 60 Node contracts, 36 PHP behavior tests, 84 recursive deployable lints, both checksum manifests, `git diff --check`, and local secret review. One final standard fast scan remains reserved for the clean pushed remediation commit.
+
 ## 2026-11-30 — AI failure disposition and retry safety
 
 - Advanced AI execution to `0.3.4` with a customer-safe retry advisory on each owner-scoped job response. It does not schedule or replay work.

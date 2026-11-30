@@ -1,5 +1,19 @@
 # BrandDad Codex test results
 
+## 2026-11-30 Rafter remediation regression
+
+| Check | Result |
+|---|---|
+| Paid scan discipline | PASS — one successful standard fast scan consumed; failed detached-branch attempt consumed none; no Plus scan |
+| Scan evidence | `aafa05a2-a315-420d-891f-4fca71d94111` on `3a4c40285b0779d3f7d8a5a310f33c96ab7ddb7c`; 25 errors, 3 warnings, 9 notes grouped in `BRANDDAD_RAFTER_SCAN_TRIAGE.md` |
+| REST permission remediation | PASS locally — zero literal `__return_true` permission callbacks remain in `deploy/`; named method/host/readiness/origin/body gates are contract-tested |
+| Regex remediation | PASS locally — reported comparisons and remaining touched validation branches use strict match/fail-closed comparisons |
+| Full behavior/contracts | PASS — 60 Node contracts and 36 PHP behavior tests |
+| Deployable syntax | PASS — 84 recursive PHP lints |
+| Integrity | PASS — production and staging checksum contracts plus `git diff --check` |
+| Local secret review | PASS — no secret detected; known Betterleaks output-version warning remains |
+| Final remote gate | PENDING — exactly one standard fast rescan reserved for the clean pushed remediation commit |
+
 ## 2026-11-30 AI retry-policy contract
 
 - `node tests/ai-execution-contract.mjs`: PASS — 41 assertions including the six fixed retry dispositions, 15-minute rate-limit backoff, owner-scoped response integration, request-body HMAC fingerprint/locking, active/uncertain duplicate denial, fail-closed unknown errors, and no retry execution route.
