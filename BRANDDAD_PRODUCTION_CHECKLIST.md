@@ -33,7 +33,7 @@
 - [x] Verify the primary BrandDad.co, HostTech, and WhatsApp external calls to action return HTTP 200.
 - [x] Verify one authoritative cart form and product ID on AI Website Improvement Plan, four bounded submission services, and AI Social Growth without adding anything to a cart.
 - [x] Stage and behavior-test exact product-page CTA labels for the four bounded submission services; prices, product IDs, checkout, and fulfillment are unchanged.
-- [!] Social core routes continue to return HTTP 200, but fresh anonymous Directory Home, All Categories, and Restaurants checks now receive a pre-WordPress StackProtect 401/noindex response. Ticket `898665003` contains the exact provider request and is `Awaiting Staff Reply`.
+- [x] Record the earlier pre-WordPress StackProtect 401/noindex incident and support request, then complete one later bounded anonymous recovery check: Directory Home, All Categories, All Listings, and Restaurants each return HTTP 200 without challenge text, `x-stackprotect-id`, or `X-Robots-Tag`. Keep monitoring and the provider ticket open; this does not close the separate stability incident.
 - [x] Verify Social at 390px: no horizontal overflow, one AI launcher, polished recommendation form, and canonical `$19.99` AI Website Improvement Plan instead of the retired `$149` speed offer.
 - [x] Verify Directory at 320px and 390px: location-first discovery, one Concierge launcher, and no mixed listings before a location/category selection.
 - [x] Stage and behavior-test a Directory-only mobile navigation guard that keeps Search, Account, EN, ES, and Menu inside the viewport without overwriting `bds-dir-menu-chrome`.

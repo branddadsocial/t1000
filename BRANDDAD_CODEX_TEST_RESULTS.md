@@ -1834,3 +1834,14 @@ No availability result was produced by bypassing a challenge or using an authent
 | Local secret review | PASS — `rafter secrets .` reports no secret; known Betterleaks output-version warning remains |
 | Detached clean preflight | PASS at `d5e6c7c71b5de6a2c5134f37a396f212aba42e3e` — 49 Node, 27 PHP, 74 deploy lints, checksums/diff/secrets, clean worktree |
 | Remote Rafter | PENDING/BLOCKED — candidate is reserved for the single final standard scan; quota remains exhausted and paid Plus is not authorized |
+
+## 2026-11-30 Directory anonymous-access recovery recheck
+
+| URL | Result |
+|---|---|
+| `https://directory.branddad.social/` | PASS — HTTP 200; no challenge marker, `x-stackprotect-id`, or `X-Robots-Tag` |
+| `https://directory.branddad.social/all-categories/` | PASS — HTTP 200; no challenge marker, `x-stackprotect-id`, or `X-Robots-Tag` |
+| `https://directory.branddad.social/all-listings/` | PASS — HTTP 200; no challenge marker, `x-stackprotect-id`, or `X-Robots-Tag` |
+| Restaurants category | PASS — HTTP 200; no challenge marker, `x-stackprotect-id`, or `X-Robots-Tag` |
+| Mutation/bypass | NONE — bounded anonymous GETs only; no challenge bypass, login, form, order, payment, or customer mutation |
+| Classification | RECOVERED — MONITORING; the earlier incident remains evidence and the separate host/database stability blocker stays open |

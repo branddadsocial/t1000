@@ -152,15 +152,14 @@ Updated: 2026-11-28
 - The additive fixed-suite restore remains staged and locally reviewed. Its iframe/network surface requires the exact final standard Rafter scan before rollback-safe production deployment; quota remains 16/16 and paid Plus is not authorized.
 - The isolated Directory mobile smoke was stopped at the site's `Security Verification` page. No CAPTCHA or browser safety barrier was bypassed.
 
-## Directory public access blocked by StackProtect
+## Directory StackProtect incident recovered; provider finding remains open
 
-- Anonymous Directory Home, All Categories, and Restaurants category checks receive HTTP 401 before WordPress, with `x-stackprotect-id`, `noindex,nofollow`, and a `Security Verification` page. A separate external fetch received 403 for Home.
-- This is host/WAF behavior and cannot be corrected safely in the WordPress release without provider evidence. It is a launch blocker for public discovery and indexing.
-- The exact narrow support request in `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` was sent through authenticated ticket `898665003` at 02:04:28 on 2026-11-30. The ticket is `Awaiting Staff Reply`.
-- Await StartHost's rule/threshold finding and bounded public-route remediation before treating Directory anonymous access or indexing as production-ready. Do not bypass the security challenge or weaken sensitive-route protection as a workaround.
+- Earlier anonymous Directory Home, All Categories, and Restaurants checks received HTTP 401 before WordPress, with `x-stackprotect-id`, `noindex,nofollow`, and a `Security Verification` page. A separate external fetch received 403 for Home.
+- A later bounded anonymous recheck on 2026-11-30 returned HTTP 200 for Home, All Categories, All Listings, and Restaurants. None contained StackProtect challenge text, an `x-stackprotect-id` response header, or an `X-Robots-Tag` response header.
+- The exact narrow support request in `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` remains in ticket `898665003`. Keep the incident in monitoring until StartHost supplies a rule/threshold finding; do not weaken sensitive-route protection or claim the separate host/database/PHP-worker instability is resolved.
 
 ## NFC/QR hardware launch remains external
 
 - The private software foundation is staged, but no supplier, contract, compatible sample, encoding process, shipping/returns path, landed cost, checkout, or fulfilled physical test order has been verified.
-- Do not list or sell NFC/QR hardware yet. The device router also cannot be accepted publicly while the Directory's anonymous StackProtect blocker remains open.
+- Do not list or sell NFC/QR hardware yet. The public Directory route has recovered, but the device router still requires the final security scan, hosted staging acceptance, and the external supplier/fulfillment work described above.
 - QR image generation is still missing. Select and pin a mature self-hosted encoder, preserve its license, include it in the same final security/SCA scan, and prove scan/import behavior without sending profile URLs to a third party.

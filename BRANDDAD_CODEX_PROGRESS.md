@@ -1144,6 +1144,14 @@ Not deployed. Follow-up delivery is compiled default-off. No purchase, subscript
 - Sent the confirmed `BRANDDAD_STARTHOST_STACKPROTECT_REQUEST.md` request through authenticated StartHost ticket `898665003` at 02:04:28 on 2026-11-30. Ticket read-back contains the exact StackProtect id and bounded request, and the ticket changed to `Awaiting Staff Reply`.
 - The request preserves admin/login/checkout/account/form and abusive-traffic protections; it asks only for public Directory routes to stop receiving a blanket 401/noindex response. No billing, DNS, WordPress data, customer account, or Social-site change was authorized or performed.
 
+## 2026-11-30 — Directory anonymous-access recovery recheck
+
+- Performed one bounded read-only anonymous request to each of Directory Home, All Categories, All Listings, and Restaurants after the earlier StackProtect incident.
+- All four returned HTTP 200. Their response bodies contained no `Security Verification`, `StackProtect`, or `Checking your browser` challenge marker, and their response headers contained neither `x-stackprotect-id` nor `X-Robots-Tag`.
+- Response sizes were 603,142; 1,575,790; 484,715; and 482,960 bytes respectively, showing application pages rather than the prior short challenge response.
+- No challenge was bypassed and no cookie, login, form, listing, cart, order, payment, or customer state was created or changed.
+- P0-13 is now recovered-but-monitoring. Ticket `898665003` and P0-05 remain open because the provider has not explained the rule change and the independent database/PHP-worker stability evidence is not resolved by four successful requests.
+
 ## 2026-11-30 — Live website-checker/product reconciliation
 
 - The legacy `/product/website-speed-optimization/` URL redirects to the canonical `/product/branddad-smartsites-website-optimizer/` product.
