@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Look Lock
  * Description: Invalidates stale Directory HTML-cache keys before the early reader can serve a broken homepage shell.
- * Version: 0.1.47
+ * Version: 0.1.48
  * Author: BrandDad Social
  *
  * Secure design:
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_DIR_LOOK_LOCK_VERSION', '0.1.47' );
+define( 'BDS_DIR_LOOK_LOCK_VERSION', '0.1.48' );
 define( 'BDS_DIR_LOOK_LOCK_GEN', 'prod1126polish1' );
 define( 'BDS_DIR_LOOK_LOCK_BACKUP', '.bds-look-lock-20261123-v10' );
 
@@ -371,7 +371,10 @@ function bds_dir_look_lock_css() {
 		. 'body:has(footer.bdd-footer) #bds-feat-door-ctas,body:has(#bdsDirFooterLock) #bds-feat-door-ctas,.bds-hbrowse__foot{display:none!important;min-height:0!important;height:0!important;max-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}'
 		. '.bdd-header .bdd-nav{flex-wrap:nowrap;justify-content:flex-start;gap:0}'
 		. '.bdd-header .bdd-nav>a,.bdd-header .bdd-nav summary{padding:0 4px;white-space:nowrap}'
-		. '.bdd-brand__logo{display:block;width:42px;height:46px;object-fit:contain;flex:0 0 auto}.bdd-brand__mark{display:none!important}'
+		. '.bdd-header .bdd-brand{display:flex!important;align-items:center!important;min-width:42px!important;min-height:46px!important}'
+		. '.bdd-brand__logo{display:block;width:42px;height:46px;object-fit:contain;flex:0 0 auto}'
+		. '.bdd-header .bdd-brand__mark{display:block!important;width:42px!important;height:46px!important;min-width:42px!important;min-height:46px!important;flex:0 0 42px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent url("/wp-content/plugins/branddad-directory-experience/assets/branddad-logo-compact.png") center/contain no-repeat!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important}'
+		. '.bdd-header .bdd-brand:has(.bdd-brand__logo) .bdd-brand__mark{display:none!important}'
 		. 'body:has(.bdd-header) #site-header,body:has(.bdd-header) .menu-area{display:none!important;height:0!important;overflow:hidden!important}'
 		. 'body:has(header.bdd-header:not(#bds-look-header)) #bds-look-header{display:none!important;height:0!important;max-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}'
 		. '.directorist-search-form .directorist-btn,.directorist-search-form button[type="submit"],.directorist-search-form input[type="submit"]{background:#0668d8!important;border-color:#0668d8!important;color:#fff!important}'

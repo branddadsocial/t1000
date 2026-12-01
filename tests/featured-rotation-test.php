@@ -141,8 +141,9 @@ expect( false !== strpos( $feat_src, "'_bds_feat_listing_id'" ), 'Featured activ
 expect( false !== strpos( $feat_src, 'bds_feat_has_capacity( bds_feat_grants(), $level )' ), 'Featured capacity is checked before checkout' );
 expect( false !== strpos( $feat_src, 'No payment was taken' ), 'fallback request success is explicit that it did not charge' );
 $look_src = file_get_contents( dirname( __DIR__ ) . '/deploy/cursor/000-bds-directory-look-lock-mu.php' );
-expect( false !== strpos( $look_src, 'Version: 0.1.47' ), 'shared Directory header stamps 0.1.47' );
+expect( false !== strpos( $look_src, 'Version: 0.1.48' ), 'shared Directory header stamps 0.1.48' );
 expect( false !== strpos( $look_src, 'branddad-logo-compact.png' ), 'shared Directory header uses the real BrandDad logo asset' );
+expect( false !== strpos( $look_src, '.bdd-header .bdd-brand__mark{display:block!important' ), 'active Experience header renders the real BrandDad logo mark' );
 expect( false !== strpos( $look_src, 'class="bdd-brand__logo"' ), 'shared Directory header renders the logo on fallback pages' );
 expect( false === strpos( $feat_src, 'body:has(.bdd-header) #site-header' ), 'homepage CSS does not hide the theme header wrapper' );
 expect( false === strpos( $feat_src, 'function kill(' ), 'homepage script does not delete DOM nodes' );
