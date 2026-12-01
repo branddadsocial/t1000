@@ -140,6 +140,11 @@ changes. No Rafter suppression was added.
 
 ## Current-home heading compatibility (Early 1.1.63 / Perf 1.1.67)
 
+- Fast scan ID: `38b5a720-e194-4ef8-b66d-6771744c1319`
+- Scanned commit: `47db00e`
+- Result: the same 53 already-triaged rule locations; no new finding was
+  introduced by the heading compatibility change. Paid Plus mode was not used.
+
 Production acceptance testing showed that the redesigned homepage correctly owns
 its primary H1 at `#bdd-title`, while the retained discovery band still emitted its
 legacy `bds-wah__title` as a second H1. The cache validator rejected that otherwise
