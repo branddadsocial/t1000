@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Featured Ads
  * Description: Placement inventory, complimentary trials, partnership grants, and fair rotation. Paid reservations stay inactive until WooCommerce confirms payment. No automatic charges.
- * Version: 0.2.42
+ * Version: 0.2.55
  * Author: BrandDad
  *
  * Deploy: wp-content/mu-plugins/bds-directory-featured-ads-mu.php
@@ -13,6 +13,14 @@
  * - Empty-lane CTA and /featured-advertising/ do not charge. Virtual path is an exact allowlist.
  * - GET listing is digits-only then a published at_biz_dir check. Fail closed to empty. Value is escaped into the form. No outbound fetch.
  * - GET lane is an allowlisted key (local|regional|national|global). Unknown values do not preselect.
+ * - Featured checkout requires a signed-in customer to select a published listing
+ *   they own. The server revalidates ownership and capacity at cart/checkout, and
+ *   writes the listing id to the order item. The product SKU remains authoritative
+ *   for the lane and price; duplicate paid-status events remain idempotent.
+ * - Gift marketplace/sell pages and Gift cards menu items are members only.
+ *   Guests are told discounted gift cards are a member benefit and 302 to
+ *   `/sign-in/?redirect_to=` the gift URL. Identity is the Directory WordPress
+ *   user cookie. No new login, no secrets, no BrandDad charge.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -450,9 +458,24 @@ function bds_feat_styles() {
 	if ( ! bds_feat_is_directory() ) {
 		return;
 	}
-	echo '<style id="bds-feat-css">.bds-feat-home,.bds-feat-buy-page{max-width:1100px;margin:0 auto;padding:16px 20px 32px;color:#0b172a}.bds-feat-lane{margin:20px 0;padding:20px;border:1px solid #dbe5ef;border-radius:16px;background:#fff}.bds-feat-buy,.bds-feat-buy-page a.bds-feat-buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:8px 8px 0 0;padding:0 16px;border-radius:10px;background:#0668d8;color:#fff;font-weight:800;text-decoration:none}.bds-feat-buy--quiet{background:#071a33}.bds-feat-buy-page form p{display:flex;flex-direction:column;gap:6px;max-width:640px}.bds-feat-buy-page input,.bds-feat-buy-page select,.bds-feat-buy-page textarea{min-height:44px;padding:8px;border:1px solid #dbe5ef;border-radius:8px}.bds-feat-hp{position:absolute;left:-9999px}#bds-feat-claim-ctas,#bds-feat-listing-ctas,#bds-feat-plans-ctas,#bds-feat-door-ctas{margin:24px auto;padding:20px;border:1px solid #dbe5ef;border-radius:16px;background:#fff;max-width:1100px;color:#0b172a}.bds-feat-buy:focus-visible,.bds-feat-buy-page a:focus-visible,#bds-feat-door-ctas a:focus-visible{outline:3px solid #0668d8;outline-offset:2px}</style>';
+	$css = <<<'CSS'
+<style id="bds-feat-css">
+.bds-feat-home,.bds-feat-buy-page{max-width:1180px;margin:0 auto;padding:28px 20px 56px;color:#10243a;box-sizing:border-box}.bds-featured-page .bds-nav-fix-wallet{display:none!important}.bds-feat-hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,60px);border-radius:28px;background:linear-gradient(135deg,#071a33 0%,#0a3d79 58%,#0668d8 100%);box-shadow:0 22px 60px rgba(7,26,51,.18);color:#fff}.bds-feat-hero:after{content:"";position:absolute;right:-80px;bottom:-110px;width:300px;height:300px;border:52px solid rgba(255,255,255,.08);border-radius:50%}.bds-feat-hero>*{position:relative;z-index:1}.bds-feat-hero__eyebrow{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.1);font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}.bds-feat-hero h1{max-width:780px;margin:18px 0 14px;color:#fff;font-size:clamp(2rem,5vw,4rem);line-height:1.02;letter-spacing:-.035em}.bds-feat-hero__lead{max-width:760px;margin:0;color:#eaf3ff;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.65}.bds-feat-trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin:24px 0 0;padding:0;list-style:none;color:#fff;font-weight:700}.bds-feat-trust li:before{content:"✓";margin-right:8px;color:#8dd5ff}.bds-feat-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.bds-feat-actions .bds-feat-buy{margin:0}.bds-feat-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 42px}.bds-feat-step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:20px;border:1px solid #dbe7f4;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(16,36,58,.07)}.bds-feat-step__number{display:grid;width:44px;height:44px;place-items:center;border-radius:14px;background:#eaf4ff;color:#0668d8;font-size:1.1rem;font-weight:900}.bds-feat-step h2{margin:2px 0 6px;font-size:1.05rem}.bds-feat-step p{margin:0;color:#526579;line-height:1.55}.bds-feat-section-head{max-width:760px;margin:0 auto 24px;text-align:center}.bds-feat-section-head h2{margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.025em}.bds-feat-section-head p{margin:0;color:#526579;font-size:1.05rem;line-height:1.65}.bds-feat-listing-note{margin:0 0 24px;padding:15px 18px;border:1px solid #bcd9f8;border-radius:14px;background:#f1f8ff;color:#173b61;font-weight:700}.bds-feat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 44px}.bds-feat-lane{display:flex;min-width:0;flex-direction:column;margin:0;padding:24px;border:1px solid #dbe7f4;border-radius:22px;background:#fff;box-shadow:0 12px 34px rgba(16,36,58,.08)}.bds-feat-lane--highlight{border:2px solid #0668d8;box-shadow:0 16px 42px rgba(6,104,216,.16)}.bds-feat-plan-badge{display:inline-flex;align-self:flex-start;min-height:28px;align-items:center;margin:0 0 12px;padding:0 10px;border-radius:999px;background:#eaf4ff;color:#0658b6;font-size:.76rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}.bds-feat-lane h3{margin:0;font-size:1.25rem}.bds-feat-price{display:flex;align-items:baseline;gap:5px;margin:12px 0 4px;color:#071a33}.bds-feat-price strong{font-size:2.25rem;line-height:1}.bds-feat-price span{color:#64768a;font-size:.95rem}.bds-feat-scope{min-height:72px;margin:12px 0;color:#526579;line-height:1.55}.bds-feat-benefits{margin:8px 0 22px;padding:0;list-style:none}.bds-feat-benefits li{position:relative;margin:10px 0;padding-left:23px;color:#2d4156;line-height:1.45}.bds-feat-benefits li:before{content:"✓";position:absolute;left:0;color:#0668d8;font-weight:900}.bds-feat-lane .bds-feat-buy{width:100%;margin:auto 0 0;box-sizing:border-box}.bds-feat-buy,.bds-feat-buy-page a.bds-feat-buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:8px 8px 0 0;padding:0 18px;border:0;border-radius:12px;background:#0668d8;color:#fff;font-weight:850;text-decoration:none;cursor:pointer;box-shadow:none}.bds-feat-buy:hover{background:#0559ba;color:#fff}.bds-feat-buy--quiet,.bds-feat-buy-page a.bds-feat-buy--quiet{background:#fff;color:#0b3564;border:1px solid #b9cde2}.bds-feat-buy--quiet:hover{background:#edf6ff;color:#0b3564}.bds-feat-request{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:clamp(24px,4vw,42px);border:1px solid #dbe7f4;border-radius:24px;background:#f7fbff}.bds-feat-request h2{margin:0 0 10px;font-size:clamp(1.5rem,3vw,2rem)}.bds-feat-request__copy p{color:#526579;line-height:1.65}.bds-feat-request__copy ul{margin:20px 0 0;padding-left:20px;color:#2d4156;line-height:1.7}.bds-feat-request form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bds-feat-request form p{display:flex;max-width:none;flex-direction:column;gap:6px;margin:0}.bds-feat-request form p:nth-of-type(1),.bds-feat-request form p:nth-of-type(2),.bds-feat-request form p:nth-of-type(5),.bds-feat-request form p:nth-of-type(6){grid-column:1/-1}.bds-feat-request label span{font-weight:800}.bds-feat-buy-page input,.bds-feat-buy-page select,.bds-feat-buy-page textarea,.bds-feat-product-listing select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #b9cde2;border-radius:10px;background:#fff;color:#10243a;box-sizing:border-box}.bds-feat-buy-page textarea{min-height:112px;resize:vertical}.bds-feat-faq{margin:42px auto 0;max-width:900px}.bds-feat-faq h2{text-align:center}.bds-feat-faq details{margin:12px 0;border:1px solid #dbe7f4;border-radius:14px;background:#fff}.bds-feat-faq summary{padding:18px 20px;font-weight:850;cursor:pointer}.bds-feat-faq details p{margin:0;padding:0 20px 20px;color:#526579;line-height:1.65}.bds-feat-product-listing{margin:16px 0;padding:18px;border:1px solid #bcd9f8;border-radius:14px;background:#f1f8ff}.bds-feat-product-listing label{display:flex;flex-direction:column;gap:8px;font-weight:850}.bds-feat-product-listing p{margin:0 0 12px;color:#526579}.bds-feat-product-listing__actions{display:flex;flex-wrap:wrap;gap:8px}.bds-feat-product-listing__actions .button{margin:0}.bds-feat-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}.bds-feat-status{margin:0 0 22px;padding:15px 18px;border:1px solid #91d8ae;border-radius:14px;background:#effcf4;color:#14532d;font-weight:800}#bds-feat-claim-ctas,#bds-feat-listing-ctas,#bds-feat-plans-ctas,#bds-feat-door-ctas{margin:24px auto;padding:20px;border:1px solid #dbe5ef;border-radius:16px;background:#fff;max-width:1100px;color:#0b172a}.bds-feat-buy:focus-visible,.bds-feat-buy-page a:focus-visible,#bds-feat-door-ctas a:focus-visible,.bds-feat-buy-page input:focus-visible,.bds-feat-buy-page select:focus-visible,.bds-feat-buy-page textarea:focus-visible{outline:3px solid #65b4ff;outline-offset:3px}body:not(.logged-in) a[href^="https://directory.branddad.social/gift-card-marketplace"],body:not(.logged-in) a[href^="/gift-card-marketplace"],body:not(.logged-in) a[href^="https://directory.branddad.social/sell-gift-card"],body:not(.logged-in) a[href^="/sell-gift-card"],body:not(.logged-in) #bds-gift-save-copy{display:none!important}.bds-gift-member-perk{max-width:1100px;margin:16px auto;padding:16px 20px;border:1px solid #dbe5ef;border-radius:16px;background:#fff;color:#0b172a}.bds-gift-member-perk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0668d8;color:#fff;font-weight:800;text-decoration:none}.bds-gift-member-perk a:focus-visible{outline:3px solid #0668d8;outline-offset:2px}.bds-gift-member-perk--foot{margin:12px auto}.bdd-nav .bds-gift-member-perk,.bdd-mobile-menu .bds-gift-member-perk{display:none!important}@media(max-width:980px){.bds-feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bds-feat-request{grid-template-columns:1fr}}@media(max-width:700px){.bds-feat-buy-page{padding:18px 16px 44px}.bds-feat-hero{border-radius:20px;padding:26px 20px}.bds-feat-hero h1{font-size:2.25rem}.bds-feat-trust{display:grid;gap:8px}.bds-feat-actions{display:grid}.bds-feat-actions .bds-feat-buy{width:100%;margin:0}.bds-feat-steps,.bds-feat-grid{grid-template-columns:1fr}.bds-feat-step{grid-template-columns:40px 1fr;padding:18px}.bds-feat-request{padding:22px 18px}.bds-feat-request form{grid-template-columns:1fr}.bds-feat-request form p{grid-column:1/-1}.bds-feat-buy-page .bds-feat-buy{width:100%;margin:8px 0 0}.bds-feat-scope{min-height:0}}
+.bds-feat-request form .bds-feat-field--full{grid-column:1/-1}
+.bds-feat-product-overview{margin:18px 0;padding:20px;border:1px solid #dbe7f4;border-radius:18px;background:#fff}.bds-feat-product-overview .bds-feat-scope{min-height:0;margin:8px 0}.bds-feat-product-overview .bds-feat-benefits{margin-bottom:14px}.bds-feat-product-disclaimer{margin:0;padding-top:12px;border-top:1px solid #e4edf6;color:#64768a;font-size:.92rem;line-height:1.55}
+</style>
+CSS;
+	echo $css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 add_action( 'wp_head', 'bds_feat_styles', 40 );
+
+function bds_feat_body_class( $classes ) {
+	if ( bds_feat_buy_path() ) {
+		$classes[] = 'bds-featured-page';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'bds_feat_body_class' );
 
 /** Leftover live copy. Does not start a charge. */
 function bds_feat_rewrite_subscribe_now( $html ) {
@@ -510,81 +533,354 @@ function bds_feat_product_url( $level ) {
 	return apply_filters( 'bds_feat_product_permalink', '', $level );
 }
 
+/**
+ * Resolve a Featured lane only from an allowlisted product SKU.
+ *
+ * @param mixed $product WooCommerce product or product id.
+ * @return string
+ */
+function bds_feat_product_level( $product ) {
+	if ( is_numeric( $product ) && function_exists( 'wc_get_product' ) ) {
+		$product = wc_get_product( (int) $product );
+	}
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_sku' ) ) {
+		return '';
+	}
+	return bds_feat_sku_level( (string) $product->get_sku() );
+}
+
+/**
+ * A claimed owner is authoritative. Imported/unclaimed listings fall back to the
+ * WordPress author so a legitimate creator can complete the first purchase.
+ */
+function bds_feat_user_owns_listing( $listing_id, $user_id = 0 ) {
+	$listing_id = absint( $listing_id );
+	$user_id    = $user_id > 0 ? absint( $user_id ) : get_current_user_id();
+	if ( $listing_id < 1 || $user_id < 1 ) {
+		return false;
+	}
+	$post = get_post( $listing_id );
+	if ( ! $post instanceof WP_Post || 'at_biz_dir' !== $post->post_type || 'publish' !== $post->post_status ) {
+		return false;
+	}
+	$claimed_by = absint( get_post_meta( $listing_id, '_bds_claimed_by', true ) );
+	return bds_feat_listing_owner_matches( $claimed_by, absint( $post->post_author ), $user_id );
+}
+
+/** @return int[] */
+function bds_feat_owned_listing_ids( $user_id = 0 ) {
+	$user_id = $user_id > 0 ? absint( $user_id ) : get_current_user_id();
+	if ( $user_id < 1 ) {
+		return array();
+	}
+	$common = array(
+		'post_type'              => 'at_biz_dir',
+		'post_status'            => 'publish',
+		'fields'                 => 'ids',
+		'posts_per_page'         => 100,
+		'orderby'                => 'title',
+		'order'                  => 'ASC',
+		'no_found_rows'          => true,
+		'update_post_meta_cache' => false,
+		'update_post_term_cache' => false,
+	);
+	$authored = get_posts( array_merge( $common, array( 'author' => $user_id ) ) );
+	$claimed  = get_posts(
+		array_merge(
+			$common,
+			array(
+				'meta_query' => array(
+					array(
+						'key'     => '_bds_claimed_by',
+						'value'   => $user_id,
+						'compare' => '=',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		)
+	);
+	$ids = array_values( array_unique( array_map( 'absint', array_merge( (array) $authored, (array) $claimed ) ) ) );
+	return array_values( array_filter( $ids, 'bds_feat_user_owns_listing' ) );
+}
+
+function bds_feat_posted_listing_id() {
+	$raw = isset( $_POST['bds_feat_listing_id'] ) ? wp_unslash( $_POST['bds_feat_listing_id'] ) : '';
+	return is_scalar( $raw ) ? absint( $raw ) : 0;
+}
+
+function bds_feat_product_listing_selector() {
+	global $product;
+	$level = bds_feat_product_level( $product );
+	if ( '' === $level ) {
+		return;
+	}
+	$signin = add_query_arg( 'redirect_to', get_permalink(), home_url( '/sign-in/' ) );
+	if ( ! is_user_logged_in() ) {
+		echo '<div class="bds-feat-product-listing"><p><strong>' . esc_html__( 'Choose the business to feature', 'branddad' ) . '</strong></p><p>' . esc_html__( 'Sign in first so we can attach this monthly placement to a listing you own.', 'branddad' ) . '</p><div class="bds-feat-product-listing__actions"><a class="button" href="' . esc_url( $signin ) . '">' . esc_html__( 'Sign in', 'branddad' ) . '</a><a class="button" href="' . esc_url( home_url( '/add-listing/' ) ) . '">' . esc_html__( 'List my business free', 'branddad' ) . '</a></div></div>';
+		return;
+	}
+	$ids = bds_feat_owned_listing_ids();
+	if ( empty( $ids ) ) {
+		echo '<div class="bds-feat-product-listing"><p><strong>' . esc_html__( 'A published listing is required', 'branddad' ) . '</strong></p><p>' . esc_html__( 'Create a free listing or claim an existing one before adding Featured to your cart.', 'branddad' ) . '</p><div class="bds-feat-product-listing__actions"><a class="button" href="' . esc_url( home_url( '/add-listing/' ) ) . '">' . esc_html__( 'List my business free', 'branddad' ) . '</a><a class="button" href="' . esc_url( home_url( '/claim-your-business-listing-branddad-directory/' ) ) . '">' . esc_html__( 'Claim a listing', 'branddad' ) . '</a></div></div>';
+		return;
+	}
+	$selected = bds_feat_requested_listing_id();
+	if ( ! in_array( $selected, $ids, true ) ) {
+		$selected = count( $ids ) === 1 ? (int) $ids[0] : 0;
+	}
+	echo '<div class="bds-feat-product-listing"><p><strong>' . esc_html__( 'Choose the business to feature', 'branddad' ) . '</strong></p><p>' . esc_html__( 'This listing will be stored with the order and activated only after payment is confirmed.', 'branddad' ) . '</p><label for="bds-feat-listing-id">' . esc_html__( 'Your published listing', 'branddad' ) . '<select id="bds-feat-listing-id" name="bds_feat_listing_id" required><option value="">' . esc_html__( 'Choose a listing', 'branddad' ) . '</option>';
+	foreach ( $ids as $id ) {
+		echo '<option value="' . esc_attr( $id ) . '"' . selected( $selected, $id, false ) . '>' . esc_html( get_the_title( $id ) . ' (#' . $id . ')' ) . '</option>';
+	}
+	echo '</select></label></div>';
+}
+add_action( 'woocommerce_before_add_to_cart_button', 'bds_feat_product_listing_selector', 5 );
+
+function bds_feat_validate_add_to_cart( $passed, $product_id, $quantity = 1 ) {
+	$level = bds_feat_product_level( $product_id );
+	if ( '' === $level ) {
+		return $passed;
+	}
+	if ( ! is_user_logged_in() ) {
+		wc_add_notice( __( 'Sign in before purchasing Featured placement.', 'branddad' ), 'error' );
+		return false;
+	}
+	$listing_id = bds_feat_posted_listing_id();
+	if ( ! bds_feat_user_owns_listing( $listing_id ) ) {
+		wc_add_notice( __( 'Choose a published listing you own.', 'branddad' ), 'error' );
+		return false;
+	}
+	if ( ! bds_feat_has_capacity( bds_feat_grants(), $level ) ) {
+		wc_add_notice( __( 'That Featured placement is currently full. Choose another reach or send a request.', 'branddad' ), 'error' );
+		return false;
+	}
+	return $passed;
+}
+add_filter( 'woocommerce_add_to_cart_validation', 'bds_feat_validate_add_to_cart', 20, 3 );
+
+function bds_feat_add_cart_item_data( $cart_item_data, $product_id, $variation_id = 0 ) {
+	if ( '' === bds_feat_product_level( $variation_id > 0 ? $variation_id : $product_id ) ) {
+		return $cart_item_data;
+	}
+	$listing_id = bds_feat_posted_listing_id();
+	if ( bds_feat_user_owns_listing( $listing_id ) ) {
+		$cart_item_data['bds_feat_listing_id'] = $listing_id;
+	}
+	return $cart_item_data;
+}
+add_filter( 'woocommerce_add_cart_item_data', 'bds_feat_add_cart_item_data', 20, 3 );
+
+function bds_feat_cart_item_display( $item_data, $cart_item ) {
+	$listing_id = isset( $cart_item['bds_feat_listing_id'] ) ? absint( $cart_item['bds_feat_listing_id'] ) : 0;
+	if ( $listing_id > 0 ) {
+		$item_data[] = array(
+			'key'   => __( 'Featured business', 'branddad' ),
+			'value' => get_the_title( $listing_id ) . ' (#' . $listing_id . ')',
+		);
+	}
+	return $item_data;
+}
+add_filter( 'woocommerce_get_item_data', 'bds_feat_cart_item_display', 20, 2 );
+
+function bds_feat_validate_cart_items() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return;
+	}
+	foreach ( WC()->cart->get_cart() as $cart_item ) {
+		$product = isset( $cart_item['data'] ) ? $cart_item['data'] : null;
+		$level   = bds_feat_product_level( $product );
+		if ( '' === $level ) {
+			continue;
+		}
+		$listing_id = isset( $cart_item['bds_feat_listing_id'] ) ? absint( $cart_item['bds_feat_listing_id'] ) : 0;
+		if ( ! bds_feat_user_owns_listing( $listing_id ) ) {
+			wc_add_notice( __( 'A Featured item is missing a valid listing you own. Remove it and choose the listing again.', 'branddad' ), 'error' );
+			continue;
+		}
+		if ( ! bds_feat_has_capacity( bds_feat_grants(), $level ) ) {
+			wc_add_notice( __( 'A Featured placement in your cart is currently full. Remove it or choose another reach.', 'branddad' ), 'error' );
+		}
+	}
+}
+add_action( 'woocommerce_check_cart_items', 'bds_feat_validate_cart_items' );
+
+function bds_feat_create_order_line_item( $item, $cart_item_key, $values, $order ) {
+	$product    = isset( $values['data'] ) ? $values['data'] : null;
+	$level      = bds_feat_product_level( $product );
+	$listing_id = isset( $values['bds_feat_listing_id'] ) ? absint( $values['bds_feat_listing_id'] ) : 0;
+	if ( '' !== $level && bds_feat_user_owns_listing( $listing_id ) ) {
+		$item->add_meta_data( '_bds_feat_listing_id', $listing_id, true );
+	}
+}
+add_action( 'woocommerce_checkout_create_order_line_item', 'bds_feat_create_order_line_item', 20, 4 );
+
+function bds_feat_copy_tag( $tag, $class, $en, $es ) {
+	$tag   = in_array( $tag, array( 'p', 'span', 'h2', 'h3', 'li' ), true ) ? $tag : 'p';
+	$class = sanitize_html_class( $class );
+	$attrs = function_exists( 'bds_lang_swap_attrs' ) ? bds_lang_swap_attrs( $en, $es ) : '';
+	return '<' . $tag . ( '' !== $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . $attrs . '>' . esc_html( $en ) . '</' . $tag . '>';
+}
+
+function bds_feat_plan_copy( $level ) {
+	$copy = array(
+		'local' => array(
+			'badge'      => array( 'Start local', 'Empiece local' ),
+			'summary'    => array( 'Reach eligible customers browsing within about 25 km of your business.', 'Llegue a clientes elegibles que exploran a unos 25 km de su negocio.' ),
+			'benefits'   => array( 'One city or nearby area', 'Priority in eligible local rotations', 'Clicks lead to your Directory profile' ),
+			'benefits_es'=> array( 'Una ciudad o zona cercana', 'Prioridad en rotaciones locales elegibles', 'Los clics abren su perfil del directorio' ),
+			'cta'        => array( 'Choose Local', 'Elegir Local' ),
+		),
+		'regional' => array(
+			'badge'      => array( 'Wider local reach', 'Mayor alcance local' ),
+			'summary'    => array( 'Reach eligible customers across a wider service area of about 100 km.', 'Llegue a clientes elegibles en una zona de servicio de unos 100 km.' ),
+			'benefits'   => array( 'Multiple nearby cities', 'Priority in eligible regional rotations', 'Useful for service-area businesses' ),
+			'benefits_es'=> array( 'Varias ciudades cercanas', 'Prioridad en rotaciones regionales elegibles', 'Útil para negocios con área de servicio' ),
+			'cta'        => array( 'Choose Regional', 'Elegir Regional' ),
+		),
+		'national' => array(
+			'badge'      => array( 'Countrywide', 'En todo el país' ),
+			'summary'    => array( 'Reach eligible Directory visitors across the country attached to your listing.', 'Llegue a visitantes elegibles del directorio en el país de su listado.' ),
+			'benefits'   => array( 'One-country reach', 'Priority in eligible national rotations', 'For businesses serving nationwide' ),
+			'benefits_es'=> array( 'Alcance en un país', 'Prioridad en rotaciones nacionales elegibles', 'Para negocios con servicio nacional' ),
+			'cta'        => array( 'Choose National', 'Elegir Nacional' ),
+		),
+		'global' => array(
+			'badge'      => array( 'Maximum Directory reach', 'Máximo alcance del directorio' ),
+			'summary'    => array( 'Enter eligible worldwide and homepage Featured rotations.', 'Participe en rotaciones destacadas elegibles mundiales y de la página principal.' ),
+			'benefits'   => array( 'Worldwide eligibility', 'Homepage Featured rotation', 'Best for online or global businesses' ),
+			'benefits_es'=> array( 'Elegibilidad mundial', 'Rotación destacada en la página principal', 'Ideal para negocios en línea o globales' ),
+			'cta'        => array( 'Choose Global', 'Elegir Global' ),
+		),
+	);
+	return isset( $copy[ $level ] ) ? $copy[ $level ] : array();
+}
+
+function bds_feat_product_overview() {
+	global $product;
+	$level = bds_feat_product_level( $product );
+	$copy  = bds_feat_plan_copy( $level );
+	if ( '' === $level || empty( $copy ) ) {
+		return;
+	}
+	$sw   = function_exists( 'bds_lang_swap_attrs' );
+	$html = '<section class="bds-feat-product-overview" aria-label="Featured placement details">';
+	$html .= bds_feat_copy_tag( 'span', 'bds-feat-plan-badge', $copy['badge'][0], $copy['badge'][1] );
+	$html .= bds_feat_copy_tag( 'p', 'bds-feat-scope', $copy['summary'][0], $copy['summary'][1] );
+	$html .= '<ul class="bds-feat-benefits">';
+	foreach ( $copy['benefits'] as $i => $benefit ) {
+		$html .= bds_feat_copy_tag( 'li', '', $benefit, $copy['benefits_es'][ $i ] );
+	}
+	$html .= '</ul><p class="bds-feat-product-disclaimer"' . ( $sw ? bds_lang_swap_attrs( 'Featured receives priority in eligible rotations. Traffic, clicks, sales, and rankings are not guaranteed.', 'Featured recibe prioridad en rotaciones elegibles. No se garantizan tráfico, clics, ventas ni rankings.' ) : '' ) . '>' . esc_html__( 'Featured receives priority in eligible rotations. Traffic, clicks, sales, and rankings are not guaranteed.', 'branddad' ) . '</p></section>';
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'woocommerce_single_product_summary', 'bds_feat_product_overview', 25 );
+
 function bds_feat_buy_markup() {
 	$levels = bds_feat_levels();
 	$status = isset( $_GET['bds_feat'] ) ? sanitize_key( wp_unslash( $_GET['bds_feat'] ) ) : '';
-	$note   = 'saved' === $status
-		? __( 'Your featured request was saved. BrandDad will confirm the listing and open checkout only when that product is already for sale.', 'branddad' )
-		: '';
 	$list   = esc_url( home_url( '/add-listing/' ) );
 	$plans  = esc_url( home_url( '/select-your-plan/' ) );
 	$claim  = esc_url( home_url( '/claim-your-business-listing-branddad-directory/' ) );
+	$mine   = esc_url( home_url( '/dashboard/' ) );
+	$sw     = function_exists( 'bds_lang_swap_attrs' );
+	$asked  = bds_feat_requested_listing_id();
+	$listing_id = bds_feat_user_owns_listing( $asked ) ? $asked : 0;
 	$html   = '<div class="bds-feat-buy-page" id="bds-featured-buy">';
-	$html  .= '<h1' . ( function_exists( 'bds_lang_swap_attrs' ) ? bds_lang_swap_attrs( 'Get featured on BrandDad Directory', 'Salga destacado en el directorio BrandDad' ) : '' ) . '>' . esc_html__( 'Get featured on BrandDad Directory', 'branddad' ) . '</h1>';
-	if ( function_exists( 'bds_lang_pair' ) ) {
-		$html .= bds_lang_pair( 'Claim or create your listing, then request a paid lane. Featured ads rotate with paid first. This page does not invent traffic or rankings.', 'Reclame o cree su listado y pida un espacio de pago. Los destacados rotan, con pago primero. Esta página no inventa tráfico ni rankings.' );
+	$html  .= '<section class="bds-feat-hero">';
+	$html  .= bds_feat_copy_tag( 'span', 'bds-feat-hero__eyebrow', 'Featured visibility for Directory businesses', 'Visibilidad destacada para negocios del directorio' );
+	$html  .= '<h1' . ( $sw ? bds_lang_swap_attrs( 'Get seen by more customers in the places you serve', 'Sea visto por más clientes en las zonas donde trabaja' ) : '' ) . '>' . esc_html__( 'Get seen by more customers in the places you serve', 'branddad' ) . '</h1>';
+	$html  .= bds_feat_copy_tag( 'p', 'bds-feat-hero__lead', 'Put your published business listing into eligible Featured rotations across BrandDad Directory. Choose how far you want to reach, then attach the plan to a listing you own.', 'Coloque su listado publicado en rotaciones destacadas elegibles del directorio BrandDad. Elija hasta dónde desea llegar y vincule el plan a un listado suyo.' );
+	$html  .= '<ul class="bds-feat-trust">';
+	$html  .= bds_feat_copy_tag( 'li', '', 'Paid placements receive first priority', 'Los espacios pagados reciben prioridad' );
+	$html  .= bds_feat_copy_tag( 'li', '', 'Every click opens your real listing', 'Cada clic abre su listado real' );
+	$html  .= bds_feat_copy_tag( 'li', '', 'No traffic or ranking guarantees', 'Sin garantías de tráfico ni ranking' );
+	$html  .= '</ul><div class="bds-feat-actions">';
+	$html  .= '<a class="bds-feat-buy" href="' . $mine . '"' . ( $sw ? bds_lang_swap_attrs( 'Choose one of my listings', 'Elegir uno de mis listados' ) : '' ) . '>' . esc_html__( 'Choose one of my listings', 'branddad' ) . '</a>';
+	$html  .= '<a class="bds-feat-buy bds-feat-buy--quiet" href="' . $list . '"' . ( $sw ? bds_lang_swap_attrs( 'List my business free', 'Listar mi negocio gratis' ) : '' ) . '>' . esc_html__( 'List my business free', 'branddad' ) . '</a>';
+	$html  .= '</div></section>';
+	if ( 'saved' === $status ) {
+		$html .= '<p class="bds-feat-status" role="status"' . ( $sw ? bds_lang_swap_attrs( 'Your request was saved. No payment was taken. BrandDad will verify the listing and contact you about the next step.', 'Guardamos su solicitud. No se realizó ningún cobro. BrandDad verificará el listado y le contactará con el siguiente paso.' ) : '' ) . '>' . esc_html__( 'Your request was saved. No payment was taken. BrandDad will verify the listing and contact you about the next step.', 'branddad' ) . '</p>';
+	}
+	$html .= '<section class="bds-feat-steps" aria-label="How Featured works">';
+	$steps = array(
+		array( 'Choose your listing', 'Start with a published listing you own. Create one free or claim the business already here.', 'Elija su listado', 'Empiece con un listado publicado suyo. Cree uno gratis o reclame el negocio que ya está aquí.' ),
+		array( 'Choose your reach', 'Select local, regional, national, or global visibility based on where you serve customers.', 'Elija su alcance', 'Seleccione visibilidad local, regional, nacional o global según dónde atiende a clientes.' ),
+		array( 'Confirm and go live', 'Checkout stores the selected listing. Placement starts only after payment is confirmed.', 'Confirme y salga en vivo', 'El checkout guarda el listado elegido. El espacio empieza solo después de confirmar el pago.' ),
+	);
+	foreach ( $steps as $index => $step ) {
+		$html .= '<article class="bds-feat-step"><span class="bds-feat-step__number">' . esc_html( $index + 1 ) . '</span><div>';
+		$html .= bds_feat_copy_tag( 'h2', '', $step[0], $step[2] );
+		$html .= bds_feat_copy_tag( 'p', '', $step[1], $step[3] );
+		$html .= '</div></article>';
+	}
+	$html .= '</section>';
+	$html .= '<div class="bds-feat-section-head"><h2' . ( $sw ? bds_lang_swap_attrs( 'Choose the reach that fits your business', 'Elija el alcance adecuado para su negocio' ) : '' ) . '>' . esc_html__( 'Choose the reach that fits your business', 'branddad' ) . '</h2>';
+	$html .= bds_feat_copy_tag( 'p', '', 'All plans are monthly Featured placements. They do not replace a Directory membership and do not guarantee traffic, leads, or rankings.', 'Todos los planes son espacios destacados mensuales. No reemplazan una membresía del directorio ni garantizan tráfico, clientes potenciales o rankings.' );
+	$html .= '</div>';
+	if ( $listing_id > 0 ) {
+		$html .= '<p class="bds-feat-listing-note"' . ( $sw ? bds_lang_swap_attrs( 'Ready to feature: ' . get_the_title( $listing_id ) . '. You can confirm or change the listing on the product page.', 'Listo para destacar: ' . get_the_title( $listing_id ) . '. Puede confirmar o cambiar el listado en la página del producto.' ) : '' ) . '>' . esc_html( 'Ready to feature: ' . get_the_title( $listing_id ) . '. You can confirm or change the listing on the product page.' ) . '</p>';
 	} else {
-		$html .= '<p>' . esc_html__( 'Claim or create your listing, then request a paid lane. Featured ads rotate with paid first. This page does not invent traffic or rankings.', 'branddad' ) . '</p>';
+		$html .= '<p class="bds-feat-listing-note"' . ( $sw ? bds_lang_swap_attrs( 'You will choose a published listing you own before adding a plan to the cart.', 'Elegirá un listado publicado suyo antes de agregar un plan al carrito.' ) : '' ) . '>' . esc_html__( 'You will choose a published listing you own before adding a plan to the cart.', 'branddad' ) . '</p>';
 	}
-	$sw = function_exists( 'bds_lang_swap_attrs' );
-	if ( '' !== $note ) {
-		if ( function_exists( 'bds_lang_pair' ) ) {
-			$html .= bds_lang_pair( $note, 'Recibimos su solicitud de destacado. BrandDad confirmará el listado y abrirá checkout solo si ese producto ya está a la venta.' );
-		} else {
-			$html .= '<p role="status">' . esc_html( $note ) . '</p>';
-		}
-	}
-	$listing_prompt = bds_feat_listing_checkout_prompt( bds_feat_requested_listing_id() );
-	if ( function_exists( 'bds_lang_pair' ) ) {
-		$prompt_es = ! empty( $listing_prompt['attached'] )
-			? 'Suscribirse cada mes se vincula a ese listado. El carril permanece inactivo hasta que WooCommerce confirme el pago.'
-			: 'Abra Destacados desde un listado publicado para que Suscribirse cada mes se vincule. Un plan sin listado permanece inactivo.';
-		$html     .= bds_lang_pair( $listing_prompt['line'], $prompt_es );
-	} else {
-		$html .= '<p id="bds-feat-listing-note">' . esc_html( $listing_prompt['line'] ) . '</p>';
-	}
-	$html .= '<p><a class="bds-feat-buy" href="' . $list . '"' . ( $sw ? bds_lang_swap_attrs( 'List my business free', 'Listar mi negocio gratis' ) : '' ) . '>' . esc_html__( 'List my business free', 'branddad' ) . '</a>';
-	$html .= '<a class="bds-feat-buy bds-feat-buy--quiet" href="' . $claim . '"' . ( $sw ? bds_lang_swap_attrs( 'Claim a listing', 'Reclamar un listado' ) : '' ) . '>' . esc_html__( 'Claim a listing', 'branddad' ) . '</a>';
-	$html .= '<a class="bds-feat-buy bds-feat-buy--quiet" href="' . $plans . '"' . ( $sw ? bds_lang_swap_attrs( 'See membership plans', 'Ver planes de membresía' ) : '' ) . '>' . esc_html__( 'See membership plans', 'branddad' ) . '</a></p>';
 	$html .= '<div class="bds-feat-grid">';
 	foreach ( $levels as $slug => $row ) {
-		$url   = bds_feat_product_url( $slug );
-		$html .= '<article class="bds-feat-lane"><h2>' . esc_html( $row['label'] ) . '</h2>';
-		$html .= '<p class="bds-feat-price">$' . esc_html( $row['price'] ) . ' / <span' . ( $sw ? bds_lang_swap_attrs( 'month', 'mes' ) : '' ) . '>' . esc_html__( 'month', 'branddad' ) . '</span></p>';
+		$url  = bds_feat_product_url( $slug );
+		$copy = bds_feat_plan_copy( $slug );
+		if ( $listing_id > 0 && '' !== $url ) {
+			$url = add_query_arg( 'listing', $listing_id, $url );
+		}
+		$labels_es = array( 'local' => 'Destacado local', 'regional' => 'Destacado regional', 'national' => 'Destacado nacional', 'global' => 'Destacado global en la página principal' );
+		$html .= '<article class="bds-feat-lane' . ( 'regional' === $slug ? ' bds-feat-lane--highlight' : '' ) . '">';
+		$html .= bds_feat_copy_tag( 'span', 'bds-feat-plan-badge', $copy['badge'][0], $copy['badge'][1] );
+		$html .= '<h3' . ( $sw ? bds_lang_swap_attrs( $row['label'], $labels_es[ $slug ] ) : '' ) . '>' . esc_html( $row['label'] ) . '</h3>';
+		$html .= '<p class="bds-feat-price"><strong>$' . esc_html( $row['price'] ) . '</strong><span' . ( $sw ? bds_lang_swap_attrs( '/ month', '/ mes' ) : '' ) . '>' . esc_html__( '/ month', 'branddad' ) . '</span></p>';
+		$html .= bds_feat_copy_tag( 'p', 'bds-feat-scope', $copy['summary'][0], $copy['summary'][1] );
+		$html .= '<ul class="bds-feat-benefits">';
+		foreach ( $copy['benefits'] as $i => $benefit ) {
+			$html .= bds_feat_copy_tag( 'li', '', $benefit, $copy['benefits_es'][ $i ] );
+		}
+		$html .= '</ul>';
 		if ( '' !== $url ) {
-			$html .= '<a class="bds-feat-buy" href="' . esc_url( $url ) . '"' . ( $sw ? bds_lang_swap_attrs( 'Subscribe monthly', 'Suscribirse cada mes' ) : '' ) . '>' . esc_html__( 'Subscribe monthly', 'branddad' ) . '</a>';
-		} elseif ( function_exists( 'bds_lang_pair' ) ) {
-			$html .= bds_lang_pair( 'Checkout is not open for this lane yet. Send a request below.', 'El checkout de este carril aún no está abierto. Envíe una solicitud abajo.' );
+			$html .= '<a class="bds-feat-buy" href="' . esc_url( $url ) . '"' . ( $sw ? bds_lang_swap_attrs( $copy['cta'][0], $copy['cta'][1] ) : '' ) . '>' . esc_html( $copy['cta'][0] ) . '</a>';
 		} else {
-			$html .= '<p>' . esc_html__( 'Checkout is not open for this lane yet. Send a request below.', 'branddad' ) . '</p>';
+			$html .= bds_feat_copy_tag( 'p', '', 'Checkout is not open for this reach yet. Send a request below.', 'El checkout de este alcance aún no está abierto. Envíe una solicitud abajo.' );
 		}
 		$html .= '</article>';
 	}
 	$html .= '</div>';
-	$html .= '<h2' . ( $sw ? bds_lang_swap_attrs( 'Request a featured placement', 'Pedir un espacio destacado' ) : '' ) . '>' . esc_html__( 'Request a featured placement', 'branddad' ) . '</h2>';
-	if ( function_exists( 'bds_lang_pair' ) ) {
-		$html .= bds_lang_pair( 'Use this if checkout is closed. We match the request to a claimed listing before any charge.', 'Úselo si el checkout está cerrado. Emparejamos la solicitud con un listado reclamado antes de cualquier cargo.' );
-	} else {
-		$html .= '<p>' . esc_html__( 'Use this if checkout is closed. We match the request to a claimed listing before any charge.', 'branddad' ) . '</p>';
-	}
+	$html .= '<section class="bds-feat-request"><div class="bds-feat-request__copy"><h2' . ( $sw ? bds_lang_swap_attrs( 'Need help choosing?', '¿Necesita ayuda para elegir?' ) : '' ) . '>' . esc_html__( 'Need help choosing?', 'branddad' ) . '</h2>';
+	$html .= bds_feat_copy_tag( 'p', '', 'Send a placement request if checkout is closed or you are unsure which reach fits. This form does not take payment or activate an ad.', 'Envíe una solicitud si el checkout está cerrado o no sabe qué alcance elegir. Este formulario no cobra ni activa un anuncio.' );
+	$html .= '<ul><li>' . esc_html__( 'We verify the listing first.', 'branddad' ) . '</li><li>' . esc_html__( 'We confirm availability before a charge.', 'branddad' ) . '</li><li>' . esc_html__( 'Your normal business listing stays unchanged.', 'branddad' ) . '</li></ul>';
+	$html .= '<p><a href="' . $claim . '"' . ( $sw ? bds_lang_swap_attrs( 'Claim an existing listing', 'Reclamar un listado existente' ) : '' ) . '>' . esc_html__( 'Claim an existing listing', 'branddad' ) . '</a> · <a href="' . $plans . '"' . ( $sw ? bds_lang_swap_attrs( 'Compare membership plans', 'Comparar planes de membresía' ) : '' ) . '>' . esc_html__( 'Compare membership plans', 'branddad' ) . '</a></p></div>';
 	$html .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	$html .= wp_nonce_field( 'bds_feat_request', 'bds_feat_request_nonce', true, false );
 	$html .= '<input type="hidden" name="action" value="bds_feat_request" />';
 	$html .= '<p class="bds-feat-hp" aria-hidden="true"><label>Company website <input type="text" name="bds_company_url" tabindex="-1" autocomplete="off" /></label></p>';
-	$html .= '<p><label><span' . ( $sw ? bds_lang_swap_attrs( 'Placement', 'Colocación' ) : '' ) . '>' . esc_html__( 'Placement', 'branddad' ) . '</span><select name="level" required>';
+	$html .= '<p class="bds-feat-field--full"><label><span' . ( $sw ? bds_lang_swap_attrs( 'Placement', 'Colocación' ) : '' ) . '>' . esc_html__( 'Placement', 'branddad' ) . '</span><select name="level" required>';
 	$want = bds_feat_valid_lane( isset( $_GET['lane'] ) ? wp_unslash( $_GET['lane'] ) : '' );
 	foreach ( $levels as $slug => $row ) {
 		$sel   = ( $slug === $want ) ? ' selected="selected"' : '';
 		$html .= '<option value="' . esc_attr( $slug ) . '"' . $sel . '>' . esc_html( $row['label'] . ' — $' . $row['price'] . '/month' ) . '</option>';
 	}
 	$html .= '</select></label></p>';
-	$listing_id  = bds_feat_requested_listing_id();
-	$listing_val = $listing_id > 0 ? (string) $listing_id : '';
-	$html .= '<p><label><span' . ( $sw ? bds_lang_swap_attrs( 'Listing ID or Directory URL', 'ID de listado o URL del directorio' ) : '' ) . '>' . esc_html__( 'Listing ID or Directory URL', 'branddad' ) . '</span><input name="listing_ref" maxlength="160" required value="' . esc_attr( $listing_val ) . '" /></label></p>';
+	$listing_val = $asked > 0 ? (string) $asked : '';
+	$html .= '<p class="bds-feat-field--full"><label><span' . ( $sw ? bds_lang_swap_attrs( 'Listing ID or Directory URL', 'ID de listado o URL del directorio' ) : '' ) . '>' . esc_html__( 'Listing ID or Directory URL', 'branddad' ) . '</span><input name="listing_ref" maxlength="160" required value="' . esc_attr( $listing_val ) . '" /></label></p>';
 	$html .= '<p><label><span' . ( $sw ? bds_lang_swap_attrs( 'Your name', 'Su nombre' ) : '' ) . '>' . esc_html__( 'Your name', 'branddad' ) . '</span><input name="customer_name" maxlength="80" required /></label></p>';
 	$html .= '<p><label><span' . ( $sw ? bds_lang_swap_attrs( 'Email', 'Correo' ) : '' ) . '>' . esc_html__( 'Email', 'branddad' ) . '</span><input name="email" type="email" maxlength="120" required /></label></p>';
-	$html .= '<p><label><span' . ( $sw ? bds_lang_swap_attrs( 'What should customers see?', '¿Qué deben ver los clientes?' ) : '' ) . '>' . esc_html__( 'What should customers see?', 'branddad' ) . '</span><textarea name="note" maxlength="400"></textarea></label></p>';
-	$html .= '<p><button class="bds-feat-buy" type="submit"' . ( $sw ? bds_lang_swap_attrs( 'Send the featured request', 'Enviar la solicitud de destacado' ) : '' ) . '>' . esc_html__( 'Send the featured request', 'branddad' ) . '</button></p></form></div>';
+	$html .= '<p class="bds-feat-field--full"><label><span' . ( $sw ? bds_lang_swap_attrs( 'What should customers notice?', '¿Qué desea que noten los clientes?' ) : '' ) . '>' . esc_html__( 'What should customers notice?', 'branddad' ) . '</span><textarea name="note" maxlength="400"></textarea></label></p>';
+	$html .= '<p class="bds-feat-field--full"><button class="bds-feat-buy" type="submit"' . ( $sw ? bds_lang_swap_attrs( 'Send my request', 'Enviar mi solicitud' ) : '' ) . '>' . esc_html__( 'Send my request', 'branddad' ) . '</button></p></form></section>';
+	$html .= '<section class="bds-feat-faq"><h2' . ( $sw ? bds_lang_swap_attrs( 'Featured Advertising questions', 'Preguntas sobre publicidad destacada' ) : '' ) . '>' . esc_html__( 'Featured Advertising questions', 'branddad' ) . '</h2>';
+	$faqs = array(
+		array( 'Do I need a Directory listing?', 'Yes. Featured promotes one published listing you own. A basic business listing is free.', '¿Necesito un listado en el directorio?', 'Sí. Featured promociona un listado publicado suyo. Un listado básico de negocio es gratis.' ),
+		array( 'Does Featured guarantee traffic or sales?', 'No. Paid placements receive priority in eligible rotations, but views, clicks, leads, sales, and rankings are not guaranteed.', '¿Featured garantiza tráfico o ventas?', 'No. Los espacios pagados reciben prioridad en rotaciones elegibles, pero no se garantizan vistas, clics, clientes, ventas o rankings.' ),
+		array( 'Is Featured the same as a membership?', 'No. Featured is an optional monthly visibility add-on. Your Directory membership and listing remain separate.', '¿Featured es lo mismo que una membresía?', 'No. Featured es un complemento mensual opcional de visibilidad. Su membresía y listado permanecen separados.' ),
+		array( 'When does placement begin?', 'Only after WooCommerce confirms payment and the order contains a valid listing you own.', '¿Cuándo empieza el espacio?', 'Solo después de que WooCommerce confirme el pago y el pedido contenga un listado válido suyo.' ),
+	);
+	foreach ( $faqs as $faq ) {
+		$html .= '<details><summary' . ( $sw ? bds_lang_swap_attrs( $faq[0], $faq[2] ) : '' ) . '>' . esc_html( $faq[0] ) . '</summary>' . bds_feat_copy_tag( 'p', '', $faq[1], $faq[3] ) . '</details>';
+	}
+	$html .= '</section></div>';
 	return $html;
 }
 
@@ -780,6 +1076,16 @@ function bds_feat_path_ctas() {
 		return;
 	}
 	if ( 'sign-in' === $path || 'login' === $path ) {
+		$gift_next = isset( $_GET['redirect_to'] ) ? (string) wp_unslash( $_GET['redirect_to'] ) : '';
+		if ( function_exists( 'bds_feat_href_is_gift_market' ) && bds_feat_href_is_gift_market( $gift_next ) ) {
+			echo bds_feat_door_band(
+				__( 'Discounted gift cards are a member benefit', 'branddad' ),
+				__( 'Sign in to browse. BrandDad does not take that payment here. A basic listing is still free.', 'branddad' ),
+				'Las tarjetas de regalo con descuento son un beneficio de miembro',
+				'Inicie sesión para verlas. BrandDad no cobra ese pago aquí. Un listado básico sigue gratis.'
+			);
+			return;
+		}
 		echo bds_feat_door_band(
 			__( 'Sign in to list free', 'branddad' ),
 			__( 'A basic listing is free after you sign in. Featured is a separate monthly option. This screen does not start a charge.', 'branddad' ),
@@ -832,9 +1138,9 @@ function bds_feat_path_ctas() {
 	if ( 'memberships' === $surface ) {
 		echo bds_feat_door_band(
 			__( 'See membership plans, or list free', 'branddad' ),
-			__( 'A basic listing is free. Pro, Elite, and Featured stay paid options. Membership prices on Select your plan are unchanged.', 'branddad' ),
+			__( 'A basic listing is free. Discounted gift cards are a member benefit after you sign in. Pro, Elite, and Featured stay paid options. Membership prices on Select your plan are unchanged.', 'branddad' ),
 			'Vea planes de membresía, o liste gratis',
-			'Un listado básico es gratis. Pro, Elite y Featured siguen siendo opciones de pago. Los precios de membresía en Select your plan no cambian.'
+			'Un listado básico es gratis. Las tarjetas de regalo con descuento son un beneficio de miembro después de iniciar sesión. Pro, Elite y Featured siguen siendo opciones de pago. Los precios de membresía en Select your plan no cambian.'
 		);
 		return;
 	}
@@ -858,10 +1164,10 @@ function bds_feat_path_ctas() {
 	}
 	if ( 'gifts' === $surface ) {
 		echo bds_feat_door_band(
-			__( 'Browse gift cards, or list free', 'branddad' ),
-			__( 'Gift cards on this Directory are a marketplace. BrandDad does not take that payment here. A basic listing is free. Featured is a separate monthly option.', 'branddad' ),
-			'Vea tarjetas de regalo, o liste gratis',
-			'Las tarjetas de regalo de este directorio son un marketplace. BrandDad no cobra ese pago aquí. Un listado básico es gratis. Featured es una opción mensual aparte.'
+			__( 'Discounted gift cards are a member benefit', 'branddad' ),
+			__( 'The gift marketplace is for signed-in members. BrandDad does not take that payment here. Ordinary gift-card business listings stay public. A basic listing is free. Featured is a separate monthly option.', 'branddad' ),
+			'Las tarjetas de regalo con descuento son un beneficio de miembro',
+			'El marketplace de tarjetas es para miembros con sesión. BrandDad no cobra ese pago aquí. Los listados de negocios de tarjetas siguen públicos. Un listado básico es gratis. Featured es una opción mensual aparte.'
 		);
 		return;
 	}
@@ -1056,10 +1362,67 @@ function bds_feat_leftover_alias() {
 	if ( '' === $dest ) {
 		return;
 	}
+	if ( function_exists( 'bds_feat_href_is_gift_market' ) && bds_feat_href_is_gift_market( $dest ) && ! bds_feat_gift_member_ok() ) {
+		$dest = bds_feat_gift_guest_login_url( $dest );
+	}
 	wp_safe_redirect( $dest, 302 );
 	exit;
 }
 add_action( 'template_redirect', 'bds_feat_leftover_alias', 8 );
+
+/**
+ * Gift cards are a Directory member marketplace. Guests see the member-benefit copy.
+ *
+ * @return bool
+ */
+function bds_feat_gift_member_ok() {
+	return function_exists( 'is_user_logged_in' ) && is_user_logged_in();
+}
+
+/**
+ * Send guests to the live Directory sign-in, then back to the gift page.
+ *
+ * @param string $dest Gift URL.
+ * @return string
+ */
+function bds_feat_gift_guest_login_url( $dest ) {
+	$dest = (string) $dest;
+	if ( '' === $dest ) {
+		$dest = home_url( '/gift-card-marketplace/' );
+	}
+	return add_query_arg( 'redirect_to', $dest, home_url( '/sign-in/' ) );
+}
+
+function bds_feat_gift_member_gate() {
+	if ( ! bds_feat_is_directory() || is_admin() || bds_feat_gift_member_ok() ) {
+		return;
+	}
+	$path = bds_feat_request_path();
+	if ( ! in_array( $path, array( 'gift-card-marketplace', 'sell-gift-card' ), true ) ) {
+		return;
+	}
+	$dest = home_url( '/' . $path . '/' );
+	wp_safe_redirect( bds_feat_gift_guest_login_url( $dest ), 302 );
+	exit;
+}
+add_action( 'template_redirect', 'bds_feat_gift_member_gate', 9 );
+
+function bds_feat_hide_guest_gift_menu( $items ) {
+	if ( ! is_array( $items ) || is_admin() || ! bds_feat_is_directory() || bds_feat_gift_member_ok() ) {
+		return $items;
+	}
+	$keep = array();
+	foreach ( $items as $item ) {
+		$url   = is_object( $item ) && isset( $item->url ) ? (string) $item->url : '';
+		$title = is_object( $item ) && isset( $item->title ) ? strtolower( wp_strip_all_tags( (string) $item->title ) ) : '';
+		if ( ( function_exists( 'bds_feat_href_is_gift_market' ) && bds_feat_href_is_gift_market( $url ) ) || false !== strpos( $title, 'gift card' ) || false !== strpos( $title, 'tarjeta de regalo' ) ) {
+			continue;
+		}
+		$keep[] = $item;
+	}
+	return $keep;
+}
+add_filter( 'wp_nav_menu_objects', 'bds_feat_hide_guest_gift_menu', 30 );
 
 /**
  * Directory leftover trial URLs open the live Social Essentials product.
@@ -1105,7 +1468,7 @@ function bds_feat_home_legacy_css() {
 	if ( '' !== bds_feat_request_path() ) {
 		return;
 	}
-	echo '<style id="bds-feat-home-legacy">body.home #bdd-title{position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important}body.home #bds-dfc-gift,body.home #bds-dfc-gift-place-js{display:none!important}body.home #bds-wa-hero:not(:has(#bdd-title)),body.home .bds-wah:not(:has(#bdd-title)){display:none!important}</style>';
+	echo '<style id="bds-feat-home-legacy">body.home .bdd-hero,body.home .bdd-hero .bdd-hero__copy,body.home #bdd-title{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;clip:auto!important;clip-path:none!important;position:static!important;left:auto!important;top:auto!important;width:auto!important;transform:none!important}body.home #bds-dfc-gift,body.home #bds-dfc-gift-place-js,body.home #bds-wav-hero,body.home .bds-wav,body.home #bds-dir-types,body.home .bds-dtd,body.home #bds-home-browse,body.home .bds-hbrowse,body.home #bds-home-cta-mid,body.home #bds-ai-local-pack,body.home #bdsNetworkConnectStrip{display:none!important;min-height:0!important;height:0!important;max-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important}body.home #bds-wa-hero:not(:has(#bdd-title)),body.home .bds-wah:not(:has(#bdd-title)){display:none!important}@media(max-width:900px){body.home .bdd-search{display:flex;flex-direction:column;gap:12px}body.home .bdd-search .bdd-field,body.home .bdd-search__submit,body.home .bdd-hero__secondary .bdd-button,body.home .bdd-owner-card__actions .bdd-button{width:100%;min-height:48px;box-sizing:border-box}body.home .bdd-owner-card__actions,body.home .bdd-hero__secondary{display:flex;flex-direction:column;gap:8px}}</style>';
 }
 add_action( 'wp_head', 'bds_feat_home_legacy_css', 41 );
 
@@ -1170,7 +1533,7 @@ function bds_feat_home_legacy_js() {
 	if ( '' !== bds_feat_request_path() ) {
 		return;
 	}
-	echo '<script id="bds-feat-home-legacy-js">(function(){if(!document.body||!document.body.classList.contains("home"))return;var current=document.getElementById("bdd-title");if(current){var wrap=document.getElementById("bds-wa-hero")||document.querySelector(".bds-wah");if(wrap&&!wrap.contains(current)){wrap.hidden=true;wrap.setAttribute("aria-hidden","true");}}var gift=document.getElementById("bds-dfc-gift");if(gift)gift.remove();var giftJs=document.getElementById("bds-dfc-gift-place-js");if(giftJs)giftJs.remove();})();</script>';
+	echo '<script id="bds-feat-home-legacy-js">(function(){if(!document.body||!document.body.classList.contains("home"))return;var heroes=document.querySelectorAll(".bdd-hero");for(var i=0;i<heroes.length;i++){heroes[i].hidden=false;heroes[i].removeAttribute("hidden");heroes[i].style.setProperty("display","block","important");heroes[i].style.setProperty("visibility","visible","important");heroes[i].style.setProperty("height","auto","important");}var current=document.getElementById("bdd-title");if(current){current.hidden=false;current.style.setProperty("display","block","important");current.style.setProperty("position","static","important");var wrap=document.getElementById("bds-wa-hero")||document.querySelector(".bds-wah");if(wrap&&!wrap.contains(current)){wrap.hidden=true;wrap.setAttribute("aria-hidden","true");}}var gift=document.getElementById("bds-dfc-gift");if(gift)gift.remove();var giftJs=document.getElementById("bds-dfc-gift-place-js");if(giftJs)giftJs.remove();})();</script>';
 }
 add_action( 'wp_footer', 'bds_feat_home_legacy_js', 33 );
 
@@ -1181,13 +1544,13 @@ add_action( 'wp_footer', 'bds_feat_home_legacy_js', 33 );
  * @return void
  */
 function bds_feat_rewrite_page_html( $html ) {
-	if ( function_exists( 'bds_feat_rewrite_home_legacy_html' ) ) {
-		$html = bds_feat_rewrite_home_legacy_html( $html );
-	}
 	$html = bds_feat_rewrite_subscribe_now( $html );
 	$html = bds_feat_rewrite_see_plans( $html );
 	if ( function_exists( 'bds_feat_rewrite_leftover_labels' ) ) {
 		$html = bds_feat_rewrite_leftover_labels( $html );
+	}
+	if ( function_exists( 'bds_feat_gift_member_ok' ) && ! bds_feat_gift_member_ok() && function_exists( 'bds_feat_strip_guest_gift_nav' ) ) {
+		$html = bds_feat_strip_guest_gift_nav( $html );
 	}
 	return $html;
 }
@@ -1196,7 +1559,7 @@ function bds_feat_leftover_js() {
 	if ( ! bds_feat_is_directory() || is_admin() ) {
 		return;
 	}
-	echo '<script id="bds-feat-leftover-js">(function(){var as=document.querySelectorAll("a");for(var i=0;i<as.length;i++){var t=(as[i].textContent||"").replace(/\\s+/g," ").trim();if(t==="See plans"||t==="See plans and prices"||t==="See plans & prices")as[i].textContent="See membership plans";if(t==="List your business"||t==="List My Business")as[i].textContent="List my business free";if(t==="Subscribe now")as[i].textContent="Subscribe monthly";}})();</script>';
+	echo '<script id="bds-feat-leftover-js">(function(){var as=document.querySelectorAll("a");for(var i=0;i<as.length;i++){var t=(as[i].textContent||"").replace(/\\s+/g," ").trim();if(t==="See plans"||t==="See plans and prices"||t==="See plans & prices")as[i].textContent="See membership plans";if(t==="List your business"||t==="List My Business")as[i].textContent="List my business free";if(t==="Subscribe now")as[i].textContent="Subscribe monthly";}if(!document.body||!document.body.classList.contains("logged-in")){document.querySelectorAll("a[href]").forEach(function(a){if(a.closest(".bds-gift-member-perk"))return;var h=a.getAttribute("href")||"";if(h.indexOf("sign-in")!==-1)return;if(/gift-card-marketplace|sell-gift-card|discount-gift-cards/.test(h)){var li=a.closest("li");if(li&&!li.querySelector(".bds-gift-member-perk"))li.remove();else a.remove();}});var g=document.getElementById("bds-gift-save-copy");if(g&&!g.classList.contains("bds-gift-member-perk"))g.remove();}})();</script>';
 }
 add_action( 'wp_footer', 'bds_feat_leftover_js', 99 );
 

@@ -449,6 +449,25 @@ if ( ! function_exists( 'bds_feat_listing_checkout_prompt' ) ) {
 	}
 }
 
+if ( ! function_exists( 'bds_feat_listing_owner_matches' ) ) {
+	/**
+	 * Pure ownership rule used by checkout. A claim overrides the post author;
+	 * unclaimed listings fall back to their WordPress author.
+	 */
+	function bds_feat_listing_owner_matches( $claimed_by, $author_id, $user_id ) {
+		$claimed_by = (int) $claimed_by;
+		$author_id  = (int) $author_id;
+		$user_id    = (int) $user_id;
+		if ( $user_id < 1 ) {
+			return false;
+		}
+		if ( $claimed_by > 0 ) {
+			return $claimed_by === $user_id;
+		}
+		return $author_id > 0 && $author_id === $user_id;
+	}
+}
+
 if ( ! function_exists( 'bds_feat_strip_tag_by_id' ) ) {
 	/**
 	 * Remove one HTML element by tag + id. Depth-counts matching close tags.
@@ -577,11 +596,15 @@ if ( ! function_exists( 'bds_feat_rewrite_home_legacy_html' ) ) {
 			return '';
 		}
 		$has_current = ( false !== stripos( $html, 'id="bdd-title"' ) || false !== stripos( $html, "id='bdd-title'" ) );
-		if ( $has_current ) {
-			$probe = bds_feat_strip_tag_by_id( $html, 'section', 'bds-wa-hero' );
-			if ( false !== stripos( $probe, 'id="bdd-title"' ) || false !== stripos( $probe, "id='bdd-title'" ) ) {
-				$html = $probe;
-			}
+		$title_html  = '';
+		if ( $has_current && preg_match( '/<h1\b[^>]*\bid=["\']bdd-title["\'][^>]*>.*?<\/h1>/is', $html, $title_match ) ) {
+			$title_html = $title_match[0];
+		}
+		$probe = bds_feat_strip_tag_by_id( $html, 'section', 'bds-wa-hero' );
+		$html  = is_string( $probe ) ? $probe : $html;
+		if ( $has_current && false === stripos( $html, 'id="bdd-title"' ) && false === stripos( $html, "id='bdd-title'" ) && '' !== $title_html ) {
+			$with_title = preg_replace( '/<body([^>]*)>/i', '<body$1>' . $title_html, $html, 1 );
+			$html       = is_string( $with_title ) ? $with_title : ( $title_html . $html );
 		}
 		$out = preg_replace(
 			'#(<a\b[^>]*href="[^"]*add-listing[^"]*"[^>]*)>List My Business</a>#',
@@ -616,6 +639,116 @@ if ( ! function_exists( 'bds_feat_rewrite_home_legacy_html' ) ) {
 			),
 			$html
 		);
+		return $html;
+	}
+}
+
+if ( ! function_exists( 'bds_feat_href_is_gift_market' ) ) {
+	/**
+	 * Gift marketplace and seller doors. Not ordinary business listings.
+	 *
+	 * @param string $href URL.
+	 * @return bool
+	 */
+	function bds_feat_href_is_gift_market( $href ) {
+		$href = strtolower( (string) $href );
+		foreach ( array( 'gift-card-marketplace', 'sell-gift-card', 'discount-gift-cards', 'cheap-gift-cards' ) as $needle ) {
+			if ( false !== strpos( $href, $needle ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+}
+
+if ( ! function_exists( 'bds_feat_gift_member_perk_login_url' ) ) {
+	/**
+	 * Guest perk CTA: Directory sign-in, then the marketplace.
+	 *
+	 * @return string
+	 */
+	function bds_feat_gift_member_perk_login_url() {
+		if ( function_exists( 'bds_feat_gift_guest_login_url' ) && function_exists( 'home_url' ) ) {
+			return bds_feat_gift_guest_login_url( home_url( '/gift-card-marketplace/' ) );
+		}
+		return 'https://directory.branddad.social/sign-in/?redirect_to=' . rawurlencode( 'https://directory.branddad.social/gift-card-marketplace/' );
+	}
+}
+
+if ( ! function_exists( 'bds_feat_guest_gift_perk_aside' ) ) {
+	/**
+	 * Homepage/footer copy: discounted gift cards are a member benefit.
+	 *
+	 * @return string
+	 */
+	function bds_feat_guest_gift_perk_aside() {
+		$url      = function_exists( 'esc_url' ) ? esc_url( bds_feat_gift_member_perk_login_url() ) : htmlspecialchars( bds_feat_gift_member_perk_login_url(), ENT_QUOTES, 'UTF-8' );
+		$title_en = 'Discounted gift cards are a member benefit';
+		$title_es = 'Las tarjetas de regalo con descuento son un beneficio de miembro';
+		$body_en  = 'Sign in to browse. BrandDad does not take that payment here.';
+		$body_es  = 'Inicie sesión para verlas. BrandDad no cobra ese pago aquí.';
+		$cta_en   = 'Sign in for member gift cards';
+		$cta_es   = 'Inicie sesión para tarjetas de miembro';
+		$sw       = function_exists( 'bds_lang_swap_attrs' );
+		$esc      = function_exists( 'esc_html' ) ? 'esc_html' : function ( $s ) {
+			return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' );
+		};
+		return '<aside id="bds-gift-member-perk" class="bds-gift-member-perk"><p class="bds-gift-member-perk__title"' . ( $sw ? bds_lang_swap_attrs( $title_en, $title_es ) : '' ) . '>' . $esc( $title_en ) . '</p><p' . ( $sw ? bds_lang_swap_attrs( $body_en, $body_es ) : '' ) . '>' . $esc( $body_en ) . '</p><p><a href="' . $url . '"' . ( $sw ? bds_lang_swap_attrs( $cta_en, $cta_es ) : '' ) . '>' . $esc( $cta_en ) . '</a></p></aside>';
+	}
+}
+
+if ( ! function_exists( 'bds_feat_guest_gift_perk_foot' ) ) {
+	/**
+	 * Footer line. Not a Gift cards shop menu item.
+	 *
+	 * @return string
+	 */
+	function bds_feat_guest_gift_perk_foot() {
+		$url  = function_exists( 'esc_url' ) ? esc_url( bds_feat_gift_member_perk_login_url() ) : htmlspecialchars( bds_feat_gift_member_perk_login_url(), ENT_QUOTES, 'UTF-8' );
+		$en   = 'Discounted gift cards are a member benefit';
+		$es   = 'Las tarjetas de regalo con descuento son un beneficio de miembro';
+		$cta  = 'Sign in';
+		$cta_es = 'Inicie sesión';
+		$sw   = function_exists( 'bds_lang_swap_attrs' );
+		$esc  = function_exists( 'esc_html' ) ? 'esc_html' : function ( $s ) {
+			return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' );
+		};
+		return '<p class="bds-gift-member-perk bds-gift-member-perk--foot"><span' . ( $sw ? bds_lang_swap_attrs( $en, $es ) : '' ) . '>' . $esc( $en ) . '</span> <a href="' . $url . '"' . ( $sw ? bds_lang_swap_attrs( $cta, $cta_es ) : '' ) . '>' . $esc( $cta ) . '</a></p>';
+	}
+}
+
+if ( ! function_exists( 'bds_feat_strip_guest_gift_nav' ) ) {
+	/**
+	 * Drop guest shop links to the gift marketplace. Tell guests discounted
+	 * gift cards are a member benefit. Header Gift cards items stay out.
+	 *
+	 * @param string $html HTML.
+	 * @return string
+	 */
+	function bds_feat_strip_guest_gift_nav( $html ) {
+		$html = (string) $html;
+		if ( '' === $html ) {
+			return $html;
+		}
+		$out  = preg_replace( '#<li[^>]*>\s*<a\b[^>]*href="(?![^"]*sign-in)[^"]*(?:gift-card-marketplace|sell-gift-card|discount-gift-cards|cheap-gift-cards)[^"]*"[^>]*>[\s\S]*?</a>\s*</li>#i', '', $html );
+		$html = is_string( $out ) ? $out : $html;
+		$out  = preg_replace( '#<a\b[^>]*href="(?![^"]*sign-in)[^"]*(?:gift-card-marketplace|sell-gift-card|discount-gift-cards|cheap-gift-cards)[^"]*"[^>]*>[\s\S]*?</a>#i', '', $html );
+		$html = is_string( $out ) ? $out : $html;
+		$aside = bds_feat_guest_gift_perk_aside();
+		$foot  = bds_feat_guest_gift_perk_foot();
+		if ( preg_match( '#<aside\b[^>]*\bid=(["\'])bds-gift-save-copy\1[^>]*>.*?</aside>#is', $html ) ) {
+			$out  = preg_replace( '#<aside\b[^>]*\bid=(["\'])bds-gift-save-copy\1[^>]*>.*?</aside>#is', $aside, $html, 1 );
+			$html = is_string( $out ) ? $out : $html;
+		}
+		if ( false === strpos( $html, 'bds-gift-member-perk' ) ) {
+			if ( false !== strpos( $html, 'bds-dfl-inner' ) ) {
+				$out  = preg_replace( '#(class="[^"]*bds-dfl-inner[^"]*"[^>]*>)#i', '$1' . $foot, $html, 1 );
+				$html = is_string( $out ) ? $out : $html;
+			}
+			if ( false === strpos( $html, 'bds-gift-member-perk' ) ) {
+				$html .= $aside . $foot;
+			}
+		}
 		return $html;
 	}
 }

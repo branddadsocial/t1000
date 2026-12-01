@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Directory Look Lock
  * Description: Invalidates stale Directory HTML-cache keys before the early reader can serve a broken homepage shell.
- * Version: 0.1.46
+ * Version: 0.1.47
  * Author: BrandDad Social
  *
  * Secure design:
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_DIR_LOOK_LOCK_VERSION', '0.1.46' );
+define( 'BDS_DIR_LOOK_LOCK_VERSION', '0.1.47' );
 define( 'BDS_DIR_LOOK_LOCK_GEN', 'prod1126polish1' );
 define( 'BDS_DIR_LOOK_LOCK_BACKUP', '.bds-look-lock-20261123-v10' );
 
@@ -371,6 +371,7 @@ function bds_dir_look_lock_css() {
 		. 'body:has(footer.bdd-footer) #bds-feat-door-ctas,body:has(#bdsDirFooterLock) #bds-feat-door-ctas,.bds-hbrowse__foot{display:none!important;min-height:0!important;height:0!important;max-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}'
 		. '.bdd-header .bdd-nav{flex-wrap:nowrap;justify-content:flex-start;gap:0}'
 		. '.bdd-header .bdd-nav>a,.bdd-header .bdd-nav summary{padding:0 4px;white-space:nowrap}'
+		. '.bdd-brand__logo{display:block;width:42px;height:46px;object-fit:contain;flex:0 0 auto}.bdd-brand__mark{display:none!important}'
 		. 'body:has(.bdd-header) #site-header,body:has(.bdd-header) .menu-area{display:none!important;height:0!important;overflow:hidden!important}'
 		. 'body:has(header.bdd-header:not(#bds-look-header)) #bds-look-header{display:none!important;height:0!important;max-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}'
 		. '.directorist-search-form .directorist-btn,.directorist-search-form button[type="submit"],.directorist-search-form input[type="submit"]{background:#0668d8!important;border-color:#0668d8!important;color:#fff!important}'
@@ -606,10 +607,11 @@ function bds_dir_look_lock_header_html() {
 	$help     = esc_url( home_url( '/contact-us/' ) );
 	$signin   = esc_url( home_url( '/sign-in/' ) );
 	$search   = $home . '#bdd-search';
+	$logo     = esc_url( plugins_url( 'branddad-directory-experience/assets/branddad-logo-compact.png' ) );
 	$c        = 'bds_dir_look_lock_copy_attr';
 	return '<header id="bds-look-header" class="bdd-header" aria-label="BrandDad Directory">'
 		. '<div class="bdd-shell bdd-header__inner">'
-		. '<a class="bdd-brand" href="' . $home . '" aria-label="BrandDad Directory home"><span class="bdd-brand__mark" aria-hidden="true">BD</span><span class="bdd-brand__name">BrandDad <strong>Directory</strong></span></a>'
+		. '<a class="bdd-brand" href="' . $home . '" aria-label="BrandDad Directory home"><img class="bdd-brand__logo" src="' . $logo . '" alt="" width="42" height="46" decoding="async" /><span class="bdd-brand__mark" aria-hidden="true">BD</span><span class="bdd-brand__name">BrandDad <strong>Directory</strong></span></a>'
 		. '<nav class="bdd-nav" aria-label="Primary navigation">'
 		. '<details class="bdd-nav-menu"><summary' . $c( 'Businesses', 'Negocios' ) . '>Businesses</summary><div class="bdd-nav-menu__panel">'
 		. '<a href="' . $list . '"' . $c( 'Find a Business', 'Encontrar un negocio' ) . '>Find a Business</a>'
