@@ -2,7 +2,8 @@
 /**
  * Plugin Name: BrandDad Ecosystem Perf
  * Description: Safe front-end weight cuts - defer non-critical JS, lazy images, drop guest junk. Keeps Elementor/.co studio, Ask BrandDad, Woo checkout. Bounded auto-heal + disk/early HTML.
- * Version: 1.1.66
+ * Version: 1.1.67
+ * 1.1.67 — Preserve the current homepage hero H1 and demote its legacy discovery-section H1 before caching.
  * 1.1.66 — Treat the exact Directory root path as a writable homepage cache shell.
  *
  * Deploy to each site mu-plugins as: bd-ecosystem-perf-mu.php
@@ -37,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( defined( 'BD_ECO_PERF_VER' ) ) {
 	return;
 }
-define( 'BD_ECO_PERF_VER', '1.1.66' );
+define( 'BD_ECO_PERF_VER', '1.1.67' );
 
 /** Disk/early HTML cache generation stamp — bump to invalidate stale heavy objects. */
 if ( ! defined( 'BD_ECO_HTML_CACHE_GEN' ) ) {
@@ -741,6 +742,15 @@ function bd_eco_perf_dir_home_single_h1( $html ) {
 	$original = $html;
 	if ( ! is_string( $html ) || $html === '' ) {
 		return is_string( $html ) ? $html : '';
+	}
+	// The current redesign owns the primary H1 (#bdd-title). Its retained legacy
+	// discovery band is a section heading and must not create a second H1.
+	if ( false !== strpos( $html, 'id="bdd-title"' ) ) {
+		$html = preg_replace(
+			'/<h1(\s+[^>]*class=(["\'])[^"\']*\bbds-wah__title\b[^"\']*\2[^>]*)>(.*?)<\/h1>/is',
+			'<h2$1>$3</h2>',
+			$html
+		);
 	}
 	$html = preg_replace(
 		'/<h1(\s+class="theme-section-title__title"[^>]*)>(.*?)<\/h1>/is',

@@ -11,14 +11,16 @@ function requireText(source, text, label) {
   }
 }
 
-requireText(early, "Version: 1.1.62", 'early cache release');
-requireText(writer, "Version: 1.1.66", 'cache writer release');
+requireText(early, "Version: 1.1.63", 'early cache release');
+requireText(writer, "Version: 1.1.67", 'cache writer release');
 requireText(early, "prod1201dir06816", 'early cache generation');
 requireText(writer, "prod1201dir06816", 'writer cache generation');
 requireText(early, 'all-categories|all-locations', 'early index path allowlist');
 requireText(writer, 'all-categories|all-locations', 'writer index path allowlist');
 requireText(early, 'branddad-directory-redesign', 'current home shell marker');
 requireText(early, 'id="bdd-title"', 'current home primary-heading marker');
+requireText(early, 'bds-wah__title', 'early current-home section-heading normalization');
+requireText(writer, 'bds-wah__title', 'writer current-home section-heading normalization');
 requireText(writer, "'/all-categories/'", 'category index warmer');
 requireText(writer, "'/all-locations/'", 'location index warmer');
 requireText(writer, "bd_eco_early_html_home_cache_ok( $html )", 'matching home validation on late cache path');

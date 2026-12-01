@@ -137,3 +137,17 @@ Manual OWASP web-application review of the one-line writer predicate change:
 
 No public API, database schema, payment, customer, listing, or dependency contract
 changes. No Rafter suppression was added.
+
+## Current-home heading compatibility (Early 1.1.63 / Perf 1.1.67)
+
+Production acceptance testing showed that the redesigned homepage correctly owns
+its primary H1 at `#bdd-title`, while the retained discovery band still emitted its
+legacy `bds-wah__title` as a second H1. The cache validator rejected that otherwise
+valid shell before the existing heading-normalization pass ran.
+
+The compatibility update demotes only an H1 whose class contains the exact
+`bds-wah__title` token, and only when `#bdd-title` is present. It preserves all
+attributes and inner markup, changes no visible copy, and leaves legacy pages
+without the redesign marker unchanged. Validation now evaluates the normalized
+in-memory copy before accepting the shell. No request value, URL, file path,
+credential, payment state, database value, or customer data enters the new branch.

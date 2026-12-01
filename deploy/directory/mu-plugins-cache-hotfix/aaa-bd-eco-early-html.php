@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Eco Early HTML Cache
  * Description: Serves cached Directory guest home/listing/browse/product/feedback HTML during MU include (before heavier bds-* MUs load). Paired with bd-ecosystem-perf-mu.php writer.
- * Version: 1.1.62
+ * Version: 1.1.63
  *
  * Must stay alphabetically early (aaa-*) so cache HITs skip most MU bootstrap cost.
  * WAVE 2: LC cookie strip removed (WAVE 1 stopped Set-Cookie at source; header_remove hung).
@@ -34,6 +34,7 @@
  * 1.1.52 — Directory home early HIT uses longer CDN s-maxage to avoid slow public MISS rebuilds.
  * 1.1.53 — Shared private-request guard; cosmetic early-HIT patches stay in memory.
  * 1.1.54 — Key all-listings cache by type/city/category; allow cached in_loc browse.
+ * 1.1.63 — Validate the current homepage after demoting its retained discovery-section H1.
  * 1.1.62 — Accept the current Directory homepage shell and cache category/location indexes.
  * 1.1.61 — Allow tagged EN/ES homepage copy; refuse leftover mixed Spanish and compose below 1.5.35.
  * 1.1.60 — Refuse homepage HIT that still mixes Spanish into the English hero.
@@ -50,7 +51,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( defined( 'BD_ECO_EARLY_HTML_VER' ) ) {
 	return;
 }
-define( 'BD_ECO_EARLY_HTML_VER', '1.1.62' );
+define( 'BD_ECO_EARLY_HTML_VER', '1.1.63' );
 if ( ! defined( 'BD_ECO_HTML_CACHE_GEN' ) ) {
 	define( 'BD_ECO_HTML_CACHE_GEN', 'prod1201dir06816' );
 }
@@ -541,7 +542,10 @@ function bd_eco_early_html_home_cache_ok( $html ) {
 		&& false !== strpos( $html, 'id="bdd-title"' )
 		&& false !== strpos( $html, 'Find What You Need Near You' );
 	if ( $current_home ) {
-		return substr_count( strtolower( $html ), '<h1' ) <= 1 && strlen( $html ) <= 900000;
+		$normalized = bd_eco_early_html_home_single_h1( $html );
+		return is_string( $normalized )
+			&& substr_count( strtolower( $normalized ), '<h1' ) <= 1
+			&& strlen( $normalized ) <= 900000;
 	}
 	if ( false !== strpos( $html, 'bd-home-blog__media--empty' ) ) {
 		return false;
@@ -577,6 +581,13 @@ function bd_eco_early_html_home_single_h1( $html ) {
 	}
 	if ( function_exists( 'bd_eco_perf_dir_home_single_h1' ) ) {
 		return bd_eco_perf_dir_home_single_h1( $html );
+	}
+	if ( false !== strpos( $html, 'id="bdd-title"' ) ) {
+		$html = preg_replace(
+			'/<h1(\s+[^>]*class=(["\'])[^"\']*\bbds-wah__title\b[^"\']*\2[^>]*)>(.*?)<\/h1>/is',
+			'<h2$1>$3</h2>',
+			$html
+		);
 	}
 	$html = preg_replace(
 		'/<h1(\s+class="theme-section-title__title"[^>]*)>(.*?)<\/h1>/is',
