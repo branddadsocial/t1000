@@ -1,0 +1,101 @@
+# Security Review 0.68.16
+
+Scope: Directory Experience 0.68.16 and the paired anonymous HTML-cache
+compatibility hotfix.
+
+ASVS level: L2 because the broader WordPress installations contain accounts and
+payments. This release does not change account, order, subscription, or billing
+state.
+
+## Automated Rafter review
+
+- Fast scan ID: `08b10c23-bd5c-4404-ba87-3be33f0093ea`
+- Branch: `codex/directory-launch-06816-20261201`
+- Commit scanned: `2ca7a2aea2b917108ea2ce73f2ca191e73e596a3`
+- Paid Plus mode was not used.
+- Result: 53 reported locations grouped under six rules; manual data-flow review
+  found no exploitable release-blocking issue.
+
+### R-4DC75 — public Directory read endpoints (2 locations)
+
+Disposition: acceptable intentional public access. `/find` is a published-listing
+search and `/geo` is a read-only GET returning only sanitized city, region, and
+country. Neither writes WordPress data nor returns private objects. Search input is
+bounded and sanitized, search is rate-limited, and geo calls have per-address cache
+plus a global hourly budget (`branddad-directory-experience.php:548-672`).
+
+### R-F0587 — ticketing public POST routes (2 locations)
+
+Disposition: false positive after flow tracing.
+
+- `/tickets/checkout` must be callable by a guest buyer. It fails closed unless the
+  explicit ticketing flag, restricted Stripe key, webhook secret, and schema are all
+  ready; accepts only event ID and quantity; caps quantity at ten; applies a rate
+  limit; loads price/currency/capacity and destination from a published event; uses
+  transactional inventory locks and Stripe idempotency
+  (`includes/ticketing.php:416-495`). Native ticketing remains disabled for launch.
+- `/stripe/webhook` must be public to Stripe but authenticates the raw request with a
+  five-minute HMAC signature window before parsing it. Event IDs are idempotently
+  claimed and payment metadata is reconciled against the locked server-side hold
+  (`includes/ticketing.php:498-679`). Replacing this with a WordPress capability
+  check would break legitimate Stripe delivery without improving security.
+
+### R-82D8E — deferred iframe source (1 location)
+
+Disposition: false positive. `data-src` is assigned only after a full-string HTTPS
+allowlist permits `ai.branddad.social` or `builder.formwise.ai`, an exact tool(s|sets)
+path, and a UUID (`assets/assistant-dialog.js:24-30`). Arbitrary or relative origins
+cannot reach the `iframe.src` sink.
+
+### R-A7480 — `preg_match` strict comparison notes (43 locations)
+
+Disposition: false positives. The reported checks are either boolean casts for path
+classification or negative validation checks where both `0` and `false` correctly
+fail closed. No reported expression treats `preg_match` error `false` as a successful
+match. The cache path allowlist remains exact and excludes account, cart, checkout,
+and dashboard routes.
+
+### R-AEC8A — `empty()` LDAP notes (3 locations)
+
+Disposition: false positives. The reported variables are an in-memory map of already
+sent HTTP security-header names. There is no LDAP client, LDAP bind, username, or
+credential in either cache file.
+
+### R-2CF47 — HTML content type notes (2 locations)
+
+Disposition: false positives. These functions serve complete cached HTML documents,
+not AJAX or JSON. `text/html; charset=UTF-8` is the correct media type. Private and
+personalized routes are excluded before this response path.
+
+## Manual OWASP / API walk
+
+- Access control / BOLA / BFLA: the two new public endpoints expose no user-owned
+  object or privileged function. Existing administrative and Stripe Connect routes
+  retain capability or cryptographic checks.
+- Injection / XSS: location values are sanitized and length-bounded. Browser results
+  continue to use text nodes and escaped WordPress output. No new SQL or shell sink is
+  introduced.
+- Resource use: geo lookup is cached for 12 hours on success and 15 minutes on
+  failure, capped at 120 upstream calls per hour, limited to 16 KiB, and times out in
+  four seconds.
+- SSRF / unsafe third-party consumption: the outbound origin and path format are
+  fixed to `https://ipapi.co/{validated-public-IP}/json/`; redirects are disabled,
+  private/reserved IPs are rejected, response status/type is checked, and only three
+  fields survive sanitization.
+- Privacy: raw IP values are not returned to browser JavaScript, stored in WordPress,
+  or logged by this feature. The transient key uses HMAC-SHA-256.
+- Cache isolation: logged-in, WordPress-settings, Woo session/cart, and guest-order
+  cookies bypass shared HTML. Account, cart, checkout, and dashboard routes remain
+  outside the cache allowlist.
+- Configuration / dependencies: no dependency, package manifest, secret, API key,
+  payment price, or customer billing agreement changes.
+
+## Verification
+
+- PHP syntax: pass for the Directory plugin, ticketing module, and both cache files.
+- JavaScript syntax: pass for assistant and location finder.
+- Homepage, navigation, ticketing, and cache compatibility contracts: pass.
+- Responsive render: 390, 768, and 1440 pixels passed without horizontal overflow.
+- 144 safe internal destinations: 144 passed, 0 failed.
+
+No suppression rule was added. Findings remain visible and reviewable in Rafter.
