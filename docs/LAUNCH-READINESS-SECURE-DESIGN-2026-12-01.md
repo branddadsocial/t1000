@@ -105,3 +105,36 @@ secret exists; the bridge must fail closed without it.
 - A live Stripe transaction cannot be completed without the user's action-time
   approval of the real charge.
 
+## Directory root-cache repair
+
+The custom Directory homepage renders at `/` even when WordPress does not report
+`is_front_page()` or `is_home()`. The cache reader already recognizes only the
+normalized root path, but the late output-buffer writer depended on the WordPress
+conditional and therefore never produced the anonymous root cache object.
+
+Data flow: anonymous `GET /` -> exact Directory host and shared private-request
+guard -> WordPress render -> validated complete HTML -> atomic file replacement ->
+subsequent anonymous `GET /` served by the early cache. Logged-in, Woo session,
+cart, checkout, account, non-GET, `nocache`, preview, REST, and private requests
+remain outside this path.
+
+Design decisions:
+
+- Add only the exact normalized path `/` to the existing writer predicate. Do not
+  broaden the cache allowlist, query policy, host policy, cookie policy, or output
+  validation.
+- Reuse the existing 900 KB homepage cap, complete-document checks, current-shell
+  marker validation, atomic temporary-file write, and same-origin warm fetcher.
+- The request path is classification input only; it is never concatenated into a
+  filesystem path. The cache filename remains a SHA-256 digest of the bounded key.
+- Abuse twin: an attacker requests arbitrary paths or personalized pages hoping to
+  poison shared HTML. Exact path/query/cookie/host guards reject them; only `/` is
+  newly admitted and the rendered response must pass the existing homepage checks.
+- STRIDE: spoofing is limited by exact host validation; tampering is limited by
+  atomic verified writes; disclosure is limited by private-request/cookie bypasses;
+  denial risk is reduced by serving the cache; elevation is not introduced because
+  the change exposes no new endpoint, capability, or data source.
+
+Residual risk: the first uncached anonymous request still pays the full WordPress
+render cost, after which the root object should be served from the early cache.
+

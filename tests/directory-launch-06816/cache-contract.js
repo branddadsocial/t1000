@@ -12,7 +12,7 @@ function requireText(source, text, label) {
 }
 
 requireText(early, "Version: 1.1.62", 'early cache release');
-requireText(writer, "Version: 1.1.65", 'cache writer release');
+requireText(writer, "Version: 1.1.66", 'cache writer release');
 requireText(early, "prod1201dir06816", 'early cache generation');
 requireText(writer, "prod1201dir06816", 'writer cache generation');
 requireText(early, 'all-categories|all-locations', 'early index path allowlist');
@@ -22,6 +22,7 @@ requireText(early, 'id="bdd-title"', 'current home primary-heading marker');
 requireText(writer, "'/all-categories/'", 'category index warmer');
 requireText(writer, "'/all-locations/'", 'location index warmer');
 requireText(writer, "bd_eco_early_html_home_cache_ok( $html )", 'matching home validation on late cache path');
+requireText(writer, "$writable = ( '/' === $path )", 'exact root-path cache writer fallback');
 
 if (early.includes("prod1119convh1") || writer.includes("prod1119convh1")) {
   throw new Error('Old cache generation is still active.');

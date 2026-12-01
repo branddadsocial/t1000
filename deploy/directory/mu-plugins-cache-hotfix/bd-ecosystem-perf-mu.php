@@ -2,7 +2,8 @@
 /**
  * Plugin Name: BrandDad Ecosystem Perf
  * Description: Safe front-end weight cuts - defer non-critical JS, lazy images, drop guest junk. Keeps Elementor/.co studio, Ask BrandDad, Woo checkout. Bounded auto-heal + disk/early HTML.
- * Version: 1.1.65
+ * Version: 1.1.66
+ * 1.1.66 — Treat the exact Directory root path as a writable homepage cache shell.
  *
  * Deploy to each site mu-plugins as: bd-ecosystem-perf-mu.php
  * Pair with aaa-bd-eco-early-html.php on Directory (early disk HIT before heavy MUs).
@@ -36,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( defined( 'BD_ECO_PERF_VER' ) ) {
 	return;
 }
-define( 'BD_ECO_PERF_VER', '1.1.65' );
+define( 'BD_ECO_PERF_VER', '1.1.66' );
 
 /** Disk/early HTML cache generation stamp — bump to invalidate stale heavy objects. */
 if ( ! defined( 'BD_ECO_HTML_CACHE_GEN' ) ) {
@@ -4271,7 +4272,8 @@ add_action(
 		if ( ! bd_eco_perf_html_cache_path_ok( $path ) ) {
 			return;
 		}
-		$writable = is_front_page()
+		$writable = ( '/' === $path )
+			|| is_front_page()
 			|| is_search()
 			|| is_singular( 'at_biz_dir' )
 			|| is_page()

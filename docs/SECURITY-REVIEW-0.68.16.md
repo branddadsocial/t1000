@@ -99,3 +99,36 @@ personalized routes are excluded before this response path.
 - 144 safe internal destinations: 144 passed, 0 failed.
 
 No suppression rule was added. Findings remain visible and reviewable in Rafter.
+
+## Root-cache writer follow-up (Perf MU 1.1.66)
+
+Observed production evidence showed `/all-locations/` and `/all-categories/`
+reaching `X-BD-Eco-Cache: html-early` while `/` remained on the 22–26 second
+WordPress render path. The custom homepage did not reliably satisfy
+`is_front_page()`/`is_home()`, so no root cache file was written.
+
+Manual OWASP web-application review of the one-line writer predicate change:
+
+- A01 access control: anonymous caching remains behind the existing exact host,
+  request-method, query, private-request, and session/cart-cookie guards
+  (`bd-ecosystem-perf-mu.php:4070-4104`).
+- A02 cryptography: no cryptographic or secret-handling change.
+- A03 injection: the only new value is the literal normalized path `/`; request
+  text still cannot become a filesystem path because the cache filename is a hash
+  of the bounded key (`bd-ecosystem-perf-mu.php:2463-2519`).
+- A04 design: the data flow, STRIDE pass, abuse twin, and residual first-request
+  cost are recorded in `LAUNCH-READINESS-SECURE-DESIGN-2026-12-01.md`.
+- A05 configuration: private/account/cart/checkout routes and security headers are
+  unchanged.
+- A06 components: no dependency or manifest change.
+- A07 authentication: authenticated/session-bearing requests continue to bypass
+  the shared cache.
+- A08 integrity: the existing verified temporary-file write and atomic rename are
+  reused (`bd-ecosystem-perf-mu.php:2495-2519`).
+- A09 monitoring: existing warm failure and status records remain active.
+- A10 SSRF: the change introduces no fetch destination; the existing warmer stays
+  HTTPS, same-origin, redirect-revalidated, size-limited, and time-bounded
+  (`bd-ecosystem-perf-mu.php:2624-2687`).
+
+No public API, database schema, payment, customer, listing, or dependency contract
+changes. No Rafter suppression was added.
