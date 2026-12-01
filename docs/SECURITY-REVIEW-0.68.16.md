@@ -102,6 +102,11 @@ No suppression rule was added. Findings remain visible and reviewable in Rafter.
 
 ## Root-cache writer follow-up (Perf MU 1.1.66)
 
+- Fast scan ID: `7e6d97d4-e6b5-40a3-ae25-a56c472092af`
+- Scanned commit: `4f35ac6`
+- Result: the same 53 previously triaged locations; no new rule or finding was
+  introduced by the exact-root writer fallback. Paid Plus mode was not used.
+
 Observed production evidence showed `/all-locations/` and `/all-categories/`
 reaching `X-BD-Eco-Cache: html-early` while `/` remained on the 22–26 second
 WordPress render path. The custom homepage did not reliably satisfy
