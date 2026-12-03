@@ -52,7 +52,7 @@ No deserialization or remote update path is added. Deployment is a reviewed repl
 
 ## A09 — Logging and monitoring
 
-No customer values are logged. The new scripts read no field values. Deployment verification must record plugin version `1.1.2`, public page results, and rollback filename/hash outside customer-facing output.
+No customer values are logged. The new scripts read no field values. Deployment verification must record plugin version `1.1.3`, public page results, and rollback filename/hash outside customer-facing output.
 
 ## A10 — SSRF
 
@@ -68,7 +68,7 @@ N/A. No outbound server-side request or user-supplied URL fetcher is added. The 
 ## Test evidence
 
 - `php -l deploy/zzz-bds-frontend-polish-mu.php` — passed.
-- `node tests/conversion-launch-fixes-contract.mjs` — 28 passed, 0 failed.
+- `node tests/conversion-launch-fixes-contract.mjs` — 29 passed, 0 failed.
 - `git diff --check` — passed.
 - Targeted `rafter secrets` checks — no secrets detected.
 - `rafter run` was submitted against the remote branch but the service rejected it before scanning because the account is at its 30/30 fast-scan limit. No Plus scan was requested or used.
@@ -80,6 +80,11 @@ N/A. No outbound server-side request or user-supplied URL fetcher is added. The 
 - DOM matching is restricted to two fixed legacy header image filenames at line 394. The responsive candidates are removed at lines 395–396 before the fixed same-origin mark is assigned. No visitor input, HTML string, or remote URL is accepted.
 - The script changes presentation only. It does not change navigation, forms, authentication, checkout, payment, entitlements, or stored content.
 - Version 1.1.2 removes legacy `srcset` and `sizes` attributes only from those allowlisted old logo images before assigning the approved mark. This prevents mobile browsers from selecting an outdated responsive candidate without widening the selector or accepting request-controlled input.
+
+## Social price-label presentation addendum
+
+- Version 1.1.3 adds a CSS-only override for `.bdai-use-grid .bdai-price span` so the existing “one time” label cannot inherit the launch template's circular feature-icon styling.
+- The change does not read visitor input, alter product data or prices, change links, or touch checkout and payment handlers.
 
 ## Deployment safety
 

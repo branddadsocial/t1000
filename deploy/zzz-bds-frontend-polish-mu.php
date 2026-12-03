@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Frontend Polish
  * Description: Consolidates public sales surfaces, removes duplicate widgets, and keeps Services, Shop, product, and website-check pages visually focused.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: BrandDad
  *
  * Secure design:
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.2' );
+define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.3' );
 
 /**
  * Render the public Health Check before legacy theme/output-buffer callbacks.
@@ -414,6 +414,7 @@ function bds_fp_styles() {
 	}
 	if ( bds_fp_is_social() ) {
 		$css = ':root{--bds-fp-ink:#10243a;--bds-fp-muted:#52677d;--bds-fp-blue:#0668d8;--bds-fp-line:#dbe5ef;--bds-fp-soft:#f4f8fc}'
+			. '.bdai-use-grid .bdai-price span{display:inline!important;width:auto!important;height:auto!important;align-items:initial!important;justify-content:initial!important;border-radius:0!important;background:transparent!important;color:var(--bds-fp-muted,#52677d)!important;font-size:.78rem!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap!important}'
 			. '#bds-svc-jump,#bds-rev-home-strip,#bds-music-brief,#bds-dir-signup,#bds-sales-help,#bds-follow-consent,#bdsNetworkConnectStrip,#bds-formwise-sales,#bds-social-seomi,#bds-hire-foot,.bdsu-growth-quiz,.bdsu-contact-dock,#bdsu-contact-dock{display:none!important}'
 			. 'body.single-product #bds-join-benefits,body.single-product .bds-oneshot-buybox,body.single-product .bds-oneshot-note,body.single-product .upsells.products,body.single-product .related.products{display:none!important}'
 			. 'body.single-product .site-main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,54px) 20px}body.single-product div.product{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}body.single-product div.product .summary{width:auto!important;float:none!important}body.single-product div.product .woocommerce-product-gallery{width:auto!important;float:none!important}body.single-product .product_title{font-size:clamp(2rem,4vw,3.3rem)!important;line-height:1.06;color:var(--bds-fp-ink)!important}body.single-product .single_add_to_cart_button{min-height:50px;border-radius:12px!important;padding:0 22px!important;background:var(--bds-fp-blue)!important}body.single-product .woocommerce-tabs{grid-column:1/-1;border-top:1px solid var(--bds-fp-line);padding-top:28px}'
