@@ -46,4 +46,15 @@ Scope: `deploy/branddad-fulfillment` only. Review basis: Rafter secure-design pl
 
 No critical or high-severity issue was found in this side-effect-free package. The production adapter is intentionally not present and is not covered by this result. Its authentication, SQL/migrations, credentials, network calls, webhooks, concurrency transactions, rendering, and provider integrations require a new final Rafter review after Cursor implements them.
 
-Remote `rafter run` result: pending branch commit/push.
+## Remote Rafter gate
+
+The isolated branch was committed and pushed before requesting the final remote scan.
+
+- Branch: `codex/customer-fulfillment-intelligence-20261203`
+- Commit: `b9a9dc3`
+- Requested command: `rafter run --mode fast --format json`
+- Result: the scan did not start because the account reported `30/30` fast scans used and `0` remaining.
+- Reported reset: `2026-12-30T15:29:03+00:00`.
+- Plus was not used because it is a paid scan and requires explicit owner approval.
+
+Therefore, this package is locally implemented and tested but must not be described as having passed the remote Rafter gate. Keep every execution flag disabled. Before production adapter integration or customer enablement, run the standard remote scan after quota reset (or run Plus only with explicit approval), remediate any finding, rerun the tests, and record the final result here.
