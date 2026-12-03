@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "enabled": false,
+  "automatic_messages": false,
+  "automatic_experiment_winner": false,
+  "automatic_price_changes": false,
+  "affiliate_commission_basis_points": 3000,
+  "recommendation_limit": 3,
+  "catalog": {
+    "authority": "woocommerce_runtime_catalog",
+    "engineering_snapshot": "../branddad-fulfillment/service-catalog-snapshot.v1.json",
+    "fulfillment_contracts": "../branddad-fulfillment/fulfillment-contracts.v1.json",
+    "require_runtime_active": true,
+    "require_fulfillment_ready": true,
+    "resolve_price_and_url_server_side": true
+  },
+  "capabilities": [
+    "business_health", "social_content", "local_seo", "review_responses", "lead_assistance",
+    "ai_workspace", "website_monitoring", "complete_management"
+  ],
+  "product_rules": {
+    "53760": {"capabilities": ["business_health", "social_content", "local_seo", "review_responses"], "recurring": true, "priority": 100},
+    "53756": {"capabilities": ["lead_assistance"], "recurring": true, "priority": 90},
+    "53755": {"capabilities": ["local_seo"], "recurring": true, "priority": 90},
+    "53757": {"capabilities": ["social_content"], "recurring": true, "priority": 90},
+    "53591": {"capabilities": ["ai_workspace"], "recurring": true, "priority": 80},
+    "53592": {"capabilities": ["ai_workspace"], "recurring": true, "priority": 70},
+    "53593": {"capabilities": ["ai_workspace"], "recurring": true, "priority": 60},
+    "53785": {"capabilities": ["complete_management"], "recurring": true, "priority": 50},
+    "53786": {"capabilities": ["complete_management"], "recurring": true, "priority": 40},
+    "53787": {"capabilities": ["complete_management"], "recurring": true, "priority": 30},
+    "53788": {"capabilities": ["complete_management"], "recurring": true, "priority": 20}
+  },
+  "included_allowance_map": {
+    "business_health_summary": "business_health",
+    "social_draft": "social_content",
+    "local_seo_report": "local_seo",
+    "review_response_draft": "review_responses"
+  },
+  "signal_policy": {
+    "website_health_below": 70,
+    "social_posts_30d_below": 4,
+    "unanswered_reviews_above": 0,
+    "minimum_metric_freshness_days": 35,
+    "goal_capabilities": {
+      "more_leads": ["lead_assistance"],
+      "local_visibility": ["local_seo"],
+      "consistent_social": ["social_content"],
+      "improve_reviews": ["review_responses"],
+      "understand_business": ["business_health"]
+    }
+  },
+  "journeys": {
+    "visitor": ["view_relevant_proof", "run_business_assessment", "view_verified_offer"],
+    "blog_reader": ["view_related_guide", "run_business_assessment", "view_verified_offer"],
+    "directory_guest": ["browse_without_registration", "save_or_contact_when_ready", "register_optional"],
+    "free_business_member": ["complete_listing", "use_included_benefit", "view_verified_offer"],
+    "business_owner": ["claim_or_create_listing", "complete_profile", "view_verified_offer"],
+    "influencer": ["create_creator_profile", "review_affiliate_terms", "affiliate_enrollment"],
+    "event_organizer": ["publish_event", "verify_event_details", "view_featured_options"],
+    "customer": ["complete_onboarding", "use_included_service", "review_value_report"]
+  },
+  "attribution": {
+    "first_touch_days": 90,
+    "last_touch_days": 30,
+    "allowed_sites": ["social", "directory"],
+    "allowed_sources": ["direct", "organic", "email", "social", "affiliate", "directory", "event", "referral", "paid"],
+    "allowed_events": ["visit", "article_view", "listing_view", "event_view", "registration", "listing_claim", "trial_started", "checkout_started", "purchase", "renewal", "refund", "cancellation"],
+    "financial_events_require_verified_adapter": true
+  },
+  "retention": {
+    "unused_after_days": 7,
+    "renewal_attention_days": 7,
+    "failed_jobs_threshold": 1,
+    "maximum_helpful_followups_per_30_days": 2,
+    "cancellation_stops_upsell": true
+  },
+  "network_gap": {
+    "minimum_observed_searches": 10,
+    "maximum_matching_listings": 2,
+    "minimum_window_days": 28,
+    "international": true
+  },
+  "experiments": {
+    "enabled": false,
+    "minimum_days": 14,
+    "minimum_exposures_per_variant": 200,
+    "excluded_surfaces": ["checkout", "billing", "cancellation", "consent", "password", "account_recovery"],
+    "automatic_winner": false
+  }
+}
