@@ -18,11 +18,12 @@ function check(condition, label) {
   }
 }
 
-check(source.includes("Version: 1.1.1"), 'plugin version is 1.1.1');
-check(source.includes("BDS_FRONTEND_POLISH_VERSION', '1.1.1"), 'runtime version matches header');
+check(source.includes("Version: 1.1.2"), 'plugin version is 1.1.2');
+check(source.includes("BDS_FRONTEND_POLISH_VERSION', '1.1.2"), 'runtime version matches header');
 check(source.includes('3-1-1.webp'), 'approved BrandDad logo is used on the Health Check header');
 check(source.includes("home_url( '/wp-content/uploads/8.png' )"), 'Directory headers reuse the approved B mark');
 check(source.includes('data-bds-directory-brand'), 'legacy Directory header images are normalized');
+check(source.includes("img.removeAttribute('srcset')") && source.includes("img.removeAttribute('sizes')"), 'legacy responsive logo candidates cannot override the approved mark');
 
 const plansStart = source.indexOf('$plans = array(');
 const plansEnd = source.indexOf('$studio = array(', plansStart);

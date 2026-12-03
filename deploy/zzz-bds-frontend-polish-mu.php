@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Frontend Polish
  * Description: Consolidates public sales surfaces, removes duplicate widgets, and keeps Services, Shop, product, and website-check pages visually focused.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: BrandDad
  *
  * Secure design:
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.1' );
+define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.2' );
 
 /**
  * Render the public Health Check before legacy theme/output-buffer callbacks.
@@ -392,6 +392,8 @@ function bds_fp_directory_brand_consistency() {
 	  var mark=<?php echo wp_json_encode( $mark ); ?>;
 	  function repair(){
 	    document.querySelectorAll('header img[src*="branddad-logo-compact.png"],header img[src*="cropped-1-1.png"]').forEach(function(img){
+	      img.removeAttribute('srcset');
+	      img.removeAttribute('sizes');
 	      if(img.getAttribute('src')!==mark)img.setAttribute('src',mark);
 	      img.setAttribute('alt','BrandDad Directory');
 	      img.setAttribute('data-bds-directory-brand','1');
