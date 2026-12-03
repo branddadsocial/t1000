@@ -1,0 +1,207 @@
+{
+  "version": "1.0.0",
+  "status": "design_only",
+  "global_rules": [
+    "WooCommerce is authoritative for live product identity, price, currency, availability, and checkout URL.",
+    "A catalog snapshot is analysis evidence, not permission to sell or fulfill a changed product.",
+    "No workflow publishes, sends, charges, submits externally, or modifies a customer system without its separate authorized gate.",
+    "Customer and business identity are server-derived and every record is tenant-scoped.",
+    "A generated result commits usage only after schema, tenant, factual, and scope validation.",
+    "Zero-price products in this catalog are quote-first, not free.",
+    "Provider names and internal routing details are operational data and are not customer-facing copy.",
+    "Never guarantee rankings, indexing, approval, removal, reach, leads, sales, streams, press pickup, or platform outcomes."
+  ],
+  "contracts": {
+    "business_essentials": {
+      "mode": "automated_reviewed",
+      "enabled": false,
+      "providers": ["formwise", "branddad_core"],
+      "workflows": ["business_health_summary", "social_draft", "local_seo_report", "review_response_draft"],
+      "allowances": {"business_health_summary": 1, "social_draft": 10, "local_seo_report": 1, "review_response_draft": 5},
+      "billing": {"trial_days": 7, "card_required": true, "trial_is_free": false, "monthly_price_cents": 2999},
+      "customer_review_required": true,
+      "delivery": "tenant_dashboard",
+      "blockers": ["customer_execution_flag", "entitlement_ledger", "usage_reservation", "staging_validation"]
+    },
+    "ai_recurring_self_service": {
+      "mode": "automated_reviewed",
+      "enabled": false,
+      "providers": ["formwise", "branddad_core"],
+      "workflows": ["catalog_specific_ai_tool", "output_review"],
+      "allowances": "product_specific_authoritative_contract_required",
+      "customer_review_required": true,
+      "delivery": "tenant_dashboard",
+      "blockers": ["per_product_allowance_mapping", "customer_execution_flag", "cost_validation"]
+    },
+    "one_time_ai_deliverable": {
+      "mode": "automated_reviewed",
+      "enabled": false,
+      "providers": ["formwise", "branddad_core"],
+      "workflows": ["one_time_intake", "catalog_specific_generation", "output_review"],
+      "allowances": {"successful_deliverable": 1},
+      "customer_review_required": true,
+      "delivery": "tenant_dashboard",
+      "blockers": ["paid_order_mapping", "staff_task_exactly_once", "staging_validation"]
+    },
+    "quote_first_ai": {
+      "mode": "quote_first",
+      "enabled": false,
+      "providers": ["formwise", "branddad_core"],
+      "workflows": ["scope_intake", "staff_quote"],
+      "allowances": {},
+      "customer_review_required": true,
+      "delivery": "staff_quote",
+      "blockers": ["accepted_quote", "paid_order", "scoped_fulfillment_contract"]
+    },
+    "sales_assistant": {
+      "mode": "automated_with_connection",
+      "enabled": false,
+      "providers": ["formwise", "dmchamp", "branddad_core"],
+      "workflows": ["knowledge_intake", "assistant_configuration", "lead_capture", "response_draft"],
+      "allowances": "product_specific_conversation_limit_required",
+      "customer_review_required": true,
+      "delivery": "connected_customer_channel",
+      "blockers": ["authorized_channel", "conversation_allowance", "consent_policy", "handoff_configuration"]
+    },
+    "custom_automation": {
+      "mode": "quote_first",
+      "enabled": false,
+      "providers": ["formwise", "make", "branddad_core"],
+      "workflows": ["requirements_discovery", "architecture_review", "staff_quote", "staged_build"],
+      "allowances": {},
+      "customer_review_required": true,
+      "delivery": "scoped_project",
+      "blockers": ["accepted_scope", "security_review", "paid_order", "provider_authorization"]
+    },
+    "complete_ai_management": {
+      "mode": "automated_with_connection",
+      "enabled": false,
+      "providers": ["formwise", "mymarky", "dmchamp", "make", "branddad_core"],
+      "workflows": ["onboarding", "content_plan", "draft_generation", "seo_analysis", "lead_support", "monthly_value_report"],
+      "allowances": "exact_plan_contract_required",
+      "customer_review_required": true,
+      "delivery": "tenant_dashboard_and_authorized_channels",
+      "blockers": ["plan_allowance_definitions", "authorized_connections", "cost_validation", "human_capacity"]
+    },
+    "audience_visibility_growth": {
+      "mode": "provider_assisted",
+      "enabled": false,
+      "providers": ["approved_growth_provider", "branddad_core"],
+      "workflows": ["account_validation", "provider_order_preparation", "delivery_verification", "monthly_report"],
+      "allowances": "product_specific",
+      "customer_review_required": false,
+      "delivery": "verified_provider_result",
+      "blockers": ["approved_provider_api_contract", "platform_policy_review", "cost_and_margin_validation", "delivery_reconciliation"]
+    },
+    "linkedin_growth_restricted": {
+      "mode": "restricted",
+      "enabled": false,
+      "providers": ["formwise", "branddad_core"],
+      "workflows": ["offline_content_draft"],
+      "allowances": "product_specific",
+      "customer_review_required": true,
+      "delivery": "offline_draft_only",
+      "blockers": ["linkedin_account_restriction", "official_api_permission", "customer_connection"]
+    },
+    "music_commission": {
+      "mode": "human_creative",
+      "enabled": false,
+      "providers": ["branddad_music", "formwise"],
+      "workflows": ["creative_brief", "production_queue", "rights_review", "revision", "secure_delivery"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "secure_files_and_rights_record",
+      "blockers": ["human_production", "rights_confirmation", "revision_policy"]
+    },
+    "seo_provider_campaign": {
+      "mode": "provider_assisted",
+      "enabled": false,
+      "providers": ["money_robot", "formwise", "branddad_core"],
+      "workflows": ["site_and_keyword_intake", "risk_review", "campaign_preparation", "delivery_verification", "report"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "verified_campaign_report",
+      "blockers": ["quality_policy", "approved_targets", "provider_cost", "human_review"]
+    },
+    "seo_link_pack": {
+      "mode": "provider_assisted",
+      "enabled": false,
+      "providers": ["money_robot", "branddad_core"],
+      "workflows": ["target_intake", "spam_risk_review", "staff_approval", "provider_fulfillment", "link_report"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "verified_link_report",
+      "blockers": ["search_policy_review", "quality_threshold", "target_approval", "delivery_verification"]
+    },
+    "press_release_distribution": {
+      "mode": "provider_assisted",
+      "enabled": false,
+      "providers": ["formwise", "approved_distribution_provider", "branddad_staff"],
+      "workflows": ["newsworthiness_intake", "release_draft", "customer_approval", "distribution_order", "live_link_report"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "approved_release_and_distribution_report",
+      "blockers": ["external_inventory", "customer_approval", "provider_order_mapping"]
+    },
+    "spotify_campaign": {
+      "mode": "provider_assisted",
+      "enabled": false,
+      "providers": ["approved_music_promotion_provider", "branddad_staff"],
+      "workflows": ["track_eligibility", "campaign_order", "provider_monitoring", "delivery_report"],
+      "allowances": "order_scope",
+      "customer_review_required": false,
+      "delivery": "provider_campaign_report",
+      "blockers": ["provider_policy", "track_eligibility", "cost_validation", "no_guaranteed_streams"]
+    },
+    "business_fix_consulting": {
+      "mode": "human_creative",
+      "enabled": false,
+      "providers": ["formwise", "branddad_staff"],
+      "workflows": ["business_intake", "ai_diagnostic", "human_review", "consultation_or_scoped_fix"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "consultation_or_scoped_project",
+      "blockers": ["human_capacity", "scope_confirmation"]
+    },
+    "ads_management": {
+      "mode": "automated_with_connection",
+      "enabled": false,
+      "providers": ["formwise", "official_ad_platform", "branddad_staff"],
+      "workflows": ["ad_account_connection", "campaign_brief", "creative_draft", "budget_approval", "launch_review", "performance_report"],
+      "allowances": "product_specific",
+      "customer_review_required": true,
+      "delivery": "authorized_ad_account",
+      "blockers": ["official_platform_auth", "customer_budget_approval", "spend_controls", "human_review"]
+    },
+    "social_growth_provider": {
+      "mode": "provider_assisted",
+      "enabled": false,
+      "providers": ["approved_social_provider", "formwise", "branddad_staff"],
+      "workflows": ["account_validation", "campaign_preparation", "provider_order", "delivery_verification", "report"],
+      "allowances": "product_specific",
+      "customer_review_required": false,
+      "delivery": "verified_provider_result",
+      "blockers": ["platform_policy_review", "approved_provider_contract", "cost_and_margin_validation"]
+    },
+    "imdb_human_submission": {
+      "mode": "human_submission",
+      "enabled": false,
+      "providers": ["formwise", "branddad_staff", "imdb_submission_process"],
+      "workflows": ["eligibility_review", "bio_and_credit_draft", "source_validation", "customer_approval", "staff_submission", "status_tracking"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "submission_record_and_status",
+      "blockers": ["catalog_price_copy_mismatch", "eligibility", "human_submission", "platform_decision"]
+    },
+    "billboard_inventory": {
+      "mode": "human_submission",
+      "enabled": false,
+      "providers": ["formwise", "approved_media_vendor", "branddad_staff"],
+      "workflows": ["creative_intake", "creative_review", "inventory_quote", "customer_approval", "vendor_order", "proof_of_play"],
+      "allowances": "order_scope",
+      "customer_review_required": true,
+      "delivery": "vendor_booking_and_proof",
+      "blockers": ["inventory_availability", "vendor_quote", "customer_approval", "human_coordination"]
+    }
+  }
+}

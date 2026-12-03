@@ -1,0 +1,1089 @@
+{
+  "version": "1.0.0",
+  "captured_at": "2026-12-03",
+  "source": "https://branddad.social/wp-json/wc/store/v1/products?per_page=100&page=1",
+  "note": "Public catalog snapshot for engineering analysis only. WooCommerce remains authoritative at execution time.",
+  "product_count": 98,
+  "products": [
+    {
+      "id": 53809,
+      "name": "Optional worldwide audience visibility",
+      "price_cents": 9900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-dfy-audience-ww/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53808,
+      "name": "Optional US audience visibility",
+      "price_cents": 7900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-dfy-audience-us/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53807,
+      "name": "Complete Management + Pro Engagement",
+      "price_cents": 59900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-dfy-engagement-pro/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53806,
+      "name": "Complete Management + Growth Engagement",
+      "price_cents": 49900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-dfy-engagement-growth/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53805,
+      "name": "Complete Management + Starter Engagement",
+      "price_cents": 44900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-dfy-engagement-starter/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53804,
+      "name": "Complete Management + Worldwide Growth — Pro",
+      "price_cents": 62800,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-ig-growth-ww-pro/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53803,
+      "name": "Complete Management + Worldwide Growth",
+      "price_cents": 54800,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-ig-growth-ww-growth/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53802,
+      "name": "Complete Management + Worldwide Growth — Starter",
+      "price_cents": 49800,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-ig-growth-ww-starter/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53801,
+      "name": "Complete Management + US Growth — Pro",
+      "price_cents": 62800,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-ig-growth-us-pro/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53800,
+      "name": "Complete Management + US Growth",
+      "price_cents": 54800,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-ig-growth-us-growth/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53799,
+      "name": "Complete Management + US Growth — Starter",
+      "price_cents": 47800,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bds-ig-growth-us-starter/",
+      "categories": [],
+      "fulfillment_contract": "audience_visibility_growth"
+    },
+    {
+      "id": 53798,
+      "name": "AI Billboard Creative Pack",
+      "price_cents": 4999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-billboard-creative-pack/",
+      "categories": [],
+      "fulfillment_contract": "one_time_ai_deliverable"
+    },
+    {
+      "id": 53797,
+      "name": "AI Press Release Pack",
+      "price_cents": 3999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-press-release-pack/",
+      "categories": [],
+      "fulfillment_contract": "one_time_ai_deliverable"
+    },
+    {
+      "id": 53796,
+      "name": "AI IMDb Submission Pack",
+      "price_cents": 2999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-imdb-submission-pack/",
+      "categories": [],
+      "fulfillment_contract": "one_time_ai_deliverable"
+    },
+    {
+      "id": 53795,
+      "name": "BrandDad Music — 12-Song Album",
+      "price_cents": 79900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/music-album-12/",
+      "categories": [],
+      "fulfillment_contract": "music_commission"
+    },
+    {
+      "id": 53794,
+      "name": "BrandDad Music — 6-Song Album",
+      "price_cents": 44900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/music-album-6/",
+      "categories": [],
+      "fulfillment_contract": "music_commission"
+    },
+    {
+      "id": 53793,
+      "name": "BrandDad Music — 3-Song EP",
+      "price_cents": 24900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/music-ep-3/",
+      "categories": [],
+      "fulfillment_contract": "music_commission"
+    },
+    {
+      "id": 53792,
+      "name": "BrandDad Music — Premium Single + Artwork",
+      "price_cents": 12900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/music-premium-single/",
+      "categories": [],
+      "fulfillment_contract": "music_commission"
+    },
+    {
+      "id": 53791,
+      "name": "BrandDad Music — Original Single",
+      "price_cents": 7900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/music-original-single/",
+      "categories": [],
+      "fulfillment_contract": "music_commission"
+    },
+    {
+      "id": 53790,
+      "name": "AI LinkedIn Growth",
+      "price_cents": 2999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-linkedin-growth/",
+      "categories": [],
+      "fulfillment_contract": "linkedin_growth_restricted"
+    },
+    {
+      "id": 53789,
+      "name": "BrandDad Music — Monthly Partnership",
+      "price_cents": 19900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/music-monthly-partnership/",
+      "categories": [],
+      "fulfillment_contract": "music_commission"
+    },
+    {
+      "id": 53788,
+      "name": "Done-for-You AI Management",
+      "price_cents": 39900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/done-for-you-ai-management/",
+      "categories": [],
+      "fulfillment_contract": "complete_ai_management"
+    },
+    {
+      "id": 53787,
+      "name": "Complete AI Pro",
+      "price_cents": 24999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/complete-ai-pro/",
+      "categories": [],
+      "fulfillment_contract": "complete_ai_management"
+    },
+    {
+      "id": 53786,
+      "name": "Complete AI Growth",
+      "price_cents": 14999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/complete-ai-growth/",
+      "categories": [],
+      "fulfillment_contract": "complete_ai_management"
+    },
+    {
+      "id": 53785,
+      "name": "Complete AI Starter",
+      "price_cents": 7999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/complete-ai-starter/",
+      "categories": [],
+      "fulfillment_contract": "complete_ai_management"
+    },
+    {
+      "id": 53760,
+      "name": "AI Business Essentials",
+      "price_cents": 2999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-business-essentials/",
+      "categories": [
+        "AI Business Tools",
+        "Management"
+      ],
+      "fulfillment_contract": "business_essentials"
+    },
+    {
+      "id": 53757,
+      "name": "AI Social Growth",
+      "price_cents": 2999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-social-growth/",
+      "categories": [
+        "AI Business Tools",
+        "Social Growth"
+      ],
+      "fulfillment_contract": "ai_recurring_self_service"
+    },
+    {
+      "id": 53756,
+      "name": "AI Lead Assistant",
+      "price_cents": 1999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-lead-assistant/",
+      "categories": [
+        "AI Business Tools",
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "ai_recurring_self_service"
+    },
+    {
+      "id": 53755,
+      "name": "AI Local SEO",
+      "price_cents": 1999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/ai-local-seo/",
+      "categories": [
+        "AI Business Tools",
+        "SEO"
+      ],
+      "fulfillment_contract": "ai_recurring_self_service"
+    },
+    {
+      "id": 53645,
+      "name": "AI Website Improvement Plan",
+      "price_cents": 1999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-smartsites-website-optimizer/",
+      "categories": [
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "one_time_ai_deliverable"
+    },
+    {
+      "id": 53644,
+      "name": "BrandDad AI Instagram Domain Recovery Assessment",
+      "price_cents": 0,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-instagram-domain-recovery-assessment/",
+      "categories": [
+        "Reputation"
+      ],
+      "fulfillment_contract": "quote_first_ai"
+    },
+    {
+      "id": 53643,
+      "name": "BrandDad AI Reputation Manager",
+      "price_cents": 0,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-reputation-manager/",
+      "categories": [
+        "Reputation"
+      ],
+      "fulfillment_contract": "quote_first_ai"
+    },
+    {
+      "id": 53642,
+      "name": "BrandDad AI SEO Growth Suite",
+      "price_cents": 0,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-seo-growth-suite/",
+      "categories": [
+        "SEO"
+      ],
+      "fulfillment_contract": "quote_first_ai"
+    },
+    {
+      "id": 53641,
+      "name": "BrandDad Social Media Growth Studio",
+      "price_cents": 0,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-social-media-growth-studio/",
+      "categories": [
+        "Social Growth"
+      ],
+      "fulfillment_contract": "quote_first_ai"
+    },
+    {
+      "id": 53640,
+      "name": "BrandDad AI Review Dispute Assistant",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-review-dispute-assistant/",
+      "categories": [
+        "Reputation"
+      ],
+      "fulfillment_contract": "one_time_ai_deliverable"
+    },
+    {
+      "id": 53596,
+      "name": "BrandDad Custom Business Automation",
+      "price_cents": 14900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-custom-automation/",
+      "categories": [
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "custom_automation"
+    },
+    {
+      "id": 53595,
+      "name": "BrandDad AI Sales Assistant — Plus",
+      "price_cents": 7900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-sales-plus/",
+      "categories": [
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "sales_assistant"
+    },
+    {
+      "id": 53594,
+      "name": "BrandDad AI Sales Assistant — Basic",
+      "price_cents": 3900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-sales-basic/",
+      "categories": [
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "sales_assistant"
+    },
+    {
+      "id": 53593,
+      "name": "BrandDad AI — Pro",
+      "price_cents": 4999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-studio-pro/",
+      "categories": [
+        "AI Business Tools"
+      ],
+      "fulfillment_contract": "ai_recurring_self_service"
+    },
+    {
+      "id": 53592,
+      "name": "BrandDad AI — Growth",
+      "price_cents": 2999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-studio-growth/",
+      "categories": [
+        "AI Business Tools"
+      ],
+      "fulfillment_contract": "ai_recurring_self_service"
+    },
+    {
+      "id": 53591,
+      "name": "BrandDad AI — Starter",
+      "price_cents": 1499,
+      "currency": "USD",
+      "url": "https://branddad.social/product/branddad-ai-studio-starter/",
+      "categories": [
+        "AI Business Tools"
+      ],
+      "fulfillment_contract": "ai_recurring_self_service"
+    },
+    {
+      "id": 53570,
+      "name": "Press Release — Classic Premium News",
+      "price_cents": 25899,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-pr/",
+      "categories": [
+        "SEO",
+        "SEO Press Releases"
+      ],
+      "fulfillment_contract": "press_release_distribution"
+    },
+    {
+      "id": 53569,
+      "name": "Exploit Links Pack (10k)",
+      "price_cents": 699,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-exploit-pack-10000/",
+      "categories": [
+        "SEO",
+        "SEO Advanced"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53568,
+      "name": ".EDU Backlinks Pack (1k)",
+      "price_cents": 799,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-edu-pack-1000/",
+      "categories": [
+        "SEO",
+        "SEO Advanced"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53567,
+      "name": "URL Shortener Links (15k pack)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-shortenet-pack-15000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53566,
+      "name": "Comment Links Pack (5k)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-comments-pack-5000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53565,
+      "name": "Wiki Article Links (10k pack)",
+      "price_cents": 1399,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-wiki-a-pack-10000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53564,
+      "name": "Wiki Links Pack (10k)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-wiki-pack-10000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53563,
+      "name": "Forum Profile Links (15k pack)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-forum-p-pack-15000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53562,
+      "name": "Social Profile Links (15k pack)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-sn-p-pack-15000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53561,
+      "name": "Profile Links Pack (15k)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-profiles-pack-15000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53560,
+      "name": "Article Directory Links (5k pack)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-articles-pack-5000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53559,
+      "name": "Do-Follow Mix Links (5k pack)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-dofollow-pack-5000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53558,
+      "name": "Mix Platform Links (10k pack)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-mix-pack-10000/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53557,
+      "name": "Full Monty V4",
+      "price_cents": 299,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm-v4/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53556,
+      "name": "Full Monty 2014",
+      "price_cents": 299,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm-2014/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53555,
+      "name": "Full Monty 2015",
+      "price_cents": 299,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm-2015/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53554,
+      "name": "Full Monty TNG",
+      "price_cents": 399,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm-tng/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53553,
+      "name": "Full Monty V5",
+      "price_cents": 599,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm-v5/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53552,
+      "name": "Full Monty 2020",
+      "price_cents": 899,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm-2020/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53551,
+      "name": "Full Monty Premium (FM+)",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-fm/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53550,
+      "name": "DA 30+ Do-Follow Pack",
+      "price_cents": 2099,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-da30-do-pack-100/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53549,
+      "name": "DA 30+ Links Pack",
+      "price_cents": 1499,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-da30-pack-100/",
+      "categories": [
+        "SEO",
+        "SEO Link Packs"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53548,
+      "name": "DA 50+ Do-Follow Pack",
+      "price_cents": 2099,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-da50-do-pack-50/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53547,
+      "name": "DA 50+ Links Pack",
+      "price_cents": 1599,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-da50-pack-50/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53546,
+      "name": "DA 70+ Authority Links",
+      "price_cents": 999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-da70-pack-20/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53545,
+      "name": "Web 2.0 Blogs (Dedicated Accounts)",
+      "price_cents": 1399,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-web2-acc-pack-50/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53544,
+      "name": "Web 2.0 Blogs (Shared)",
+      "price_cents": 699,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-web2-pack-50/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53543,
+      "name": "Web 2.0 Blogs Premium",
+      "price_cents": 2699,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-service-web2-pack-5/",
+      "categories": [
+        "SEO",
+        "SEO Authority Links"
+      ],
+      "fulfillment_contract": "seo_link_pack"
+    },
+    {
+      "id": 53542,
+      "name": "Spotify Promotion Campaign – 500k Estimated",
+      "price_cents": 214899,
+      "currency": "USD",
+      "url": "https://branddad.social/product/spotify-promotion-campaign-500k-estimated/",
+      "categories": [
+        "Music Promotion",
+        "SEO"
+      ],
+      "fulfillment_contract": "spotify_campaign"
+    },
+    {
+      "id": 53541,
+      "name": "Spotify Promotion Campaign – 300k Estimated",
+      "price_cents": 134999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/spotify-promotion-campaign-300k-estimated/",
+      "categories": [
+        "Music Promotion",
+        "SEO"
+      ],
+      "fulfillment_contract": "spotify_campaign"
+    },
+    {
+      "id": 53540,
+      "name": "Spotify Promotion Campaign – 150k Estimated",
+      "price_cents": 70199,
+      "currency": "USD",
+      "url": "https://branddad.social/product/spotify-promotion-campaign-150k-estimated/",
+      "categories": [
+        "Music Promotion",
+        "SEO"
+      ],
+      "fulfillment_contract": "spotify_campaign"
+    },
+    {
+      "id": 53539,
+      "name": "Spotify Promotion Campaign – 50k Estimated",
+      "price_cents": 26999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/spotify-promotion-campaign-50k-estimated/",
+      "categories": [
+        "Music Promotion",
+        "SEO"
+      ],
+      "fulfillment_contract": "spotify_campaign"
+    },
+    {
+      "id": 53535,
+      "name": "Press Release Distribution — Research & Write",
+      "price_cents": 43199,
+      "currency": "USD",
+      "url": "https://branddad.social/product/press-release-ultimate-research/",
+      "categories": [
+        "SEO",
+        "SEO Press Releases"
+      ],
+      "fulfillment_contract": "press_release_distribution"
+    },
+    {
+      "id": 53534,
+      "name": "Press Release Distribution — We Write It",
+      "price_cents": 32399,
+      "currency": "USD",
+      "url": "https://branddad.social/product/press-release-ultimate-written/",
+      "categories": [
+        "SEO",
+        "SEO Press Releases"
+      ],
+      "fulfillment_contract": "press_release_distribution"
+    },
+    {
+      "id": 53533,
+      "name": "Press Release Distribution — You Write It",
+      "price_cents": 25899,
+      "currency": "USD",
+      "url": "https://branddad.social/product/press-release-ultimate-starter/",
+      "categories": [
+        "SEO",
+        "SEO Press Releases"
+      ],
+      "fulfillment_contract": "press_release_distribution"
+    },
+    {
+      "id": 53532,
+      "name": "Press Release Distribution — Recommended",
+      "price_cents": 77699,
+      "currency": "USD",
+      "url": "https://branddad.social/product/press-release-distribution-recommended/",
+      "categories": [
+        "SEO",
+        "SEO Press Releases"
+      ],
+      "fulfillment_contract": "press_release_distribution"
+    },
+    {
+      "id": 53531,
+      "name": "SEO Scale Campaign",
+      "price_cents": 215999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-scale-campaign/",
+      "categories": [
+        "SEO",
+        "SEO Campaigns"
+      ],
+      "fulfillment_contract": "seo_provider_campaign"
+    },
+    {
+      "id": 53530,
+      "name": "SEO Authority Campaign",
+      "price_cents": 107999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-authority-campaign/",
+      "categories": [
+        "SEO",
+        "SEO Campaigns"
+      ],
+      "fulfillment_contract": "seo_provider_campaign"
+    },
+    {
+      "id": 53529,
+      "name": "SEO Pro Campaign",
+      "price_cents": 53999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-pro-campaign/",
+      "categories": [
+        "SEO",
+        "SEO Campaigns"
+      ],
+      "fulfillment_contract": "seo_provider_campaign"
+    },
+    {
+      "id": 53528,
+      "name": "SEO Growth Campaign",
+      "price_cents": 21599,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-growth-campaign/",
+      "categories": [
+        "SEO",
+        "SEO Campaigns"
+      ],
+      "fulfillment_contract": "seo_provider_campaign"
+    },
+    {
+      "id": 53527,
+      "name": "SEO Starter Campaign",
+      "price_cents": 10799,
+      "currency": "USD",
+      "url": "https://branddad.social/product/seo-starter-campaign/",
+      "categories": [
+        "SEO",
+        "SEO Campaigns"
+      ],
+      "fulfillment_contract": "seo_provider_campaign"
+    },
+    {
+      "id": 53499,
+      "name": "BrandDad Complete Business Fix",
+      "price_cents": 49900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/complete-business-fix/",
+      "categories": [
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "business_fix_consulting"
+    },
+    {
+      "id": 53305,
+      "name": "Business Growth Consultation (60 min)",
+      "price_cents": 14900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/business-growth-consultation-60/",
+      "categories": [
+        "Management"
+      ],
+      "fulfillment_contract": "business_fix_consulting"
+    },
+    {
+      "id": 53098,
+      "name": "AI Ads – Extra Spend Tier – Monthly",
+      "price_cents": 9900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bd-ai-ads-spend-tier/",
+      "categories": [
+        "AI Ads Management"
+      ],
+      "fulfillment_contract": "ads_management"
+    },
+    {
+      "id": 53097,
+      "name": "AI Ads Scale – Monthly",
+      "price_cents": 49900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bd-ai-ads-scale/",
+      "categories": [
+        "AI Ads Management"
+      ],
+      "fulfillment_contract": "ads_management"
+    },
+    {
+      "id": 53096,
+      "name": "AI Ads Growth – Monthly",
+      "price_cents": 29900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bd-ai-ads-growth/",
+      "categories": [
+        "AI Ads Management"
+      ],
+      "fulfillment_contract": "ads_management"
+    },
+    {
+      "id": 53095,
+      "name": "AI Ads Starter – Monthly",
+      "price_cents": 14900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bd-ai-ads-starter/",
+      "categories": [
+        "AI Ads Management"
+      ],
+      "fulfillment_contract": "ads_management"
+    },
+    {
+      "id": 53094,
+      "name": "AI Ads Setup",
+      "price_cents": 9900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/bd-ai-ads-setup/",
+      "categories": [
+        "AI Ads Management"
+      ],
+      "fulfillment_contract": "ads_management"
+    },
+    {
+      "id": 53082,
+      "name": "AI Website Improvement Plan",
+      "price_cents": 1999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/website-speed-optimization/",
+      "categories": [
+        "Local & Web Services"
+      ],
+      "fulfillment_contract": "one_time_ai_deliverable"
+    },
+    {
+      "id": 51413,
+      "name": "Telegram Growth & Engagement System",
+      "price_cents": 9900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/telegram-growth-engagement-system/",
+      "categories": [
+        "Social Growth",
+        "Telegram"
+      ],
+      "fulfillment_contract": "social_growth_provider"
+    },
+    {
+      "id": 51336,
+      "name": "Facebook Growth & Visibility Campaigns",
+      "price_cents": 14900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/facebook-growth-visibility-campaigns/",
+      "categories": [
+        "Facebook",
+        "Social Growth"
+      ],
+      "fulfillment_contract": "social_growth_provider"
+    },
+    {
+      "id": 51313,
+      "name": "Instagram Viral Growth + Discovery System™",
+      "price_cents": 29900,
+      "currency": "USD",
+      "url": "https://branddad.social/product/instagram-viral-growth-discovery-system/",
+      "categories": [
+        "Social Growth"
+      ],
+      "fulfillment_contract": "social_growth_provider"
+    },
+    {
+      "id": 50083,
+      "name": "IMDb Profile Creation",
+      "price_cents": 40000,
+      "currency": "USD",
+      "url": "https://branddad.social/product/imdb-profile-creation-services/",
+      "categories": [
+        "Authority & PR",
+        "IMDb",
+        "SoChill"
+      ],
+      "fulfillment_contract": "imdb_human_submission"
+    },
+    {
+      "id": 50066,
+      "name": "Instagram Story Boost",
+      "price_cents": 250,
+      "currency": "USD",
+      "url": "https://branddad.social/product/instagram-boost-services-real-people-sharing-your-post-on-their-story-appear-on-discovery/",
+      "categories": [
+        "Social Growth"
+      ],
+      "fulfillment_contract": "social_growth_provider"
+    },
+    {
+      "id": 50002,
+      "name": "Real Influencer Engagements",
+      "price_cents": 500,
+      "currency": "USD",
+      "url": "https://branddad.social/product/real-influencers-engagements-ig-fb-tiktok-youtube-more/",
+      "categories": [
+        "Management",
+        "Social Growth"
+      ],
+      "fulfillment_contract": "social_growth_provider"
+    },
+    {
+      "id": 49750,
+      "name": "Times Square Billboard Video Ads",
+      "price_cents": 49799,
+      "currency": "USD",
+      "url": "https://branddad.social/product/nyc-times-square-billboard-video-ads/",
+      "categories": [
+        "Authority & PR",
+        "SoChill",
+        "Times Square"
+      ],
+      "fulfillment_contract": "billboard_inventory"
+    },
+    {
+      "id": 49746,
+      "name": "Press Release Distribution",
+      "price_cents": 23999,
+      "currency": "USD",
+      "url": "https://branddad.social/product/press-release-services/",
+      "categories": [
+        "Authority & PR"
+      ],
+      "fulfillment_contract": "press_release_distribution"
+    }
+  ]
+}
