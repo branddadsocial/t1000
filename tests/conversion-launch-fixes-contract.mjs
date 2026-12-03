@@ -18,13 +18,14 @@ function check(condition, label) {
   }
 }
 
-check(source.includes("Version: 1.1.3"), 'plugin version is 1.1.3');
-check(source.includes("BDS_FRONTEND_POLISH_VERSION', '1.1.3"), 'runtime version matches header');
+check(source.includes("Version: 1.1.4"), 'plugin version is 1.1.4');
+check(source.includes("BDS_FRONTEND_POLISH_VERSION', '1.1.4"), 'runtime version matches header');
 check(source.includes('3-1-1.webp'), 'approved BrandDad logo is used on the Health Check header');
 check(source.includes("home_url( '/wp-content/uploads/8.png' )"), 'Directory headers reuse the approved B mark');
 check(source.includes('data-bds-directory-brand'), 'legacy Directory header images are normalized');
 check(source.includes("img.removeAttribute('srcset')") && source.includes("img.removeAttribute('sizes')"), 'legacy responsive logo candidates cannot override the approved mark');
 check(source.includes('.bdai-use-grid .bdai-price span{display:inline!important;width:auto!important;height:auto!important'), 'one-time price labels cannot inherit circular feature-icon styling');
+check(source.includes('header .bdd-brand__name{display:block!important') && source.includes('header .bdd-header__actions{flex:0 0 auto!important'), 'mobile Directory header shows the full brand without crowding its controls');
 
 const plansStart = source.indexOf('$plans = array(');
 const plansEnd = source.indexOf('$studio = array(', plansStart);

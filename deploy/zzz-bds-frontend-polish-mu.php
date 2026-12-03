@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Frontend Polish
  * Description: Consolidates public sales surfaces, removes duplicate widgets, and keeps Services, Shop, product, and website-check pages visually focused.
- * Version: 1.1.3
+ * Version: 1.1.4
  * Author: BrandDad
  *
  * Secure design:
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.3' );
+define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.4' );
 
 /**
  * Render the public Health Check before legacy theme/output-buffer callbacks.
@@ -386,6 +386,7 @@ function bds_fp_directory_brand_consistency() {
 	<style id="bds-directory-brand-consistency-css">
 	header .bdd-brand__mark{color:transparent!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-image:url("<?php echo $mark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important}
 	header img[data-bds-directory-brand="1"]{display:block!important;width:42px!important;height:46px!important;object-fit:contain!important;object-position:center!important}
+	@media(max-width:820px){header .bdd-header__inner{gap:6px!important}header .bdd-brand{display:flex!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;gap:8px!important;overflow:hidden!important}header .bdd-brand__mark{flex:0 0 42px!important}header .bdd-brand__name{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important;line-height:1.1!important}header .bdd-header__actions{flex:0 0 auto!important;width:auto!important;margin-left:auto!important;gap:6px!important}}
 	</style>
 	<script id="bds-directory-brand-consistency-js">
 	(function(){
