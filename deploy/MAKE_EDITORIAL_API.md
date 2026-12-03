@@ -1026,3 +1026,11 @@ BrandDad AI Studio is published. Its conversation API is enabled and its transac
 No FormWise execution was run during this verification, so no organization credits were spent. No end user was provisioned, no group membership was changed, and no draft or published tool was modified.
 
 The live BrandDad Social customer endpoints `/ai/tools`, `/trial`, `/account/status`, and `/reports/value` each returned HTTP 401 to a signed-out caller. A synthetic signed-out `POST /ai/jobs` also returned HTTP 401 `rest_forbidden`; no job or usage charge was created. This verifies that customer AI access and execution fail closed before entitlement or usage processing.
+
+### MyMarky connectivity verified
+
+The Marky API connection can read both BrandDad workspaces without exposing its key. Social workspace `a307b026-fcd9-4a33-ae73-ba5c0e994416` and Directory workspace `0bfcc751-a675-4e91-90a5-fa6a594ad52e` both use the `America/Cancun` calendar timezone. Their Facebook and Instagram connections report valid. The Social queue reported 20 queued and 21 exact-time scheduled posts; the Directory queue reported 21 queued and 4 exact-time scheduled posts at verification time. No post was created, queued, or published during testing.
+
+Because both calendars are populated, Make must check the website dedupe key, search Marky for the article/event link or stored dedupe metadata, and call Marky's schedule/queue read endpoints before creating a draft. Marky's API is `https://api.mymarky.ai/api`, authenticated with `Authorization: Bearer mk_live_...` and `Marky-Version: 2026-11-03`; the published limit is 100 requests per minute per organization.
+
+One pre-existing Directory post (`218c76d8-d96d-4d67-b4c4-a7b3c90079ca`) was scheduled for LinkedIn on 2026-12-04, before the stated LinkedIn restriction ends on 2026-12-05 at 11:37 AM EST. Its destinations were corrected to Facebook and Instagram only. The schedule time and content were not changed, and the post remains unpublished. LinkedIn was not signed into, reconnected, or called.
