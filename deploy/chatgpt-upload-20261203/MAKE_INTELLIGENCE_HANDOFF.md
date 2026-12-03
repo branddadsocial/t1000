@@ -13,7 +13,7 @@ Use the 17 live routes documented in `deploy/CHATGPT_MAKE_INTEGRATION_HANDOFF_FC
 
 The route inventory is `/publication`, `/publication-queue`, `/publication-image`, `/publication-events`, `/promotion-queue`, `/events`, `/event-guides`, `/event-promotion-queue`, `/calendar-slots`, `/fulfillment`, `/subject`, `/history`, `/notify`, `/discover`, `/maintenance`, `/seo`, and `/readiness`.
 
-All use HTTPS Basic Auth with the existing site-specific WordPress Application Password connection. Social connection `4908542` and Directory connection `4908543` must remain separate. Never place credentials in a body, URL, prompt, data store, note, or log. Preserve the documented 30-authenticated-attempt hourly limit, 4-new-image-draw hourly limit, exact schemas, and shared error behavior.
+All use HTTPS Basic Auth with the existing site-specific WordPress Application Password connection. Social connection `4908542` and Directory connection `4908543` must remain separate. Never place credentials in a body, URL, prompt, data store, note, or log. Preserve the documented 30-authenticated-attempt hourly limit, 4-image-preparation hourly limit, exact schemas, and shared error behavior.
 
 ## Prompt contract import
 
@@ -60,7 +60,34 @@ In Make, load the selected profile and workflow from a versioned data store or s
 
 Use `editorial_plan`, then `writing_draft`, then `writing_review`. Provide cross-site history from the authorized website DTO, Search Console rows as observed data, verified Directory/event records, product questions, and source IDs. A plan with `decision: hold`, a review with `verdict: hold`, a score below the selected profile minimum, any invented/unsupported/fact error, or any website hold stops the bundle.
 
-Preserve the existing order: `/publication-queue` → optional `/publication-image` with slug only → refresh queue once → `/publication` only when holds are empty → `/promotion-queue` → `/calendar-slots`. Publication and promotion remain independent. `promote: false` is a hard stop. Social cadence is three articles per Cancun week; Directory cadence is one article per Cancun day.
+Preserve the existing order: `/publication-queue` → `/publication-image` with slug only when `image_preparation_required` is true → refresh queue once → `/publication` only when holds are empty → `/promotion-queue` → `/calendar-slots`. Publication and promotion remain independent. `promote: false` is a hard stop. Social cadence is three articles per Cancun week; Directory cadence is one article per Cancun day.
+
+### Image preparation
+
+Publisher files in `deploy/` are updated locally to `1.1.3`. They are not live until those files are uploaded to both `wp-content/mu-plugins` directories. Do not treat the fields below as live until `GET /publication-queue` returns `"plugin": "1.1.3"`.
+
+`POST /wp-json/bds-editorial/v1/publication-image`
+
+Authentication is the existing editorial HTTPS Basic user. Body is JSON `{"slug":"..."}` only. A non-empty `idempotency_key`, a prompt, a file, or a remote URL is rejected. This route does not publish and does not schedule social posts. `publish`, `promote`, and `send` in its response stay false. `published` only reports the current post status.
+
+The server plans the scene from the article. A desk, notebook, calculator, laptop, or phone as the subject fails before any image call. A named event, business, creator, or venue is not captioned as a documentary photograph. An authorized photograph is used only when the post already points at `_bds_authorized_image_id` for an attachment on this same site that passed the visual check. The server does not fetch a picture from the public web.
+
+A passing featured image is returned with `reused: true`. Anything else is prepared on the server, re-encoded to a 1200 by 675 WebP, and rejected if the picture is flat. The alt text starts with `Generated editorial scene.` An article of 500 words or more also receives a second picture from another angle when the hourly budget allows. The limit is 4 preparations per editorial user per hour. A failed quality check can use one more attempt. The support picture counts as one preparation.
+
+Queue item fields:
+
+- `image_rights`: `licensed`, `unverified`, or `missing`
+- `visual_relevance`: `pass`, `fail`, or `missing`
+- `visual_quality`: `pass`, `fail`, or `missing`
+- `visual_score`: integer
+- `depiction`: `generated_editorial_scene`, `authorized_photograph`, or empty
+- `generic`: true when the current image has not passed the visual check
+- `image_preparation_required`: true until rights and both visual checks pass
+- `holds`: includes `image_rights` when the image is missing or not accepted, and `image_visual` when a licensed image still fails the visual check
+
+Image response fields: `slug`, `attachment_id`, `url`, `alt`, `width`, `height`, `license`, `depiction`, `visual_relevance`, `visual_quality`, `visual_score`, `generic`, `subject`, `support_attachment_id`, `support_url`, `support_status` (`added`, `deferred`, `failed`, `not_required`, or `authorized_cover`), `replaced`, `reused`, `pin_id`, `published`, `publish`, `promote`, `send`.
+
+`support_status: deferred` means the cover was stored and the second picture waits for a later call. Call the same route again after the hour resets. Do not send a prompt.
 
 ### Engagement
 

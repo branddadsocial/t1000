@@ -79,6 +79,8 @@ function bds_edpub_checks( WP_Post $post ) {
 	$image = bds_edpub_image( $post );
 	if ( empty( $image['licensed'] ) ) {
 		$holds[] = 'image_rights';
+	} elseif ( empty( $image['visual_pass'] ) ) {
+		$holds[] = 'image_visual';
 	}
 
 	$terms = bds_edpub_terms( $flat );
@@ -98,6 +100,9 @@ function bds_edpub_checks( WP_Post $post ) {
 			'source'           => $source,
 			'seo'              => $seo_ok ? 'pass' : 'hold',
 			'image_rights'     => ! empty( $image['licensed'] ) ? 'licensed' : (string) $image['status'],
+			'visual_relevance' => isset( $image['visual_relevance'] ) ? (string) $image['visual_relevance'] : 'missing',
+			'visual_quality'   => isset( $image['visual_quality'] ) ? (string) $image['visual_quality'] : 'missing',
+			'depiction'        => isset( $image['depiction'] ) ? (string) $image['depiction'] : '',
 			'formatting'       => $format_ok ? 'pass' : 'hold',
 			'schema'           => ( $seo_ok && strlen( $meta ) >= 40 ) ? 'ready_on_publish' : 'hold',
 			'sensitive'        => $sensitive_hit,
@@ -171,20 +176,61 @@ function bds_edpub_image( WP_Post $post ) {
 		$ids[] = (int) $match[1];
 	}
 	foreach ( $ids as $id ) {
+		$visual = bds_edpub_visual_meta( $id );
 		if ( bds_edpub_image_ok( $id ) ) {
 			return array(
-				'status'        => 'licensed',
-				'licensed'      => true,
-				'attachment_id' => $id,
-				'generated'     => false,
+				'status'            => 'licensed',
+				'licensed'          => true,
+				'attachment_id'     => $id,
+				'generated'         => 'generated_editorial_scene' === $visual['depiction'],
+				'visual_relevance'  => $visual['relevance'],
+				'visual_quality'    => $visual['quality'],
+				'visual_score'      => $visual['score'],
+				'depiction'         => $visual['depiction'],
+				'generic'           => $visual['generic'],
+				'visual_pass'       => true,
 			);
 		}
 	}
+	$visual = bds_edpub_visual_meta( $thumb );
 	return array(
-		'status'        => $thumb > 0 ? 'unverified' : 'missing',
-		'licensed'      => false,
-		'attachment_id' => $thumb,
-		'generated'     => false,
+		'status'           => $thumb > 0 ? 'unverified' : 'missing',
+		'licensed'         => false,
+		'attachment_id'    => $thumb,
+		'generated'        => 'generated_editorial_scene' === $visual['depiction'],
+		'visual_relevance' => $visual['relevance'],
+		'visual_quality'   => $visual['quality'],
+		'visual_score'     => $visual['score'],
+		'depiction'        => $visual['depiction'],
+		'generic'          => $visual['generic'],
+		'visual_pass'      => false,
+	);
+}
+
+/**
+ * Visual decision stored on the attachment. Missing meta fails closed.
+ *
+ * @param int $attachment_id Attachment.
+ * @return array{relevance:string,quality:string,depiction:string,generic:bool,score:int}
+ */
+function bds_edpub_visual_meta( $attachment_id ) {
+	$attachment_id = (int) $attachment_id;
+	if ( $attachment_id < 1 ) {
+		return array(
+			'relevance' => 'missing',
+			'quality'   => 'missing',
+			'depiction' => '',
+			'generic'   => true,
+			'score'     => 0,
+		);
+	}
+	$generic = (string) get_post_meta( $attachment_id, '_bds_visual_generic', true );
+	return array(
+		'relevance' => (string) ( get_post_meta( $attachment_id, '_bds_visual_relevance', true ) ?: 'missing' ),
+		'quality'   => (string) ( get_post_meta( $attachment_id, '_bds_visual_quality', true ) ?: 'missing' ),
+		'depiction' => (string) get_post_meta( $attachment_id, '_bds_image_depiction', true ),
+		'generic'   => '0' !== $generic,
+		'score'     => (int) get_post_meta( $attachment_id, '_bds_visual_score', true ),
 	);
 }
 
@@ -211,7 +257,21 @@ function bds_edpub_image_ok( $attachment_id ) {
 	$url  = (string) wp_get_attachment_url( $attachment_id );
 	$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	$home = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
-	return '' !== $host && $host === $home;
+	if ( '' === $host || $host !== $home ) {
+		return false;
+	}
+	$visual = bds_edpub_visual_meta( $attachment_id );
+	if ( 'pass' !== $visual['relevance'] || 'pass' !== $visual['quality'] || $visual['generic'] ) {
+		return false;
+	}
+	$alt = (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
+	if ( 'generated_editorial_scene' === $visual['depiction'] ) {
+		return 0 === strpos( $alt, 'Generated editorial scene' );
+	}
+	if ( 'authorized_photograph' === $visual['depiction'] ) {
+		return in_array( $license, array( 'owned', 'cc-by', 'cc-by-sa' ), true );
+	}
+	return false;
 }
 
 /**

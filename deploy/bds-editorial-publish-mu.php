@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: BrandDad Editorial Publication Approval
- * Description: Reviews a Make editorial draft. Publishes only when every hold is clear. Does not fetch remote images or call social networks.
- * Version: 1.1.2
+ * Description: Reviews a Make editorial draft. Publishes only when every hold is clear. Prepares a generated editorial photograph on this server. Does not call social networks.
+ * Version: 1.1.3
  *
  * Auth reuses the draft plugin's application-password gate. Cookie sessions stay rejected.
  * The request cannot choose publish mode, post status, or a role. Mode is the constant gated.
@@ -24,12 +24,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( defined( 'BDS_EDPUB_VER' ) ) {
 	return;
 }
-define( 'BDS_EDPUB_VER', '1.1.2' );
+define( 'BDS_EDPUB_VER', '1.1.3' );
 define( 'BDS_EDPUB_MODE', 'gated' );
 
 
 require_once __DIR__ . '/bds-edpub-lib.php';
 require_once __DIR__ . '/bds-edpub-review.php';
+if ( ! function_exists( 'bds_edprompt_visual_plan' ) && is_readable( __DIR__ . '/bds-edprompt-library.php' ) ) {
+	require_once __DIR__ . '/bds-edprompt-library.php';
+}
 require_once __DIR__ . '/bds-edpub-image.php';
 
 add_action( 'rest_api_init', 'bds_edpub_routes' );
@@ -318,7 +321,12 @@ function bds_edpub_queue() {
 			'promote'                     => false,
 			'image_url'                   => '' !== $url ? $url : null,
 			'image_rights'                => $licensed ? 'licensed' : ( isset( $image['status'] ) ? (string) $image['status'] : 'missing' ),
-			'image_preparation_required'  => ! $licensed,
+			'visual_relevance'            => isset( $image['visual_relevance'] ) ? (string) $image['visual_relevance'] : 'missing',
+			'visual_quality'              => isset( $image['visual_quality'] ) ? (string) $image['visual_quality'] : 'missing',
+			'visual_score'                => isset( $image['visual_score'] ) ? (int) $image['visual_score'] : 0,
+			'depiction'                   => isset( $image['depiction'] ) ? (string) $image['depiction'] : '',
+			'generic'                     => empty( $image['visual_pass'] ) || ! empty( $image['generic'] ),
+			'image_preparation_required'  => empty( $image['visual_pass'] ),
 			'editorial_status'            => empty( $check['eligible'] ) ? 'held' : 'eligible',
 			'category_valid'              => ! in_array( 'category_unmatched', $holds, true ),
 			'categories'                  => isset( $check['terms']['categories'] ) && is_array( $check['terms']['categories'] ) ? $check['terms']['categories'] : array(),
@@ -479,31 +487,15 @@ function bds_edpub_image_post( WP_REST_Request $request ) {
 		$url = wp_get_attachment_url( $existing );
 		return bds_edpub_image_response( $post, $existing, is_string( $url ) ? $url : '', true );
 	}
-	if ( ! function_exists( 'bds_edpub_store_cover' ) ) {
+	if ( ! function_exists( 'bds_edpub_prepare_photo' ) ) {
 		return new WP_Error( 'bds_edpub_image', 'The cover tool is not loaded.', array( 'status' => 500 ) );
 	}
-	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
-	$aid = bds_edpub_store_cover( (int) $post->ID, (string) $post->post_title, (string) $post->post_name, 'cover' );
-	if ( is_wp_error( $aid ) ) {
-		return $aid;
+	$prepared = bds_edpub_prepare_photo( $post, $n );
+	if ( is_wp_error( $prepared ) ) {
+		return $prepared;
 	}
-	set_post_thumbnail( (int) $post->ID, (int) $aid );
-	$pin = bds_edpub_store_cover( (int) $post->ID, (string) $post->post_title, (string) $post->post_name, 'pin' );
-	$url = wp_get_attachment_url( (int) $aid );
-	$alt = (string) get_post_meta( (int) $aid, '_wp_attachment_image_alt', true );
-	$html = (string) $post->post_content;
-	if ( false === strpos( $html, 'bds-edpub-cover' ) ) {
-		$scene  = function_exists( 'bds_edprompt_scene' ) ? bds_edprompt_scene( (string) $post->post_title ) : '';
-		$cap    = esc_html( '' !== $scene ? $scene : wp_strip_all_tags( (string) $post->post_title ) );
-		$figure = '<figure class="bds-edpub-cover"><img src="' . esc_url( (string) $url ) . '" alt="' . esc_attr( $alt ) . '" width="1200" height="675" class="wp-image-' . (int) $aid . '" /><figcaption>' . $cap . '</figcaption></figure>';
-		wp_update_post(
-			array(
-				'ID'           => (int) $post->ID,
-				'post_content' => $figure . "\n" . $html,
-			)
-		);
-	}
-	return bds_edpub_image_response( $post, (int) $aid, is_string( $url ) ? $url : '', false, is_wp_error( $pin ) ? 0 : (int) $pin );
+	set_transient( $key, (int) $prepared['used'], HOUR_IN_SECONDS );
+	return bds_edpub_image_response( $post, (int) $prepared['attachment_id'], (string) $prepared['url'], false, (int) $prepared['pin_id'], $prepared );
 }
 
 /**
@@ -514,19 +506,34 @@ function bds_edpub_image_post( WP_REST_Request $request ) {
  * @param int     $pin_id Pin.
  * @return WP_REST_Response
  */
-function bds_edpub_image_response( $post, $attachment_id, $url, $reused, $pin_id = 0 ) {
+function bds_edpub_image_response( $post, $attachment_id, $url, $reused, $pin_id = 0, $prepared = array() ) {
+	$visual = function_exists( 'bds_edpub_visual_meta' ) ? bds_edpub_visual_meta( (int) $attachment_id ) : array();
 	$response = rest_ensure_response(
 		array(
-			'mode'          => BDS_EDPUB_MODE,
-			'published'     => 'publish' === $post->post_status,
-			'slug'          => (string) $post->post_name,
-			'attachment_id' => (int) $attachment_id,
-			'url'           => $url,
-			'alt'           => (string) get_post_meta( (int) $attachment_id, '_wp_attachment_image_alt', true ),
-			'license'       => 'branddad-library',
-			'reused'        => (bool) $reused,
-			'pin_id'        => (int) $pin_id,
-			'promote'       => false,
+			'mode'              => BDS_EDPUB_MODE,
+			'published'         => 'publish' === $post->post_status,
+			'slug'              => (string) $post->post_name,
+			'attachment_id'     => (int) $attachment_id,
+			'url'               => $url,
+			'alt'               => (string) get_post_meta( (int) $attachment_id, '_wp_attachment_image_alt', true ),
+			'width'             => 1200,
+			'height'            => 675,
+			'license'           => (string) get_post_meta( (int) $attachment_id, '_bds_image_license', true ),
+			'depiction'         => isset( $visual['depiction'] ) ? (string) $visual['depiction'] : '',
+			'visual_relevance'  => isset( $visual['relevance'] ) ? (string) $visual['relevance'] : 'missing',
+			'visual_quality'    => isset( $visual['quality'] ) ? (string) $visual['quality'] : 'missing',
+			'visual_score'      => isset( $visual['score'] ) ? (int) $visual['score'] : 0,
+			'generic'           => ! empty( $visual['generic'] ),
+			'subject'           => isset( $prepared['subject'] ) ? (string) $prepared['subject'] : (string) get_post_meta( (int) $attachment_id, '_bds_visual_subject', true ),
+			'support_attachment_id' => isset( $prepared['support_id'] ) ? (int) $prepared['support_id'] : (int) get_post_meta( (int) $post->ID, '_bds_edpub_support_id', true ),
+			'support_url'       => isset( $prepared['support_url'] ) ? (string) $prepared['support_url'] : '',
+			'support_status'    => isset( $prepared['support_status'] ) ? (string) $prepared['support_status'] : '',
+			'replaced'          => ! $reused,
+			'reused'            => (bool) $reused,
+			'pin_id'            => (int) $pin_id,
+			'publish'           => false,
+			'promote'           => false,
+			'send'              => false,
 		)
 	);
 	$response->header( 'Cache-Control', 'no-store' );

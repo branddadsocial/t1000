@@ -33,7 +33,7 @@ Contracts version: 1.0.0
 - https://branddad.social/small-business-directory-listing-checklist-dec-2026/
 - https://directory.branddad.social/directory-listing-checklist-before-a-small-business-goes-public/
 
-Image preparation: POST /wp-json/bds-editorial/v1/publication-image with JSON {"slug":"..."} only. A non-empty idempotency_key returns 422.
+Image preparation is documented in MAKE_INTELLIGENCE_HANDOFF.md. POST /wp-json/bds-editorial/v1/publication-image with JSON {"slug":"..."} only. The local publisher is 1.1.3 and is not live until the file-manager upload. Do not call it for the new visual fields until GET /publication-queue returns plugin 1.1.3. The two URLs above still need that upload before their covers meet the photographic standard.
 
 ## Intelligence adapter
 
