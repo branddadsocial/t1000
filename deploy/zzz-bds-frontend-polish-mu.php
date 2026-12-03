@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad Frontend Polish
  * Description: Consolidates public sales surfaces, removes duplicate widgets, and keeps Services, Shop, product, and website-check pages visually focused.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: BrandDad
  *
  * Secure design:
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.0' );
+define( 'BDS_FRONTEND_POLISH_VERSION', '1.1.1' );
 
 /**
  * Render the public Health Check before legacy theme/output-buffer callbacks.
@@ -375,6 +375,35 @@ function bds_fp_directory_registration_progressive() {
 	<?php
 }
 add_action( 'wp_footer', 'bds_fp_directory_registration_progressive', 98 );
+
+/** Keep the same approved BrandDad mark in every Directory header template. */
+function bds_fp_directory_brand_consistency() {
+	if ( ! bds_fp_is_directory() || is_admin() ) {
+		return;
+	}
+	$mark = esc_url( home_url( '/wp-content/uploads/8.png' ) );
+	?>
+	<style id="bds-directory-brand-consistency-css">
+	header .bdd-brand__mark{color:transparent!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-image:url("<?php echo $mark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important}
+	header img[data-bds-directory-brand="1"]{display:block!important;width:42px!important;height:46px!important;object-fit:contain!important;object-position:center!important}
+	</style>
+	<script id="bds-directory-brand-consistency-js">
+	(function(){
+	  var mark=<?php echo wp_json_encode( $mark ); ?>;
+	  function repair(){
+	    document.querySelectorAll('header img[src*="branddad-logo-compact.png"],header img[src*="cropped-1-1.png"]').forEach(function(img){
+	      if(img.getAttribute('src')!==mark)img.setAttribute('src',mark);
+	      img.setAttribute('alt','BrandDad Directory');
+	      img.setAttribute('data-bds-directory-brand','1');
+	    });
+	  }
+	  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repair);else repair();
+	  setTimeout(repair,500);
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'bds_fp_directory_brand_consistency', 97 );
 
 /** Shared polished styling and the single-assistant opener. */
 function bds_fp_styles() {

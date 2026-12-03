@@ -52,11 +52,11 @@ No deserialization or remote update path is added. Deployment is a reviewed repl
 
 ## A09 — Logging and monitoring
 
-No customer values are logged. The new script reads no field values. Deployment verification must record plugin version `1.1.0`, public page results, and rollback filename/hash outside customer-facing output.
+No customer values are logged. The new scripts read no field values. Deployment verification must record plugin version `1.1.1`, public page results, and rollback filename/hash outside customer-facing output.
 
 ## A10 — SSRF
 
-N/A. No outbound server-side request or user-supplied URL fetcher is added.
+N/A. No outbound server-side request or user-supplied URL fetcher is added. The Directory brand repair uses one fixed, same-origin WordPress media URL.
 
 ## Request and rendering boundaries
 
@@ -68,9 +68,17 @@ N/A. No outbound server-side request or user-supplied URL fetcher is added.
 ## Test evidence
 
 - `php -l deploy/zzz-bds-frontend-polish-mu.php` — passed.
-- `node tests/conversion-launch-fixes-contract.mjs` — 25 passed, 0 failed.
+- `node tests/conversion-launch-fixes-contract.mjs` — 27 passed, 0 failed.
 - `git diff --check` — passed.
 - Targeted `rafter secrets` checks — no secrets detected.
+- `rafter run` was submitted against the remote branch but the service rejected it before scanning because the account is at its 30/30 fast-scan limit. No Plus scan was requested or used.
+
+## Directory logo consistency addendum
+
+- The repair is restricted to the Directory host and public rendering at lines 380–406.
+- The asset URL is produced by `home_url`, escaped server-side, and serialized with `wp_json_encode` at lines 384 and 392.
+- DOM matching is restricted to two fixed legacy header image filenames at line 394. No visitor input, HTML string, or remote URL is accepted.
+- The script changes presentation only. It does not change navigation, forms, authentication, checkout, payment, entitlements, or stored content.
 
 ## Deployment safety
 
