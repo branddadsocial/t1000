@@ -1036,3 +1036,18 @@ Because both calendars are populated, Make must check the website dedupe key, se
 One pre-existing Directory post (`218c76d8-d96d-4d67-b4c4-a7b3c90079ca`) was scheduled for LinkedIn on 2026-12-04, before the stated LinkedIn restriction ends on 2026-12-05 at 11:37 AM EST. Its destinations were corrected to Facebook and Instagram only. The schedule time and content were not changed, and the post remains unpublished. LinkedIn was not signed into, reconnected, or called.
 
 The live Directory customer-intelligence `GET /subject` and DMChamp-gate `POST /notify` routes both returned HTTP 401 to signed-out synthetic requests. The rejected notify request did not create communication history or send a message. Authenticated conversion checks remain deferred until the shared editorial hourly limit resets; Make must continue treating `/notify` as a gate only and must not send during testing.
+
+## External connection audit — 2026-12-03
+
+This is the website-side status only. No Make scenario, social post, DM, email, Stripe charge, or customer AI execution was started during this audit.
+
+- **DMChamp:** the existing `BDS Incoming` agent is active. BrandDad Social Instagram and Messenger are connected through Meta, and the website-chat channel is connected. WhatsApp Business API and WhatsApp Web are not connected. The website `POST /notify` route remains a consent/frequency gate only: it returns `send: false` and never calls DMChamp. In Make, continue only when the gate returns `status: ready`; after an authorized DMChamp send is accepted, call the gate again with `record_sent: true` to save the 30-day communication stamp.
+- **WarpIndex:** the available browser evidence reaches `https://app.warpindex.com/login` only. No authenticated workspace, covered-site list, API credential, or supported automation endpoint has been verified. Do not create a replacement account or purchase a plan.
+- **Ranklytics:** no authorized Ranklytics session is available. Older notes reported that WordPress application-password requests were blocked by a stripped Authorization header, but the current BrandDad editorial Basic Auth requests succeed on both sites. That historical note is not proof that Ranklytics itself is now connected. Keep Ranklytics external and unconfigured until its own session and both projects can be verified safely.
+- **Meta / Instagram / Messenger:** DMChamp evidence confirms the BrandDad Social Meta channels above. MyMarky also reports active company-page Facebook and Instagram integrations for both BrandDad workspaces. No new post was created or published during this audit.
+- **Threads and Reddit:** there is no verified authorized publisher for the current editorial workflow. Captions may remain stored as drafts, but Make must not send them.
+- **LinkedIn:** do not sign in, reconnect, publish, or test before the account restriction ends on December 5, 2026 at 11:37 AM EST (or the exact time LinkedIn confirms). The one pre-restriction Directory calendar item was limited to Facebook and Instagram without changing its content or time.
+
+### Make configuration consequence
+
+Use the authenticated WordPress routes documented above for website data and gates. Use the already-authorized MyMarky connection for eligible company-page scheduling only after the website returns `promote: true`; it is currently false. Keep DMChamp after `/notify`, never before it. Do not add WarpIndex, Ranklytics, Threads, Reddit, WhatsApp, or LinkedIn modules until their own authorization and provider restrictions are verified.
