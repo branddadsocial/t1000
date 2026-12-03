@@ -1014,3 +1014,13 @@ Authenticated production checks using the existing `bds-editorial` WordPress app
 No social post was sent, no Stripe call was made, no customer AI execution was enabled, and no Make scenario was modified.
 
 The subsequent draft-level queue check correctly returned HTTP 429 `bds_ed_rate` because the shared 30-attempt hourly editorial limit was already exhausted by deployment verification and earlier testing. The limit was not raised or bypassed. Neither held Directory draft was changed or published. After the existing transient expires, make one queue request, prepare an image only when `image_preparation_required` is true, and call `POST /publication` only when the returned `holds` array is empty. Keep `promote` false.
+
+### FormWise production contract verified
+
+The signed-in FormWise organization is `branddad-social` (`BrandDad Social`). The BrandDad Customer AI portal is login-required, has no public storefront attached, and is restricted to admitted groups. The separate BrandDad Internal AI portal is also restricted.
+
+The active FormWise `Business Essentials` plan is $29.99 monthly with 75 usage credits. Billing remains authoritative on BrandDad Social; FormWise describes this plan as privately assigned after an eligible subscription activates. The corresponding Business Essentials group currently has no customer members and has allow-only grants to BrandDad AI Studio plus the eight approved customer workflows.
+
+BrandDad AI Studio is published. Its conversation API is enabled and its transaction API is disabled. Its published members are Copy and Reviews, Marketing Strategy Builder, LinkedIn Profile Analyzer, Review Dispute Assistant, SEO Action Planner, Website Improvement Planner, Instagram Link Recovery Assistant, and Campaign Brief Builder. The adviser remains BrandDad Sales Assistant.
+
+No FormWise execution was run during this verification, so no organization credits were spent. No end user was provisioned, no group membership was changed, and no draft or published tool was modified.
