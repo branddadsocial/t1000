@@ -993,3 +993,24 @@ Do not edit scenarios 5078294, 5078295, 5079430, 5078841, 5078845, or 1717130. K
 For Directory events, add modules to a new scenario only: `events` or `event-guides`, then `event-promotion-queue`. Stop while `promote` is false.
 
 DMChamp stays a later module after `notify` returns `status` `ready`. Do not send. FormWise execution stays off. Do not call Stripe.
+
+## Live deployment verification — 2026-12-03
+
+The following files were uploaded through the StartHost ClientCP file manager to both `branddad.social/wp-content/mu-plugins` and `directory.branddad.social/wp-content/mu-plugins`:
+
+- `bds-editorial-publish-mu.php` — live size 18.63 KB, publisher version 1.1.2.
+- `bds-editorial-ops-mu.php` — live size 16.66 KB, ops version 1.0.0.
+
+Authenticated production checks using the existing `bds-editorial` WordPress application-password connections returned:
+
+- Social `GET /publication-queue`: HTTP 200, `plugin` 1.1.2, `mode` `gated`, `auto_publish` true, `promote` false.
+- Directory `GET /publication-queue`: HTTP 200, `plugin` 1.1.2, `mode` `gated`, `auto_publish` true, `promote` false.
+- Both sites `GET /calendar-slots`: HTTP 200.
+- Both sites `GET /fulfillment`: HTTP 200.
+- Directory `GET /events?limit=20`: HTTP 200, zero eligible published events at test time.
+- Directory `GET /event-guides`: HTTP 200, zero guides at test time.
+- Directory `GET /event-promotion-queue`: HTTP 200, zero eligible items at test time.
+
+No social post was sent, no Stripe call was made, no customer AI execution was enabled, and no Make scenario was modified.
+
+The subsequent draft-level queue check correctly returned HTTP 429 `bds_ed_rate` because the shared 30-attempt hourly editorial limit was already exhausted by deployment verification and earlier testing. The limit was not raised or bypassed. Neither held Directory draft was changed or published. After the existing transient expires, make one queue request, prepare an image only when `image_preparation_required` is true, and call `POST /publication` only when the returned `holds` array is empty. Keep `promote` false.
