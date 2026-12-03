@@ -1024,3 +1024,5 @@ The active FormWise `Business Essentials` plan is $29.99 monthly with 75 usage c
 BrandDad AI Studio is published. Its conversation API is enabled and its transaction API is disabled. Its published members are Copy and Reviews, Marketing Strategy Builder, LinkedIn Profile Analyzer, Review Dispute Assistant, SEO Action Planner, Website Improvement Planner, Instagram Link Recovery Assistant, and Campaign Brief Builder. The adviser remains BrandDad Sales Assistant.
 
 No FormWise execution was run during this verification, so no organization credits were spent. No end user was provisioned, no group membership was changed, and no draft or published tool was modified.
+
+The live BrandDad Social customer endpoints `/ai/tools`, `/trial`, `/account/status`, and `/reports/value` each returned HTTP 401 to a signed-out caller. A synthetic signed-out `POST /ai/jobs` also returned HTTP 401 `rest_forbidden`; no job or usage charge was created. This verifies that customer AI access and execution fail closed before entitlement or usage processing.
