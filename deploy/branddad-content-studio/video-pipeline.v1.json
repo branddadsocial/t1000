@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "enabled": false,
+  "automatic_publication": false,
+  "reuses": {
+    "planning_flow": "branddad-ai-video-director-staged",
+    "control_plane_branch": "codex/video-studio-security-scan-v2",
+    "worker_package": "@branddad/video-render-worker",
+    "fulfillment_contracts_commit": "d8b18376"
+  },
+  "render_profiles": {
+    "vertical_short": { "width": 1080, "height": 1920, "fps": 30, "min_seconds": 5, "max_seconds": 90, "title_safe_percent": 80, "action_safe_percent": 90 },
+    "square_short": { "width": 1080, "height": 1080, "fps": 30, "min_seconds": 5, "max_seconds": 90, "title_safe_percent": 82, "action_safe_percent": 90 },
+    "landscape_short": { "width": 1920, "height": 1080, "fps": 30, "min_seconds": 5, "max_seconds": 90, "title_safe_percent": 82, "action_safe_percent": 90 },
+    "landscape_long": { "width": 1920, "height": 1080, "fps": 30, "min_seconds": 60, "max_seconds": 1800, "title_safe_percent": 82, "action_safe_percent": 90 }
+  },
+  "modes": [
+    {
+      "id": "faceless_short",
+      "profiles": ["vertical_short", "square_short", "landscape_short"],
+      "max_scenes": 18,
+      "requires": ["verified_fact_manifest", "approved_brand_profile", "asset_rights", "script_review", "cost_reservation"],
+      "optional": ["licensed_voiceover", "licensed_music", "approved_stock", "provider_generated_visuals"]
+    },
+    {
+      "id": "educational_short",
+      "profiles": ["vertical_short", "square_short", "landscape_short"],
+      "max_scenes": 18,
+      "requires": ["verified_fact_manifest", "approved_brand_profile", "script_review", "caption_plan", "cost_reservation"],
+      "optional": ["licensed_voiceover", "licensed_music", "screen_capture", "approved_diagrams"]
+    },
+    {
+      "id": "storyboard_only",
+      "profiles": ["vertical_short", "square_short", "landscape_short", "landscape_long"],
+      "max_scenes": 60,
+      "requires": ["verified_fact_manifest", "approved_brand_profile", "human_review"],
+      "optional": []
+    },
+    {
+      "id": "highlight_clips",
+      "profiles": ["vertical_short", "square_short", "landscape_short"],
+      "max_source_minutes": 180,
+      "max_candidate_clips": 20,
+      "max_delivered_clips": 10,
+      "requires": ["source_ownership", "speaker_consent", "transcript", "timestamped_candidates", "human_clip_selection", "cost_reservation"],
+      "optional": ["silence_removal", "speaker_reframe", "burned_captions", "licensed_music"]
+    }
+  ],
+  "stages": [
+    { "id": "normalize_source", "action": "Create immutable source and fact manifests", "external_action": false },
+    { "id": "plan", "action": "Create concept, hooks, script and storyboard", "external_action": false },
+    { "id": "validate_plan", "action": "Validate timing, claims, brand, rights and platform profile", "external_action": false },
+    { "id": "quote", "action": "Calculate a bounded estimate and reserve allowance/cost", "external_action": false },
+    { "id": "prepare_assets", "action": "Resolve only approved assets and license manifests", "external_action": true, "enabled": false },
+    { "id": "voice", "action": "Generate consented narration when configured", "external_action": true, "enabled": false },
+    { "id": "render", "action": "Dispatch to the existing isolated worker", "external_action": true, "enabled": false },
+    { "id": "quality", "action": "Check captions, continuity, audio, brand, rights and format", "external_action": false },
+    { "id": "preview", "action": "Provide a private preview", "external_action": false },
+    { "id": "approve", "action": "Record explicit customer approval for an immutable version", "external_action": false },
+    { "id": "deliver", "action": "Create a secure time-bounded delivery", "external_action": true, "enabled": false },
+    { "id": "review_draft", "action": "Optionally create an existing-platform review draft", "external_action": true, "enabled": false }
+  ],
+  "highlight_scoring": {
+    "score_is_estimate": true,
+    "dimensions": ["standalone_clarity", "factual_completeness", "hook_strength", "speaker_energy", "visual_change", "audience_relevance", "safe_boundary"],
+    "prohibited_claims": ["viral_probability", "guaranteed_views", "guaranteed_engagement"],
+    "human_selection_required": true
+  },
+  "quality_gates": [
+    "facts_supported",
+    "rights_complete",
+    "voice_likeness_consent",
+    "music_license",
+    "scene_duration_valid",
+    "captions_match_audio",
+    "safe_area_pass",
+    "brand_pass",
+    "audio_balance_pass",
+    "no_broken_media",
+    "customer_review_required"
+  ]
+}

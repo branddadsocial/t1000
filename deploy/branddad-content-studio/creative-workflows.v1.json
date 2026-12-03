@@ -1,0 +1,133 @@
+{
+  "version": "1.0.0",
+  "enabled": false,
+  "execution_policy": {
+    "customer_execution": false,
+    "provider_calls": false,
+    "automatic_publication": false,
+    "customer_review_required": true,
+    "rights_review_required": true,
+    "cost_reservation_required": true
+  },
+  "platform_specs": {
+    "blog_feature_16_9": { "width": 1200, "height": 675, "safe_area_percent": 90, "format": "webp" },
+    "editorial_photo_3_2": { "width": 1500, "height": 1000, "safe_area_percent": 90, "format": "webp" },
+    "instagram_square": { "width": 1080, "height": 1080, "safe_area_percent": 88, "format": "webp" },
+    "instagram_portrait": { "width": 1080, "height": 1350, "safe_area_percent": 86, "format": "webp" },
+    "instagram_story": { "width": 1080, "height": 1920, "safe_area_percent": 80, "format": "webp" },
+    "facebook_landscape": { "width": 1200, "height": 630, "safe_area_percent": 88, "format": "webp" },
+    "linkedin_post": { "width": 1200, "height": 627, "safe_area_percent": 88, "format": "webp" },
+    "linkedin_profile_cover": { "width": 1584, "height": 396, "safe_area_percent": 75, "format": "webp" },
+    "pinterest_standard_pin": { "width": 1000, "height": 1500, "safe_area_percent": 86, "format": "webp" },
+    "event_portrait": { "width": 1080, "height": 1350, "safe_area_percent": 84, "format": "webp" },
+    "event_story": { "width": 1080, "height": 1920, "safe_area_percent": 78, "format": "webp" },
+    "product_square": { "width": 1200, "height": 1200, "safe_area_percent": 86, "format": "webp" },
+    "ad_landscape": { "width": 1200, "height": 628, "safe_area_percent": 84, "format": "webp" },
+    "print_letter_portrait": { "width": 2550, "height": 3300, "safe_area_percent": 88, "format": "png" }
+  },
+  "workflows": [
+    {
+      "id": "social_graphic",
+      "name": "Professional social media graphic",
+      "mode": "template_first_provider_optional",
+      "source_types": ["approved_text", "article", "service", "product", "event", "directory_listing"],
+      "output_specs": ["instagram_square", "instagram_portrait", "facebook_landscape", "linkedin_post"],
+      "max_outputs_per_job": 4,
+      "prompt_profile": "branddad_human_first_v1",
+      "checks": ["facts", "rights", "brand", "contrast", "safe_area", "alt_text", "duplicate"]
+    },
+    {
+      "id": "editorial_photography",
+      "name": "Editorial photography",
+      "mode": "provider_optional_human_review",
+      "source_types": ["article", "event", "directory_listing", "approved_brief"],
+      "output_specs": ["editorial_photo_3_2", "blog_feature_16_9"],
+      "max_outputs_per_job": 2,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["facts", "rights", "likeness_consent", "synthetic_label", "brand", "alt_text", "duplicate"]
+    },
+    {
+      "id": "blog_featured_image",
+      "name": "Blog featured image",
+      "mode": "reuse_editorial_route_or_template",
+      "source_types": ["article"],
+      "output_specs": ["blog_feature_16_9", "pinterest_standard_pin"],
+      "max_outputs_per_job": 2,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["facts", "rights", "category", "brand", "alt_text", "duplicate"]
+    },
+    {
+      "id": "event_promotion_graphic",
+      "name": "Event promotional graphic",
+      "mode": "template_first",
+      "source_types": ["event"],
+      "output_specs": ["event_portrait", "event_story", "facebook_landscape"],
+      "max_outputs_per_job": 3,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["event_status", "date_timezone", "venue", "ticket_link", "rights", "brand", "contrast", "duplicate"]
+    },
+    {
+      "id": "instagram_carousel",
+      "name": "Instagram carousel",
+      "mode": "template_first",
+      "source_types": ["article", "approved_text", "service", "product", "directory_listing"],
+      "output_specs": ["instagram_portrait"],
+      "min_slides": 3,
+      "max_slides": 10,
+      "max_outputs_per_job": 10,
+      "prompt_profile": "branddad_carousel_writer_v1",
+      "checks": ["facts", "rights", "narrative_order", "brand", "contrast", "safe_area", "alt_text", "duplicate"]
+    },
+    {
+      "id": "pinterest_graphic",
+      "name": "Pinterest graphic",
+      "mode": "template_first",
+      "source_types": ["article", "service", "product", "event", "directory_listing"],
+      "output_specs": ["pinterest_standard_pin"],
+      "max_outputs_per_job": 2,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["facts", "rights", "brand", "contrast", "alt_text", "duplicate"]
+    },
+    {
+      "id": "product_marketing_image",
+      "name": "Product marketing image",
+      "mode": "template_first_provider_optional",
+      "source_types": ["product", "approved_brief", "uploaded_media"],
+      "output_specs": ["product_square", "instagram_portrait", "facebook_landscape"],
+      "max_outputs_per_job": 3,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["product_facts", "price_freshness", "rights", "brand", "contrast", "duplicate"]
+    },
+    {
+      "id": "advertising_creative",
+      "name": "Advertising creative",
+      "mode": "template_first_provider_optional",
+      "source_types": ["service", "product", "event", "approved_brief"],
+      "output_specs": ["ad_landscape", "instagram_square", "instagram_story"],
+      "max_outputs_per_job": 6,
+      "prompt_profile": "branddad_ad_creative_v1",
+      "checks": ["claim_substantiation", "price_freshness", "rights", "brand", "contrast", "platform_policy", "duplicate"]
+    },
+    {
+      "id": "linkedin_cover",
+      "name": "Professional LinkedIn cover",
+      "mode": "offline_draft_only",
+      "source_types": ["brand_profile", "approved_brief"],
+      "output_specs": ["linkedin_profile_cover"],
+      "max_outputs_per_job": 2,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["authorized_profile", "rights", "brand", "contrast", "safe_area", "duplicate"],
+      "restriction": "No LinkedIn access, connection, upload or publication while the platform restriction remains active."
+    },
+    {
+      "id": "business_promo_material",
+      "name": "Business promotional material",
+      "mode": "template_first_human_review",
+      "source_types": ["brand_profile", "service", "product", "event", "approved_brief"],
+      "output_specs": ["print_letter_portrait", "product_square", "facebook_landscape"],
+      "max_outputs_per_job": 3,
+      "prompt_profile": "branddad_visual_director_v1",
+      "checks": ["facts", "rights", "brand", "contrast", "print_bleed_review", "duplicate"]
+    }
+  ]
+}

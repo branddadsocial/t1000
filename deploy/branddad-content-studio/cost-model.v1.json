@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "enabled": false,
+  "currency": "USD",
+  "unit": "microdollars",
+  "as_of": "2026-12-03",
+  "settlement_rule": "Reserve the approved upper bound, settle from measured provider usage, and release the difference. Missing or stale cost evidence is a hold.",
+  "sources": [
+    {
+      "id": "openai_pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "verified_as_of": "2026-12-03",
+      "note": "Image generation is token-priced; per-image cost must be settled from response usage. Transcription pages provide minute estimates."
+    },
+    {
+      "id": "elevenlabs_api_pricing",
+      "url": "https://elevenlabs.io/pricing/api",
+      "verified_as_of": "2026-12-03",
+      "note": "Flash/Turbo text to speech is listed at $0.05 per 1,000 characters; v3 and v2 Multilingual at $0.10. No account purchase or connection was made."
+    },
+    {
+      "id": "existing_video_quote_v1",
+      "url": "repository:codex/video-studio-security-scan-v2/deploy/bds-ai-video-studio-mu.php",
+      "verified_as_of": "2026-12-03",
+      "note": "Existing staged internal quote: render $0.20/minute, voice $0.05/1,000 characters, planning $0.08, storage $0.01. It is a planning estimate, not a contracted provider price."
+    }
+  ],
+  "components": {
+    "local_static_render": { "unit": "asset", "estimated_microdollars": 5000, "reservation_microdollars": 20000, "measured": false },
+    "local_carousel_render": { "unit": "slide", "estimated_microdollars": 2000, "reservation_microdollars": 5000, "measured": false },
+    "provider_image": { "unit": "image", "estimated_low_microdollars": 50000, "estimated_high_microdollars": 300000, "reservation_microdollars": 350000, "measured": false, "settle_from_usage": true },
+    "tts_flash": { "unit": "character", "estimated_microdollars": 50, "reservation_microdollars": 60, "measured": false },
+    "tts_premium": { "unit": "character", "estimated_microdollars": 100, "reservation_microdollars": 120, "measured": false },
+    "transcription_economy": { "unit": "minute", "estimated_microdollars": 3000, "reservation_microdollars": 6000, "measured": false },
+    "transcription_standard": { "unit": "minute", "estimated_microdollars": 6000, "reservation_microdollars": 10000, "measured": false },
+    "template_video_render": { "unit": "minute", "estimated_microdollars": 200000, "reservation_microdollars": 300000, "measured": false },
+    "video_planning": { "unit": "job", "estimated_microdollars": 80000, "reservation_microdollars": 150000, "measured": false },
+    "video_storage_preview": { "unit": "job", "estimated_microdollars": 10000, "reservation_microdollars": 30000, "measured": false },
+    "formwise_workflow": { "unit": "execution", "estimated_microdollars": null, "reservation_microdollars": null, "measured": false, "hold": "Map BrandDad credits to real FormWise and model cost before customer enablement." },
+    "worker_compute": { "unit": "minute", "estimated_microdollars": null, "reservation_microdollars": null, "measured": false, "hold": "Select and benchmark an isolated worker host." }
+  },
+  "planning_examples": [
+    {
+      "id": "one_template_graphic",
+      "components": { "local_static_render": 1 },
+      "estimated_microdollars": 5000,
+      "reservation_microdollars": 20000,
+      "excludes": ["formwise_workflow", "provider_image"]
+    },
+    {
+      "id": "seven_slide_carousel_template_only",
+      "components": { "local_carousel_render": 7 },
+      "estimated_microdollars": 14000,
+      "reservation_microdollars": 35000,
+      "excludes": ["formwise_workflow", "provider_image"]
+    },
+    {
+      "id": "seven_slide_carousel_one_generated_hero",
+      "components": { "local_carousel_render": 7, "provider_image": 1 },
+      "estimated_low_microdollars": 64000,
+      "estimated_high_microdollars": 314000,
+      "reservation_microdollars": 385000,
+      "excludes": ["formwise_workflow"]
+    },
+    {
+      "id": "template_video_15_seconds_375_voice_characters",
+      "components": { "template_video_render": 0.25, "tts_flash": 375, "video_planning": 1, "video_storage_preview": 1 },
+      "estimated_microdollars": 158750,
+      "reservation_microdollars": 277500
+    },
+    {
+      "id": "template_video_30_seconds_750_voice_characters",
+      "components": { "template_video_render": 0.5, "tts_flash": 750, "video_planning": 1, "video_storage_preview": 1 },
+      "estimated_microdollars": 227500,
+      "reservation_microdollars": 375000
+    },
+    {
+      "id": "template_video_60_seconds_1500_voice_characters",
+      "components": { "template_video_render": 1, "tts_flash": 1500, "video_planning": 1, "video_storage_preview": 1 },
+      "estimated_microdollars": 365000,
+      "reservation_microdollars": 570000
+    },
+    {
+      "id": "template_video_90_seconds_2250_voice_characters",
+      "components": { "template_video_render": 1.5, "tts_flash": 2250, "video_planning": 1, "video_storage_preview": 1 },
+      "estimated_microdollars": 502500,
+      "reservation_microdollars": 765000
+    },
+    {
+      "id": "highlight_analysis_60_source_minutes",
+      "components": { "transcription_economy": 60 },
+      "estimated_microdollars": 180000,
+      "reservation_microdollars": 360000,
+      "hold": "Worker compute, clip rendering and FormWise/model analysis are unmeasured and excluded."
+    }
+  ],
+  "release_controls": {
+    "maximum_customer_job_reservation_microdollars": 2000000,
+    "maximum_tenant_monthly_variable_cost_microdollars": 10000000,
+    "price_catalog_max_age_days": 30,
+    "warning_at_budget_percent": 70,
+    "pause_at_budget_percent": 100,
+    "missing_cost_behavior": "hold"
+  }
+}

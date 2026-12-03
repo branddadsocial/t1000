@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "enabled": false,
+  "maximum_derivatives_per_source_version": 12,
+  "source_contract": {
+    "allowed_types": ["published_article", "approved_article", "event", "service", "product", "directory_listing", "approved_transcript"],
+    "required_fields": ["source_id", "source_version", "source_type", "canonical_url", "title", "verified_facts", "rights_status"],
+    "canonical_url_is_data_only": true,
+    "fetch_url": false
+  },
+  "angles": [
+    "core_lesson",
+    "common_mistake",
+    "step_by_step",
+    "frequently_asked_question",
+    "local_relevance",
+    "customer_decision",
+    "event_urgency",
+    "product_use_case"
+  ],
+  "outputs": [
+    {
+      "id": "facebook_post",
+      "asset_type": "text_post",
+      "max_characters": 3000,
+      "required": ["platform_adaptation", "fact_guard", "review_required"]
+    },
+    {
+      "id": "instagram_carousel",
+      "asset_type": "carousel",
+      "min_slides": 3,
+      "max_slides": 10,
+      "spec": "instagram_portrait",
+      "required": ["one_idea_per_slide", "brand_profile", "fact_guard", "alt_text", "review_required"]
+    },
+    {
+      "id": "linkedin_article_draft",
+      "asset_type": "long_form_draft",
+      "max_characters": 12000,
+      "required": ["offline_only", "platform_adaptation", "fact_guard", "review_required"],
+      "restriction": "No LinkedIn access or publication while restricted."
+    },
+    {
+      "id": "pinterest_graphic",
+      "asset_type": "single_graphic",
+      "spec": "pinterest_standard_pin",
+      "required": ["brand_profile", "rights", "alt_text", "review_required"]
+    },
+    {
+      "id": "newsletter_section",
+      "asset_type": "email_draft",
+      "max_characters": 5000,
+      "required": ["fact_guard", "consent_boundary", "review_required"]
+    },
+    {
+      "id": "educational_video_script",
+      "asset_type": "video_plan",
+      "max_seconds": 90,
+      "required": ["video_director_contract", "fact_guard", "storyboard", "review_required"]
+    },
+    {
+      "id": "event_promotion",
+      "asset_type": "event_promo_draft",
+      "required": ["active_event", "date_timezone", "venue_or_online_status", "valid_destination", "review_required"]
+    },
+    {
+      "id": "service_promotion",
+      "asset_type": "service_promo_draft",
+      "required": ["live_service", "current_price_or_quote_status", "claim_substantiation", "review_required"]
+    }
+  ],
+  "duplicate_prevention": {
+    "key_fields": ["tenant_key", "source_id", "source_version", "brand_profile_version", "output_id", "platform", "angle", "language", "contract_version"],
+    "hash": "sha256",
+    "reject_existing_active_key": true,
+    "reuse_approved_source_facts": true,
+    "prohibit_identical_cross_platform_copy": true
+  },
+  "review_rules": {
+    "human_first_pass": "voice_profile_specificity_rhythm_and_cliche_review",
+    "fact_guard": "compare_every_fact_number_name_date_and_claim_to_source_manifest",
+    "hold_on": ["invented_claim", "altered_fact", "dropped_material_caveat", "expired_event", "stale_price", "missing_rights", "duplicate"]
+  }
+}
