@@ -33,15 +33,11 @@ Contracts version: 1.0.0
 - https://branddad.social/small-business-directory-listing-checklist-dec-2026/
 - https://directory.branddad.social/directory-listing-checklist-before-a-small-business-goes-public/
 
-Image preparation is documented in MAKE_INTELLIGENCE_HANDOFF.md. POST /wp-json/bds-editorial/v1/publication-image with JSON {"slug":"..."} only. The local publisher is 1.1.3 and is not live until the file-manager upload. Do not call it for the new visual fields until GET /publication-queue returns plugin 1.1.3. The two URLs above still need that upload before their covers meet the photographic standard.
+Image preparation is live. `POST /wp-json/bds-editorial/v1/publication-image` with JSON `{"slug":"..."}` only. Measured 2026-12-04, `GET /publication-queue` returns plugin `1.1.4` on both sites. The checklist covers above already use the editorial photograph standard. See `deploy/CHATGPT_MAKE_STATUS_20261204.md`.
 
 ## Intelligence adapter
 
-Checked 2026-12-03 16:18 ET. These routes are not live yet.
-
-- Social `GET /wp-json/bds-intelligence/v1/status` returned HTTP 404 `rest_no_route`.
-- SSH to `branddad.social@ssh.gb.stackcp.com` was denied. The three PHP files are ready in `deploy/mu-intelligence-1.0.0/` and still need the StartHost file manager for package `2c1c765a6dd36152`.
-- Do not add a Make module for this namespace until a signed-in check returns plugin `1.0.0`.
+Measured 2026-12-04. Both sites return HTTP 200 for an authenticated `GET /wp-json/bds-intelligence/v1/status`: plugin `1.0.0`, core `0.1.0`, contracts `1.0.0`. Every flag is false, including `customer_execution` and `social_send`. `linkedin` is `restricted`. An anonymous call is 401. Do not call `/engagement`, `/conversion`, or `/formwise` expecting success. They stay 403. SSH to package `2c1c765a6dd36152` is still denied. Ticket `898985000` covers that. Do not upload these files again.
 
 Authentication, once the files are in each site's `wp-content/mu-plugins/` directory, is the existing editorial HTTPS Basic connection. Social stays connection `4908542`. Directory stays connection `4908543`. Use a separate connection per site. Never put the application password in a URL, body, prompt, or data store.
 

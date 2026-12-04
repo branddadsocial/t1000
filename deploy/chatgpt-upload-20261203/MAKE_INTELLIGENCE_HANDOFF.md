@@ -64,7 +64,7 @@ Preserve the existing order: `/publication-queue` → `/publication-image` with 
 
 ### Image preparation
 
-Publisher files in `deploy/` are updated locally to `1.1.3`. They are not live until those files are uploaded to both `wp-content/mu-plugins` directories. Do not treat the fields below as live until `GET /publication-queue` returns `"plugin": "1.1.3"`.
+Measured 2026-12-04: `GET /publication-queue` returns `"plugin": "1.1.4"` on both sites. `POST /publication-image` with `{"slug":"..."}` returns a cover. Do not re-upload an older publisher over that version.
 
 `POST /wp-json/bds-editorial/v1/publication-image`
 
@@ -133,11 +133,11 @@ Future safe execution order: authenticated customer/business lookup → verified
 9. Expired trial or exhausted allowance → no FormWise call.
 10. Provider 503 → bounded retry; authorization error → no retry.
 
-## Intelligence routes (not live yet)
+## Intelligence routes (live 2026-12-04)
 
-Checked 2026-12-03 16:18 ET. Social `GET https://branddad.social/wp-json/bds-intelligence/v1/status` returned HTTP 404 `rest_no_route`. Do not connect a Make module to `/bds-intelligence/v1` until that status returns plugin `1.0.0`.
+Authenticated `GET /wp-json/bds-intelligence/v1/status` is HTTP 200 on both sites. Plugin `1.0.0`, core `0.1.0`, contracts `1.0.0`. Flags `editorial`, `engagement`, `conversion`, `formwise`, `customer_execution`, and `social_send` are all false. `publisher_hook` is false. `linkedin` is `restricted`. `mymarky` is `not_called`. `publish`, `promote`, and `send` are false. Do not turn those flags on from Make. `/engagement`, `/conversion`, and `/formwise` remain 403.
 
-The files to upload, unchanged, are `deploy/mu-intelligence-1.0.0/bds-intelligence-adapter-mu.php`, `bds-intelligence-adapter-lib.php`, and `bds-intelligence-core.php`, into both:
+The files already loaded on both sites are `bds-intelligence-adapter-mu.php`, `bds-intelligence-adapter-lib.php`, and `bds-intelligence-core.php`, in:
 
 - `/public_html/branddad.social/wp-content/mu-plugins/`
 - `/public_html/directory.branddad.social/wp-content/mu-plugins/`
