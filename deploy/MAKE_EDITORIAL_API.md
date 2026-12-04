@@ -1,5 +1,7 @@
 # Make editorial draft API
 
+Status on 2026-12-04: Social `https://branddad.social/robots.txt` is HTTP 200. Cloudflare still prepends its Content Signals block. The origin rules are unchanged, and the only sitemap line is `Sitemap: https://branddad.social/bds-sitemap.xml`. Do not send crawlers to `/wp-sitemap.xml`. A published article prints one `og:image` and one `twitter:image` from that article's featured image, including older articles that were not created through Make. Automatic publication stays on. Do not call MyMarky from these routes. `promote` stays false until a same-day company slot is confirmed empty. Intelligence flags stay off. Do not connect Make to an endpoint that is not already on the live site.
+
 Status on 2026-12-01: version **1.0.2** is live on both sites. A signed-out call returns `401` `bds_ed_auth`. A Basic header with the wrong application password returns `401` `incorrect_password`. An authenticated GET and POST were tested on both sites: the first POST created a private draft, the repeat returned the same draft unchanged, and that probe draft was then deleted. A missing route returns `rest_no_route`, not the errors below.
 
 `401` `bds_ed_auth` means the request had no application password. Make's WordPress connections **4908424** (Social) and **4908418** (Directory) do not add an `Authorization` header to a custom URL. Use the HTTP module's Basic Auth keychain, as specified below. Do not turn this check off.
@@ -391,7 +393,9 @@ Authenticated checks the same morning, application password, no secrets printed:
 | Directory `GET /discover?category=restaurant` | 200. `categories` is `restaurants`. 10 results. First is Northern Fork Catering & Events, `https://directory.branddad.social/listing/northern-fork-catering-events/`. |
 | Social `GET /discover?category=restaurant` | 200. `reason` is `not_a_directory`. `results` is empty. |
 
-`robots.txt` on Social is Cloudflare-managed. `User-agent: *` is `Allow: /`. It does not advertise a Sitemap line. A live Social article, `https://branddad.social/pick-one-platform-first-then-earn-the-right-to-expand/`, has a self canonical and `max-image-preview:large`. It is not `noindex`.
+`robots.txt` on Social is still Cloudflare-managed. Cloudflare prepends its Content Signals block and the training-crawler Disallow lines, then serves the origin file. Measured 2026-12-04, `https://branddad.social/robots.txt` is HTTP 200, `text/plain`, and the origin rules are unchanged: `User-agent: *` allows `/`, blocks `/wp-admin/` except `admin-ajax.php`, and blocks `/wp-login.php` and `/xmlrpc.php`. Googlebot, Bingbot, ScrepyBot, KPIKitBot, SintraBot, and Seomi stay allowed. The only sitemap line is `Sitemap: https://branddad.social/bds-sitemap.xml`. Do not send crawlers to `/wp-sitemap.xml` or `/sitemap_index.xml`. Those stay empty. Directory keeps its own existing `robots.txt`; do not replace it.
+
+A published article prints one `og:image` and one `twitter:image`. Both use that article's featured image, including older articles that were not created through Make. The image alt is the stored alt, or the article title when the stored alt is empty. `https://branddad.social/pick-one-platform-first-then-earn-the-right-to-expand/` keeps its own share tags for the same featured image, so it does not get a second pair. That article has a self canonical and `max-image-preview:large`. It is not `noindex`.
 
 `GET /seo` now reports `https://{host}/bds-sitemap.xml` and `core_sitemap: empty_body`. Use that sitemap URL. `rankings` stays null. Do not invent rankings from it.
 
