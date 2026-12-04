@@ -88,11 +88,21 @@ Search Console stays connection **4908551**, separate from WordPress Basic Auth.
 
 Content Studio, FormWise customer flows, usage metering, and Stripe charges stay off. `/fulfillment` and intelligence status both confirm that. Do not enable them to test a scenario. Do not create a real charge.
 
+## Measured again at 15:00 ET
+
+Social `https://branddad.social/robots.txt` is HTTP 200, Cloudflare cache HIT, and it already contains `Sitemap: https://branddad.social/bds-sitemap.xml`. `/wp-sitemap.xml` is not listed. The Cloudflare managed block and the origin Allow/Disallow lines were left unchanged. Both sitemap files return HTTP 200: `https://branddad.social/bds-sitemap.xml` and `https://directory.branddad.social/bds-sitemap.xml`. Search Console connection **4908551** is still the module to read them. Do not submit the empty core sitemap.
+
+The plain Directory homepage `https://directory.branddad.social/` is still early HTML cache `early-1.1.71`. At 15:01 ET the cached body had zero `whatsapp-groups` links and the file age was about 30 seconds, so a warmer is refreshing that copy without the groups link. `https://directory.branddad.social/?bds_nav=20261204d` is a full render and does contain the WhatsApp groups link. The catalog remains https://directory.branddad.social/all-listings/?directory_type=whatsapp-groups. Do not replace live early HTML 1.1.71 or front-compose 1.5.35. The homepage file can be removed only after its live cache-generation name is read from the server. That deploy was not done while the Directory mobile-listing deploy was using the desktop.
+
+MyMarky’s current product API can target `facebook`, `instagram`, `twitter`, `linkedIn`, `tiktok`, `pinterest`, `threads`, `googleBusiness`, and `youtube`. YouTube direct posting is contradicted by Marky’s own help page, which says YouTube posting is paused and analytics remain. Medium and Reddit are not Marky platforms. Our workspaces were last verified on 2026-12-03 with Facebook and Instagram valid. No additional platform was connected today, and no post was created. Do not buy an upgrade. Connect any missing platform inside the existing workspaces, not with a second scheduler. Social workspace: https://app.mymarky.ai/ws/branddad-91ba/ . Do not call TikTok’s Content Posting API from BrandDad’s own studio. Public YouTube uploads stay off.
+
+`bds_intel_adapter_effect_allowed()` returns false for every effect. Promotion, engagement, conversion, FormWise, and customer execution stay off because the code discards the effect. Do not override that return to force an endpoint. A later enablement needs a reviewed change that checks entitlement, consent, opt-out, the usage meter, and a provider acceptance id before any send or charge.
+
 ## Still blocked
 
 - StartHost SSH for package `2c1c765a6dd36152` is still denied. Ticket **898985000** is the open request. Do not file a second ticket. File-manager deploy remains the path until SSH answers.
-- DMChamp WhatsApp needs the account owner on the channel approval screen.
+- DMChamp WhatsApp needs the account owner on https://app.dmchamp.com/agents/bf1_0Ws982s398Eat1iP53W1/edit. Open Channels and connect WhatsApp on the existing BDS Incoming agent. Do not create a second agent.
 - LinkedIn stays restricted until the time above.
-- Threads, Reddit, TikTok, Pinterest, Medium, WarpIndex, and Ranklytics are not authorized for this workflow.
+- X, Threads, TikTok, Pinterest, and YouTube are Marky platform values, but they are not verified as connected on the BrandDad workspaces. Medium and Reddit are not Marky platforms. WarpIndex is still the sign-in wall at https://app.warpindex.com/login. Ranklytics has no session. Do not buy either.
 - The plain Directory homepage can still serve the early HTML cache without the WhatsApp groups link. The groups catalog itself is live at `/all-listings/?directory_type=whatsapp-groups` with 124 groups. Do not overwrite the live early-HTML plugin to force the link.
 - Remote code scanning was not run. Do not treat this document as a security-scan pass.
