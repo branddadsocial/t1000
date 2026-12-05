@@ -512,22 +512,30 @@ No POST, upload, schedule, publish, or delete was sent.
 
 Docs checked before this was written: `https://docs.mymarky.ai/llms.txt`, authentication, zapier-make, list-posts, schedule-post, upload-media, video-posts, and stats-coverage. OpenAPI version in those pages is `2026-11-03`.
 
-## Comment ownership and writing contract, 2026-12-05 00:27 ET
+## Comment monitors, 2026-12-05 01:32 ET
 
-DMChamp agent `auBrMKyGsTI8OzvSIE8A` owns BrandDad Social Facebook comments and BrandDad Social Instagram comments. Make must not send a second reply on those two channels.
+The 00:27 note above is superseded. The Facebook “Create a Comment” module and the Instagram “Create a reply” module were deleted and the scenarios were saved. Both are **Active** as monitors. Neither can send a comment.
 
-These two scenarios were inspected and then set to **Inactive**. Their modules were not edited.
+| Scenario | ID | Modules now | Schedule | Last execution |
+| --- | --- | --- | --- | --- |
+| BrandDad Social — Facebook comment replies | `5075226` | List posts, list comments, data-store check, OpenAI classification, data-store add. No send module. | Daily 11:15 AM America/Cancun | Success 2026-12-04 11:15 AM, before the send module was removed. The new prompt has not run. |
+| BrandDad Social — Instagram comment replies | `5075223` | List posts, list comments, data-store check, OpenAI classification, data-store add. No send module. | Daily 11:45 AM America/Cancun | Success 2026-12-04 11:45 AM, before the send module was removed. The new prompt has not run. |
 
-| Scenario | ID | What it did | Now |
-| --- | --- | --- | --- |
-| BrandDad Social — Facebook comment replies | `5075226` | List posts, list comments, data-store dedupe, OpenAI, then Facebook Pages “Create a Comment”. Last success 2026-12-04 11:15 AM. | Inactive |
-| BrandDad Social — Instagram comment replies | `5075223` | List posts, list comments, data-store dedupe, OpenAI, then Instagram “Create a reply”. Last success 2026-12-04 11:45 AM. | Inactive |
+The saved system message returns one JSON object with `draft`, `intent`, `sentiment`, `qualification`, `human_escalation`, `stop`, and `reason`. It does not write a public reply. Do not click Run once. Do not add the send module back.
 
-Directory Facebook comment replies `5075227` and Directory Instagram comment replies `5075224` stay **Active**. DMChamp has no Directory Facebook or Instagram page, so Make remains the only responder there. Do not turn those two off.
+Directory Facebook `5075227` and Directory Instagram `5075224` stay **Active** as the only responders. DMChamp has no Directory page. Do not replace the BrandDad Social agent to add them.
 
-Do not turn `5075226` or `5075223` back on until the “Create a Comment” and “Create a reply” modules are removed or filtered so the scenario only records the comment id. DMChamp already answers buying-intent comments and ignores spam. One comment gets one reply.
+DMChamp agent `auBrMKyGsTI8OzvSIE8A` is Online, credits 88, and the Social Facebook and Instagram comment rules are ON. Daily summaries for 2026-11-29 through 2026-12-04 each show 0 conversations. 2026-11-28 was one unresolved Instagram DM, not a comment. Comment delivery is not demonstrated. The website widget stays off. FormWise stays the website assistant.
 
-Search Console weekly readers already exist and were left running: Social `5078841` and Directory `5078845`, connection `4908551`. Do not edit them and do not buy Ranklytics API access. Editorial planning uses those observed rows. A query that already has a ranking URL is an improvement of that page, not a new competing article. Social stays at three articles a week. Directory stays at one article a day.
+## Search Console and the Social writer, 2026-12-05 01:32 ET
+
+Social weekly search performance `5078841` is Active and was inspected, not saved. It is one Google Search Console “Run a Report” module on connection `4908551`. Site `https://branddad.social/`. Window is 31 days ago through 3 days ago, timezone America/Cancun, dimension Query only, type Web, data state Final, limit 25. It does not store rows and does not include page URLs. Last success 2026-12-01, 1 credit. Directory weekly search performance `5078845` was not opened. Do not buy Ranklytics API access.
+
+BrandDad Editorial - Social SEO research and drafts `5078294` is Active and does not read that report. Module 1 researches with web search. Module 2 reviews. Module 3 parses `2.result` as JSON. Module 5 checks the slug. Module 7 POSTs `https://branddad.social/wp-json/bds-editorial/v1/draft` with the existing Basic auth connection. Module 8 stores the slug. No module was saved in this pass.
+
+The 2026-12-02 7:00 AM schedule run succeeded: 6 operations, 6 credits, a draft POST. The 2026-12-04 7:00 AM schedule run failed at module 3, DataError, source is not valid JSON. Modules 1 and 2 completed. The rejected text began `{"status":"READY","title":"Can AI Help Small Businesses With Social Media, Reviews, and Local SEO?","slug":"can-ai-help-small-business-marketing"`. The review prompt already says return that JSON with no markdown fences, so the failure is the model output, not a missing instruction. Do not replay that run. The visible scheduled runs are 7:00 AM on Dec 2 and Dec 4. That is not yet confirmed as three articles a week. Do not change the schedule until it is read.
+
+A query that already has a ranking URL is an improvement of that page, not a new competing article. Social stays at three articles a week. Directory stays at one article a day. Those rules are in the writing contract. They are not yet wired from `5078841` into `5078294`.
 
 Writing contracts are now version **1.0.1** in `deploy/branddad-intelligence/make-prompt-contracts.v1.json`. Load that version. The 12 profiles and 8 workflows now require a verified hook, English or Spanish matching, buying-intent recognition, objection answers from verified facts, one supplied call to action, and platform shape. Review holds a Social draft below 84 and a Directory draft below 88. Caption minimum is 88. Do not invent prices, guarantees, testimonials, statistics, or results. No live FormWise or DMChamp prompt was replaced.
 
@@ -541,7 +549,7 @@ Publication scenarios, including `5083537`, `5083538`, `5081569`, and `5081571`,
 - Ranklytics API access is still a plan limit. Make keeps using Search Console connection **4908551**. The Directory domain property is now readable. Do not disconnect it and do not buy API access.
 - WarpIndex is signed in and its Search Console connection is healthy, but `/sites` still spins after a hydration error. Automatic indexing is not confirmed.
 - Directory MyMarky now includes X `BrandDaddi` and is 4 of 5. The free slot stays empty. Do not connect Pinterest, Reddit, TikTok, or YouTube. Do not disconnect Facebook, Instagram, LinkedIn, or X, and do not connect a second X account. Use the integration ids in the 2026-12-05 section.
-- FormWise stays the website assistant on both sites. The DMChamp website widget was cancelled by the owner and was not installed. The Social sales agent and both Directory agents were published with the 4 December 2026 prices. DMChamp `auBrMKyGsTI8OzvSIE8A` still handles Facebook and Instagram comments, Messenger, Instagram DMs, and WhatsApp. The groups rule cannot answer until WhatsApp Web is paired. There is no Directory Facebook or Instagram page in DMChamp. FormWise has no DMChamp connection; a qualified website visitor uses the existing WhatsApp link. Do not add a second chat widget, a second agent, a messaging subscription, or a Make scenario. Make must not also reply to BrandDad Social Facebook or Instagram comments.
+- FormWise stays the website assistant on both sites. The DMChamp website widget was cancelled by the owner and was not installed. The Social sales agent and both Directory agents were published with the 4 December 2026 prices. DMChamp `auBrMKyGsTI8OzvSIE8A` is Online with the Social Facebook and Instagram comment rules ON, plus Messenger, Instagram DMs, and WhatsApp. Daily summaries show no conversations from 2026-11-29 through 2026-12-04, so comment delivery is not demonstrated. The groups rule cannot answer until WhatsApp Web is paired. There is no Directory Facebook or Instagram page in DMChamp. FormWise has no DMChamp connection; a qualified website visitor uses the existing WhatsApp link. Do not add a second chat widget, a second agent, a messaging subscription, or a Make scenario. Social Make scenarios `5075226` and `5075223` are Active monitors and must not gain a send module.
 - LinkedIn stays restricted until 2026-12-05 11:37 AM EST. Do not sign in, reconnect, or test scenario **1717130**.
 - The plain Directory homepage still serves early HTML 1.1.71 without the groups link or an H1. Do not overwrite that live plugin.
 - Make still has no native X app. Do not add TwitterShots, XTweetAPI, or another paid X connector. The MyMarky HTTP connection is **4910212** on team `375589`. Use that. `BrandDaddi` is the one X account, now connected in both BrandDad workspaces. Do not connect a second X account.
