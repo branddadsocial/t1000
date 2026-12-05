@@ -25,7 +25,7 @@ It contains:
 - 8 workflows: writing draft, writing review, editorial plan, engagement response, conversion recommendation, event guide, SEO intelligence, and FormWise output review.
 - strict JSON schemas, global factual rules, and bounded retry policy.
 
-In Make, load the selected profile and workflow from a versioned data store or scenario variable. Pin `version = 1.0.0`; do not fetch prompts from an unreviewed remote registry. Pass the workflow system prompt as the system role and the rendered user prompt as the user role. Keep source material inside the documented data delimiters. Never place credentials, raw payment objects, private contact data, or cross-tenant records in a prompt.
+In Make, load the selected profile and workflow from a versioned data store or scenario variable. Pin `version = 1.0.1`; do not fetch prompts from an unreviewed remote registry. Pass the workflow system prompt as the system role and the rendered user prompt as the user role. Keep source material inside the documented data delimiters. Never place credentials, raw payment objects, private contact data, or cross-tenant records in a prompt.
 
 ### Common input map
 

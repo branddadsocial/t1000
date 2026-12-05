@@ -512,6 +512,29 @@ No POST, upload, schedule, publish, or delete was sent.
 
 Docs checked before this was written: `https://docs.mymarky.ai/llms.txt`, authentication, zapier-make, list-posts, schedule-post, upload-media, video-posts, and stats-coverage. OpenAPI version in those pages is `2026-11-03`.
 
+## Comment ownership and writing contract, 2026-12-05 00:27 ET
+
+DMChamp agent `auBrMKyGsTI8OzvSIE8A` owns BrandDad Social Facebook comments and BrandDad Social Instagram comments. Make must not send a second reply on those two channels.
+
+These two scenarios were inspected and then set to **Inactive**. Their modules were not edited.
+
+| Scenario | ID | What it did | Now |
+| --- | --- | --- | --- |
+| BrandDad Social — Facebook comment replies | `5075226` | List posts, list comments, data-store dedupe, OpenAI, then Facebook Pages “Create a Comment”. Last success 2026-12-04 11:15 AM. | Inactive |
+| BrandDad Social — Instagram comment replies | `5075223` | List posts, list comments, data-store dedupe, OpenAI, then Instagram “Create a reply”. Last success 2026-12-04 11:45 AM. | Inactive |
+
+Directory Facebook comment replies `5075227` and Directory Instagram comment replies `5075224` stay **Active**. DMChamp has no Directory Facebook or Instagram page, so Make remains the only responder there. Do not turn those two off.
+
+Do not turn `5075226` or `5075223` back on until the “Create a Comment” and “Create a reply” modules are removed or filtered so the scenario only records the comment id. DMChamp already answers buying-intent comments and ignores spam. One comment gets one reply.
+
+Search Console weekly readers already exist and were left running: Social `5078841` and Directory `5078845`, connection `4908551`. Do not edit them and do not buy Ranklytics API access. Editorial planning uses those observed rows. A query that already has a ranking URL is an improvement of that page, not a new competing article. Social stays at three articles a week. Directory stays at one article a day.
+
+Writing contracts are now version **1.0.1** in `deploy/branddad-intelligence/make-prompt-contracts.v1.json`. Load that version. The 12 profiles and 8 workflows now require a verified hook, English or Spanish matching, buying-intent recognition, objection answers from verified facts, one supplied call to action, and platform shape. Review holds a Social draft below 84 and a Directory draft below 88. Caption minimum is 88. Do not invent prices, guarantees, testimonials, statistics, or results. No live FormWise or DMChamp prompt was replaced.
+
+Promotion stays off. MyMarky already has 40 Social and 23 Directory scheduled posts, LinkedIn stays restricted until 2026-12-05 11:37 AM EST, and `promote` is still false. Do not add a post on top of that calendar. X stays on MyMarky connection `4910212`. Do not build an X scenario in Make. Reddit and Pinterest stay deferred. Scenario `1717130` was not opened and was not switched. Do not run it before the LinkedIn restriction lifts.
+
+Publication scenarios, including `5083537`, `5083538`, `5081569`, and `5081571`, were not edited. Revenue Intelligence, experiments, and customer charges stay behind `bds_intel_adapter_effect_allowed()`, which still returns false. No message was sent and no post was created.
+
 ## Still blocked
 
 - StartHost SSH for package `2c1c765a6dd36152` is still denied. Ticket **898985000** has no staff reply. Do not file a second ticket.
