@@ -1,6 +1,6 @@
 # Make prerequisites measured 2026-12-04
 
-ChatGPT configures Make. This file is the website and account status measured that afternoon, updated at 19:15 ET, then updated again at 21:00 ET after the Directory Search Console property was verified and the four Social document titles were checked live. No Make scenario was edited. No social post, direct message, Stripe charge, or FormWise run was started. Credentials stay in the existing Make keychain and in gitignored `deploy/_secrets/`. This file has no passwords, private keys, or API secrets.
+ChatGPT configures Make. This file is the website and account status measured that afternoon, updated at 19:15 ET, again at 21:00 ET after the Directory Search Console property was verified, and again at 21:16 ET after the one DMChamp agent was checked with both websites in its knowledge. No Make scenario was edited. No social post, direct message, Stripe charge, or FormWise run was started. Credentials stay in the existing Make keychain and in gitignored `deploy/_secrets/`. This file has no passwords, private keys, or API secrets.
 
 Sites in scope: `branddad.social` and `directory.branddad.social`. Do not deploy to `branddad.co`, HostTech, BrandDad Music, or `staging.branddad.social`.
 
@@ -75,7 +75,7 @@ Search Console stays connection **4908551**, separate from WordPress Basic Auth.
 | YouTube | Data API publishing exists. Public posting is off. | Do not enable a public upload. | Staging uploads must stay `private`. |
 | Pinterest | Captions can be stored. No new Pinterest authorization was completed today. | Do not create a duplicate. | Do not post. |
 | Medium | No official publishing connection is in the authorized stores. | None. | Do not create an account or a new integration. |
-| WhatsApp / DMChamp | WhatsApp is connected on the only live agent, **BrandDad** `auBrMKyGsTl8OzvSlE8A`. Channel defaults for WhatsApp `+13124287008`, Messenger, Instagram, and the web widget stay on. The two all-posts comment rules are off. The old `BDS Incoming` id `bf1_0Ws982s398Eat1iP53W1` returns agent not found. | Website `POST /notify` is still the gate. It returns `send: false` and does not call DMChamp. | Do not send a message. Do not reply to the waiting chats. After a later authorized send is accepted, call `notify` again with `record_sent: true`. |
+| WhatsApp / DMChamp | One agent, **BrandDad** `auBrMKyGsTl8OzvSlE8A`, answers all 4 connected channels and now uses both `branddad.social` and `directory.branddad.social` knowledge. Channel defaults for WhatsApp `+13124287008`, Messenger, Instagram, and the web widget stay on. The two all-posts comment rules are off. The old `BDS Incoming` id returns agent not found. | Website `POST /notify` is still the gate. It returns `send: false` and does not call DMChamp. | Do not send a message. Do not create a second agent. Do not reply to the waiting chats. After a later authorized send is accepted, call `notify` again with `record_sent: true`. |
 | MyMarky | Both workspaces are signed in. Social UI slug `branddad-91ba` has Facebook, Instagram, LinkedIn, and X (`BrandDaddi`) connected, 4 of 5 slots. Directory UI slug `d777d099` has Facebook, Instagram, and LinkedIn connected, 3 of 3 slots. X is not on Directory. | Reuse the existing bearer connection. API base `https://api.mymarky.ai/api`. Header `Marky-Version: 2026-11-03`. Limit 100 requests per minute per organization. | Read integrations before creating anything. The settings screen does not show connection UUIDs. One company post per brand, per platform, per day. WordPress does not call MyMarky. Do not create a post. |
 | FormWise | Organization `branddad-social`. Business Essentials is $29.99 per month after 7 days. The trial is not free. The key is installed. Customer execution is off. | Do not run a flow. | `/fulfillment` must show execution and the usage meter enabled before any customer call. That has not been turned on. |
 | WarpIndex | Signed in as T Dash, `iamtdash@gmail.com`, Super Admin. One Search Console connection is healthy. The sites list never rendered. | None. No public HTTP API was found. | Do not buy a plan, add a second Search Console connection, or create a second account. |
@@ -201,8 +201,16 @@ Credit changes saved at about 21:00 ET, toast “Follow-up settings saved.”:
 - Quick follow-up stays on: 1 follow-up, delay 3 hours.
 - Cold-lead follow-ups stay off.
 - Cycle 1, Friendly and helpful, stays on: **1** follow-up, delay 24 hours, template `branddad_c1_s1`.
-- Cycle 2, Value focused, is **off**. Its card is collapsed. Do not turn it back on.
+- Cycle 2, Value focused, was green and on when the follow-ups screen was open again, and Save changes was disabled. It was not clicked. A later direct open of `?tab=follow-ups` showed Agent not found, so the off state is not confirmed. Do not treat Cycle 2 as off until that screen is saved again.
 - Cycle 3, Final attempt, stays off.
+
+Knowledge, checked on the agent at 21:14 ET. One agent covers both sites. Do not create a second agent.
+
+- `branddad.social`: 162 pages, 538 FAQs, already linked.
+- `directory.branddad.social`: 4 pages, 207 FAQs, linked to BrandDad. The pages are `/` (98), `/about-us/` (32), `/contact-us/` (44), and `/help/` (33). The other sitemap pages were not imported.
+- The agent total is 166 knowledge sources. Credits went from 89 to **88** for that import. Sent is still 0.
+- The saved instructions already route the two offers: Social services at `https://branddad.social/services/`, and Directory as a separate listing. They say not to pitch logos, a website build, hosting, or a supplier, and not to invent prices or phone numbers. The opening persona line still says BrandDad Social. The goal text already names both sites.
+- AI web search is on with no page limit. It was left as found. Voice answer-calls and place-calls are off. No message was sent.
 
 Leave the model on Max at 0.25 credits per action. Do not switch to Mini or Pro. Leave “Research new contacts” off. Active hours are still 24/7. Automations is empty. AI abilities has no custom functions and no MCP servers.
 
@@ -215,7 +223,7 @@ AI instructions, saved instantly:
 - Instagram post and Reel shares stays off.
 - Instagram story mentions is **off**. Mentions still arrive in chats.
 
-No message was sent and the remaining-credit count stayed 89. Do not click Continue, Regenerate templates, Try Out, New agent, or New entry point. Make delivery confirmation is unchanged: `POST /notify` with channel `dmchamp`. `send` stays false until an authorized send is accepted, then call `notify` again with `record_sent: true`. WordPress does not call DMChamp.
+No message was sent. Credits are 88 after the Directory knowledge import. Do not click Continue, Regenerate templates, Try Out, New agent, Unlink, or New entry point. Do not import the rest of the Directory sitemap. Make delivery confirmation is unchanged: `POST /notify` with channel `dmchamp`. `send` stays false until an authorized send is accepted, then call `notify` again with `record_sent: true`. WordPress does not call DMChamp.
 
 ### WarpIndex
 
@@ -264,7 +272,7 @@ https://cp.clientpanel.us/customer-support/898985000 was opened again. Ticket **
 - Ranklytics API access is still a plan limit. Make keeps using Search Console connection **4908551**. The Directory domain property is now readable. Do not disconnect it and do not buy API access.
 - WarpIndex is signed in and its Search Console connection is healthy, but `/sites` still spins after a hydration error. Automatic indexing is not confirmed.
 - Directory MyMarky has no free connection slot. Social and Directory share X account `BrandDaddi` on the Social workspace. Do not connect a second X account. Pinterest and Reddit stay for later.
-- DMChamp Cycle 2, both all-posts comment rules, Instagram Story replies, and Instagram story mentions are off. Credits remain 89. Do not send messages.
+- DMChamp now uses both website knowledge sources on the one BrandDad agent. Comment rules, Story replies, and story mentions stay off. Cycle 2 was showing on and was not saved off again. Credits are 88. Do not send messages.
 - LinkedIn stays restricted until 2026-12-05 11:37 AM EST. Do not sign in, reconnect, or test scenario **1717130**.
 - The plain Directory homepage still serves early HTML 1.1.71 without the groups link or an H1. Do not overwrite that live plugin.
 - Promotion, conversations, Revenue Intelligence, fulfillment, and Content Studio stay fail-closed. `bds_intel_adapter_effect_allowed()` returns false. Remote code scanning was not run. Do not treat this document as a security-scan pass.
