@@ -1,6 +1,6 @@
 # Make prerequisites measured 2026-12-04
 
-ChatGPT configures Make. This file is the website and account status measured that afternoon. No Make scenario was edited. No social post, direct message, Stripe charge, or FormWise run was started. Credentials stay in the existing Make keychain and in gitignored `deploy/_secrets/`. This file has no passwords, private keys, or API secrets.
+ChatGPT configures Make. This file is the website and account status measured that afternoon, then updated at 19:15 ET from the signed-in Ranklytics, MyMarky, DMChamp, and WarpIndex sessions. No Make scenario was edited. No social post, direct message, Stripe charge, or FormWise run was started. Credentials stay in the existing Make keychain and in gitignored `deploy/_secrets/`. This file has no passwords, private keys, or API secrets.
 
 Sites in scope: `branddad.social` and `directory.branddad.social`. Do not deploy to `branddad.co`, HostTech, BrandDad Music, or `staging.branddad.social`.
 
@@ -75,11 +75,11 @@ Search Console stays connection **4908551**, separate from WordPress Basic Auth.
 | YouTube | Data API publishing exists. Public posting is off. | Do not enable a public upload. | Staging uploads must stay `private`. |
 | Pinterest | Captions can be stored. No new Pinterest authorization was completed today. | Do not create a duplicate. | Do not post. |
 | Medium | No official publishing connection is in the authorized stores. | None. | Do not create an account or a new integration. |
-| WhatsApp / DMChamp | `BDS Incoming` is active. Instagram, Messenger, and website chat are connected. WhatsApp Business API and WhatsApp Web are not. | Website `POST /notify` is the gate. It returns `send: false` and does not call DMChamp. | Owner must approve WhatsApp on https://app.dmchamp.com/ under the existing agent's channels. Do not send a message. After a later authorized send is accepted, call `notify` again with `record_sent: true`. |
-| MyMarky | Existing API connection can read both workspaces. Social workspace `a307b026-fcd9-4a33-ae73-ba5c0e994416`. Directory workspace `0bfcc751-a675-4e91-90a5-fa6a594ad52e`. Timezone `America/Cancun`. | Reuse it. API base `https://api.mymarky.ai/api`. Header `Marky-Version: 2026-11-03`. Limit 100 requests per minute per organization. | Read the queue before creating anything. One company post per brand, per platform, per day. WordPress does not call MyMarky. |
+| WhatsApp / DMChamp | WhatsApp is connected on the only live agent, **BrandDad** `auBrMKyGsTl8OzvSlE8A`. Channel default is `+13124287008`. Messenger, Instagram, the web widget, and comment rules are also on that agent. The old `BDS Incoming` id `bf1_0Ws982s398Eat1iP53W1` returns agent not found. | Website `POST /notify` is still the gate. It returns `send: false` and does not call DMChamp. | Do not send a message. Do not reply to the 62 waiting chats. After a later authorized send is accepted, call `notify` again with `record_sent: true`. |
+| MyMarky | Both workspaces are signed in. Social UI slug `branddad-91ba` has Facebook, Instagram, LinkedIn, and X (`BrandDaddi`) connected, 4 of 5 slots. Directory UI slug `d777d099` has Facebook, Instagram, and LinkedIn connected, 3 of 3 slots. X is not on Directory. | Reuse the existing bearer connection. API base `https://api.mymarky.ai/api`. Header `Marky-Version: 2026-11-03`. Limit 100 requests per minute per organization. | Read integrations before creating anything. The settings screen does not show connection UUIDs. One company post per brand, per platform, per day. WordPress does not call MyMarky. Do not create a post. |
 | FormWise | Organization `branddad-social`. Business Essentials is $29.99 per month after 7 days. The trial is not free. The key is installed. Customer execution is off. | Do not run a flow. | `/fulfillment` must show execution and the usage meter enabled before any customer call. That has not been turned on. |
-| WarpIndex | Sign-in wall only. No workspace was verified. | None. | Do not buy a plan or create a second account. |
-| Ranklytics | No authorized session. | None. | Leave it external. |
+| WarpIndex | Signed in as T Dash, `iamtdash@gmail.com`, Super Admin. One Search Console connection is healthy. The sites list never rendered. | None. No public HTTP API was found. | Do not buy a plan, add a second Search Console connection, or create a second account. |
+| Ranklytics | Signed in. Social project **2058** and Directory project **6397** were audited. AppSumo Tier 2 does not include API Access. | None. `https://app.ranklytics.ai/accounts/api` redirects to Change Plan. No key was created. | Use the measured figures below and Search Console connection **4908551**. Do not buy a plan. |
 | Partnero | Existing 30 percent recurring referral on eligible paid Directory subscriptions. The website `?ref=` bridge is already deployed. | Do not create a second affiliate program. | A free listing does not pay a commission. |
 | Google Search Console | Connection **4908551**. Properties are the URL prefixes for both sites. Social sitemap in use is `https://branddad.social/bds-sitemap.xml`. | Reuse 4908551. | Do not submit `/wp-sitemap.xml`. `GET /seo` keeps `rankings` null. |
 | LinkedIn | Restricted until 2026-12-05 11:37 AM EST. Scenario **1717130** stays as it is. | Do not sign in, reconnect, or test. | The one Directory calendar item that had pointed at LinkedIn was already limited to Facebook and Instagram. Leave it unpublished. |
@@ -94,15 +94,138 @@ Social `https://branddad.social/robots.txt` is HTTP 200, Cloudflare cache HIT, a
 
 The plain Directory homepage `https://directory.branddad.social/` is still early HTML cache `early-1.1.71`. At 15:01 ET the cached body had zero `whatsapp-groups` links and the file age was about 30 seconds, so a warmer is refreshing that copy without the groups link. `https://directory.branddad.social/?bds_nav=20261204d` is a full render and does contain the WhatsApp groups link. The catalog remains https://directory.branddad.social/all-listings/?directory_type=whatsapp-groups. Do not replace live early HTML 1.1.71 or front-compose 1.5.35. The homepage file can be removed only after its live cache-generation name is read from the server. That deploy was not done while the Directory mobile-listing deploy was using the desktop.
 
-MyMarky’s current product API can target `facebook`, `instagram`, `twitter`, `linkedIn`, `tiktok`, `pinterest`, `threads`, `googleBusiness`, and `youtube`. YouTube direct posting is contradicted by Marky’s own help page, which says YouTube posting is paused and analytics remain. Medium and Reddit are not Marky platforms. Our workspaces were last verified on 2026-12-03 with Facebook and Instagram valid. No additional platform was connected today, and no post was created. Do not buy an upgrade. Connect any missing platform inside the existing workspaces, not with a second scheduler. Social workspace: https://app.mymarky.ai/ws/branddad-91ba/ . Do not call TikTok’s Content Posting API from BrandDad’s own studio. Public YouTube uploads stay off.
+MyMarky’s current product API can target `facebook`, `instagram`, `twitter`, `linkedIn`, `tiktok`, `pinterest`, `threads`, `googleBusiness`, and `youtube`. YouTube direct posting is contradicted by Marky’s own help page, which says YouTube posting is paused and analytics remain. Medium and Reddit are not Marky platforms. Our workspaces were last verified on 2026-12-03 with Facebook and Instagram valid. The 19:15 ET section below replaces that platform list. No post was created. Do not buy an upgrade. Connect any missing platform inside the existing workspaces, not with a second scheduler. Social workspace: https://app.mymarky.ai/ws/branddad-91ba/ . Do not call TikTok’s Content Posting API from BrandDad’s own studio. Public YouTube uploads stay off.
 
 `bds_intel_adapter_effect_allowed()` returns false for every effect. Promotion, engagement, conversion, FormWise, and customer execution stay off because the code discards the effect. Do not override that return to force an endpoint. A later enablement needs a reviewed change that checks entitlement, consent, opt-out, the usage meter, and a provider acceptance id before any send or charge.
+
+## Measured again at 19:15 ET
+
+Reddit and Pinterest were left for later, as requested. No software was purchased. No Make scenario was opened. No API key, bearer token, or application password was copied.
+
+### Ranklytics
+
+Signed in as Thaddeus McCollum, `iamtdash@gmail.com`, Admin on team My Company. Projects: https://app.ranklytics.ai/accounts/projects
+
+Billing at https://app.ranklytics.ai/accounts/billing is AppSumo Tier 2, $139, active. No card is on file. Limits in use: 2 of 3 websites, 1 of 5 users, 183 of 250 tracked keywords, 10 of 10 articles this month, 0 of 50 content audits. Auto-Pilot, Backlinks, Structured Data, API Access, and Whitelabel are not included. Opening https://app.ranklytics.ai/accounts/api redirected to Change Plan. No plan was changed and no key was created.
+
+Public documentation, for when a key exists later:
+
+- Index: https://developers.ranklytics.ai/llms.txt
+- Authentication: https://developers.ranklytics.ai/getting-started/publish-your-docs
+- Base: `https://api.ranklytics.ai/`
+- Headers: `X-API-KEY` and `X-SECRET-KEY`
+- Confirmed read: `GET /keywords?project_id=` at https://developers.ranklytics.ai/endpoints/get-keywords
+- The same index also documents Get Projects, Get Content, Get Rankings, Find Keywords, Find Content Ideas, Get OnPage Report, Add Keyword, and Add a Content Idea.
+
+Do not call that API from Make until the account can create a key. Do not add keywords, competitors, articles, or a CMS connection. The article quota is already 10 of 10, and BrandDad already has its own gated publisher. Search Console connection **4908551** remains the Make module for live search data. `GET /seo` still keeps `rankings` null.
+
+Social project **2058**, `branddad.social`, 175 targeted keywords. Dashboard https://app.ranklytics.ai/analyze/dashboard/2058
+
+- Search Console is connected to the URL-prefix property `https://branddad.social/` and last synced on Dec 4, 2026. Do not disconnect it. WordPress, Wix, Webflow, and Shopify are not connected.
+- Organic clicks, last 30 days: 453. The clicks card shows DA 51.
+- Command Center keywords ranked: 50, with 5 in the top 3. Search Insights, updated Dec 4, 2026, shows a broader discovered set: 761 ranked keywords, up 94 percent; average position 33.7, one position worse; 37 top-3 rankings, 20 new. Report both figures. They are not the same count.
+- Content card: 120 pieces, 26 live, 94 in progress, badge Not publishing. Reports & ROI says 157 total pieces, 26 published, 0 in progress. Report both.
+- Reports, last 90 days: organic traffic value $263, up $262. Keywords ranked 50, down 7. Top 3 rankings 5, down 1. AI Visibility 0 percent, 0 of 55 queries. The position chart recovered to about 50 ranked keywords by Nov 9 after a September drop. The distribution header says 734 keywords and the donut says 957. Do not invent the slice counts.
+- Backlinks card shows 7,448. The plan does not include Backlinks, so treat that as a displayed estimate.
+- Upcoming planned articles, not publishing: Dec 5 Social Media Management Pricing Explained; Dec 5 How to Get More Views on TikTok; Dec 9 How a Small Indie Artist Tripled Spotify Streams in 90 Days; Dec 10 Fiverr Social Media Manager vs Dedicated Agency; Dec 11 Freelance Social Media Manager vs In-House vs Agency.
+- The first targeted-keyword rows were unranked, with no ranking URL: best social media growth services, volume 110; social media growth service, 260; organic instagram growth service, 210; grow instagram followers organically, 260; instagram growth agency, 90; instagram organic growth service, 210; grow instagram account, 90. That is a sample of the 175, not a full export.
+- A small all-keywords sample did rank: `branddad` at 1 on `/`; `branddad.social` at 1 on `/`. The other visible rank-1 rows were tiny-volume phrases.
+- Competitors, left unchanged: branddad.social, estimated organic value $341, 734 keywords, 821 referring domains. justanotherpanel.com $101,159. pathsocial.com $2,065,084. hootsuite.com $45,681,337 and 81.8 percent AI mention rate. www.thesocialmedgrowth.com, spotifypanel.com, and Buzzoid.com showed $0 traffic. These are Ranklytics estimates, not BrandDad revenue. Do not add or delete a competitor.
+- Opportunities: 235 sessions a month at stake, 42 open, 0 done. The open count is inflated by Elementor table-of-contents anchors on the same URLs. The useful page-one targets are `/top-50-creative-instagram-names-for-every-personality-type/` at position 8.0, `/top-5-youtube-growth-services-honest-reviews-and-recommendations/` at 7.0, and `/instagram-power-likes-what-they-are-why-they-work/` at 4.0. Technical items: shorten 394 truncated titles, write meta descriptions for 233 pages, add H1 headings to 24 pages. Do not start a bulk rewrite from that screen. AI Visibility actions are locked behind an unpaid feature.
+- Page Intelligence showed 100 of 1,637 pages. Visible examples with traffic: `/how-to-increase-instagram-likes...` 16 visits, `/top-sites-for-genuine-twitch...` 13 visits, `/instagram-power-likes-what-they-are-why-they-work/` 4 visits. AI readiness was 0 on every row seen.
+
+Directory project **6397**, `directory.branddad.social`, 8 targeted keywords. Dashboard https://app.ranklytics.ai/analyze/dashboard/6397
+
+- Search Console shows Connected on `sc-domain:directory.branddad.social`, with a truncated 403 whose visible text is `User does...`. Do not disconnect it. This is why the project has no rankings. Fixing it needs a Google user who can read that domain property. It does not need a Ranklytics purchase.
+- Organic traffic value $0. DA 52. Keywords ranked 0. Average position 0. Top 3 rankings 0. The keywords card still says the site is analyzing.
+- All 8 targeted keywords are unranked and have no ranking URL: WhatsApp business directory, volume 0; local business directory, 1,900; find local businesses, 110; list your business online, 110; business listing website, 0; best local services near me, 0; small business marketing services, 720; business directory, 4,400.
+- Competitors: none added. Do not add one.
+- Opportunities: 0 sessions a month, 3 open, all technical and indicative. Write meta descriptions for 630 pages, add H1 headings to 2 pages, shorten 59 truncated titles. Do not mark them done and do not start a bulk rewrite.
+- Page Intelligence: 100 of 738 pages, 0 visits on the rows seen. The repeated `/all-agents-2/?directory_type=` rows are query-string duplicates, not ranking URLs.
+- Reports: traffic value $0, 0 keywords ranked, 0 top-3 rankings. The AI Visibility card says 2.6 percent, 1 of 39 queries, while the trend chart is flat at 0 percent. Report both. Content card says 31 pieces, 0 live, 31 in progress. Reports says 50 total, 0 published, 0 in progress. Report both. Backlinks 0.
+- Planned articles, not publishing: Dec 14 through Dec 18. Do not connect Auto-Pilot.
+
+### MyMarky
+
+No post was created. The gear on a connected account opens “Disconnect this social?”. Cancel was clicked. Facebook stayed connected.
+
+Social workspace, signed in as `iamtdash@gmail.com`:
+
+- UI: https://app.mymarky.ai/ws/branddad-91ba/settings/socials
+- Previously recorded workspace UUID `a307b026-fcd9-4a33-ae73-ba5c0e994416`. The settings screen did not display it again. Confirm it with the existing key before use. The UI slug is not the API id.
+- Connected, 4 of 5 slots: Facebook Page `BrandDad Social`; Instagram Business `BrandDad Social - Social Media Marketing`; LinkedIn Company Page `BrandDad Social`; X account `BrandDaddi`.
+- Not connected: Pinterest, Google Business, TikTok, YouTube Shorts, Bluesky. One connection slot is free. Do not use it for Pinterest. Reddit and Medium are not in this grid.
+- Drafts 0. Scheduled 40. Default publish locations: all socials. That preselects LinkedIn and X. Do not create a post. LinkedIn stays restricted until 2026-12-05 11:37 AM EST.
+
+Directory workspace:
+
+- UI: https://app.mymarky.ai/ws/d777d099/settings/socials
+- `d777d099` is the UI slug. It does not replace the previously recorded UUID `0bfcc751-a675-4e91-90a5-fa6a594ad52e`. List workspaces with the existing key and match the name `BrandDad Social Directory` before calling an id. A non-UUID id is rejected.
+- Connected, 3 of 3 slots: Facebook Page `BrandDad Business & Services Directory`; Instagram Business `Business Directory | Free Listings`; LinkedIn Company Page `BrandDad Directory | Business Listings & Leads`.
+- Not connected: X, Pinterest, Google Business, TikTok, YouTube Shorts, Bluesky. There is no free slot. Do not disconnect an account to make room.
+- Drafts 0. Scheduled 23. Goal shown: 822 of 1,000 posts in the last 30 days.
+- Insights, all socials, 2026-11-04 through 2026-12-04: 55 posts, up 15 percent; reach 1,217, up 112 percent; likes 768, down 3 percent; clicks 7, down 12 percent; average engagement rate 66.1 percent, down 55 percent. Recent rows published around 10:30 AM EST on Dec 1, Dec 2, and Dec 3.
+- Google Business reviews are not connected. Do not click Connect Google Business.
+
+Publishing and analytics for Make, from the current public docs at https://docs.mymarky.ai :
+
+- Reuse the existing bearer. Header `Marky-Version: 2026-11-03`. Do not print the key.
+- List the exact connection ids with `GET https://api.mymarky.ai/api/businesses/{business_id}/integrations`. Each entry `id` is the integration id. https://docs.mymarky.ai/api-reference/list-integrations
+- Account analytics: `GET https://api.mymarky.ai/api/businesses/{business_id}/integrations/{integration_id}/stats` with `since`, `until`, and `period`. https://docs.mymarky.ai/api-reference/get-integration-stats
+- A missing analytics source returns 200 with `unavailable_reason` and null metrics. That is not a zero.
+- Calendar access in the product is the Scheduled tab. Social has 40 scheduled posts and Directory has 23. The website route `GET /calendar-slots` still says `mymarky: not_called`. An empty website slot is not an empty Marky calendar. Read the scheduled queue before creating anything. Do not create a post while `promote` is false.
+- Supported publish targets in the current product API remain `facebook`, `instagram`, `twitter`, `linkedIn`, `tiktok`, `pinterest`, `threads`, `googleBusiness`, and `youtube`. The live connect grid also shows YouTube Shorts and Bluesky, and it does not show Threads. YouTube direct posting is still contradicted by Marky’s help page. Do not call TikTok’s Content Posting API from BrandDad’s own studio. Public YouTube uploads stay off.
+
+### DMChamp
+
+Signed in as `iamtdash@gmail.com`. The live agent is **BrandDad**, id `auBrMKyGsTl8OzvSlE8A`, status ACTIVE, readiness 100 of 100, model MAX. Edit URL: https://app.dmchamp.com/agents/auBrMKyGsTl8OzvSlE8A/edit
+
+The old agent URL https://app.dmchamp.com/agents/bf1_0Ws982s398Eat1iP53W1/edit says the agent does not exist. Do not recreate `BDS Incoming`. Do not create a second agent.
+
+WhatsApp is assigned. Entry points, first match wins, all currently on:
+
+1. Facebook comment, Facebook BrandDad Social, all posts.
+2. Instagram comment, all posts.
+3. Channel default, WhatsApp `+13124287008`.
+4. Channel default, Messenger BrandDad Social.
+5. Channel default, Instagram.
+6. Channel default, web widget. No website chat has reached the agent.
+
+`+13124287008` is the business inbox on this agent. It is not a Directory listing number and must not be written onto a listing card.
+
+Credits at 19:09 ET: 120 of 209 used, **89 remaining**, 30.08 credits per chat, about 2 chats left. The cycle resets Dec 10. Last 30 days: sent 0, delivered 0, read 0, replies 9, new contacts 2. Inbox: 6 or more need attention, 62 or more are awaiting a reply, 55 Instagram and 12 WhatsApp. Do not open or answer those chats.
+
+Credit change that was saved: Cycle 1 is on, with **1** follow-up instead of 3. Delay 24 hours. Template `branddad_c1_s1`. Cold-lead follow-ups stay off. Cycle 3 stays off. The screen confirmed “Follow-up settings saved.” Cycle 2, Value focused, is still on, with 3 follow-ups at 24, 72, and 168 hours, templates `branddad_c2_s1`, `branddad_c2_s2`, and `branddad_c2_s3`. Its toggle could not be switched off without landing on Continue, so it was left on. Do not click Continue, Regenerate templates, Try Out, or New agent.
+
+Leave the model on Max at 0.25 credits per action. Do not switch to Mini or Pro. Leave “Research new contacts” off. Active hours are still 24/7. The two all-posts comment rules and the Instagram story reply and mention switches are still on. Those are the remaining credit risks. They were not changed.
+
+No message was sent and the remaining-credit count stayed 89. Make delivery confirmation is unchanged: `POST /notify` with channel `dmchamp`. `send` stays false until an authorized send is accepted, then call `notify` again with `record_sent: true`. WordPress does not call DMChamp.
+
+### WarpIndex
+
+Account access is verified. Settings loaded at https://app.warpindex.com/organization-settings/users . The only user is T Dash, `iamtdash@gmail.com`, Super Admin. Active 1, invited 0. Do not add a user.
+
+Search Console: https://app.warpindex.com/organization-settings/gsc has one connection. Name `BrandDad Social`, Google account `branddadsocial1@gmail.com`, status `healthy`. Do not click Add GSC Connection.
+
+https://app.warpindex.com/sites was opened twice and left on the spinner for more than 10 seconds each time. The website list, sitemap selection, and automatic-indexing toggle were not visible, so both website connections are not confirmed and automatic indexing was not completed. Help docs describe a Search Console setup inside the app. They do not document a public HTTP API for Make. Do not invent one. Do not buy a plan. If the sites list later loads, use the existing sitemaps `https://branddad.social/bds-sitemap.xml` and `https://directory.branddad.social/bds-sitemap.xml`. Do not submit `/wp-sitemap.xml`.
+
+### Intelligence, revenue, fulfillment, and Content Studio
+
+These stay prerequisites, not enabled features.
+
+- `bds_intel_adapter_effect_allowed()` still returns false for every effect. Promotion, engagement, conversion, FormWise, and customer execution cannot be switched on from Make.
+- Authenticated intelligence status is HTTP 200, plugin 1.0.0, and every execution flag is false. `POST /engagement`, `/conversion`, and `/formwise` stay 403.
+- `/fulfillment` is HTTP 200 with `customer_ai_execution` false, `stripe_charge` false, `usage_meter` `not_enabled`, and `trial_is_free` false. The Business Essentials trial is 7 days and then $29.99 per month. Checkout asks for a card. Do not call the trial free. Do not create a charge.
+- Content Studio remains on its adapter branch and is not deployed. Do not enable customer generation.
+- A later enablement needs a reviewed code change that checks entitlement, consent, opt-out, the usage meter, and a provider acceptance id before any send or charge. Remote code scanning was not run. Do not treat this document as a security-scan pass.
 
 ## Still blocked
 
 - StartHost SSH for package `2c1c765a6dd36152` is still denied. Ticket **898985000** is the open request. Do not file a second ticket. File-manager deploy remains the path until SSH answers.
-- DMChamp WhatsApp needs the account owner on https://app.dmchamp.com/agents/bf1_0Ws982s398Eat1iP53W1/edit. Open Channels and connect WhatsApp on the existing BDS Incoming agent. Do not create a second agent.
-- LinkedIn stays restricted until the time above.
-- X, Threads, TikTok, Pinterest, and YouTube are Marky platform values, but they are not verified as connected on the BrandDad workspaces. Medium and Reddit are not Marky platforms. WarpIndex is still the sign-in wall at https://app.warpindex.com/login. Ranklytics has no session. Do not buy either.
+- Ranklytics API access is a plan limit, not a missing click. Make keeps using Search Console connection **4908551** and the figures in this file. Directory rankings stay empty until the Google user can read `sc-domain:directory.branddad.social`. Do not disconnect that property.
+- WarpIndex is signed in and its Search Console connection is healthy, but the sites list did not render. Automatic indexing is not confirmed.
+- Directory MyMarky has no free connection slot, so X cannot be added there without removing Facebook, Instagram, or LinkedIn. Social already has X as `BrandDaddi`. Pinterest and Reddit stay for later. TikTok, YouTube, Google Business, and Bluesky are not connected. Do not buy an upgrade.
+- DMChamp Cycle 2 is still on. The saved cut is Cycle 1 at one 24-hour follow-up. Do not send messages to spend the remaining 89 credits.
+- LinkedIn stays restricted until 2026-12-05 11:37 AM EST. Do not sign in, reconnect, or test scenario **1717130**.
 - The plain Directory homepage can still serve the early HTML cache without the WhatsApp groups link. The groups catalog itself is live at `/all-listings/?directory_type=whatsapp-groups` with 124 groups. Do not overwrite the live early-HTML plugin to force the link.
 - Remote code scanning was not run. Do not treat this document as a security-scan pass.
