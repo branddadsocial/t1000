@@ -398,14 +398,128 @@ The promotion gate was not bypassed. `bds_intel_adapter_effect_allowed()` still 
 
 Directory FormWise cross-sell is published. When a visitor asks for social or marketing help, both Directory agents offer only AI Business Essentials: 7 days, then $29.99 per month, card required at checkout, never called free, link `https://branddad.social/product/ai-business-essentials/`. A listing search does not get that pitch. Creators stay at `https://directory.branddad.social/single-category/creators-influencers/` with no invented count. The affiliate link is `https://affiliates.branddad.social/register`, 30 percent recurring on eligible paid Directory subscriptions only. Live versions are “Directory cross-sell 2026-12-04” for `e056a8ed-047d-41b4-99cb-5214651a5f46` and `bfb38b27-d0f8-4892-8b32-e125be03a7e9`. No second website chat was added.
 
+## MyMarky connection for Make, verified 2026-12-05 00:16 ET
+
+This section replaces the earlier MyMarky notes, including the Directory “3 of 3 / no X” note and the note that Make had no MyMarky connection. No post was created. No existing scenario was edited. No second Make connection was created. The API key is stored only in Make connection **4910212**. It is not in this file.
+
+### Where to call it
+
+| Item | Value |
+| --- | --- |
+| Make | `https://us1.make.com`, organization **938945**, team **375589** (My Team) |
+| Connection | **MyMarky API**, connection ID **4910212**, HTTP app v4, module “Make a request - API key”, 0 scenarios |
+| Credential | Header name `Authorization`. The stored value already includes the `Bearer ` prefix. Placement is the header. Requests are limited to origin `https://api.mymarky.ai`. |
+| Extra header on every module | `Marky-Version: 2026-11-03`. The connection cannot store this second header. An unpinned call stays on the floor version `2026-04-08`. The versioning page is stale; the live OpenAPI enum and the live response header both use `2026-11-03`. |
+| Base URL | `https://api.mymarky.ai/api` |
+| Key | Org key named `Make team 375589`, created 2026-12-05. The org had no API key before that. Do not create another and do not revoke this one. Do not disconnect the existing “Local MCP client” agent. |
+| Plan | Organization `BrandDad Social's Org` (`f5d8fc54-91b8-4bd3-a122-df2313d83d43`), AppSumo Tier 2 Lifetime. The API is in free beta. Live calls returned 200, not 403. |
+
+Use connection 4910212 in an HTTP “Make a request” module. Do not add TwitterShots, XTweetAPI, or a native X app. Make removed the official X app on 2025-04-03. X is published through MyMarky. The platform name in the API is `twitter`, not `x`.
+
+### Workspaces
+
+Both in-scope workspaces are named `BrandDad Social` in the API. Match the website, not the name. Timezone on both is `America/Cancun`.
+
+| Brand | API workspace ID | Website | UI |
+| --- | --- | --- | --- |
+| BrandDad Social | `a307b026-fcd9-4a33-ae73-ba5c0e994416` | `https://branddad.social` | `https://app.mymarky.ai/ws/branddad-91ba/` |
+| BrandDad Directory | `0bfcc751-a675-4e91-90a5-fa6a594ad52e` | `https://directory.branddad.social` | `https://app.mymarky.ai/ws/d777d099/` |
+
+Do not create posts in the other three workspaces: BrandDad / branddad.co `09553d8b-e6f8-4923-8432-257bc28afa8f`, BrandDad Music `ac5d915a-28b7-4c1e-b8bc-ee1360169e7c`, Orange Dinosaur `fdb31a73-dd14-4a31-8417-14198c310128`.
+
+### Connected accounts, read 2026-12-05
+
+`GET /api/businesses/{business_id}/integrations?limit=100` returned 200 for both. Status `valid` on every row. Do not disconnect any of them.
+
+BrandDad Social (`a307b026-fcd9-4a33-ae73-ba5c0e994416`):
+
+| Platform | Integration ID | Account | Use |
+| --- | --- | --- | --- |
+| `facebook` | `141fcd8b-ab59-44c2-be40-3e484037db75` | Page `BrandDad Social` | Yes |
+| `instagram` | `d6a2c68d-f2c8-4c30-9407-15f9ac957584` | `branddadsocial`, page `BrandDad Social - Social Media Marketing` | Yes |
+| `linkedIn` | `e173a3d9-fd2e-4ce7-b1ec-5f835aeda769` | Page `BrandDad Social` | After 2026-12-05 11:37 AM EST only |
+| `twitter` | `ed97dc4b-e9ee-4d12-8c04-d0a35578aa76` | `BrandDaddi` | Yes, new posts only |
+| `instagramStory` | `ebc59de1-90c0-4fc1-a1e5-188a86acc207` | `branddad.co` / `BrandDad.co` | Do not use |
+
+BrandDad Directory (`0bfcc751-a675-4e91-90a5-fa6a594ad52e`):
+
+| Platform | Integration ID | Account | Use |
+| --- | --- | --- | --- |
+| `facebook` | `030b4eca-07ac-4a82-a5c2-a45061285f3d` | Page `BrandDad Business & Services Directory` | Yes |
+| `instagram` | `e4a60534-169e-4e83-9c7f-9bf7652cc3d6` | `branddaddirectory`, page `Business Directory \| Free Listings` | Yes |
+| `linkedIn` | `7a24ae3a-88e0-4aee-9a1f-c482be3627b5` | Page `BrandDad Directory \| Business Listings & Leads` | After 2026-12-05 11:37 AM EST only |
+| `twitter` | `3986c6be-569d-40f5-9e5f-53880bb1d17f` | `BrandDaddi` | Yes, new posts only |
+| `instagramStory` | `13ea6972-7376-4c12-bbab-bdb6cc6a912e` | `branddad.co` / `BrandDad.co` | Do not use |
+
+`BrandDaddi` is one X account with a separate integration id in each workspace. Do not connect a second X account. Pinterest, Google Business, TikTok, and YouTube are not connected. Leave the free slot empty. Do not call TikTok’s Content Posting API from BrandDad’s studio. Public YouTube uploads stay off.
+
+Always send `restrict_publish_to_integration_ids` with the ids for that brand. Omit-both publishes to every connected account, which includes the BrandDad.co Instagram Story rows and LinkedIn. Do not send `restrict_publish_to` in the same body. The two fields cannot be combined.
+
+### Calendar already occupied
+
+`GET /posts?status=SCHEDULED&limit=100` returned 200. Social has **40** scheduled posts and `has_more` false. Directory has **23** scheduled posts and `has_more` false. That matches the Directory schedule screen: America/Cancun, Monday–Friday 10:30 AM, Saturday and Sunday unset, 23 posts in the queue. Do not edit that schedule.
+
+Dated Social posts are at `17:30:00Z` (12:30 America/Cancun) on weekdays, including 2026-12-05 and dates through 2027-01-29. Dated Directory posts are at `15:30:00Z` (10:30 America/Cancun), plus one Facebook post at `2026-12-06T14:00:00Z`. Other scheduled rows have a null `scheduled_publish_time` because they sit in the daily queue. None of the existing scheduled posts target `twitter`. Do not update them to add X. Before a new post, list `status=SCHEDULED` and skip any local day that already has that brand and platform.
+
+The website route `GET /calendar-slots` still says the local slot is empty and `mymarky: not_called`. That is not an empty MyMarky calendar. `promote` stays false. One new post per brand, per platform, per day, and only on a day the MyMarky queue does not already cover.
+
+### Endpoints and shapes
+
+Auth on every call: `Authorization: Bearer …` and `Marky-Version: 2026-11-03`. JSON bodies use `Content-Type: application/json`. Send `Idempotency-Key` (a new UUID) on every create or upload. A repeat within 24 hours returns the original result. The same key with a different body returns 422.
+
+| Job | Call | Body / query | Response |
+| --- | --- | --- | --- |
+| List workspaces | `GET /api/workspaces` | none | `items[]` of `id`, `name`, `website`, `timezone`; `next`, `has_more` |
+| Workspace profile | `GET /api/businesses/{business_id}` | none | Full profile. `business_id` is the workspace UUID. |
+| List accounts | `GET /api/businesses/{business_id}/integrations` | `limit` max 100, `cursor` | `items[]`: `id`, `platform`, `username`, `selected_page_name`, `status`, `parent_integration_id` |
+| Read posts | `GET /api/businesses/{business_id}/posts` | `status` repeated: `NEW`, `DRAFT`, `SCHEDULED`, `PUBLISHED`, `REJECTED`. `limit` max 100. `cursor`. `view=summary` or `full`. `post_ids` max 100. | Post objects. `REJECTED` is a human review verdict, not a publish failure. |
+| One post | `GET /api/businesses/{business_id}/posts/{post_id}` | none | Same post object, including `publish_results` |
+| Create | `POST /api/businesses/{business_id}/posts` | `caption`, `media_urls` or `media_ids`, `status`, `scheduled_publish_time` when status is `SCHEDULED`, `restrict_publish_to_integration_ids`, `platform_overrides`, optional `link`, `metadata` | `id`, `status`, `scheduled_publish_time`, `publish_results`, `queue`, `warnings` |
+| Schedule an existing draft | `POST /api/businesses/{business_id}/posts/{post_id}/schedule` | Required `scheduled_publish_time`. Optional `restrict_publish_to_integration_ids`. Optional `repeating_cron` (5-field, UTC). Post must be `NEW`, `DRAFT`, or `SCHEDULED`. | Updated post. 400 if the time is not in the future. |
+| Use the workspace queue | `POST /api/businesses/{business_id}/posts/{post_id}/queue` | Create as `NEW` first | Places the post on the existing weekday schedule. Do not use this to reshuffle the 40 or 23 posts already queued. |
+| Upload a file | `POST /api/businesses/{business_id}/media` | `multipart/form-data`. Optional query `alt_text`. | 201 media asset. 413 if too large. 400 `INVALID_FILE_TYPE` if the bytes are not a photo or video. |
+| Post analytics | `GET /api/businesses/{business_id}/posts/{post_id}/stats` | none | `post_id`, `platforms[]` with `stats`, `skipped` |
+| Account analytics | `GET /api/businesses/{business_id}/integrations/{integration_id}/stats` | none | `followers`, `impressions`, `reach`, and the other account fields. Null means the platform does not provide that field. |
+| One published platform post | `GET /api/businesses/{business_id}/integrations/{integration_id}/posts/{external_post_id}/stats` | `external_post_id` is `publish_results[].publish_id` | Stats for that platform post |
+| Webhooks | `GET /api/webhooks` | none | Currently `items` length 0. Do not register one until a receiver exists. |
+
+`scheduled_publish_time` is ISO 8601. A value with `Z` or an offset is that exact instant. A value with no offset is America/Cancun local time. A past time is 400.
+
+`platform_overrides` is an array of `{ "platform", "caption", "media_urls", "title", "link", "first_comment", "thread" }`. `platform` is required. Each platform uses its override when set and the main caption otherwise. X thread parts go in `thread`; each part must fit 280 as X counts characters. Hashtags go inside `caption`. There is no separate hashtag field.
+
+`publish_results[]` is how a publish is confirmed: `platform`, `status` (`success`, `failed`, `in_progress`), `publish_id`, `post_url`, `integration_id`, `error_type`, `error_message`, `customer_message`, `customer_fix`, `updated_at`. Poll until every entry is `success` or `failed`. `queue` is present only for a daily-queue post and includes `position` and `estimated_publish_time`. There is no separate calendar-availability endpoint. The scheduled-post list is the calendar.
+
+### Media
+
+Images max 20 MB. Videos max 500 MB. Preferred video is MP4 (H.264) or MOV. Also accepted: AVI, MKV, WebM, FLV, WMV, M4V, 3GP, MPG, MPEG. A public `media_urls` link is downloaded and re-hosted at create time; an unreachable or oversized URL fails the create with 400. Marky does not compress the file. Instagram Story skips a video over 60 seconds and still publishes the other selected accounts. Google Business does not take video. Do not attach Google Business. YouTube is not connected.
+
+### Rate limits and permission
+
+The key can call every workspace in the org. Creating it required the org owner. Live response headers: `RateLimit-Limit: 100`, `RateLimit-Remaining`, `RateLimit-Reset`, plus the `X-RateLimit-*` aliases, `X-Request-Id`, and `Marky-Version`. Documented caps are 100 per minute, 2,000 per day, and 10,000 per week. Over the cap the status is 429 with `Retry-After`. Do not call the deprecated generate-drafts route. `create_post` does not use that monthly draft cap.
+
+### Read-only results from 2026-12-05
+
+No POST, upload, schedule, publish, or delete was sent.
+
+- `GET /api/workspaces` **200**, `Marky-Version: 2026-11-03`, `RateLimit-Limit: 100`, `RateLimit-Remaining: 99`, `X-Request-Id: req_c8599619b32a831a722bb866`. Five workspaces. The two BrandDad ids above.
+- Workspace profiles **200**. Both timezones `America/Cancun`.
+- Integrations **200**. Five valid accounts on each workspace, listed above.
+- Scheduled posts **200**. Social 40, Directory 23, `has_more` false on both.
+- Newest five published posts on each workspace **200**. Every `publish_results.status` was `success` and every row had a `publish_id`. Failed count in that sample: 0. Example Social Instagram `publish_id` `18137429678509211` on integration `d6a2c68d-f2c8-4c30-9407-15f9ac957584`. Example Directory Facebook `publish_id` `103284848286527_1150124094532129` on integration `030b4eca-07ac-4a82-a5c2-a45061285f3d`.
+- `GET .../posts/1b949c89-4665-4080-9269-1e82ccd40087/stats` **200**. One Instagram platform row. Present fields: `likes`, `comment_count`, `shares`, `reach`, `saves`. `skipped` empty. Remaining rate at that call: 93.
+- Social Facebook account stats **200**. Response included `followers` (13904), `impressions`, and `reach`.
+- `GET /api/webhooks` **200**. Zero webhooks.
+
+Docs checked before this was written: `https://docs.mymarky.ai/llms.txt`, authentication, zapier-make, list-posts, schedule-post, upload-media, video-posts, and stats-coverage. OpenAPI version in those pages is `2026-11-03`.
+
 ## Still blocked
 
 - StartHost SSH for package `2c1c765a6dd36152` is still denied. Ticket **898985000** has no staff reply. Do not file a second ticket.
 - Ranklytics API access is still a plan limit. Make keeps using Search Console connection **4908551**. The Directory domain property is now readable. Do not disconnect it and do not buy API access.
 - WarpIndex is signed in and its Search Console connection is healthy, but `/sites` still spins after a hydration error. Automatic indexing is not confirmed.
-- Directory MyMarky has no free connection slot. Social and Directory share X account `BrandDaddi` on the Social workspace. Do not connect a second X account. Pinterest and Reddit stay for later.
+- Directory MyMarky now includes X `BrandDaddi` and is 4 of 5. The free slot stays empty. Do not connect Pinterest, Reddit, TikTok, or YouTube. Do not disconnect Facebook, Instagram, LinkedIn, or X, and do not connect a second X account. Use the integration ids in the 2026-12-05 section.
 - FormWise stays the website assistant on both sites. The DMChamp website widget was cancelled by the owner and was not installed. The Social sales agent and both Directory agents were published with the 4 December 2026 prices. DMChamp `auBrMKyGsTI8OzvSIE8A` still handles Facebook and Instagram comments, Messenger, Instagram DMs, and WhatsApp. The groups rule cannot answer until WhatsApp Web is paired. There is no Directory Facebook or Instagram page in DMChamp. FormWise has no DMChamp connection; a qualified website visitor uses the existing WhatsApp link. Do not add a second chat widget, a second agent, a messaging subscription, or a Make scenario. Make must not also reply to BrandDad Social Facebook or Instagram comments.
 - LinkedIn stays restricted until 2026-12-05 11:37 AM EST. Do not sign in, reconnect, or test scenario **1717130**.
 - The plain Directory homepage still serves early HTML 1.1.71 without the groups link or an H1. Do not overwrite that live plugin.
-- Make has no X connection and cannot get a new native one. On 2026-12-04 at 23:43 ET the signed-in team `375589` connections page had no Twitter, X, or MyMarky connection. Make removed the official X app on 2025-04-03. Do not add TwitterShots, XTweetAPI, or another paid X connector. `BrandDaddi` stays the one X account, connected in MyMarky on the Social workspace. Do not connect a second X account.
+- Make still has no native X app. Do not add TwitterShots, XTweetAPI, or another paid X connector. The MyMarky HTTP connection is **4910212** on team `375589`. Use that. `BrandDaddi` is the one X account, now connected in both BrandDad workspaces. Do not connect a second X account.
 - Promotion stays off. At 23:25 ET both promotion queues were reachable and every prepared article was held with `calendar_cap_one_per_platform_day`. `promote` is false. Do not turn it on while MyMarky is `not_called` and LinkedIn is restricted. Revenue Intelligence, fulfillment, and Content Studio stay fail-closed. `bds_intel_adapter_effect_allowed()` returns false. Remote code scanning was not run. Do not treat this document as a security-scan pass.
