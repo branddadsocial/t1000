@@ -1,6 +1,6 @@
 # Make prerequisites measured 2026-12-04
 
-ChatGPT configures Make. This file is the website and account status measured that afternoon, updated at 19:15 ET, again at 21:00 ET after the Directory Search Console property was verified, and again at 21:16 ET after the one DMChamp agent was checked with both websites in its knowledge. No Make scenario was edited. No social post, direct message, Stripe charge, or FormWise run was started. Credentials stay in the existing Make keychain and in gitignored `deploy/_secrets/`. This file has no passwords, private keys, or API secrets.
+ChatGPT configures Make. This file is the website and account status measured that afternoon, updated at 19:15 ET, again at 21:00 ET after the Directory Search Console property was verified, again at 21:16 ET after the one DMChamp agent was checked with both websites in its knowledge, and again at 21:38 ET after the offer document was uploaded and entry points were rechecked. The desktop session stopped before that document was linked, before Cycle 2 was saved, and before Make was opened. No Make scenario was edited. No social post, direct message, Stripe charge, or FormWise run was started. Credentials stay in the existing Make keychain and in gitignored `deploy/_secrets/`. This file has no passwords, private keys, or API secrets.
 
 Sites in scope: `branddad.social` and `directory.branddad.social`. Do not deploy to `branddad.co`, HostTech, BrandDad Music, or `staging.branddad.social`.
 
@@ -75,7 +75,7 @@ Search Console stays connection **4908551**, separate from WordPress Basic Auth.
 | YouTube | Data API publishing exists. Public posting is off. | Do not enable a public upload. | Staging uploads must stay `private`. |
 | Pinterest | Captions can be stored. No new Pinterest authorization was completed today. | Do not create a duplicate. | Do not post. |
 | Medium | No official publishing connection is in the authorized stores. | None. | Do not create an account or a new integration. |
-| WhatsApp / DMChamp | One agent, **BrandDad** `auBrMKyGsTl8OzvSlE8A`, answers all 4 connected channels and now uses both `branddad.social` and `directory.branddad.social` knowledge. Channel defaults for WhatsApp `+13124287008`, Messenger, Instagram, and the web widget stay on. The two all-posts comment rules are off. The old `BDS Incoming` id returns agent not found. | Website `POST /notify` is still the gate. It returns `send: false` and does not call DMChamp. | Do not send a message. Do not create a second agent. Do not reply to the waiting chats. After a later authorized send is accepted, call `notify` again with `record_sent: true`. |
+| WhatsApp / DMChamp | One agent, **BrandDad** `auBrMKyGsTl8OzvSlE8A`, answers all 4 connected channels and uses both website knowledge sources. Channel defaults for WhatsApp `+13124287008`, Messenger, Instagram, and the web widget stay on. At 21:38 ET the two all-posts INFO comment rules were **on**. They were not toggled. The offer file was processing and not linked. The old `BDS Incoming` id returns agent not found. | Website `POST /notify` is still the gate. It returns `send: false` and does not call DMChamp. The site chat widget is not embedded. | Do not send a message. Do not create a second agent. Do not reply to the waiting chats. Do not edit Make. After a later authorized send is accepted, call `notify` again with `record_sent: true`. |
 | MyMarky | Both workspaces are signed in. Social UI slug `branddad-91ba` has Facebook, Instagram, LinkedIn, and X (`BrandDaddi`) connected, 4 of 5 slots. Directory UI slug `d777d099` has Facebook, Instagram, and LinkedIn connected, 3 of 3 slots. X is not on Directory. | Reuse the existing bearer connection. API base `https://api.mymarky.ai/api`. Header `Marky-Version: 2026-11-03`. Limit 100 requests per minute per organization. | Read integrations before creating anything. The settings screen does not show connection UUIDs. One company post per brand, per platform, per day. WordPress does not call MyMarky. Do not create a post. |
 | FormWise | Organization `branddad-social`. Business Essentials is $29.99 per month after 7 days. The trial is not free. The key is installed. Customer execution is off. | Do not run a flow. | `/fulfillment` must show execution and the usage meter enabled before any customer call. That has not been turned on. |
 | WarpIndex | Signed in as T Dash, `iamtdash@gmail.com`, Super Admin. One Search Console connection is healthy. The sites list never rendered. | None. No public HTTP API was found. | Do not buy a plan, add a second Search Console connection, or create a second account. |
@@ -184,8 +184,8 @@ The old agent URL https://app.dmchamp.com/agents/bf1_0Ws982s398Eat1iP53W1/edit s
 
 WhatsApp is assigned. Entry points, first match wins:
 
-1. Facebook comment, Facebook BrandDad Social, all posts. Toggle is off.
-2. Instagram comment, all posts. Toggle is off. The rule was not deleted.
+1. Facebook comment, Facebook BrandDad Social, all posts. At 21:16 ET the toggle looked off. At 21:38 ET the same rule was **on**, keyword INFO. It was not changed.
+2. Instagram comment, all posts. At 21:16 ET the toggle looked off. At 21:38 ET the same rule was **on**, keyword INFO. The rule was not deleted and was not changed.
 3. Channel default, WhatsApp `+13124287008`. On.
 4. Channel default, Messenger BrandDad Social. On.
 5. Channel default, Instagram. On.
@@ -204,7 +204,7 @@ Credit changes saved at about 21:00 ET, toast “Follow-up settings saved.”:
 - Cycle 2, Value focused, was green and on when the follow-ups screen was open again, and Save changes was disabled. It was not clicked. A later direct open of `?tab=follow-ups` showed Agent not found, so the off state is not confirmed. Do not treat Cycle 2 as off until that screen is saved again.
 - Cycle 3, Final attempt, stays off.
 
-Knowledge, checked on the agent at 21:14 ET. One agent covers both sites. Do not create a second agent.
+Knowledge, checked on the agent at 21:14 ET. One agent covers both sites. Do not create a second agent. The FAQ counts below were replaced at 21:38 ET. Use that later section.
 
 - `branddad.social`: 162 pages, 538 FAQs, already linked.
 - `directory.branddad.social`: 4 pages, 207 FAQs, linked to BrandDad. The pages are `/` (98), `/about-us/` (32), `/contact-us/` (44), and `/help/` (33). The other sitemap pages were not imported.
@@ -266,13 +266,33 @@ A fresh request to `https://directory.branddad.social/` at 21:00 ET returned HTT
 
 https://cp.clientpanel.us/customer-support/898985000 was opened again. Ticket **898985000**, subject “SSH timeout on package 2c1c765a6dd36152”, status Open, department General Enquiries. Created and last updated are both 1:40:57 am on 4 December 2026. The thread ends at the original request. There is no staff reply. No second ticket was filed and the reply box was left empty. SSH was not retested. File-manager deploy remains the path until the host answers.
 
+### Measured again at 21:38 ET
+
+One agent remains: **BrandDad** `auBrMKyGsTl8OzvSlE8A`, ACTIVE, readiness 100 of 100, model MAX. The agents list showed sent 0 and a 0% reply rate. Credits still displayed **88**. No second agent was created. No message was sent. Make was not opened. No scenario was edited. No credits were purchased.
+
+Knowledge base at https://app.dmchamp.com/knowledge-base :
+
+- `directory.branddad.social`: 4 pages, **46 FAQs**, green “Use in agent”. READY rows: `/about-us/` 4, `/contact-us/` 13, `/help/` 9, homepage 20. The 207 FAQ count from 21:14 ET is stale.
+- `branddad.social`: **163 pages, 288 FAQs**, green “Use in agent”. The 538 FAQ count from 21:14 ET is stale.
+- Orphan FAQs are still listed. “Remove FAQs for pages that no longer exist” stayed off. Do not turn it on. Do not Unlink or Refresh either website.
+
+`BRANDDAD_AGENT_OFFERS.md` (7 KB) was chosen as the one consolidated document. The estimate before confirm was about **0.25 credits** and about **2 FAQs**. The toast said the file was being processed. The Files row then showed 1 page, status PROCESSING, and “No agent uses this yet.” It was not linked before the desktop session stopped. Do not import the other Directory sitemap pages.
+
+That note is the offer source for the existing agent. It tells the assistant to pick one site and one link per reply. A basic Directory listing is free and reviewed before it goes live. Sign-up is `https://directory.branddad.social/registration/?bds_form=1`. A new United States listing needs a real website. Mexico and other markets need a real listing WhatsApp. Never invent either, and never use the business inbox as a listing number. Plans are at `https://directory.branddad.social/select-your-plan/`: Free $0 with no 10% member price, Business Pro from $9.99 per month, Network Elite $49 per month. Paid plans renew until canceled. Featured placement is separate at `https://directory.branddad.social/featured-advertising/`: Local $9.99, Regional $19.99, National $39.99, and Global Homepage Featured $99.99 per month, only after payment is confirmed, with no traffic guarantee. Claims are free and reviewed at `https://directory.branddad.social/claim-your-business-listing-branddad-directory/`. The affiliate offer is 30% recurring on eligible paid Directory subscriptions while the customer keeps paying. Apply at `https://affiliates.branddad.social/register`. A free listing, Social services, and the AI trial do not pay that 30%. Creators use `https://directory.branddad.social/single-category/creators-influencers/`. There is no separate link-in-bio product. Events are `https://directory.branddad.social/events/`. WhatsApp groups are `https://directory.branddad.social/all-listings/?directory_type=whatsapp-groups`. The Directory is not one city, and a new listing still needs a real location. Social growth stays on `https://branddad.social/services/`. Do not offer bought followers, likes, views, or comments, and do not quote a growth-package price from memory. AI Business Essentials is `https://branddad.social/product/ai-business-essentials/`: the trial lasts 7 days, then $29.99 per month unless the customer cancels, and checkout asks for a card. Do not call that trial free. A Directory listing does not start the trial.
+
+Website routing is not in place. Entry points showed the web-widget channel default on, and the page said no website chats have reached this agent and that the embed code still has to be pasted onto a page. Earlier public HTML for both homepages had no DMChamp embed. Do not treat the channel toggle as proof that `branddad.social` or `directory.branddad.social` sends chats to the agent. The embed was not installed. SSH is still denied.
+
+Comment overlap is not resolved. At 21:38 ET both comment rules were **on**: Facebook comment, Facebook BrandDad Social, all posts, keyword INFO; Instagram comment, all posts, keyword INFO. They were not deleted and not turned off. Make was not opened, so an active Make comment reply cannot be ruled out from this pass. The website engagement route stays fail-closed: `bds_intel_adapter_effect_allowed()` returns false and `POST /engagement` stays 403. That does not prove a Make scenario is silent. Do not edit Make. Do not send a test comment.
+
+Cycle 2 was not opened. The 21:16 reading still stands: the Value focused toggle was green and on, Save changes was disabled, and it was not saved off. Do not create another agent to change it. Do not click Continue, Regenerate templates, Try Out, or New entry point.
+
 ## Still blocked
 
 - StartHost SSH for package `2c1c765a6dd36152` is still denied. Ticket **898985000** has no staff reply. Do not file a second ticket.
 - Ranklytics API access is still a plan limit. Make keeps using Search Console connection **4908551**. The Directory domain property is now readable. Do not disconnect it and do not buy API access.
 - WarpIndex is signed in and its Search Console connection is healthy, but `/sites` still spins after a hydration error. Automatic indexing is not confirmed.
 - Directory MyMarky has no free connection slot. Social and Directory share X account `BrandDaddi` on the Social workspace. Do not connect a second X account. Pinterest and Reddit stay for later.
-- DMChamp now uses both website knowledge sources on the one BrandDad agent. Comment rules, Story replies, and story mentions stay off. Cycle 2 was showing on and was not saved off again. Credits are 88. Do not send messages.
+- DMChamp still has one BrandDad agent. At 21:38 ET the offer file was processing and not linked, the Facebook and Instagram INFO comment rules were on, the website widget had received no chats, and Cycle 2 was not opened. Credits still displayed 88. Do not send messages. Do not import the rest of the Directory sitemap.
 - LinkedIn stays restricted until 2026-12-05 11:37 AM EST. Do not sign in, reconnect, or test scenario **1717130**.
 - The plain Directory homepage still serves early HTML 1.1.71 without the groups link or an H1. Do not overwrite that live plugin.
 - Promotion, conversations, Revenue Intelligence, fulfillment, and Content Studio stay fail-closed. `bds_intel_adapter_effect_allowed()` returns false. Remote code scanning was not run. Do not treat this document as a security-scan pass.
