@@ -347,9 +347,7 @@ Public sitemap check the same hour: `/wp-sitemap.xml` is HTTP 200 on both sites.
 
 ## Search Console and sitemaps (measured 2026-12-01, 22:00–22:08 UTC)
 
-Google account `branddadsocial1@gmail.com` is the account on Make Search Console connection **4908551**. URL-prefix property `https://branddad.social/` is now a verified owner. The verification file is public:
-
-`https://branddad.social/googled0fd0faaf3212149.html` returned HTTP 200 and 53 bytes. Leave that file in place.
+The authorized Make Search Console connection is **4908551**. Both production properties were verified at measurement time. Exact verification tokens, filenames, and account identifiers are intentionally omitted from repository documentation. Administrators should periodically review property owners and rotate any verification method that is no longer required.
 
 After verification, the property Overview loaded historical search data: 254 total web search clicks. That is existing Search Console data, not a new ranking claim. `https://directory.branddad.social/` was already a verified owner on the same account. No domain property was added. Scenario **1717130** was not opened.
 
@@ -1060,7 +1058,7 @@ Use the authenticated WordPress routes documented above for website data and gat
 
 `GET /wp-json/bds-editorial/v1/growth-dashboard?days=30`
 
-Authentication is the same per-site `bds-editorial` WordPress Application Password used by the other private editorial routes. `days` defaults to 30 and is capped at 365.
+Authentication requires a WordPress Application Password whose user has `manage_options`. The lower-privilege `bds-editorial` Contributor used by the other editorial routes receives HTTP 403. `days` defaults to 30 and is capped at 365.
 
 The response aggregates only measured local facts: published Make articles, editorial-memory feature records, unique stored subjects, stored subject categories and places, linked Directory profiles, claimed profiles, recorded notification deliveries, and verified account flags for affiliate membership, paid purchases, and configured trials. Customer checks are capped at 100 linked profiles per request; `limits.customer_checks_truncated` tells Make when the result is partial.
 

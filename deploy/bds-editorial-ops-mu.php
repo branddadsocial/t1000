@@ -46,6 +46,24 @@ function bds_eops_permission() {
 }
 
 /**
+ * Customer and revenue aggregates are restricted to administrators using an
+ * application password. The ordinary editorial service account cannot read
+ * this route even though it may create drafts.
+ *
+ * @return true|WP_Error
+ */
+function bds_eops_growth_permission() {
+	$allowed = bds_eops_permission();
+	if ( is_wp_error( $allowed ) ) {
+		return $allowed;
+	}
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return new WP_Error( 'bds_eops_forbidden', 'Administrator access required.', array( 'status' => 403 ) );
+	}
+	return true;
+}
+
+/**
  * Hidden read routes.
  */
 function bds_eops_routes() {
@@ -64,7 +82,7 @@ function bds_eops_routes() {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => $callback,
-				'permission_callback' => 'bds_eops_permission',
+				'permission_callback' => '/growth-dashboard' === $path ? 'bds_eops_growth_permission' : 'bds_eops_permission',
 				'show_in_index'       => false,
 				'args'                => array(
 					'place' => array(

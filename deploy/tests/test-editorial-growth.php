@@ -47,6 +47,8 @@ $host = bds_ei_url_host( 'https://www.ExampleBusiness.com/about' );
 bds_test( 'examplebusiness.com' === $host, 'canonical host removes www and normalizes case' );
 bds_test( bds_ei_hash( $host ) === bds_ei_hash( 'examplebusiness.com' ), 'stable subject id is deterministic' );
 bds_test( is_wp_error( bds_ei_subject_key( 'owner@example.com' ) ), 'email addresses cannot become subject identities' );
+bds_test( bds_ei_is_true( true ), 'literal JSON true satisfies the consent gate' );
+bds_test( ! bds_ei_is_true( 'true' ) && ! bds_ei_is_true( 'false' ) && ! bds_ei_is_true( 1 ), 'truthy strings and numbers cannot satisfy consent' );
 
-echo "Tests: 7; failures: {$failures}\n";
+echo "Tests: 9; failures: {$failures}\n";
 exit( $failures > 0 ? 1 : 0 );

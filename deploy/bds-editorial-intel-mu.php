@@ -107,6 +107,16 @@ function bds_ei_json( WP_REST_Request $request, $allowed ) {
 }
 
 /**
+ * JSON consent flags must be the boolean value true, never a truthy string.
+ *
+ * @param mixed $value Raw JSON value.
+ * @return bool
+ */
+function bds_ei_is_true( $value ) {
+	return true === $value;
+}
+
+/**
  * Website host or public handle. Email addresses are refused.
  *
  * @param mixed $raw Raw key.
@@ -543,7 +553,7 @@ function bds_ei_duplicates( $keyword ) {
 	$like = '%' . $wpdb->esc_like( $keyword ) . '%';
 	$ids  = $wpdb->get_col(
 		$wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','draft','private','pending') AND (post_title LIKE %s OR post_name LIKE %s) ORDER BY post_date DESC LIMIT 8",
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND (post_title LIKE %s OR post_name LIKE %s) ORDER BY post_date DESC LIMIT 8",
 			$like,
 			$like
 		)
@@ -815,7 +825,7 @@ function bds_ei_import( WP_REST_Request $request ) {
 		return $key;
 	}
 	$post = get_post( absint( $body['post_id'] ) );
-	if ( ! $post || 'post' !== $post->post_type || ! in_array( $post->post_status, array( 'publish', 'draft', 'private', 'pending' ), true ) ) {
+	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status || ! current_user_can( 'read_post', $post->ID ) ) {
 		return new WP_Error( 'bds_ei_invalid', 'That article was not found on this site.', array( 'status' => 422 ) );
 	}
 	$listing_id = absint( $body['listing_id'] );
@@ -907,7 +917,7 @@ function bds_ei_notify( WP_REST_Request $request ) {
 		$reason = 'reserved_website';
 	} elseif ( ! empty( $body['editors_choice'] ) ) {
 		$reason = 'editors_choice_needs_approval';
-	} elseif ( empty( $body['consent'] ) ) {
+	} elseif ( ! bds_ei_is_true( $body['consent'] ) ) {
 		$reason = 'no_consent';
 	} elseif ( $parent && '1' === (string) get_post_meta( $parent->ID, '_bds_ei_opt_out', true ) ) {
 		$reason = 'opted_out';
@@ -918,7 +928,7 @@ function bds_ei_notify( WP_REST_Request $request ) {
 		}
 	}
 	$ready = 'ready' === $reason;
-	if ( $ready && ! empty( $body['record_sent'] ) ) {
+	if ( $ready && bds_ei_is_true( $body['record_sent'] ) ) {
 		$parent = bds_ei_ensure_subject( $key );
 		if ( ! is_wp_error( $parent ) && $parent ) {
 			update_post_meta( $parent->ID, '_bds_ei_last_contact_gmt', gmdate( 'c' ) );
@@ -929,7 +939,7 @@ function bds_ei_notify( WP_REST_Request $request ) {
 		array(
 			'status'      => $ready ? 'ready' : 'held',
 			'send'        => false,
-			'reason'      => $ready ? ( ! empty( $body['record_sent'] ) ? 'recorded' : 'prepared_not_sent' ) : $reason,
+			'reason'      => $ready ? ( bds_ei_is_true( $body['record_sent'] ) ? 'recorded' : 'prepared_not_sent' ) : $reason,
 			'subject'     => $key,
 			'article_url' => $url,
 			'channel'     => 'dmchamp',
@@ -1225,7 +1235,7 @@ function bds_ei_article_schema() {
 	if ( is_string( $image ) && '' !== $image ) {
 		$data['image'] = array( $image );
 	}
-	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . '</script>' . "\n";
 }
 
 /**
