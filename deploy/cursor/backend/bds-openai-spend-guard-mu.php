@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrandDad OpenAI Spend Guard
  * Description: Fail-closed paid OpenAI halt, 429 quota vs rate-limit handling, cheaper task models, and an estimated budget gate.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: BrandDad Social
  *
  * Secure design (api + data + threat):
@@ -15,6 +15,7 @@
  * - HTTP: pre_http_request blocks api.openai.com (and api.openai.com-style hosts) while halted. Does not block ChatGPT.com, Codex, or FormWise.
  * - Spend: proposed $1/day and $30/month are a gate, not a purchase. No auto-recharge. Alerts 50/75/90/100 once per period. Estimated tokens never write the verified provider-cost ledger (openai is not a cataloged ledger provider).
  * - Make: blogging/photo scenarios stay halted. Abandoned lead webhooks are not restored. Non-AI monitoring is out of this plugin.
+ * - LLM prompts: static system text (human-writing). User topic stays in the user role, not concatenated into system. No secrets in prompts. Model output is draft text, not executed. max_tokens is capped; 9000 unused caps are cut. Image gen and per-event classify stay halted. Quota errors stop retries; rate-limit max 3.
  * - Spoofing: HMAC + 300s timestamp. Tampering: body hash. Disclosure: errors are codes, not key material. DoS: body 64k, gate is read-only.
  */
 
@@ -22,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_OPENAI_SPEND_GUARD_VERSION', '0.1.0' );
+define( 'BDS_OPENAI_SPEND_GUARD_VERSION', '0.1.1' );
 define( 'BDS_OPENAI_SPEND_OPTION', 'bds_openai_spend_guard_v1' );
 
 function bds_openai_paid_production_enabled() {
@@ -91,6 +92,46 @@ function bds_openai_task_profile( $task ) {
 	$task = sanitize_key( (string) $task );
 	$all  = bds_openai_task_profiles();
 	return $all[ $task ] ?? array( 'model' => 'gpt-4o-mini', 'max_tokens' => 400, 'cache' => true );
+}
+
+function bds_openai_human_writing_system() {
+	return "You write for BrandDad Social. Sound like a working small-business owner, not an agency or a model.\n\nRules:\n- Mix short and longer sentences. Do not write every sentence the same length.\n- Be specific. Name the actual step, screen, or place. No filler.\n- Never use: delve, leverage, landscape, tapestry, in today's fast-paced world, it's important to note, unlock, elevate, game-changer, nestled, vibrant, moreover, furthermore.\n- Do not invent statistics, quotes, case studies, or named people. If a fact is missing, say so in one clause and keep going.\n- Do not mention AI, prompts, tokens, or that you are a language model.\n- Do not fabricate a person's likeness, celebrity, or a real face in any image direction.\n- Do not output more than the requested shape. No preamble, no markdown fences unless asked.\n- Keep the human-writing standard already used on BrandDad posts: practical, local, and direct.";
+}
+
+function bds_openai_task_user_templates() {
+	return array(
+		'blog_outline'   => "Topic: {{topic}}\nSite: {{site}}\nWrite a 6-8 bullet outline. One line per bullet. No intro.",
+		'blog_draft'     => "Topic: {{topic}}\nOutline:\n{{outline}}\nWrite the article. About 700-900 words. H2s only. No title repeat at the top.",
+		'social_caption' => "Article title: {{title}}\nURL: {{url}}\nWrite one caption under 400 characters. No hashtag dump. No emoji spam.",
+		'photo_prompt'   => "Article title: {{title}}\nDescribe one editorial scene, 1200x675, storefront or workspace, no people faces, no logos, no text in the image.",
+		'research'       => "Topic: {{topic}}\nList 5 verified practical points a small business can do this week. If you are not sure of a fact, omit it.",
+	);
+}
+
+function bds_openai_retry_policy() {
+	return array(
+		'quota_action'                      => 'stop_no_retry',
+		'rate_limit_max_attempts'           => 3,
+		'rate_limit_retry_after_cap_seconds'=> 120,
+		'idempotency'                       => 'reuse_same_job_id',
+	);
+}
+
+function bds_openai_prompt_bundle( $task ) {
+	$task     = sanitize_key( (string) $task );
+	$profile  = bds_openai_task_profile( $task );
+	$templates = bds_openai_task_user_templates();
+	$halted   = ! empty( $profile['halt'] ) || '' === (string) ( $profile['model'] ?? '' );
+	return array(
+		'task'          => $task,
+		'model'         => $halted ? '' : (string) ( $profile['model'] ?? '' ),
+		'max_tokens'    => bds_openai_cap_max_tokens( $profile['max_tokens'] ?? 0, $task ),
+		'system'        => bds_openai_human_writing_system(),
+		'user_template' => (string) ( $templates[ $task ] ?? '' ),
+		'cache'         => ! empty( $profile['cache'] ),
+		'halt'          => $halted,
+		'retry'         => bds_openai_retry_policy(),
+	);
 }
 
 function bds_openai_cap_max_tokens( $requested, $task ) {
@@ -431,28 +472,43 @@ function bds_openai_make_gate( WP_REST_Request $request ) {
 	$data = json_decode( $body, true );
 	$data = is_array( $data ) ? $data : array();
 	$id   = preg_replace( '/[^0-9]/', '', (string) ( $data['scenario_id'] ?? '' ) );
+	$task   = sanitize_key( (string) ( $data['task'] ?? 'blog_draft' ) );
+	$bundle = bds_openai_prompt_bundle( $task );
 	if ( bds_openai_make_scenario_should_halt( $id ) || ! bds_openai_paid_may_run() ) {
 		$lane = sanitize_key( (string) ( $data['lane'] ?? 'make' ) );
 		bds_openai_preserve_work( $lane, wp_json_encode( array( 'scenario_id' => $id, 'note' => 'halted_before_paid_call' ) ) );
 		return rest_ensure_response(
 			array(
-				'may_run' => false,
-				'reason'  => 'paid_halt',
-				'model'   => '',
+				'may_run'    => false,
+				'reason'     => 'paid_halt',
+				'model'      => '',
+				'max_tokens' => 0,
+				'system'     => $bundle['system'],
+				'retry'      => $bundle['retry'],
 			)
 		);
 	}
-	$task    = sanitize_key( (string) ( $data['task'] ?? 'blog_draft' ) );
-	$profile = bds_openai_task_profile( $task );
-	if ( ! empty( $profile['halt'] ) || '' === (string) ( $profile['model'] ?? '' ) ) {
-		return rest_ensure_response( array( 'may_run' => false, 'reason' => 'task_halted', 'model' => '' ) );
+	if ( ! empty( $bundle['halt'] ) || '' === (string) $bundle['model'] ) {
+		return rest_ensure_response(
+			array(
+				'may_run'    => false,
+				'reason'     => 'task_halted',
+				'model'      => '',
+				'max_tokens' => 0,
+				'retry'      => $bundle['retry'],
+			)
+		);
 	}
 	return rest_ensure_response(
 		array(
-			'may_run'    => true,
-			'reason'     => 'ok',
-			'model'      => (string) $profile['model'],
-			'max_tokens' => bds_openai_cap_max_tokens( $data['max_tokens'] ?? 0, $task ),
+			'may_run'       => true,
+			'reason'        => 'ok',
+			'model'         => (string) $bundle['model'],
+			'max_tokens'    => bds_openai_cap_max_tokens( $data['max_tokens'] ?? $bundle['max_tokens'], $task ),
+			'system'        => $bundle['system'],
+			'user_template' => $bundle['user_template'],
+			'cache'         => ! empty( $bundle['cache'] ),
+			'retry'         => $bundle['retry'],
 		)
 	);
 }

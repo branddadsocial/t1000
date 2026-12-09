@@ -100,7 +100,7 @@ function oai_expect( $cond, $message ) {
 $halt_src  = file_get_contents( dirname( __DIR__ ) . '/deploy/cursor/bds-000-openai-halt-mu.php' );
 $guard_src = file_get_contents( dirname( __DIR__ ) . '/deploy/cursor/backend/bds-openai-spend-guard-mu.php' );
 
-oai_expect( '0.1.0' === BDS_OPENAI_SPEND_GUARD_VERSION, 'spend guard stamps 0.1.0' );
+oai_expect( '0.1.1' === BDS_OPENAI_SPEND_GUARD_VERSION, 'spend guard stamps 0.1.1' );
 oai_expect( false === BDS_OPENAI_PAID_PRODUCTION, 'paid production stays off' );
 oai_expect( false === BDS_OPENAI_MAKE_BLOG_ENABLED, 'Make blogging stays off' );
 oai_expect( false === bds_openai_paid_production_enabled(), 'production helper is false' );
@@ -192,6 +192,32 @@ oai_expect( false === bds_openai_admin_permission(), 'contribution is not public
 
 $cache = bds_openai_cache_key( 'research', 'Playa del Carmen Thursday markets' );
 oai_expect( 0 === strpos( $cache, 'bds_oai_c_' ) && 32 === strlen( substr( $cache, 10 ) ), 'research cache keys are hashed' );
+
+$sys = bds_openai_human_writing_system();
+oai_expect( false !== strpos( $sys, 'small-business owner' ), 'human-writing system keeps BrandDad voice' );
+oai_expect( false !== strpos( $sys, 'delve' ), 'human-writing system bans stock filler' );
+oai_expect( false === strpos( $sys, 'sk-' ) && false === strpos( $sys, 'Bearer ' ), 'system prompt has no secrets' );
+$draft = bds_openai_prompt_bundle( 'blog_draft' );
+oai_expect( 'gpt-4.1-mini' === $draft['model'] && 1200 === $draft['max_tokens'], 'blog_draft bundle uses mini and a 1200 cap' );
+oai_expect( false === $draft['halt'], 'blog_draft is not a halted task' );
+$img = bds_openai_prompt_bundle( 'image_gen' );
+oai_expect( true === $img['halt'] && '' === $img['model'] && 0 === $img['max_tokens'], 'image_gen bundle stays halted' );
+$retry = bds_openai_retry_policy();
+oai_expect( 'stop_no_retry' === $retry['quota_action'], 'quota errors do not retry' );
+oai_expect( 3 === $retry['rate_limit_max_attempts'] && 120 === $retry['rate_limit_retry_after_cap_seconds'], 'rate-limit retries stay bounded' );
+
+$pack_path = dirname( __DIR__ ) . '/deploy/cursor/make/bds-make-prompt-pack-v1.json';
+oai_expect( is_file( $pack_path ), 'Make prompt pack file exists' );
+$pack = json_decode( (string) file_get_contents( $pack_path ), true );
+oai_expect( is_array( $pack ) && false === $pack['paid_production'], 'Make pack keeps paid production off' );
+oai_expect( 1200 === (int) $pack['tasks']['blog_draft']['max_tokens'], 'Make pack cuts the 9000 blog cap to 1200' );
+oai_expect( true === $pack['tasks']['image_gen']['halt'], 'Make pack leaves image gen halted' );
+foreach ( (array) ( $pack['tasks'] ?? array() ) as $row ) {
+	oai_expect( (int) ( $row['max_tokens'] ?? 0 ) < 9000, 'no Make task keeps a 9000 output cap' );
+}
+oai_expect( (string) $pack['human_writing_system'] === $sys, 'JSON pack matches PHP human-writing system' );
+oai_expect( 'gpt-4o-mini' === $pack['tasks']['research']['model'], 'research uses gpt-4o-mini' );
+oai_expect( ! empty( $pack['scenarios']['5078294']['halt'] ), 'Social blog stays halted in the pack' );
 
 if ( $failed > 0 ) {
 	fwrite( STDERR, "openai spend guard tests failed: {$failed}\n" );
