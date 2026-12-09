@@ -52,7 +52,22 @@ $ids = array_column( $studios, 'id' );
 hub_expect( array( 'seo', 'social', 'linkedin', 'chatbot', 'video' ) === $ids, 'studio ids include chatbot and video' );
 foreach ( $studios as $card ) {
 	hub_expect( false !== strpos( $card['detail'], 'does not generate' ), $card['id'] . ' does not claim execution' );
+	hub_expect( false !== strpos( $card['detail'], 'inquiry only' ), $card['id'] . ' stays inquiry only' );
+	hub_expect( false !== strpos( $card['detail'], 'does not start checkout' ), $card['id'] . ' does not start checkout' );
 }
+$dash = bds_hub_dashboard_copy();
+hub_expect( 'Your BrandDad dashboard' === $dash['heading'], 'dashboard copy has a heading' );
+hub_expect( false !== strpos( json_encode( $dash ), 'does not start a charge' ), 'dashboard copy does not start a charge' );
+hub_expect( false !== strpos( json_encode( $dash ), 'inquiry only' ), 'dashboard copy keeps studios as inquiry' );
+$surf = file_get_contents( dirname( __DIR__ ) . '/deploy/cursor/bds-customer-surfaces-mu.php' );
+hub_expect( false !== strpos( $surf, 'Version: 0.2.11' ), 'surfaces MU stamps 0.2.11' );
+hub_expect( false === strpos( $surf, 'wp_get_referer' ), 'saved-listing redirects stay on this host' );
+hub_expect( false !== strpos( $surf, 'See membership plans' ), 'guest hub opens membership plans' );
+hub_expect( false !== strpos( $surf, 'select-your-plan' ), 'guest hub See membership plans goes to Select your plan' );
+hub_expect( false === strpos( $surf, '>See plans</a>' ), 'guest hub no longer says See plans' );
+hub_expect( false !== strpos( $surf, 'aria-disabled="true"' ), 'studio buttons stay disabled for assistive tech' );
+hub_expect( false !== strpos( $surf, ':focus-visible' ), 'hub links keep a visible focus ring' );
+hub_expect( false !== strpos( $surf, 'bds-hub-dashboard' ), 'directory dashboard prints the hub band' );
 
 $music = bds_hub_music_rows(
 	array(
@@ -83,15 +98,52 @@ hub_expect( false === $full['ok'] && 'limit' === $full['reason'], 'saved list st
 
 $dir_next = bds_hub_next_actions( 'directory' );
 hub_expect( 'Get featured' === $dir_next[2]['label'], 'directory hub sells featured' );
+hub_expect( 'Salir destacado' === $dir_next[2]['label_es'], 'directory hub featured Spanish is present' );
 hub_expect( '/featured-advertising/' === $dir_next[2]['path'], 'featured path is the buy page' );
 $soc_next = bds_hub_next_actions( 'social' );
-hub_expect( '/product/ai-social-growth/' === $soc_next[0]['path'], 'social hub leads with a live product' );
+hub_expect( 'Try it free for 7 days' === $soc_next[0]['label'], 'social hub uses the approved trial label' );
+hub_expect( '/product/ai-business-essentials/' === $soc_next[0]['path'], 'social hub leads with the Essentials trial' );
+hub_expect( '/product/ai-social-growth/' === $soc_next[1]['path'], 'Social Growth stays a live product' );
 hub_expect( false === strpos( json_encode( $soc_next ), '$' ), 'hub next actions do not invent a price' );
 
 $seo_dup = bds_seo_emit_decision( array( 'canonical' ), '/services/' );
 hub_expect( false === $seo_dup['emit'] && 'canonical_exists' === $seo_dup['reason'], 'existing canonical blocks a second tag' );
 $seo_city = bds_seo_emit_decision( array(), '/austin/texas/edge-rooftop/' );
 hub_expect( false === $seo_city['emit'] && 'city_page' === $seo_city['reason'], 'city URL does not get a new alternate' );
+
+$trial_off = bds_hub_trial_view( null );
+hub_expect( 'unavailable' === $trial_off['state'], 'missing trial state is unavailable' );
+hub_expect( false === strpos( $trial_off['line'], '25' ), 'missing trial does not invent credits' );
+$trial_ok = bds_hub_trial_view( array( 'status' => 'eligible' ) );
+hub_expect( 'eligible' === $trial_ok['state'] && true === $trial_ok['cta'], 'eligible trial keeps the start CTA' );
+hub_expect( false !== strpos( $trial_ok['line'], 'Directory membership is not included' ), 'trial copy does not grant Directory' );
+$trial_on = bds_hub_trial_view( array( 'status' => 'active', 'active' => true, 'days_remaining' => 6 ) );
+hub_expect( 'active' === $trial_on['state'] && false === $trial_on['cta'], 'active trial is not a second checkout CTA' );
+hub_expect( false !== strpos( $trial_on['line'], '6 days remaining' ), 'active trial shows remaining days from state' );
+$trial_paid = bds_hub_trial_view( array( 'status' => 'paid' ) );
+hub_expect( 'paid' === $trial_paid['state'], 'paid Essentials is distinct from trial' );
+
+$ops_blocked = bds_hub_ops_inspect_view( array() );
+hub_expect( 'owner_blocked' === $ops_blocked['state'], 'empty snapshot is owner-blocked' );
+hub_expect( false === strpos( json_encode( $ops_blocked ), 'sk_' ), 'ops inspect does not invent a secret' );
+hub_expect( false === strpos( json_encode( $ops_blocked ), 'pk_live' ), 'ops inspect does not print a publishable key' );
+$ops_flags = bds_hub_ops_inspect_view(
+	array(
+		'stripe_gateway' => true,
+		'followup_flag'  => true,
+	)
+);
+hub_expect( 'unsafe' === $ops_flags['state'], 'a mail flag without FormWise keys is unsafe' );
+$ops_keys = bds_hub_ops_inspect_view(
+	array(
+		'formwise_exec' => true,
+		'formwise_prov' => true,
+		'stripe_gateway' => true,
+	)
+);
+hub_expect( 'keys_present_flags_off' === $ops_keys['state'], 'keys without flags stay gated' );
+hub_expect( false === stripos( json_encode( $ops_keys ), 'FormWise' ), 'owner inspector keeps the white-label provider name private' );
+hub_expect( false !== strpos( json_encode( $ops_keys ), 'AI execution key' ), 'owner inspector uses provider-neutral AI wording' );
 
 if ( $failed > 0 ) {
 	fwrite( STDERR, "{$failed} failed\n" );

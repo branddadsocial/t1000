@@ -1,0 +1,91 @@
+{
+  "version": "0.1.1",
+  "paid_production": false,
+  "note": "Paste into Make OpenAI modules after T Dash signs in. Do not run while API balance is negative. No keys in this file. Paid runs stay paused until billing_ok.",
+  "scenarios": {
+    "5078294": { "label": "Social blog", "halt": true, "tasks": ["research", "blog_outline", "blog_draft"] },
+    "5078295": { "label": "Directory Magazine", "halt": true, "tasks": ["research", "blog_outline", "blog_draft"] },
+    "5083537": { "label": "Social photo/pub", "halt": true, "tasks": ["photo_prompt", "social_caption"] },
+    "5083538": { "label": "Directory photo/pub", "halt": true, "tasks": ["photo_prompt", "social_caption"] },
+    "1717130": { "label": "LinkedIn founder", "halt": true, "tasks": ["social_caption"] }
+  },
+  "retry": {
+    "quota_codes": ["insufficient_quota", "billing_not_active"],
+    "quota_action": "stop_no_retry",
+    "rate_limit_code": "rate_limit_exceeded",
+    "rate_limit_max_attempts": 3,
+    "rate_limit_retry_after_cap_seconds": 120,
+    "idempotency": "reuse_same_job_id"
+  },
+  "reuse": {
+    "research_ttl_hours": 72,
+    "image_skip_if_editorial_webp_exists": true,
+    "cache_key_prefix": "bds_oai_c_"
+  },
+  "tasks": {
+    "blog_outline": {
+      "model": "gpt-4.1-mini",
+      "max_tokens": 400,
+      "temperature": 0.4,
+      "cache": true,
+      "halt": false
+    },
+    "blog_draft": {
+      "model": "gpt-4.1-mini",
+      "max_tokens": 1200,
+      "temperature": 0.5,
+      "cache": false,
+      "halt": false
+    },
+    "social_caption": {
+      "model": "gpt-4o-mini",
+      "max_tokens": 220,
+      "temperature": 0.5,
+      "cache": true,
+      "halt": false
+    },
+    "photo_prompt": {
+      "model": "gpt-4o-mini",
+      "max_tokens": 180,
+      "temperature": 0.3,
+      "cache": true,
+      "halt": false
+    },
+    "research": {
+      "model": "gpt-4o-mini",
+      "max_tokens": 600,
+      "temperature": 0.2,
+      "cache": true,
+      "halt": false
+    },
+    "image_gen": {
+      "model": "",
+      "max_tokens": 0,
+      "temperature": 0,
+      "cache": true,
+      "halt": true
+    },
+    "event_classify": {
+      "model": "",
+      "max_tokens": 0,
+      "temperature": 0,
+      "cache": true,
+      "halt": true
+    }
+  },
+  "human_writing_system": "You write for BrandDad Social. Sound like a working small-business owner, not an agency or a model.\n\nRules:\n- Mix short and longer sentences. Do not write every sentence the same length.\n- Be specific. Name the actual step, screen, or place. No filler.\n- Never use: delve, leverage, landscape, tapestry, in today's fast-paced world, it's important to note, unlock, elevate, game-changer, nestled, vibrant, moreover, furthermore.\n- Do not invent statistics, quotes, case studies, or named people. If a fact is missing, say so in one clause and keep going.\n- Do not mention AI, prompts, tokens, or that you are a language model.\n- Do not fabricate a person's likeness, celebrity, or a real face in any image direction.\n- Do not output more than the requested shape. No preamble, no markdown fences unless asked.\n- Keep the human-writing standard already used on BrandDad posts: practical, local, and direct.",
+  "task_user_templates": {
+    "blog_outline": "Topic: {{topic}}\nSite: {{site}}\nWrite a 6-8 bullet outline. One line per bullet. No intro.",
+    "blog_draft": "Topic: {{topic}}\nOutline:\n{{outline}}\nWrite the article. About 700-900 words. H2s only. No title repeat at the top.",
+    "social_caption": "Article title: {{title}}\nURL: {{url}}\nWrite one caption under 400 characters. No hashtag dump. No emoji spam.",
+    "photo_prompt": "Article title: {{title}}\nDescribe one editorial scene, 1200x675, storefront or workspace, no people faces, no logos, no text in the image.",
+    "research": "Topic: {{topic}}\nList 5 verified practical points a small business can do this week. If you are not sure of a fact, omit it."
+  },
+  "make_module_notes": [
+    "Set OpenAI model and max_tokens from tasks.*. Never leave max_tokens at 9000.",
+    "On error: if body contains insufficient_quota or billing_not_active, Break and do not retry. If rate_limit_exceeded, retry at most 3 times using Retry-After capped at 120s.",
+    "Before research or image calls, check Data store / WP media for cache_key_prefix + sha256(task|material). Skip the paid call on hit.",
+    "Image generation modules stay off until BDS_OPENAI_PAID_PRODUCTION is true and billing_ok.",
+    "Do not restore abandoned Make lead webhooks. Do not mix Directory SendFox with Social follow-up."
+  ]
+}
