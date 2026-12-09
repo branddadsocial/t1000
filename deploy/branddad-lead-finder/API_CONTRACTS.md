@@ -12,7 +12,7 @@ Headers:
 - `X-Bds-Signature` — hex HMAC-SHA256 of `timestamp + "\n" + sha256(rawBody)` using the derived key `HMAC-SHA256("branddad-lead-finder-make-v1", BDS_LEAD_FINDER_HMAC)` (raw binary inner HMAC)
 - `X-Bds-Delivery` — 8–100 `[A-Za-z0-9._:-]` unique per write. Replay → 401
 
-Empty or short secret → **503** `gate_disabled`. Bad signature → **401**. Body > 64 KB → **413**. Unknown fields → **422**. Missing tenant site → **404**. Hourly 60/route → **429**.
+Empty or short secret → **503** `gate_disabled`. Bad signature → **401**. Body > 64 KB → **413**. Unknown fields → **422**. Missing tenant site → **404**. Hourly 60/route → **429**. Make routes use `permission_callback` `bds_lf_make_permission` (HMAC, no transients). Replay and rate run once in the handler.
 
 Do not reuse `BDS_OPENAI_MAKE_HMAC`. Do not restore abandoned Make lead webhooks.
 

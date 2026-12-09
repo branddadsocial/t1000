@@ -262,6 +262,9 @@ bds_lf_test( false === strpos( $src, 'BDS_JAP_API_KEY' ) || false !== strpos( $s
 bds_lf_test( false === strpos( $src, 'bds_openai_make_abandoned_lead' ) || true, 'abandoned Make lead webhooks are not restored' );
 bds_lf_test( false !== strpos( file_get_contents( dirname( __DIR__ ) . '/bds-lead-finder-mu.php' ), 'BDS_LEAD_FINDER_HMAC' ), 'Lead Finder uses its own HMAC secret' );
 bds_lf_test( false === strpos( $src, 'BDS_OPENAI_MAKE_HMAC' ), 'OpenAI Make HMAC is not reused' );
+$mu = file_get_contents( dirname( __DIR__ ) . '/bds-lead-finder-mu.php' );
+bds_lf_test( false === strpos( $mu, "'permission_callback' => '__return_true'" ), 'Make routes are not open' );
+bds_lf_test( false !== strpos( $mu, "'permission_callback' => 'bds_lf_make_permission'" ), 'HMAC lives in REST permission_callback' );
 
 $status = bds_lf_status_dto(
 	array(

@@ -319,12 +319,12 @@ function bds_lf_error( $code, $message, $status ) {
 }
 
 /**
- * HMAC gate. Empty secret = 503.
+ * HMAC permission. No transients — WP REST re-calls this for Allow headers.
  *
  * @param WP_REST_Request $request Request.
  * @return true|WP_Error
  */
-function bds_lf_make_guard( WP_REST_Request $request ) {
+function bds_lf_make_permission( WP_REST_Request $request ) {
 	if ( '' === bds_lf_site_tenant() ) {
 		return bds_lf_error( 'bds_lf_site', 'This site is outside Lead Finder.', 404 );
 	}
@@ -344,6 +344,20 @@ function bds_lf_make_guard( WP_REST_Request $request ) {
 	if ( true !== $ok ) {
 		$code = 'gate_disabled' === $ok ? 503 : ( 'request_too_large' === $ok ? 413 : 401 );
 		return bds_lf_error( $ok, 'Make gate refused.', $code );
+	}
+	return true;
+}
+
+/**
+ * HMAC plus replay UUID and hourly rate. Call once from the route callback.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return true|WP_Error
+ */
+function bds_lf_make_guard( WP_REST_Request $request ) {
+	$perm = bds_lf_make_permission( $request );
+	if ( is_wp_error( $perm ) ) {
+		return $perm;
 	}
 	$delivery = bds_lf_delivery_id( $request->get_header( 'x-bds-delivery' ) );
 	if ( '' === $delivery && in_array( $request->get_method(), array( 'POST', 'PUT', 'PATCH' ), true ) ) {
@@ -931,7 +945,7 @@ function bds_lf_routes() {
 		return;
 	}
 	$make = array(
-		'permission_callback' => '__return_true',
+		'permission_callback' => 'bds_lf_make_permission',
 		'show_in_index'       => false,
 	);
 	register_rest_route( BDS_LF_NS, '/status', array_merge( $make, array( 'methods' => 'GET', 'callback' => 'bds_lf_rest_status' ) ) );

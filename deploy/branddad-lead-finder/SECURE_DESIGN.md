@@ -5,7 +5,7 @@ Recorded before implementation. Surfaces: auth, API, ingestion, data, threat mod
 ## Authentication and authorization
 
 - **Who:** Make/ChatGPT is a service principal. Staff are WordPress administrators. Leads are not users.
-- **AuthN:** HMAC-SHA256 with `BDS_LEAD_FINDER_HMAC` length >= 32. Derived key `HMAC(context, secret)` then `HMAC(timestamp + "\n" + sha256(body), derived)`. Empty or short secret **disables** the gate (HTTP 503). It does not open it. Constant-time compare. 300s timestamp window. Write routes require `X-Bds-Delivery` replay UUID.
+- **AuthN:** HMAC-SHA256 with `BDS_LEAD_FINDER_HMAC` length >= 32. Derived key `HMAC(context, secret)` then `HMAC(timestamp + "\n" + sha256(body), derived)`. Empty or short secret **disables** the gate (HTTP 503). It does not open it. Constant-time compare. 300s timestamp window. Write routes require `X-Bds-Delivery` replay UUID. HMAC is `permission_callback` (`bds_lf_make_permission`) with no transients so WP REST Allow-header re-checks cannot burn replay. Replay UUID and hourly rate run once in the callback (`bds_lf_make_guard`).
 - **Rejected primitives:** JWT, shared OpenAI Make HMAC (`BDS_OPENAI_MAKE_HMAC`), application-password reuse for this namespace, tenant id from the body.
 - **AuthZ:** tenant is `bds_lf_tenant_from_host(home_url)`. Object reads/writes add `AND tenant = %s`. Other-tenant and missing rows both 404. Admin dashboard/CSV/stop require `manage_options`. Feature flags are release controls, not authorization.
 - **Refuse-list:** no homegrown hashing of passwords, no `alg: none`, no internal-network skip. HMAC is the accepted service primitive (same family as PR 6 Make gate and Video Studio), dedicated secret, fail-closed.
