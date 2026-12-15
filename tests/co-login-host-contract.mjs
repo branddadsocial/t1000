@@ -77,7 +77,7 @@ function rewriteHtml(html) {
 }
 
 const checks = [
-  ['version is pinned', /BDS_CO_LOGIN_HOST_VER', '0\.1\.0'/],
+  ['version is pinned', /BDS_CO_LOGIN_HOST_VER', '0\.1\.1'/],
   ['branddad.co allowlist', /'branddad\.co',\s*'www\.branddad\.co'/],
   ['Social is detected so it can no-op', /'branddad\.social',\s*'www\.branddad\.social'/],
   ['Directory is detected so it can no-op', /'directory\.branddad\.social',\s*'www\.directory\.branddad\.social'/],
@@ -99,6 +99,10 @@ const checks = [
   ['does not restore WhatsApp green', !/#25d366|#128c7e/i.test(source)],
   ['login_url is filtered', /add_filter\( 'login_url', 'bds_co_login_filter_login_url'/],
   ['register_url is filtered', /add_filter\( 'register_url', 'bds_co_login_filter_login_url'/],
+  ['lostpassword_url is forced onto .co wp-login', /add_filter\( 'lostpassword_url', 'bds_co_login_filter_lostpassword_url'/],
+  ['wp_redirect is pinned on .co login screens', /add_filter\( 'wp_redirect', 'bds_co_login_filter_redirect'/],
+  ['login_init runs the HTML buffer', /add_action\( 'login_init', 'bds_co_login_buffer_start'/],
+  ['login_footer prints the click capture', /add_action\( 'login_footer', 'bds_co_login_print_js'/],
   ['Woo my-account permalink is filtered', /woocommerce_get_myaccount_page_permalink/],
   ['output buffer rewrites href and action', /href\|action/],
   ['deploy note is branddad.co only', /Deploy: branddad\.co wp-content\/mu-plugins\/bds-co-login-host-mu\.php only/],
@@ -115,6 +119,10 @@ const pairs = [
   ['https://branddad.social/wp-login.php', 'https://branddad.co/wp-login.php'],
   ['https://branddad.social/wp-login.php?action=register', 'https://branddad.co/wp-login.php?action=register'],
   ['https://branddad.social/wp-login.php?action=register&redirect_to=https://branddad.social/', 'https://branddad.co/wp-login.php?action=register'],
+  ['https://directory.branddad.social/wp-login.php?action=lostpassword', 'https://branddad.co/wp-login.php?action=lostpassword'],
+  ['https://branddad.social/wp-login.php?action=lostpassword', 'https://branddad.co/wp-login.php?action=lostpassword'],
+  ['https://branddad.social/wp-login.php?action=rp', 'https://branddad.co/wp-login.php?action=rp'],
+  ['https://branddad.social/wp-login.php?action=resetpass', 'https://branddad.co/wp-login.php?action=resetpass'],
   ['https://branddad.social/my-account/lost-password/', 'https://branddad.co/my-account/lost-password/'],
   ['https://directory.branddad.social/add-listing/', 'https://directory.branddad.social/add-listing/'],
   ['https://branddad.social/services/', 'https://branddad.social/services/'],
@@ -148,6 +156,7 @@ const html = `<header>
   <a class="account" href="https://branddad.social/my-account/">My Account</a>
   <a class="register" href="https://branddad.social/account-hub/">Register</a>
   <a class="wp" href="https://branddad.social/wp-login.php">wp-login</a>
+  <a class="lost" href="https://directory.branddad.social/wp-login.php?action=lostpassword">Lost your password?</a>
   <a class="dir" href="https://directory.branddad.social/">Directory</a>
   <a class="social" href="https://branddad.social/services/">branddad.social</a>
   <p>Join Directory or <a class="signin" href="https://directory.branddad.social/sign-in/">sign in</a></p>
@@ -156,6 +165,7 @@ const out = rewriteHtml(html);
 if (!out.includes('href="https://directory.branddad.social/sign-in/"') &&
     (out.match(/href="https:\/\/branddad\.co\/my-account\/"/g) || []).length >= 3 &&
     out.includes('href="https://branddad.co/wp-login.php"') &&
+    out.includes('href="https://branddad.co/wp-login.php?action=lostpassword"') &&
     out.includes('href="https://directory.branddad.social/"') &&
     out.includes('href="https://branddad.social/services/"')) {
   console.log('PASS: HTML rewrite keeps family cards and retargets login family');

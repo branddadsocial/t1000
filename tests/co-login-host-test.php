@@ -71,8 +71,8 @@ require_once $file;
 
 $source = file_get_contents( $file );
 
-co_login_expect( false !== strpos( $source, 'Version: 0.1.0' ), 'stamps 0.1.0' );
-co_login_expect( '0.1.0' === BDS_CO_LOGIN_HOST_VER, 'version constant matches' );
+co_login_expect( false !== strpos( $source, 'Version: 0.1.1' ), 'stamps 0.1.1' );
+co_login_expect( '0.1.1' === BDS_CO_LOGIN_HOST_VER, 'version constant matches' );
 co_login_expect( false !== strpos( $source, 'branddad.co' ), 'branddad.co host allowlist is present' );
 co_login_expect( false !== strpos( $source, 'look-lock 0.1.49' ), 'documents that look-lock stays locked' );
 co_login_expect( false !== strpos( $source, 'catalog 0.4.0' ), 'documents that catalog stays locked' );
@@ -110,6 +110,7 @@ co_login_expect( 'https://branddad.co/my-account/' === bds_co_login_rewrite_url(
 co_login_expect( 'https://branddad.co/my-account/' === bds_co_login_rewrite_url( 'https://directory.branddad.social/register/' ), 'Directory register becomes .co my-account' );
 co_login_expect( 'https://branddad.co/wp-login.php' === bds_co_login_rewrite_url( 'https://branddad.social/wp-login.php' ), 'Social wp-login stays wp-login on .co' );
 co_login_expect( 'https://branddad.co/wp-login.php?action=register' === bds_co_login_rewrite_url( 'https://branddad.social/wp-login.php?action=register&redirect_to=https://branddad.social/' ), 'register action is kept and foreign redirect_to is dropped' );
+co_login_expect( 'https://branddad.co/wp-login.php?action=lostpassword' === bds_co_login_rewrite_url( 'https://directory.branddad.social/wp-login.php?action=lostpassword' ), 'Directory wp-login lostpassword stays lostpassword on .co' );
 co_login_expect( 'https://branddad.co/my-account/lost-password/' === bds_co_login_rewrite_url( 'https://branddad.social/my-account/lost-password/' ), 'lost-password suffix is kept on .co' );
 
 $keep_dir   = 'https://directory.branddad.social/add-listing/';
@@ -124,6 +125,7 @@ co_login_expect( $keep_local === bds_co_login_rewrite_url( $keep_local ), 'alrea
 $html = '<header><a class="login" href="https://directory.branddad.social/sign-in/">Log in</a>'
 	. '<a class="account" href="https://branddad.social/my-account/">My Account</a>'
 	. '<a class="register" href="https://branddad.social/account-hub/">Register</a>'
+	. '<a class="lost" href="https://directory.branddad.social/wp-login.php?action=lostpassword">Lost your password?</a>'
 	. '<a class="dir" href="https://directory.branddad.social/">Directory</a>'
 	. '<a class="social" href="https://branddad.social/services/">branddad.social</a>'
 	. '<p>Join Directory or <a class="signin" href="https://directory.branddad.social/sign-in/">sign in</a></p>'
@@ -131,6 +133,9 @@ $html = '<header><a class="login" href="https://directory.branddad.social/sign-i
 $out = bds_co_login_rewrite_html( $html );
 co_login_expect( false !== strpos( $out, 'href="https://branddad.co/my-account/"' ), 'HTML login hrefs land on branddad.co' );
 co_login_expect( 4 === substr_count( $out, 'href="https://branddad.co/my-account/"' ), 'Log in, My Account, Register, and sign in all stay on .co' );
+co_login_expect( false !== strpos( $out, 'href="https://branddad.co/wp-login.php?action=lostpassword"' ), 'Lost password stays on branddad.co wp-login' );
+$form = '<form action="https://directory.branddad.social/wp-login.php?action=lostpassword" method="post"></form>';
+co_login_expect( false !== strpos( bds_co_login_rewrite_html( $form ), 'action="https://branddad.co/wp-login.php?action=lostpassword"' ), 'lostpassword form action stays on branddad.co' );
 co_login_expect( false !== strpos( $out, 'href="https://directory.branddad.social/"' ), 'Directory family card stays on Directory' );
 co_login_expect( false !== strpos( $out, 'href="https://branddad.social/services/"' ), 'Social services card stays on Social' );
 co_login_expect( false === strpos( $out, 'href="https://directory.branddad.social/sign-in/"' ), 'Directory sign-in is gone from .co chrome' );
@@ -143,5 +148,36 @@ co_login_expect( 'https://branddad.social/my-account/' === bds_co_login_filter_m
 $_SERVER['HTTP_HOST'] = 'branddad.co';
 co_login_expect( 'https://branddad.co/wp-login.php' === bds_co_login_filter_login_url( 'https://branddad.social/wp-login.php' ), 'login_url on .co keeps wp-login on branddad.co' );
 co_login_expect( 'https://branddad.co/my-account/' === bds_co_login_filter_myaccount( 'https://directory.branddad.social/my-account/' ), 'Woo my-account on .co is forced onto branddad.co' );
+
+$_SERVER['HTTP_HOST'] = 'branddad.co';
+co_login_expect( 'https://branddad.co/wp-login.php?action=lostpassword' === bds_co_login_filter_lostpassword_url( 'https://directory.branddad.social/wp-login.php?action=lostpassword' ), 'lostpassword_url on .co is forced onto branddad.co wp-login' );
+co_login_expect( 'https://branddad.co/wp-login.php?action=lostpassword' === bds_co_login_filter_lostpassword_url( 'https://branddad.social/my-account/lost-password/' ), 'lostpassword_url does not follow Social my-account' );
+
+$_SERVER['HTTP_HOST']     = 'branddad.co';
+$_SERVER['PHP_SELF']      = '/wp-login.php';
+$_SERVER['REQUEST_URI']   = '/wp-login.php?action=lostpassword';
+$_GET['action']           = 'lostpassword';
+co_login_expect( true === bds_co_login_is_wp_login_request(), 'wp-login request is detected' );
+co_login_expect( 'lostpassword' === bds_co_login_request_action(), 'lostpassword action is detected' );
+co_login_expect( 'https://branddad.co/wp-login.php?action=lostpassword' === bds_co_login_filter_redirect( 'https://directory.branddad.social/sign-in/' ), 'wp-login lostpassword 302 to Directory is pinned on .co' );
+co_login_expect( 'https://branddad.co/wp-login.php?action=lostpassword' === bds_co_login_filter_redirect( 'https://directory.branddad.social/' ), 'wp-login lostpassword 302 to Directory home is pinned on .co' );
+co_login_expect( 'https://branddad.co/wp-login.php?action=lostpassword' === bds_co_login_filter_redirect( 'https://branddad.social/wp-login.php?action=lostpassword' ), 'wp-login lostpassword 302 to Social is pinned on .co' );
+co_login_expect( 'https://branddad.co/wp-login.php?checkemail=confirm' === bds_co_login_filter_lostpassword_redirect( 'https://directory.branddad.social/' ), 'lostpassword success redirect stays on .co' );
+
+$_SERVER['HTTP_HOST']   = 'branddad.co';
+$_SERVER['PHP_SELF']    = '/index.php';
+$_SERVER['REQUEST_URI'] = '/';
+unset( $_GET['action'] );
+co_login_expect( 'https://directory.branddad.social/' === bds_co_login_filter_redirect( 'https://directory.branddad.social/' ), 'homepage Directory cards are not pinned' );
+
+$_SERVER['HTTP_HOST']     = 'directory.branddad.social';
+$_SERVER['PHP_SELF']      = '/wp-login.php';
+$_SERVER['REQUEST_URI']   = '/wp-login.php?action=lostpassword';
+$_GET['action']           = 'lostpassword';
+co_login_expect( 'https://directory.branddad.social/wp-login.php?action=lostpassword' === bds_co_login_filter_lostpassword_url( 'https://directory.branddad.social/wp-login.php?action=lostpassword' ), 'Directory lostpassword stays on Directory' );
+co_login_expect( 'https://branddad.social/wp-login.php?action=lostpassword' === bds_co_login_filter_redirect( 'https://branddad.social/wp-login.php?action=lostpassword' ), 'Directory wp-login is not retargeted onto branddad.co' );
+
+$_SERVER['HTTP_HOST'] = 'branddad.social';
+co_login_expect( 'https://branddad.social/wp-login.php?action=lostpassword' === bds_co_login_filter_lostpassword_url( 'https://branddad.social/wp-login.php?action=lostpassword' ), 'Social lostpassword stays on Social' );
 
 echo "co-login-host ok\n";

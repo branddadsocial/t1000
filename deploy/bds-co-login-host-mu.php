@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: BrandDad.co Login Host
- * Description: Keep login, register, account, and log-in controls on branddad.co. Does not retarget Social or Directory logins onto branddad.co. Does not replace look-lock, catalog, launch, featured, menu chrome, revenue, or jap.
- * Version: 0.1.0
+ * Description: Keep login, register, lost password, reset password, and account on branddad.co. Does not retarget Social or Directory logins onto branddad.co. Does not replace look-lock, catalog, launch, featured, menu chrome, revenue, or jap.
+ * Version: 0.1.1
  * Author: BrandDad Social
  *
  * Deploy: branddad.co wp-content/mu-plugins/bds-co-login-host-mu.php only.
@@ -14,7 +14,8 @@
  *   Destinations are hardcoded https://branddad.co (or the current .co host). Foreign login
  *   paths map to /my-account/ or /wp-login.php. Non-auth Directory/Social hrefs are left alone.
  * - Output: login_url / register_url / lostpassword_url / logout_url / Woo my-account permalink
- *   plus href/action rewrite and a same-origin click capture. No Stripe. No third-party keys.
+ *   plus href/action rewrite, login_init buffer, and wp_redirect pin so wp-login lostpassword
+ *   cannot 302 to Directory or Social. No Stripe. No third-party keys.
  * - Secrets: none. Does not invent HMAC, panel, or assistant keys.
  * - Must not overwrite look-lock 0.1.49 / catalog 0.4.0 / launch 0.5.26 / featured 0.2.54 /
  *   menu chrome 1.0.21 / revenue 0.2.60 / jap 0.3.2-hard.
@@ -28,7 +29,7 @@ if ( defined( 'BDS_CO_LOGIN_HOST_VER' ) ) {
 	return;
 }
 
-define( 'BDS_CO_LOGIN_HOST_VER', '0.1.0' );
+define( 'BDS_CO_LOGIN_HOST_VER', '0.1.1' );
 define( 'BDS_CO_LOGIN_HOST_HTML_MAX', 8000000 );
 
 /**
@@ -290,12 +291,135 @@ function bds_co_login_filter_myaccount( $url ) {
 }
 
 /**
+ * @param string $action
+ * @return string
+ */
+function bds_co_login_own_wp_login( $action = '' ) {
+	$url = bds_co_login_origin() . '/wp-login.php';
+	$action = strtolower( preg_replace( '/[^a-z0-9_-]/', '', (string) $action ) );
+	if ( in_array( $action, array( 'lostpassword', 'rp', 'resetpass', 'register', 'confirmaction' ), true ) ) {
+		$url .= '?action=' . rawurlencode( $action );
+	}
+	return $url;
+}
+
+/**
+ * @return bool
+ */
+function bds_co_login_is_wp_login_request() {
+	$script = isset( $_SERVER['PHP_SELF'] ) ? strtolower( (string) $_SERVER['PHP_SELF'] ) : '';
+	$script = preg_replace( '/[\r\n\x00\t].*/', '', $script );
+	if ( is_string( $script ) && false !== strpos( $script, 'wp-login.php' ) ) {
+		return true;
+	}
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? strtolower( (string) $_SERVER['REQUEST_URI'] ) : '';
+	$uri = preg_replace( '/[\r\n\x00\t].*/', '', $uri );
+	$path = is_string( $uri ) ? wp_parse_url( $uri, PHP_URL_PATH ) : '';
+	$path = is_string( $path ) ? $path : (string) $uri;
+	return false !== strpos( $path, 'wp-login.php' );
+}
+
+/**
+ * Allowlisted wp-login action. Request bytes are stripped to [a-z0-9_-] and never printed.
+ *
+ * @return string
+ */
+function bds_co_login_request_action() {
+	$raw = '';
+	if ( isset( $_GET['action'] ) && is_string( $_GET['action'] ) ) {
+		$raw = $_GET['action'];
+	}
+	$action = strtolower( preg_replace( '/[^a-z0-9_-]/', '', $raw ) );
+	if ( in_array( $action, array( 'lostpassword', 'rp', 'resetpass', 'register', 'confirmaction', 'logout' ), true ) ) {
+		return $action;
+	}
+	return 'login';
+}
+
+/**
+ * @return bool
+ */
+function bds_co_login_is_login_screen_request() {
+	if ( bds_co_login_is_wp_login_request() ) {
+		return true;
+	}
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '';
+	$uri = preg_replace( '/[\r\n\x00\t].*/', '', $uri );
+	$path = wp_parse_url( is_string( $uri ) ? $uri : '', PHP_URL_PATH );
+	$path = rtrim( strtolower( is_string( $path ) ? $path : '' ), '/' );
+	return in_array( $path, array( '/my-account', '/my-account/lost-password' ), true );
+}
+
+/**
+ * Force lost-password links on branddad.co onto this host's wp-login, not Directory or Social.
+ *
+ * @param string $url
+ * @return string
+ */
+function bds_co_login_filter_lostpassword_url( $url ) {
+	if ( ! bds_co_login_is_co() ) {
+		return $url;
+	}
+	return bds_co_login_own_wp_login( 'lostpassword' );
+}
+
+/**
+ * After a lost-password request, stay on branddad.co wp-login.
+ *
+ * @param string $redirect
+ * @return string
+ */
+function bds_co_login_filter_lostpassword_redirect( $redirect ) {
+	if ( ! bds_co_login_is_co() ) {
+		return $redirect;
+	}
+	return bds_co_login_origin() . '/wp-login.php?checkemail=confirm';
+}
+
+/**
+ * Pin wp-login / lost-password 302s that would leave branddad.co for Directory or Social.
+ *
+ * @param string $location
+ * @return string
+ */
+function bds_co_login_filter_redirect( $location ) {
+	if ( ! bds_co_login_is_co() || ! is_string( $location ) || '' === $location ) {
+		return $location;
+	}
+	$host = strtolower( (string) wp_parse_url( $location, PHP_URL_HOST ) );
+	if ( ! in_array( $host, bds_co_login_foreign_hosts(), true ) ) {
+		return $location;
+	}
+	$dest_path = (string) wp_parse_url( $location, PHP_URL_PATH );
+	if ( ! bds_co_login_is_login_screen_request() && ! bds_co_login_is_auth_path( $dest_path ) ) {
+		return $location;
+	}
+	return bds_co_login_own_wp_login( bds_co_login_request_action() );
+}
+
+/**
+ * @return void
+ */
+function bds_co_login_guard_redirects() {
+	if ( ! bds_co_login_is_co() ) {
+		return;
+	}
+	add_filter( 'wp_redirect', 'bds_co_login_filter_redirect', 99 );
+	add_filter( 'lostpassword_redirect', 'bds_co_login_filter_lostpassword_redirect', 99 );
+}
+
+/**
  * @return void
  */
 function bds_co_login_buffer_start() {
-	if ( ! bds_co_login_is_co() || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+	static $started = false;
+	if ( $started || ! bds_co_login_is_co() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
+	if ( is_admin() && ! bds_co_login_is_wp_login_request() ) {
+		return;
+	}
+	$started = true;
 	ob_start( 'bds_co_login_rewrite_html' );
 }
 
@@ -305,7 +429,7 @@ function bds_co_login_buffer_start() {
  * @return void
  */
 function bds_co_login_print_js() {
-	if ( ! bds_co_login_is_co() || is_admin() ) {
+	if ( ! bds_co_login_is_co() || ( is_admin() && ! bds_co_login_is_wp_login_request() ) ) {
 		return;
 	}
 	$origin = bds_co_login_origin();
@@ -374,13 +498,18 @@ function bds_co_login_print_js() {
 }
 
 if ( function_exists( 'add_action' ) && function_exists( 'add_filter' ) ) {
+	add_action( 'init', 'bds_co_login_guard_redirects', 0 );
+	add_action( 'login_init', 'bds_co_login_guard_redirects', 0 );
+	add_action( 'login_init', 'bds_co_login_buffer_start', 20 );
 	add_action( 'template_redirect', 'bds_co_login_buffer_start', 20 );
 	add_action( 'wp_footer', 'bds_co_login_print_js', 99 );
+	add_action( 'login_footer', 'bds_co_login_print_js', 99 );
 	add_filter( 'login_url', 'bds_co_login_filter_login_url', 99 );
 	add_filter( 'register_url', 'bds_co_login_filter_login_url', 99 );
-	add_filter( 'lostpassword_url', 'bds_co_login_filter_login_url', 99 );
+	add_filter( 'lostpassword_url', 'bds_co_login_filter_lostpassword_url', 99 );
 	add_filter( 'logout_url', 'bds_co_login_filter_login_url', 99 );
 	add_filter( 'site_url', 'bds_co_login_filter_site_url', 99, 2 );
+	add_filter( 'network_site_url', 'bds_co_login_filter_site_url', 99, 2 );
 	add_filter( 'woocommerce_get_myaccount_page_permalink', 'bds_co_login_filter_myaccount', 99 );
 	add_filter( 'woocommerce_login_redirect', 'bds_co_login_filter_myaccount', 99 );
 	add_filter( 'woocommerce_registration_redirect', 'bds_co_login_filter_myaccount', 99 );
