@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory form contrast fixture</title>
+<style id="simulated-bug">
+  /* Recreates the live failure: inherited dark ink on dark Directorist/Listee chrome. */
+  html, body { margin: 0; background: #0b1724; color: #10243a; font: 16px/1.45 system-ui, sans-serif; }
+  .directorist-authentication, .directorist-add-listing-form, .directorist-user-dashboard {
+    max-width: 720px; margin: 24px auto; padding: 24px; background: #10243a; color: #10243a;
+  }
+  button, .directorist-btn, a.facebook, .wp-switch-editor, #insert-media-button, .mce-listbox button {
+    background: #10243a; color: #10243a; border: 1px solid #0b1724; min-height: 44px; padding: 8px 14px;
+  }
+  label, p, h1, h2 { color: #10243a; }
+  input, textarea, select { background: #0b1724; color: #10243a; border: 1px solid #10243a; min-height: 44px; width: 100%; }
+  a { color: #10243a; }
+</style>
+<style id="bds-dir-form-contrast">REPLACE_ME</style>
+</head>
+<body>
+<main>
+  <section class="directorist-authentication" aria-label="Add listing registration">
+    <h1>Registration</h1>
+    <p>Create your Directory account – BrandDad Directory</p>
+    <a class="directorist-btn directorist-btn-dark facebook" href="#facebook">Continue With Facebook</a>
+    <form>
+      <div class="directorist-form-group">
+        <label for="user">Username</label>
+        <input id="user" name="user" placeholder="Your public username">
+      </div>
+      <div class="directorist-form-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com">
+      </div>
+      <p>Forgot your password? Enter the email address associated with your account.</p>
+      <p>WhatsApp is required outside the U.S. because BrandDad is a WhatsApp directory.</p>
+      <p>Already have an account? <a href="#login">Log in Here</a></p>
+      <button type="submit" class="directorist-authentication__form__btn directorist-btn">Create account</button>
+    </form>
+  </section>
+
+  <section class="directorist-add-listing-form" aria-label="Listing editor">
+    <h2>Listing description</h2>
+    <div class="wp-editor-wrap tmce-active">
+      <div class="wp-editor-tools">
+        <div class="wp-media-buttons">
+          <button type="button" id="insert-media-button" class="button insert-media add_media">Add Media</button>
+        </div>
+        <div class="wp-editor-tabs">
+          <button type="button" class="wp-switch-editor switch-tmce" aria-pressed="true">Visual</button>
+          <button type="button" class="wp-switch-editor switch-html">Code</button>
+        </div>
+      </div>
+      <div class="mce-toolbar mce-container">
+        <div class="mce-widget mce-btn mce-listbox">
+          <button type="button" aria-label="Paragraph"><span class="mce-txt">Paragraph</span></button>
+        </div>
+      </div>
+      <textarea class="wp-editor-area" rows="6" placeholder="Describe the business with real facts only."></textarea>
+    </div>
+    <button type="submit" class="directorist-btn directorist-btn-primary listing_submit_btn">Save listing</button>
+  </section>
+
+  <section class="directorist-user-dashboard" aria-label="Account form">
+    <h2>Account</h2>
+    <label for="wa">WhatsApp number</label>
+    <input id="wa" placeholder="+1 555 123 4567">
+    <button type="submit" class="directorist-btn">Update account</button>
+  </section>
+</main>
+</body>
+</html>
