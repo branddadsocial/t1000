@@ -1,4 +1,10 @@
 (function () {
+  if (document.body && document.body.classList.contains('bds-v5--ht')) {
+    document.querySelectorAll('#htSiteNav, nav.ht-site-nav').forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+  }
+
   var header = document.querySelector('.bds-v5-header');
   var burger = document.querySelector('[data-bds-burger]');
   if (header && burger) {

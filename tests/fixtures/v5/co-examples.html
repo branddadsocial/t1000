@@ -65,6 +65,12 @@
   --shadow-card: 0 12px 34px rgba(10, 37, 64, 0.08);
 }
 
+/* Leftover HostTech theme nav (live Rosenburg). Overlay header is the only nav. */
+.bds-v5--ht #htSiteNav,
+nav.ht-site-nav {
+  display: none !important;
+}
+
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
@@ -839,6 +845,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <p>© 2026 BrandDad</p>
 </footer>
 <script>(function () {
+  if (document.body && document.body.classList.contains('bds-v5--ht')) {
+    document.querySelectorAll('#htSiteNav, nav.ht-site-nav').forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+  }
+
   var header = document.querySelector('.bds-v5-header');
   var burger = document.querySelector('[data-bds-burger]');
   if (header && burger) {

@@ -31,9 +31,9 @@ function ok( name, pass, detail = '' ) {
   checks.push( { name, pass: Boolean( pass ), detail } );
 }
 
-ok( 'lib version pinned', /BDS_V5_STOREFRONT_LIB', '0\.1\.3'/.test( lib ) );
-ok( 'co mu version pinned', /BDS_V5_CO_STOREFRONT_VER', '0\.1\.3'/.test( coMu ) );
-ok( 'ht mu version pinned', /BDS_V5_HT_STOREFRONT_VER', '0\.1\.3'/.test( htMu ) );
+ok( 'lib version pinned', /BDS_V5_STOREFRONT_LIB', '0\.1\.4'/.test( lib ) );
+ok( 'co mu version pinned', /BDS_V5_CO_STOREFRONT_VER', '0\.1\.4'/.test( coMu ) );
+ok( 'ht mu version pinned', /BDS_V5_HT_STOREFRONT_VER', '0\.1\.4'/.test( htMu ) );
 ok( 'CRLF strip on host', lib.includes( '[\\r\\n\\x00\\t]' ) );
 ok( 'Social host listed as no-op', lib.includes( "'branddad.social'" ) && lib.includes( 'bds_v5_is_social_or_directory' ) );
 ok( 'Directory host listed as no-op', lib.includes( "'directory.branddad.social'" ) );
@@ -66,6 +66,8 @@ ok( 'HostTech live monthly', htHtml.includes( '$9.99' ) && htHtml.includes( '$14
 ok( 'HostTech yearly is V5 owner-stated', htHtml.includes( '<td>$99</td>' ) && htHtml.includes( '<td>$149</td>' ) && htHtml.includes( '<td>$199</td>' ) && htHtml.includes( '<td>$299</td>' ) && htHtml.includes( 'owner-stated' ) );
 ok( 'HostTech yearly is display not a live Woo SKU claim', htHtml.includes( 'not listed on the live product pages' ) && ! htHtml.includes( 'Pending catalog' ) );
 ok( 'Co hosting from monthly or yearly', coHtml.includes( '$9.99/month or $99/year' ) );
+ok( 'HostTech leftover theme nav CSS hide', css.includes( '.bds-v5--ht #htSiteNav' ) && css.includes( 'nav.ht-site-nav' ) && /nav\.ht-site-nav\s*\{[^}]*display:\s*none/.test( css ) );
+ok( 'family.js removes leftover HostTech theme nav', html.includes( '#htSiteNav, nav.ht-site-nav' ) && html.includes( 'removeChild' ) );
 ok( 'HostTech hides Co panel', htHtml.includes( 'Need-a-website and Social/Directory promo panels stay hidden' ) && ! htHtml.includes( 'Get a Website' ) );
 ok( 'Co footer has no Social promo CTA', ! coHtml.includes( 'https://branddad.social' ) && ! coHtml.includes( 'https://directory.branddad.social' ) && ! coHtml.includes( 'https://hosttech.net' ) );
 ok( 'no fake domain results', html.includes( "We couldn't check availability right now" ) );

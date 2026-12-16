@@ -1,6 +1,6 @@
 # BrandDad V5 handoff
 
-Updated: 15 Dec 2026 (America/Cancun). HostTech prices 0.1.3. No secrets. Overlay does not charge.
+Updated: 15 Dec 2026 (America/Cancun). Overlay 0.1.4 leftover HostTech theme nav hide. Prices unchanged from 0.1.3. No secrets. Overlay does not charge.
 
 ## Branch / commit
 
@@ -110,7 +110,8 @@ Delete the three PHP files and the `deploy/v5-storefronts/` folder from `wp-cont
 | Item | State |
 |---|---|
 | Overlay 0.1.2 | Already on live HostTech `/` and `/shopping/` (BrandDadSocial1). Yearly still **Pending catalog**. |
-| Overlay 0.1.3 (this commit) | Git until BrandDadSocial1 re-drops. Shows monthly live Woo **and** V5 owner-stated yearly `$99/$149/$199/$299`. Overlay does not charge. |
+| Overlay 0.1.3 | Monthly live Woo + V5 owner-stated yearly. Overlay does not charge. |
+| Overlay 0.1.4 (this commit) | Same prices as 0.1.3. Hides leftover HostTech theme nav (`#htSiteNav` / `nav.ht-site-nav`) so git matches the live FM CSS/JS hide. This VM does not File Manager. |
 | Woo product pages | Starter $9.99, Growth $14.99, Business $19.99, Pro $29.99 **/ mo only**. No yearly dollar on those pages. |
 | Social homepage | Live, unchanged. |
 | Directory Experience | Live, unchanged. |
