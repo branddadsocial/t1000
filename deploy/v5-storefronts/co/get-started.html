@@ -1,0 +1,74 @@
+<header class="bds-v5-page-hero">
+  <h1>Let's find the right website for you.</h1>
+  <p>Short steps. You can go back. No account required to preview options. This form does not charge a card and does not ask a no-website customer whether they need hosting.</p>
+  <p data-wizard-status class="bds-v5-note">Step 1 of 5</p>
+</header>
+<form class="bds-v5-form" data-bds-wizard method="post" action="/get-started/">
+  <section data-step="1" class="bds-v5-card">
+    <h2>What are you looking for?</h2>
+    <div class="bds-v5-choice">
+      <label><input type="radio" name="need" value="business" data-required> A website for my business</label>
+      <label><input type="radio" name="need" value="online-business" data-required> A new online business</label>
+      <label><input type="radio" name="need" value="improve" data-required> Improve my current website</label>
+      <label><input type="radio" name="need" value="custom" data-required> Something custom</label>
+    </div>
+    <p class="bds-v5-error" data-wizard-error hidden>Choose one option to continue.</p>
+    <button type="button" class="bds-v5-btn" data-next>Continue</button>
+  </section>
+  <section data-step="2" class="bds-v5-card" hidden>
+    <h2>A few details</h2>
+    <label>Business or idea name <input name="name" type="text" autocomplete="organization"></label>
+    <label>Category <input name="category" type="text"></label>
+    <label>Existing website URL (only if you already have one) <input name="url" type="url" placeholder="https://"></label>
+    <p>If you do not have a website, skip the URL. We will not ask a separate hosting question.</p>
+    <p class="bds-v5-error" data-wizard-error hidden></p>
+    <div class="bds-v5-actions">
+      <button type="button" class="bds-v5-btn bds-v5-btn--ghost" data-back>Back</button>
+      <button type="button" class="bds-v5-btn" data-next>Continue</button>
+    </div>
+  </section>
+  <section data-step="3" class="bds-v5-card" hidden>
+    <h2>Pages, style, and technology</h2>
+    <label>Who is this for? <input name="audience" type="text"></label>
+    <label>Services or location <input name="offer" type="text"></label>
+    <label>How many standard pages do you need? <input name="pages" type="number" min="1" max="4" value="4"> <span>Managed basic includes up to 4. More is a paid upgrade or custom quote.</span></label>
+    <label>Colors or style notes <input name="style" type="text"></label>
+    <label>Language <select name="language"><option>English</option><option>Spanish (Mexico)</option></select></label>
+    <label>Technology
+      <select name="tech">
+        <option value="recommend" selected>Recommend the best option</option>
+        <option value="wordpress">WordPress</option>
+        <option value="html">Lightweight HTML or Bootstrap</option>
+      </select>
+    </label>
+    <label>Domain <select name="domain"><option value="need">I need a domain</option><option value="have">I already own a domain</option></select></label>
+    <div class="bds-v5-actions">
+      <button type="button" class="bds-v5-btn bds-v5-btn--ghost" data-back>Back</button>
+      <button type="button" class="bds-v5-btn" data-next>See recommendation</button>
+    </div>
+  </section>
+  <section data-step="4" class="bds-v5-card" hidden>
+    <h2>Recommended option</h2>
+    <p>Primary: hosted basic website with qualifying HostTech hosting, $0 design fee when that SKU is approved. Hosting from $9.99/month or $99/year. Domain extra. Overlay does not charge.</p>
+    <p>Alternative: paid standalone design if you keep other hosting, or a custom quote for stores and larger sites.</p>
+    <p class="bds-v5-note">These are recommendations, not a charge. Annual vs monthly term, due today, and page limits will be confirmed from the catalog before any payment.</p>
+    <div class="bds-v5-actions">
+      <button type="button" class="bds-v5-btn bds-v5-btn--ghost" data-back>Back</button>
+      <button type="button" class="bds-v5-btn" data-next>Review terms</button>
+    </div>
+  </section>
+  <section data-step="5" class="bds-v5-card" hidden>
+    <h2>Request, not payment</h2>
+    <label>Email <input name="email" type="email" autocomplete="email" data-required-input></label>
+    <label class="bds-v5-choice"><input type="checkbox" name="terms" value="1" data-required> I understand this submits a brief and does not place a paid order.</label>
+    <p class="bds-v5-error" data-wizard-error hidden>Add an email and accept the request terms.</p>
+    <div class="bds-v5-actions">
+      <button type="button" class="bds-v5-btn bds-v5-btn--ghost" data-back>Back</button>
+      <button type="submit" class="bds-v5-btn">Send my website request</button>
+    </div>
+  </section>
+  <section data-wizard-done class="bds-v5-success" hidden>
+    <h2>Request received</h2>
+    <p>Your website brief is saved on this device for this staging preview. Live quote routing waits on the sales-lead API. No payment was taken. No domain was registered.</p>
+  </section>
+</form>
