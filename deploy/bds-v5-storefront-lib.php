@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'BDS_V5_STOREFRONT_LIB' ) ) {
-	define( 'BDS_V5_STOREFRONT_LIB', '0.1.0' );
+	define( 'BDS_V5_STOREFRONT_LIB', '0.1.1' );
 }
 
 function bds_v5_host() {
@@ -90,7 +90,7 @@ function bds_v5_read( $rel ) {
 	if ( '' === $rel || false !== strpos( $rel, '..' ) || 0 === strpos( $rel, '/' ) ) {
 		return '';
 	}
-	if ( ! preg_match( '/^[a-z0-9][a-z0-9._\/-]*\.(html|css|js)$/', $rel ) ) {
+	if ( ! preg_match( '/^[a-z0-9][a-z0-9._\/-]*\.(html|css|js|svg)$/', $rel ) ) {
 		return '';
 	}
 	$path = $root . '/' . $rel;
@@ -241,6 +241,11 @@ function bds_v5_ht_footer() {
 		. '</footer>';
 }
 
+function bds_v5_logo_html( $is_co ) {
+	$svg = $is_co ? bds_v5_read( 'logos/co-lockup.svg' ) : bds_v5_read( 'logos/hosttech-logo.svg' );
+	return '<a class="bds-v5-logo" href="/">' . $svg . '</a>';
+}
+
 function bds_v5_document( $brand, $route, $body ) {
 	$is_co   = 'co' === $brand;
 	$title   = isset( $route['title'] ) ? $route['title'] : ( $is_co ? 'BrandDad.co' : 'HostTech' );
@@ -249,9 +254,8 @@ function bds_v5_document( $brand, $route, $body ) {
 	$js      = bds_v5_read( 'family.js' );
 	$robots  = bds_v5_noindex() ? 'noindex,nofollow' : 'index,follow,max-image-preview:large';
 	$canon   = $is_co ? 'https://branddad.co' : 'https://hosttech.net';
-	$logo    = $is_co
-		? '<a class="bds-v5-logo" href="/"><span>BrandDad<em>.co</em></span></a>'
-		: '<a class="bds-v5-logo" href="/"><span>Host<em>Tech</em></span></a>';
+	$theme   = $is_co ? '#001C44' : '#1E6BFF';
+	$logo    = bds_v5_logo_html( $is_co );
 	$nav     = $is_co ? bds_v5_co_nav() : bds_v5_ht_nav();
 	$footer  = $is_co ? bds_v5_co_footer() : bds_v5_ht_footer();
 	$banner  = bds_v5_read( 'partials/banner.html' );
@@ -272,7 +276,7 @@ function bds_v5_document( $brand, $route, $body ) {
 		. '<meta name="description" content="' . bds_v5_esc( $desc ) . '">'
 		. '<meta name="robots" content="' . bds_v5_esc( $robots ) . '">'
 		. '<link rel="canonical" href="' . bds_v5_esc( $canon ) . '">'
-		. '<meta name="theme-color" content="#0668d8">'
+		. '<meta name="theme-color" content="' . $theme . '">'
 		. '<style id="bds-v5-family">' . $css . '</style>'
 		. '</head><body class="bds-v5 bds-v5--' . ( $is_co ? 'co' : 'ht' ) . '">'
 		. '<a class="bds-v5-skip" href="#main">Skip to content</a>'

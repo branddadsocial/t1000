@@ -14,6 +14,8 @@ function read(rel) {
 const css = read( 'family.css' );
 const js = read( 'family.js' );
 const banner = read( 'partials/banner.html' );
+const coLogo = read( 'logos/co-lockup.svg' );
+const htLogo = read( 'logos/hosttech-logo.svg' );
 
 const coNav = `<nav class="bds-v5-nav" aria-label="Primary">
 <details><summary>Websites</summary><div class="bds-v5-menu">
@@ -106,9 +108,8 @@ export const pages = [
 
 export function wrap(page) {
   const isCo = page.brand === 'co';
-  const logo = isCo
-    ? '<a class="bds-v5-logo" href="/"><span>BrandDad<em>.co</em></span></a>'
-    : '<a class="bds-v5-logo" href="/"><span>Host<em>Tech</em></span></a>';
+  const logo = '<a class="bds-v5-logo" href="/">' + ( isCo ? coLogo : htLogo ) + '</a>';
+  const theme = isCo ? '#001C44' : '#1E6BFF';
   let body = read( page.file );
   if ( page.h1 ) {
     body = body.replace( '>Start this website<', '>' + page.h1 + '<' );
@@ -118,7 +119,7 @@ export function wrap(page) {
 <title>${page.title}</title>
 <meta name="description" content="${page.desc}">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0668d8">
+<meta name="theme-color" content="${theme}">
 <style id="bds-v5-family">${css}</style>
 </head><body class="bds-v5 bds-v5--${isCo ? 'co' : 'ht'}">
 <a class="bds-v5-skip" href="#main">Skip to content</a>

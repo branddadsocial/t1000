@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HostTech.net V5 Storefront (staging)
  * Description: Full HostTech V5 pages. Staging/noindex. Hard no-op on Social and Directory.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: BrandDad
  *
  * Drop beside other mu-plugins. Do not overwrite look-lock, catalog, launch,
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BDS_V5_HT_STOREFRONT_VER', '0.1.0' );
+define( 'BDS_V5_HT_STOREFRONT_VER', '0.1.1' );
 
 require_once __DIR__ . '/bds-v5-storefront-lib.php';
 

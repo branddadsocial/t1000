@@ -3,39 +3,66 @@
 <title>Review your hosting order</title>
 <meta name="description" content="Staging cart.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0668d8">
-<style id="bds-v5-family">/* BrandDad family tokens. Extracted from live Social/Directory source — do not invent palettes.
+<meta name="theme-color" content="#1E6BFF">
+<style id="bds-v5-family">/* BrandDad V5 Co/HostTech family.
  *
- * Primary reference: Directory Experience + Hub (look-lock 0.1.46 git / live 0.1.49,
- * customer-surfaces Hub CSS, nav-fix, form-contrast).
- * Secondary: Social launch-pages layout (hero, cards, FAQ, process) from
- * deploy/bds-ai-launch-pages-mu.php. Live Social launch still uses #0878ed in git 0.5.3;
- * family primary is Directory/Hub #0668d8 so Co/HostTech match the locked white/blue
- * Experience and the common Hub. Do not restyle live Social/Directory.
+ * Shared quality (not identity): Arial, 44–48px controls, 18px cards,
+ * 72px sticky header, Hub chrome, spacing. Copied Hub CSS stays Directory
+ * #0668d8 because Hub is the common account UI.
+ *
+ * Storefront identity is per-logo, not a Directory/Social clone:
+ *   Co        B-mark #1D8DFE / #001C44  (live branddad.co lockup)
+ *   HostTech  mark #1E6BFF→#3B9EFF, word #0A2540  (live hosttech-logo.svg)
+ *
+ * White on Co #1D8DFE is 3.34:1 — too low for solid buttons, so Co
+ * fills use #001C44 (16.8:1). HostTech #1E6BFF is 4.56:1 and can fill.
+ * Do not restyle live Social/Directory. Do not use #0878ed as a primary.
  */
 :root {
   --ink: #0b172a;
   --ink-dir: #10243a;
   --muted: #526070;
   --muted-2: #52677d;
-  --blue: #0668d8;
-  --blue-press: #005ebd;
   --line: #dbe5ef;
   --line-2: #e2e8f0;
   --line-3: #d7e3f4;
   --soft: #f4f8fc;
   --soft-2: #e8eef5;
   --icon-bg: #e8f1fc;
-  --hero: #071a33;
-  --hero-kicker: #9ed0ff;
-  --hero-body: #e6eef7;
   --white: #fff;
   --danger: #8a1f11;
-  --focus: #0668d8;
+  --hero-body: #e6eef7;
   --radius-btn: 10px;
   --radius-card: 18px;
   --radius-hero: 28px;
   --shadow-card: 0 12px 34px rgba(8, 35, 65, 0.08);
+}
+
+.bds-v5--co {
+  --accent: #1D8DFE;
+  --accent-deep: #001C44;
+  --btn: #001C44;
+  --link: #001C44;
+  --hero: #001C44;
+  --hero-kicker: #1D8DFE;
+  --focus: #1D8DFE;
+  --icon-bg: #e8f3ff;
+  --accent-glow: rgba(29, 141, 254, 0.16);
+  --shadow-card: 0 12px 34px rgba(0, 28, 68, 0.08);
+}
+
+.bds-v5--ht {
+  --accent: #1E6BFF;
+  --accent-2: #3B9EFF;
+  --accent-deep: #0A2540;
+  --btn: #1E6BFF;
+  --link: #1E6BFF;
+  --hero: #0A2540;
+  --hero-kicker: #3B9EFF;
+  --focus: #1E6BFF;
+  --icon-bg: #eaf1ff;
+  --accent-glow: rgba(30, 107, 255, 0.16);
+  --shadow-card: 0 12px 34px rgba(10, 37, 64, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -47,7 +74,7 @@ html, body {
   font-family: Arial, Helvetica, sans-serif;
 }
 img { max-width: 100%; height: auto; }
-a { color: var(--blue-press); }
+a { color: var(--link); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -90,19 +117,35 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-bottom: 1px solid var(--line-2);
   box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
 }
+.bds-v5-header:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--accent);
+}
+.bds-v5--ht .bds-v5-header:before {
+  background: linear-gradient(90deg, #1E6BFF, #3B9EFF);
+}
 .bds-v5-logo {
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--accent-deep);
   font-weight: 800;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
+.bds-v5-logo svg {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+.bds-v5--ht .bds-v5-logo svg { height: 32px; }
 .bds-v5-logo img { width: 40px; height: 40px; object-fit: contain; }
-.bds-v5-logo span { font-size: 18px; }
-.bds-v5-logo em { font-style: normal; color: var(--blue); }
 
 .bds-v5-nav {
   display: flex;
@@ -125,7 +168,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .bds-v5-nav details { position: relative; }
 .bds-v5-nav details summary::-webkit-details-marker { display: none; }
-.bds-v5-nav details[open] summary { color: var(--blue); }
+.bds-v5-nav details[open] summary { color: var(--accent); }
 .bds-v5-menu {
   position: absolute;
   top: 100%;
@@ -170,9 +213,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   justify-content: center;
   min-height: 48px;
   padding: 0 20px;
-  border: 2px solid var(--blue);
+  border: 2px solid var(--btn);
   border-radius: var(--radius-btn);
-  background: var(--blue);
+  background: var(--btn);
   color: var(--white) !important;
   font-weight: 800;
   text-decoration: none;
@@ -183,8 +226,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .bds-v5-btn:hover, .bds-v5-btn:focus { filter: brightness(0.93); }
 .bds-v5-btn--ghost {
   background: var(--white);
-  color: var(--ink) !important;
-  border-color: var(--blue);
+  color: var(--accent-deep) !important;
+  border-color: var(--accent);
 }
 .bds-v5-btn--light {
   background: var(--white);
@@ -205,6 +248,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: var(--radius-hero);
   background: var(--hero);
   color: var(--white);
+}
+.bds-v5--co .bds-v5-hero,
+.bds-v5--co .bds-v5-final {
+  background:
+    radial-gradient(900px 240px at 0% 0%, rgba(29, 141, 254, 0.22), transparent 55%),
+    var(--hero);
+}
+.bds-v5--ht .bds-v5-hero,
+.bds-v5--ht .bds-v5-final {
+  background:
+    radial-gradient(1200px 280px at 90% -20%, rgba(59, 158, 255, 0.28), transparent 60%),
+    var(--hero);
 }
 .bds-v5-kicker {
   margin: 0;
@@ -281,7 +336,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .bds-v5-card p, .bds-v5-card li { color: var(--muted); line-height: 1.55; }
 .bds-v5-card ul { padding-left: 20px; }
 .bds-v5-card .bds-v5-btn, .bds-v5-card .bds-v5-text { margin-top: auto; }
-.bds-v5-card--feature { border: 2px solid var(--blue); box-shadow: 0 18px 42px rgba(6, 104, 216, 0.14); }
+.bds-v5-card--feature { border: 2px solid var(--accent); box-shadow: 0 18px 42px var(--accent-glow); }
 .bds-v5-card--support { background: var(--soft); box-shadow: none; }
 .bds-v5-price { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 12px; }
 .bds-v5-price strong { font-size: 38px; color: var(--ink); }
@@ -314,7 +369,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 700;
   text-align: center;
 }
-.bds-v5-text { display: inline-block; margin-top: 12px; color: var(--blue-press); font-weight: 800; }
+.bds-v5-text { display: inline-block; margin-top: 12px; color: var(--link); font-weight: 800; }
 
 .bds-v5-steps {
   display: grid;
@@ -332,7 +387,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: block;
   margin-bottom: 14px;
   content: counter(steps);
-  color: var(--blue);
+  color: var(--accent);
   font-size: 34px;
   font-weight: 900;
 }
@@ -347,7 +402,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .bds-v5-chip {
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--accent);
   border-radius: 99px;
   background: var(--white);
   color: var(--ink-dir);
@@ -355,7 +410,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   cursor: pointer;
 }
 .bds-v5-chip[aria-pressed="true"], .bds-v5-chip.is-on {
-  background: var(--blue);
+  background: var(--btn);
+  border-color: var(--btn);
   color: var(--white);
 }
 
@@ -363,7 +419,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   min-height: 160px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: linear-gradient(180deg, #e8f1fc 0%, #fff 100%);
+  background: linear-gradient(180deg, var(--icon-bg) 0%, #fff 100%);
   margin-bottom: 12px;
   position: relative;
   overflow: hidden;
@@ -417,11 +473,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--white);
   font-weight: 700;
 }
-.bds-v5-choice input { accent-color: var(--blue); width: 18px; height: 18px; }
+.bds-v5-choice input { accent-color: var(--accent); width: 18px; height: 18px; }
 .bds-v5-error { color: var(--danger); font-weight: 700; }
 .bds-v5-success { padding: 16px; border-radius: 12px; background: var(--soft); font-weight: 700; }
 
-/* Common Hub — copied from deploy/cursor/bds-customer-surfaces-mu.php Hub CSS */
+/* Common Hub — copied from deploy/cursor/bds-customer-surfaces-mu.php Hub CSS.
+   Hub stays Directory #0668d8 on both brands; storefront chrome does not. */
 .bds-hub { max-width: 980px; margin: 24px auto; padding: 8px 16px; color: #0b172a; }
 .bds-hub h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
 .bds-hub section { margin: 28px 0; padding: 20px; border: 1px solid #dbe5ef; border-radius: 16px; background: #fff; }
@@ -451,7 +508,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: var(--muted);
 }
 .bds-v5-footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; }
-.bds-v5-footer a { color: var(--blue-press); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.bds-v5-footer a { color: var(--link); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .bds-v5-footer p { max-width: 720px; line-height: 1.5; }
 
 .bds-v5-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
@@ -495,7 +552,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <p class="bds-v5-banner">Staging preview. Not a live store. Pages are noindex until the owner approves launch.</p>
 
 <header class="bds-v5-header">
-<a class="bds-v5-logo" href="/"><span>Host<em>Tech</em></span></a>
+<a class="bds-v5-logo" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" role="img" aria-label="HostTech">
+  <title>HostTech</title>
+  <defs>
+    <linearGradient id="bds-v5-ht-mark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6BFF"/>
+      <stop offset="100%" stop-color="#3B9EFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="3" width="34" height="34" rx="9" fill="url(#bds-v5-ht-mark-grad)"/>
+  <text x="17" y="26" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.04em" fill="#ffffff">H</text>
+  <text x="44" y="28" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21.6" letter-spacing="-0.02em" fill="#0A2540">HostTech</text>
+</svg>
+</a>
 <button type="button" class="bds-v5-burger" data-bds-burger aria-expanded="false" aria-label="Menu">Menu</button>
 <nav class="bds-v5-nav" aria-label="Primary">
 <details><summary>Hosting</summary><div class="bds-v5-menu">

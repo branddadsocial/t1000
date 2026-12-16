@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" role="img" aria-label="HostTech">
+  <title>HostTech</title>
+  <defs>
+    <linearGradient id="bds-v5-ht-mark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6BFF"/>
+      <stop offset="100%" stop-color="#3B9EFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="3" width="34" height="34" rx="9" fill="url(#bds-v5-ht-mark-grad)"/>
+  <text x="17" y="26" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.04em" fill="#ffffff">H</text>
+  <text x="44" y="28" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21.6" letter-spacing="-0.02em" fill="#0A2540">HostTech</text>
+</svg>

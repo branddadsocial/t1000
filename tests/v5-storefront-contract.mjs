@@ -31,9 +31,9 @@ function ok( name, pass, detail = '' ) {
   checks.push( { name, pass: Boolean( pass ), detail } );
 }
 
-ok( 'lib version pinned', /BDS_V5_STOREFRONT_LIB', '0\.1\.0'/.test( lib ) );
-ok( 'co mu version pinned', /BDS_V5_CO_STOREFRONT_VER', '0\.1\.0'/.test( coMu ) );
-ok( 'ht mu version pinned', /BDS_V5_HT_STOREFRONT_VER', '0\.1\.0'/.test( htMu ) );
+ok( 'lib version pinned', /BDS_V5_STOREFRONT_LIB', '0\.1\.1'/.test( lib ) );
+ok( 'co mu version pinned', /BDS_V5_CO_STOREFRONT_VER', '0\.1\.1'/.test( coMu ) );
+ok( 'ht mu version pinned', /BDS_V5_HT_STOREFRONT_VER', '0\.1\.1'/.test( htMu ) );
 ok( 'CRLF strip on host', lib.includes( '[\\r\\n\\x00\\t]' ) );
 ok( 'Social host listed as no-op', lib.includes( "'branddad.social'" ) && lib.includes( 'bds_v5_is_social_or_directory' ) );
 ok( 'Directory host listed as no-op', lib.includes( "'directory.branddad.social'" ) );
@@ -44,9 +44,14 @@ ok( 'noindex default', lib.includes( "header( 'X-Robots-Tag: noindex, nofollow'"
 ok( 'skips wp-login', lib.includes( 'wp-login.php' ) );
 ok( 'skips admin/ajax/cron/rest', lib.includes( 'is_admin' ) && lib.includes( 'REST_REQUEST' ) );
 ok( 'path traversal blocked', lib.includes( "strpos( $rel, '..' )" ) && lib.includes( 'realpath' ) );
-ok( 'primary is Directory/Hub #0668d8', css.includes( '--blue: #0668d8' ) && css.includes( 'background: #0668d8' ) );
-ok( 'does not use launch #0878ed as family primary', ! /--blue:\s*#0878ed/.test( css ) && ! html.includes( 'background:#0878ed' ) );
-ok( 'Hub CSS copied', css.includes( '.bds-hub' ) && css.includes( 'min-height: 44px' ) && html.includes( 'id="bds-hub-dashboard"' ) );
+ok( 'svg lockups allowed from logos/', lib.includes( '.(html|css|js|svg)' ) && lib.includes( 'logos/co-lockup.svg' ) );
+ok( 'Co accent from live B-mark', css.includes( '--accent: #1D8DFE' ) && css.includes( '--hero: #001C44' ) && css.includes( '--btn: #001C44' ) );
+ok( 'HostTech accent from live SVG', css.includes( '--accent: #1E6BFF' ) && css.includes( '--hero: #0A2540' ) && css.includes( '#3B9EFF' ) );
+ok( 'storefront chrome is not Directory #0668d8', ! css.includes( '--blue: #0668d8' ) && ! css.includes( '--hero: #071a33' ) );
+ok( 'does not use launch #0878ed as a primary', ! /--[a-z-]+:\s*#0878ed/.test( css ) && ! html.includes( 'background:#0878ed' ) );
+ok( 'Co theme-color is logo navy', coHtml.includes( 'theme-color" content="#001C44"' ) && coHtml.includes( 'aria-label="BrandDad.co"' ) );
+ok( 'HostTech theme-color is mark blue', htHtml.includes( 'theme-color" content="#1E6BFF"' ) && htHtml.includes( 'aria-label="HostTech"' ) );
+ok( 'Hub CSS copied and stays Directory #0668d8', css.includes( '.bds-hub' ) && css.includes( 'min-height: 44px' ) && css.includes( 'background: #0668d8' ) && html.includes( 'id="bds-hub-dashboard"' ) );
 ok( 'Co motto', coHtml.includes( 'Your Website. Your Business. Your Opportunity.' ) );
 ok( 'Co H1', coHtml.includes( 'Your next website. Built for you.' ) );
 ok( 'Co Get My Website', coHtml.includes( 'Get My Website' ) );

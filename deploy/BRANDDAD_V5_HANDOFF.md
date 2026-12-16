@@ -1,6 +1,6 @@
 # BrandDad V5 handoff
 
-Updated: 15 Dec 2026 (America/Cancun). No secrets. No live deploy.
+Updated: 15 Dec 2026 (America/Cancun). Logo-accent restyle 0.1.1. No secrets. No live deploy.
 
 ## Branch / commit
 
@@ -19,27 +19,27 @@ Updated: 15 Dec 2026 (America/Cancun). No secrets. No live deploy.
 
 ## UI reference / token / component paths
 
-Primary visual reference: **Directory white/blue Experience + Hub**, because look-lock and Hub already lock the family.
+Shared **quality** (not a 1:1 Social/Directory clone): Arial, 44–48px controls, 18px cards, 72px sticky white header, Hub chrome. Each storefront’s accent comes from its live logo.
 
-| Token | Value | Source |
-|---|---|---|
-| Primary | `#0668d8` | `deploy/cursor/000-bds-directory-look-lock-mu.php` (git 0.1.46), live 0.1.49; Hub `bds-customer-surfaces-mu.php`; nav-fix; form-contrast |
-| Ink | `#0b172a` Hub / `#10243a` Directory | Hub CSS; look-lock body color |
-| Muted | `#526070` | Hub disabled + Social launch `--muted` |
-| Line | `#dbe5ef` | Hub section border; Social `--line` |
-| Soft | `#f4f8fc` / `#e8eef5` | Social `--soft`; Hub disabled fill |
-| Hero navy | `#071a33` | Social launch pages `.bdai-hero` |
-| Type | Arial, Helvetica, sans-serif | Social launch `font-family:Arial,sans-serif` |
-| Buttons | min-height 44–48px, radius 10px, weight 800, white on `#0668d8` | Hub + launch |
-| Cards | 18px radius, 1px `#dbe5ef` | launch `.bdai-card` |
-| Header | sticky white, 72px, `#e2e8f0` border | nav-fix `#site-header` |
+| Token | Co | HostTech | Source |
+|---|---|---|---|
+| Accent | `#1D8DFE` | `#1E6BFF` | Co B-mark light; HostTech SVG gradient start |
+| Accent 2 | — | `#3B9EFF` | HostTech SVG gradient end / kicker |
+| Hero / deep | `#001C44` | `#0A2540` | Co B-mark dark; HostTech word `#0A2540` |
+| Solid buttons | `#001C44` (white 16.8:1) | `#1E6BFF` (white 4.56:1) | Co bright `#1D8DFE` fails AA for white text (3.34:1) |
+| Hub buttons | `#0668d8` both | `#0668d8` both | Shared Hub, not storefront identity |
+| Ink / muted / line / type | `#0b172a` / `#526070` / `#dbe5ef` / Arial | same | Family quality |
 
-This PR **does not** use `#0878ed` (git launch 0.5.3) as the family primary. Directory/Hub `#0668d8` is the locked Experience color. Live Social was not restyled.
+Logos in `deploy/v5-storefronts/logos/`. Live sources: `branddad.co` B-mark PNG (`#1D8DFE` / `#001C44`); `https://hosttech.net/wp-content/uploads/hosttech-brand/hosttech-logo.svg`.
+
+This PR **does not** use Directory `#0668d8` or Social `#071a33` / `#0878ed` as Co/HostTech identity. Hub stays `#0668d8`. Live Social/Directory were not restyled.
 
 Shared files in this PR:
 
 - `deploy/v5-storefronts/family.css`
 - `deploy/v5-storefronts/family.js`
+- `deploy/v5-storefronts/logos/co-lockup.svg`
+- `deploy/v5-storefronts/logos/hosttech-logo.svg`
 - `deploy/bds-v5-storefront-lib.php`
 - `deploy/bds-v5-co-storefront-mu.php`
 - `deploy/bds-v5-hosttech-storefront-mu.php`
