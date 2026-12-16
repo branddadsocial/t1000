@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'BDS_V5_STOREFRONT_LIB' ) ) {
-	define( 'BDS_V5_STOREFRONT_LIB', '0.1.2' );
+	define( 'BDS_V5_STOREFRONT_LIB', '0.1.3' );
 }
 
 function bds_v5_host() {
@@ -145,9 +145,9 @@ function bds_v5_co_routes() {
 
 function bds_v5_ht_routes() {
 	return array(
-		'/'             => array( 'file' => 'hosttech/home.html', 'title' => 'Give your website a reliable home.', 'desc' => 'HostTech hosting and domains. Monthly plans from $9.99 live. Domain separate.' ),
-		'/hosting/'     => array( 'file' => 'hosttech/hosting.html', 'title' => 'Web hosting for every stage of your website.', 'desc' => 'Starter, Growth, Business, and Pro monthly hosting. Annual pending catalog.' ),
-		'/shopping/'    => array( 'file' => 'hosttech/hosting.html', 'title' => 'Web hosting for every stage of your website.', 'desc' => 'Starter, Growth, Business, and Pro monthly hosting. Annual pending catalog.' ),
+		'/'             => array( 'file' => 'hosttech/home.html', 'title' => 'Give your website a reliable home.', 'desc' => 'HostTech hosting and domains. Monthly from live product pages, yearly from the V5 owner map. Domain separate.' ),
+		'/hosting/'     => array( 'file' => 'hosttech/hosting.html', 'title' => 'Web hosting for every stage of your website.', 'desc' => 'Starter, Growth, Business, and Pro. Monthly live product pages; yearly V5 owner-stated.' ),
+		'/shopping/'    => array( 'file' => 'hosttech/hosting.html', 'title' => 'Web hosting for every stage of your website.', 'desc' => 'Starter, Growth, Business, and Pro. Monthly live product pages; yearly V5 owner-stated.' ),
 		'/domains/'     => array( 'file' => 'hosttech/domains.html', 'title' => 'Find and manage your domain.', 'desc' => 'Domain search. Registrar results are not invented on staging.' ),
 		'/migration/'   => array( 'file' => 'hosttech/migration.html', 'title' => 'Bring your website to HostTech.', 'desc' => 'Website migration review. Fees shown before you order. Not claimed free.' ),
 		'/help/'        => array( 'file' => 'hosttech/help.html', 'title' => 'How can we help?', 'desc' => 'HostTech help. No false SLA.' ),

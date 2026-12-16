@@ -805,7 +805,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <p class="bds-v5-kicker">Websites made simple</p>
     <h1>Your next website. Built for you.</h1>
     <p>Launch a website for your business, or start a new online business of your own. We build it, help you get online, and give you simple tools to keep it growing.</p>
-    <p class="bds-v5-offer">Eligible basic website design: $0 with qualifying hosting. Hosting and a domain are paid separately; terms apply. Hosting from $9.99/month on HostTech (live monthly plans). Annual hosting and the $0 design qualification are not open for checkout until the catalog confirms them.</p>
+    <p class="bds-v5-offer">Eligible basic website design: $0 with qualifying hosting. Hosting and a domain are paid separately; terms apply. Hosting from $9.99/month or $99/year. Domain additional. Monthly matches live HostTech product pages; yearly is the V5 owner-stated map. This page does not charge.</p>
     <div class="bds-v5-actions">
       <a class="bds-v5-btn" href="/get-started/">Get My Website</a>
       <a class="bds-v5-btn bds-v5-btn--light" href="/online-businesses/">Explore Online Businesses</a>
@@ -861,7 +861,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <li>Basic onsite SEO</li>
       <li>Managed hosting and SSL only when the qualifying HostTech plan is active</li>
     </ul>
-    <p>Your Domain. Your Content. Hosting monthly prices currently published on HostTech: Starter $9.99, Growth $14.99, Business $19.99, Pro $29.99. Domain additional at the registrar quote. Qualification rules, term, and total charged today are confirmed on Get Started before any payment.</p>
+    <p>Your Domain. Your Content. Hosting: Starter $9.99/mo or $99/year, Growth $14.99/mo or $149/year, Business $19.99/mo or $199/year, Pro $29.99/mo or $299/year. Monthly matches live HostTech product pages; yearly is the V5 owner-stated map. Domain additional at the registrar quote. Qualification rules, term, and total charged today are confirmed on Get Started before any payment. Overlay does not charge.</p>
     <a class="bds-v5-btn" href="/get-started/">See My Website Options</a>
     <a class="bds-v5-text" href="/website-pricing/">Already have hosting? View standalone design.</a>
     <p class="bds-v5-note">This is not a $0 total. Checkout stays closed for the $0 design SKU until the catalog and contract terms are verified. Get Started collects your brief and sends a quote path — it does not charge a card.</p>
@@ -1091,6 +1091,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       if (status) status.textContent = 'Request received';
     });
   }
+
+  document.querySelectorAll('[data-bds-interval]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var interval = chip.getAttribute('data-bds-interval');
+      document.querySelectorAll('[data-bds-interval]').forEach(function (c) {
+        c.classList.toggle('is-on', c === chip);
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bds-price] [data-month]').forEach(function (el) {
+        var next = el.getAttribute(interval === 'year' ? 'data-year' : 'data-month');
+        if (next) el.textContent = next;
+      });
+    });
+  });
 
   var calc = document.querySelector('[data-bds-calc]');
   if (calc) {

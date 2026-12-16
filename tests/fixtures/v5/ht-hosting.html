@@ -799,21 +799,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </header>
 <main id="main" class="bds-v5-wrap"><header class="bds-v5-page-hero">
   <h1>Web hosting for every stage of your website.</h1>
-  <p>Monthly prices match the live HostTech shop. Resource cells that are blank on the live product pages stay blank here. No invented uptime.</p>
+  <p>Monthly amounts match live HostTech product pages. Yearly amounts are the V5 owner-stated map. Resource cells that are blank on the live product pages stay blank here. No invented uptime. Overlay does not charge.</p>
 </header>
 <section class="bds-v5-section">
   <table class="bds-v5-table">
     <thead>
-      <tr><th>Plan</th><th>Monthly (live)</th><th>Yearly</th><th>What the live shop says</th><th></th></tr>
+      <tr><th>Plan</th><th>Monthly (live product page)</th><th>Yearly (V5 owner-stated)</th><th>What the live shop says</th><th></th></tr>
     </thead>
     <tbody>
-      <tr id="starter"><td>Starter</td><td>$9.99</td><td>Pending catalog</td><td>Solid shared hosting for new sites</td><td><a class="bds-v5-btn" href="/cart/?plan=starter">Choose Starter</a></td></tr>
-      <tr id="growth"><td>Growth</td><td>$14.99</td><td>Pending catalog</td><td>3 sites for side projects and small brands</td><td><a class="bds-v5-btn bds-v5-btn--ghost" href="/cart/?plan=growth">Choose Growth</a></td></tr>
-      <tr id="business"><td>Business</td><td>$19.99</td><td>Pending catalog</td><td>More power for growing sites and shops</td><td><a class="bds-v5-btn bds-v5-btn--ghost" href="/cart/?plan=business">Choose Business</a></td></tr>
-      <tr id="pro"><td>Pro</td><td>$29.99</td><td>Pending catalog</td><td>Higher limits when you need room to scale</td><td><a class="bds-v5-btn bds-v5-btn--ghost" href="/cart/?plan=pro">Choose Pro</a></td></tr>
+      <tr id="starter"><td>Starter</td><td>$9.99</td><td>$99</td><td>Solid shared hosting for new sites</td><td><a class="bds-v5-btn" href="/cart/?plan=starter">Choose Starter</a></td></tr>
+      <tr id="growth"><td>Growth</td><td>$14.99</td><td>$149</td><td>3 sites for side projects and small brands</td><td><a class="bds-v5-btn bds-v5-btn--ghost" href="/cart/?plan=growth">Choose Growth</a></td></tr>
+      <tr id="business"><td>Business</td><td>$19.99</td><td>$199</td><td>More power for growing sites and shops</td><td><a class="bds-v5-btn bds-v5-btn--ghost" href="/cart/?plan=business">Choose Business</a></td></tr>
+      <tr id="pro"><td>Pro</td><td>$29.99</td><td>$299</td><td>Higher limits when you need room to scale</td><td><a class="bds-v5-btn bds-v5-btn--ghost" href="/cart/?plan=pro">Choose Pro</a></td></tr>
     </tbody>
   </table>
-  <p class="bds-v5-note">Staging cart does not charge. On a verified HostTech Woo install, Choose Starter can resolve to the existing live product once the owner enables it. This MU does not silently replace those products.</p>
+  <p class="bds-v5-note">Verified 15 Dec 2026 (America/Cancun) from hosttech.net/product/starter-hosting/, growth-hosting, business-hosting, and pro-hosting: Woo public prices are $9.99 / $14.99 / $19.99 / $29.99 per month. V5 owner-stated yearly is $99 / $149 / $199 / $299; those yearly totals are not listed on those product pages. Staging cart does not charge. This MU does not silently replace live Woo products.</p>
 </section>
 <section class="bds-v5-section">
   <h2>What are you hosting?</h2>
@@ -925,6 +925,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       if (status) status.textContent = 'Request received';
     });
   }
+
+  document.querySelectorAll('[data-bds-interval]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var interval = chip.getAttribute('data-bds-interval');
+      document.querySelectorAll('[data-bds-interval]').forEach(function (c) {
+        c.classList.toggle('is-on', c === chip);
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bds-price] [data-month]').forEach(function (el) {
+        var next = el.getAttribute(interval === 'year' ? 'data-year' : 'data-month');
+        if (next) el.textContent = next;
+      });
+    });
+  });
 
   var calc = document.querySelector('[data-bds-calc]');
   if (calc) {

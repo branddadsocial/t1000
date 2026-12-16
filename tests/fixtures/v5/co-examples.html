@@ -918,6 +918,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     });
   }
 
+  document.querySelectorAll('[data-bds-interval]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var interval = chip.getAttribute('data-bds-interval');
+      document.querySelectorAll('[data-bds-interval]').forEach(function (c) {
+        c.classList.toggle('is-on', c === chip);
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bds-price] [data-month]').forEach(function (el) {
+        var next = el.getAttribute(interval === 'year' ? 'data-year' : 'data-month');
+        if (next) el.textContent = next;
+      });
+    });
+  });
+
   var calc = document.querySelector('[data-bds-calc]');
   if (calc) {
     function n(name) {

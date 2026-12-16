@@ -1,6 +1,6 @@
 # BrandDad V5 handoff
 
-Updated: 15 Dec 2026 (America/Cancun). Layout split 0.1.2. No secrets. No live deploy.
+Updated: 15 Dec 2026 (America/Cancun). HostTech prices 0.1.3. No secrets. Overlay does not charge.
 
 ## Branch / commit
 
@@ -75,7 +75,7 @@ Do not push those snapshots over live themes. This PR is an MU overlay plus sibl
 | `/online-businesses/*` | Co | Niche 15/30/90 article SKUs | Held. Proposed prices not checkout. |
 | `/cart/` Co | Co | Order review | Empty. No Complete Order. |
 | `/account/` Co | All | Hub | Staging empty states. |
-| `/` `/hosting/` HostTech | HostTech | Starter/Growth/Business/Pro monthly `$9.99/$14.99/$19.99/$29.99` | Monthly **observed live** on hosttech.net. Yearly pending catalog. Staging cart does not charge. |
+| `/` `/hosting/` HostTech | HostTech | Starter/Growth/Business/Pro | **Monthly live Woo product pages** `$9.99/$14.99/$19.99/$29.99`. **Yearly V5 owner-stated** `$99/$149/$199/$299` (not listed on those product pages). Overlay does not charge. |
 | `/domains/` | HostTech | Registrar | Honest “couldn’t check” until adapter. No fake RDAP. |
 | `/migration/` | HostTech | Migration | Review form. Not claimed free. |
 
@@ -105,13 +105,13 @@ node tests/v5-storefront-contract.mjs
 
 Delete the three PHP files and the `deploy/v5-storefronts/` folder from `wp-content/mu-plugins/` (or never drop them). Live sites unchanged if the staging constant was never set.
 
-## Still git-only vs live
+## Git vs live (15 Dec 2026, America/Cancun)
 
 | Item | State |
 |---|---|
-| This V5 storefront | Git-only. Not on live Co/HostTech. |
-| PR 9 Co login host | Git-only. Live `.co` login still leaves for Directory (StartHost package blocker). |
+| Overlay 0.1.2 | Already on live HostTech `/` and `/shopping/` (BrandDadSocial1). Yearly still **Pending catalog**. |
+| Overlay 0.1.3 (this commit) | Git until BrandDadSocial1 re-drops. Shows monthly live Woo **and** V5 owner-stated yearly `$99/$149/$199/$299`. Overlay does not charge. |
+| Woo product pages | Starter $9.99, Growth $14.99, Business $19.99, Pro $29.99 **/ mo only**. No yearly dollar on those pages. |
 | Social homepage | Live, unchanged. |
-| Directory Experience | Live, unchanged. Headless Chrome from this VM hit Cloudflare challenge; WebFetch still returned the current Experience copy. |
-| HostTech live shop | Unchanged. Monthly prices reused as observed. |
-| Co live public model | Still logos from $19 / sites from $199. Replaced only in this staging overlay. |
+| Directory Experience | Live, unchanged. |
+| Co live public model | Still logos / $199 sites on un-overlaid Co product URLs. Overlay `$0` design is not checkout. |

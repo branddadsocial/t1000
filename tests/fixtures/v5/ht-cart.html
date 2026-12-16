@@ -810,7 +810,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <script>
 (function () {
   var q = new URLSearchParams(location.search).get('plan') || '';
-  var allowed = { starter: 'Starter $9.99/mo (live)', growth: 'Growth $14.99/mo (live)', business: 'Business $19.99/mo (live)', pro: 'Pro $29.99/mo (live)' };
+  var allowed = { starter: 'Starter $9.99/mo live product page / $99 year V5 owner-stated', growth: 'Growth $14.99/mo live product page / $149 year V5 owner-stated', business: 'Business $19.99/mo live product page / $199 year V5 owner-stated', pro: 'Pro $29.99/mo live product page / $299 year V5 owner-stated' };
   var el = document.getElementById('bds-v5-plan-label');
   if (el) el.textContent = allowed[q] ? ('Preview selection: ' + allowed[q]) : 'No plan selected.';
 })();
@@ -911,6 +911,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       if (status) status.textContent = 'Request received';
     });
   }
+
+  document.querySelectorAll('[data-bds-interval]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var interval = chip.getAttribute('data-bds-interval');
+      document.querySelectorAll('[data-bds-interval]').forEach(function (c) {
+        c.classList.toggle('is-on', c === chip);
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bds-price] [data-month]').forEach(function (el) {
+        var next = el.getAttribute(interval === 'year' ? 'data-year' : 'data-month');
+        if (next) el.textContent = next;
+      });
+    });
+  });
 
   var calc = document.querySelector('[data-bds-calc]');
   if (calc) {

@@ -802,7 +802,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <p class="bds-v5-kicker">Reliable Hosting. Affordable Prices.</p>
     <h1>Give your website a reliable home.</h1>
     <p>Start a new website or move the one you already have. Choose affordable hosting that fits your needs, with straightforward pricing and help when you need it.</p>
-    <p class="bds-v5-offer">Hosting from $9.99/month. That monthly Starter price is the live HostTech catalog. Annual totals are not shown as a buyable toggle until the catalog confirms them. Domain is separate.</p>
+    <p class="bds-v5-offer">Hosting from $9.99/month or $99/year. Domain additional. Monthly amounts match live HostTech product pages. Yearly $99/$149/$199/$299 are the V5 owner-stated prices; those yearly totals are not listed on the live product pages. This page does not charge.</p>
     <div class="bds-v5-actions">
       <a class="bds-v5-btn" href="/hosting/">Compare Hosting Plans</a>
       <a class="bds-v5-btn bds-v5-btn--ghost" href="/domains/">Find a Domain</a>
@@ -814,9 +814,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     </ul>
   </div>
   <aside class="bds-v5-hero-panel">
-    <p class="bds-v5-kicker">Live catalog</p>
-    <p class="bds-v5-price"><strong>$9.99</strong> <span>/ month</span></p>
-    <p>Starter shared hosting. Domain is separate. Annual billing stays pending until the catalog confirms it.</p>
+    <p class="bds-v5-kicker">Starter</p>
+    <p class="bds-v5-price" data-bds-price><strong data-month="$9.99" data-year="$99">$9.99</strong> <span data-month="/ month" data-year="/ year">/ month</span></p>
+    <p>Live product page is $9.99/mo. V5 owner map also lists $99/year. Domain is separate. No charge from this overlay.</p>
     <a class="bds-v5-btn bds-v5-btn--light" href="/hosting/#starter">Choose Starter</a>
   </aside>
 </section>
@@ -834,37 +834,41 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 <section class="bds-v5-section" id="plans">
   <h2>Choose hosting that fits your website.</h2>
-  <p>Select the resources and features you need. See the full price before checkout. Monthly prices below are the live HostTech shop. Default highlighted plan is Starter, not the highest price.</p>
+  <p>Select the resources and features you need. See the full price before checkout. Default highlighted plan is Starter, not the highest price.</p>
+  <div class="bds-v5-filters" role="group" aria-label="Billing interval">
+    <button type="button" class="bds-v5-chip is-on" data-bds-interval="month" aria-pressed="true">Monthly</button>
+    <button type="button" class="bds-v5-chip" data-bds-interval="year" aria-pressed="false">Yearly</button>
+  </div>
   <div class="bds-v5-grid bds-v5-grid--4">
     <article class="bds-v5-card bds-v5-card--feature">
       <span class="bds-v5-badge">Starter</span>
       <h3>Starter</h3>
-      <p class="bds-v5-price"><strong>$9.99</strong> <span>/ month</span></p>
+      <p class="bds-v5-price" data-bds-price><strong data-month="$9.99" data-year="$99">$9.99</strong> <span data-month="/ month" data-year="/ year">/ month</span></p>
       <p>For simple websites and personal projects. Live shop: solid shared hosting for new sites.</p>
       <p class="bds-v5-note">Exact disk, bandwidth, inode, CPU, and backup numbers are not listed here because the live product page does not publish a complete resource matrix. We will not invent them.</p>
       <a class="bds-v5-btn" href="/hosting/#starter">Choose Starter</a>
     </article>
     <article class="bds-v5-card">
       <h3>Growth</h3>
-      <p class="bds-v5-price"><strong>$14.99</strong> <span>/ month</span></p>
+      <p class="bds-v5-price" data-bds-price><strong data-month="$14.99" data-year="$149">$14.99</strong> <span data-month="/ month" data-year="/ year">/ month</span></p>
       <p>For growing businesses and content sites. Live shop: 3 sites for side projects and small brands.</p>
       <a class="bds-v5-btn bds-v5-btn--ghost" href="/hosting/#growth">Choose Growth</a>
     </article>
     <article class="bds-v5-card">
       <h3>Business</h3>
-      <p class="bds-v5-price"><strong>$19.99</strong> <span>/ month</span></p>
+      <p class="bds-v5-price" data-bds-price><strong data-month="$19.99" data-year="$199">$19.99</strong> <span data-month="/ month" data-year="/ year">/ month</span></p>
       <p>For websites with more demanding needs. Live shop: more power for growing sites and shops.</p>
       <a class="bds-v5-btn bds-v5-btn--ghost" href="/hosting/#business">Choose Business</a>
     </article>
     <article class="bds-v5-card">
       <h3>Pro</h3>
-      <p class="bds-v5-price"><strong>$29.99</strong> <span>/ month</span></p>
+      <p class="bds-v5-price" data-bds-price><strong data-month="$29.99" data-year="$299">$29.99</strong> <span data-month="/ month" data-year="/ year">/ month</span></p>
       <p>For larger projects that need more resources. Live shop: higher limits when you need room to scale.</p>
       <a class="bds-v5-btn bds-v5-btn--ghost" href="/hosting/#pro">Choose Pro</a>
     </article>
   </div>
   <a class="bds-v5-text" href="/hosting/">Compare All Features</a>
-  <p>Domain paid separately. Annual $99/$149/$199/$299 figures are proposed only and are not buy buttons here.</p>
+  <p>Domain paid separately. Monthly $9.99/$14.99/$19.99/$29.99 match live HostTech product pages. Yearly $99/$149/$199/$299 are V5 owner-stated prices, not a live Woo yearly SKU on those pages. Toggle is display only; overlay does not charge.</p>
 </section>
 
 <section class="bds-v5-section" id="migration">
@@ -877,7 +881,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <section class="bds-v5-section" id="why">
   <h2>Straightforward hosting, built around your needs.</h2>
   <div class="bds-v5-grid bds-v5-grid--3">
-    <article class="bds-v5-card"><h3>Clear monthly and annual pricing</h3><p>Monthly amounts match the live shop. Annual billing is disclosed only after the catalog confirms it.</p></article>
+    <article class="bds-v5-card"><h3>Clear monthly and annual pricing</h3><p>Monthly amounts match live HostTech product pages. Yearly totals on this storefront are the V5 owner-stated $99/$149/$199/$299 map, labeled as such because the live product pages only publish /mo.</p></article>
     <article class="bds-v5-card"><h3>Manage domains and hosting in one place</h3><p>Account stays on HostTech for hosting-only customers. No Co page quota on independent hosting.</p></article>
     <article class="bds-v5-card"><h3>Help when you need it</h3><p>Support hours follow the live contact path. We do not claim 24/7 unless that is verified.</p></article>
   </div>
@@ -999,6 +1003,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       if (status) status.textContent = 'Request received';
     });
   }
+
+  document.querySelectorAll('[data-bds-interval]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var interval = chip.getAttribute('data-bds-interval');
+      document.querySelectorAll('[data-bds-interval]').forEach(function (c) {
+        c.classList.toggle('is-on', c === chip);
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bds-price] [data-month]').forEach(function (el) {
+        var next = el.getAttribute(interval === 'year' ? 'data-year' : 'data-month');
+        if (next) el.textContent = next;
+      });
+    });
+  });
 
   var calc = document.querySelector('[data-bds-calc]');
   if (calc) {

@@ -851,7 +851,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   </section>
   <section data-step="4" class="bds-v5-card" hidden>
     <h2>Recommended option</h2>
-    <p>Primary: hosted basic website with qualifying HostTech hosting, $0 design fee when that SKU is approved. Hosting from $9.99/month on live HostTech plans. Domain extra.</p>
+    <p>Primary: hosted basic website with qualifying HostTech hosting, $0 design fee when that SKU is approved. Hosting from $9.99/month or $99/year. Domain extra. Overlay does not charge.</p>
     <p>Alternative: paid standalone design if you keep other hosting, or a custom quote for stores and larger sites.</p>
     <p class="bds-v5-note">These are recommendations, not a charge. Annual vs monthly term, due today, and page limits will be confirmed from the catalog before any payment.</p>
     <div class="bds-v5-actions">
@@ -970,6 +970,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       if (status) status.textContent = 'Request received';
     });
   }
+
+  document.querySelectorAll('[data-bds-interval]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var interval = chip.getAttribute('data-bds-interval');
+      document.querySelectorAll('[data-bds-interval]').forEach(function (c) {
+        c.classList.toggle('is-on', c === chip);
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bds-price] [data-month]').forEach(function (el) {
+        var next = el.getAttribute(interval === 'year' ? 'data-year' : 'data-month');
+        if (next) el.textContent = next;
+      });
+    });
+  });
 
   var calc = document.querySelector('[data-bds-calc]');
   if (calc) {
