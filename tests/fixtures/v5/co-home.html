@@ -546,6 +546,224 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .bds-v5-steps { grid-template-columns: 1fr; padding: 32px 22px; }
   .bds-v5-card { padding: 22px; }
 }
+
+/* Brand layouts — same quality, not the Social/Directory navy rounded-hero clone.
+   Hub CSS above stays Directory #0668d8. */
+.bds-v5 { overflow-x: clip; }
+
+.bds-v5--co {
+  --radius-btn: 4px;
+  --radius-card: 12px;
+  --radius-hero: 0px;
+}
+.bds-v5--co .bds-v5-header:before { height: 4px; background: #1D8DFE; }
+.bds-v5--co .bds-v5-page-hero .bds-v5-kicker { color: #1D8DFE; }
+.bds-v5--co .bds-v5-page-hero h1,
+.bds-v5--co .bds-v5-section h2 {
+  font-size: clamp(34px, 5.4vw, 56px);
+  letter-spacing: -0.05em;
+}
+.bds-v5--co .bds-v5-btn {
+  border-radius: 4px;
+  min-height: 52px;
+  padding: 0 22px;
+}
+.bds-v5--co .bds-v5-chip { border-radius: 4px; }
+.bds-v5--co .bds-v5-hero,
+.bds-v5--co .bds-v5-final {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(180px, 0.7fr);
+  align-items: center;
+  gap: 24px 40px;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  width: 100vw;
+  max-width: 100vw;
+  border-radius: 0;
+  padding: clamp(48px, 8vw, 104px) max(20px, calc(50vw - 570px));
+  background: #001C44;
+  box-shadow: inset 10px 0 0 #1D8DFE;
+  color: #fff;
+}
+.bds-v5--co .bds-v5-hero h1 {
+  max-width: 11ch;
+  font-size: clamp(46px, 7.4vw, 86px);
+  letter-spacing: -0.06em;
+  color: #fff;
+}
+.bds-v5--co .bds-v5-hero-copy > p,
+.bds-v5--co .bds-v5-final > p { color: #d5e8ff; }
+.bds-v5--co .bds-v5-offer { color: #fff !important; }
+.bds-v5--co .bds-v5-hero .bds-v5-btn {
+  background: #fff;
+  color: #001C44 !important;
+  border-color: #fff;
+}
+.bds-v5--co .bds-v5-hero .bds-v5-btn--light {
+  background: transparent;
+  color: #fff !important;
+  border-color: #1D8DFE;
+}
+.bds-v5--co .bds-v5-hero-mark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.bds-v5--co .bds-v5-hero-mark svg {
+  width: min(280px, 100%);
+  height: auto;
+  filter: drop-shadow(0 18px 40px rgba(29, 141, 254, 0.35));
+}
+.bds-v5--co .bds-v5-final {
+  grid-template-columns: 1fr;
+  background: #e8f3ff;
+  color: #001C44;
+  box-shadow: inset 10px 0 0 #1D8DFE;
+}
+.bds-v5--co .bds-v5-final h2 { color: #001C44; max-width: 18ch; font-size: clamp(32px, 5vw, 52px); }
+.bds-v5--co .bds-v5-final > p { color: #526070; }
+.bds-v5--co .bds-v5-final .bds-v5-btn--light {
+  background: #fff;
+  color: #001C44 !important;
+  border-color: #001C44;
+}
+.bds-v5--co .bds-v5-steps { border-radius: 4px; }
+.bds-v5--co .bds-v5-steps li:before {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  background: #001C44;
+  color: #fff;
+  font-size: 20px;
+  border-radius: 4px;
+}
+
+.bds-v5--ht {
+  --radius-btn: 999px;
+  --radius-card: 8px;
+  --radius-hero: 0px;
+}
+.bds-v5--ht .bds-v5-header {
+  background: #f3f7ff;
+  box-shadow: none;
+  border-bottom: 1px solid #d7e3f8;
+}
+.bds-v5--ht .bds-v5-header:before {
+  height: 6px;
+  background: linear-gradient(90deg, #1E6BFF, #3B9EFF);
+}
+.bds-v5--ht .bds-v5-page-hero .bds-v5-kicker { color: #1E6BFF; }
+.bds-v5--ht .bds-v5-page-hero h1,
+.bds-v5--ht .bds-v5-section h2 {
+  font-size: clamp(26px, 3.6vw, 40px);
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+.bds-v5--ht .bds-v5-kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #1E6BFF;
+}
+.bds-v5--ht .bds-v5-btn {
+  border-radius: 999px;
+  min-height: 46px;
+  border: 0;
+  background: linear-gradient(135deg, #1E6BFF, #3B9EFF);
+}
+.bds-v5--ht .bds-v5-btn--ghost {
+  background: #fff;
+  color: #1E6BFF !important;
+  border: 2px solid #1E6BFF;
+}
+.bds-v5--ht .bds-v5-chip { border-radius: 999px; }
+.bds-v5--ht .bds-v5-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 360px);
+  gap: 28px;
+  align-items: stretch;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  width: 100vw;
+  max-width: 100vw;
+  border-radius: 0;
+  padding: clamp(36px, 6vw, 72px) max(20px, calc(50vw - 570px));
+  background: #f3f7ff;
+  color: #0A2540;
+}
+.bds-v5--ht .bds-v5-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(30px, 4.4vw, 46px);
+  letter-spacing: -0.03em;
+  color: #0A2540;
+}
+.bds-v5--ht .bds-v5-hero-copy > p { color: #52677d; }
+.bds-v5--ht .bds-v5-offer { color: #0A2540 !important; font-weight: 700; }
+.bds-v5--ht .bds-v5-trust {
+  border-top: 1px solid #d7e3f8;
+}
+.bds-v5--ht .bds-v5-trust li { color: #0A2540; }
+.bds-v5--ht .bds-v5-trust li:before { color: #1E6BFF; }
+.bds-v5--ht .bds-v5-hero-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1E6BFF 0%, #3B9EFF 100%);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(30, 107, 255, 0.28);
+}
+.bds-v5--ht .bds-v5-hero-panel .bds-v5-kicker { color: #fff; }
+.bds-v5--ht .bds-v5-hero-panel .bds-v5-price { margin: 4px 0 8px; }
+.bds-v5--ht .bds-v5-hero-panel .bds-v5-price strong { font-size: 48px; color: #fff; }
+.bds-v5--ht .bds-v5-hero-panel .bds-v5-price span,
+.bds-v5--ht .bds-v5-hero-panel p { color: rgba(255,255,255,0.92); }
+.bds-v5--ht .bds-v5-hero-panel .bds-v5-btn--light {
+  margin-top: 12px;
+  align-self: flex-start;
+  background: #fff;
+  color: #1E6BFF !important;
+  border: 0;
+}
+.bds-v5--ht .bds-v5-final {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  width: 100vw;
+  max-width: 100vw;
+  border-radius: 0;
+  padding: clamp(36px, 6vw, 64px) max(20px, calc(50vw - 570px));
+  background: linear-gradient(90deg, #1E6BFF, #3B9EFF);
+  color: #fff;
+}
+.bds-v5--ht .bds-v5-final h2 { color: #fff; font-size: clamp(26px, 3.8vw, 40px); }
+.bds-v5--ht .bds-v5-final > p { color: rgba(255,255,255,0.92); }
+.bds-v5--ht .bds-v5-final .bds-v5-btn--light {
+  background: #fff;
+  color: #1E6BFF !important;
+  border: 0;
+}
+.bds-v5--ht .bds-v5-card { box-shadow: none; }
+.bds-v5--ht .bds-v5-steps {
+  border-radius: 8px;
+  background: #eaf1ff;
+}
+
+@media (max-width: 900px) {
+  .bds-v5--co .bds-v5-hero,
+  .bds-v5--ht .bds-v5-hero { grid-template-columns: 1fr; }
+  .bds-v5--co .bds-v5-hero-mark { display: none; }
+}
+@media (max-width: 520px) {
+  .bds-v5--co .bds-v5-hero,
+  .bds-v5--co .bds-v5-final,
+  .bds-v5--ht .bds-v5-hero,
+  .bds-v5--ht .bds-v5-final {
+    border-radius: 0;
+    padding: 36px 20px;
+  }
+}
 </style>
 </head><body class="bds-v5 bds-v5--co">
 <a class="bds-v5-skip" href="#main">Skip to content</a>
@@ -583,19 +801,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </div></nav>
 </header>
 <main id="main" class="bds-v5-wrap"><section class="bds-v5-hero">
-  <p class="bds-v5-kicker">Websites made simple</p>
-  <h1>Your next website. Built for you.</h1>
-  <p>Launch a website for your business, or start a new online business of your own. We build it, help you get online, and give you simple tools to keep it growing.</p>
-  <p class="bds-v5-offer">Eligible basic website design: $0 with qualifying hosting. Hosting and a domain are paid separately; terms apply. Hosting from $9.99/month on HostTech (live monthly plans). Annual hosting and the $0 design qualification are not open for checkout until the catalog confirms them.</p>
-  <div class="bds-v5-actions">
-    <a class="bds-v5-btn" href="/get-started/">Get My Website</a>
-    <a class="bds-v5-btn bds-v5-btn--light" href="/online-businesses/">Explore Online Businesses</a>
+  <div class="bds-v5-hero-copy">
+    <p class="bds-v5-kicker">Websites made simple</p>
+    <h1>Your next website. Built for you.</h1>
+    <p>Launch a website for your business, or start a new online business of your own. We build it, help you get online, and give you simple tools to keep it growing.</p>
+    <p class="bds-v5-offer">Eligible basic website design: $0 with qualifying hosting. Hosting and a domain are paid separately; terms apply. Hosting from $9.99/month on HostTech (live monthly plans). Annual hosting and the $0 design qualification are not open for checkout until the catalog confirms them.</p>
+    <div class="bds-v5-actions">
+      <a class="bds-v5-btn" href="/get-started/">Get My Website</a>
+      <a class="bds-v5-btn bds-v5-btn--light" href="/online-businesses/">Explore Online Businesses</a>
+    </div>
+    <ul class="bds-v5-trust">
+      <li>Built for mobile</li>
+      <li>Your own domain</li>
+      <li>Support after launch</li>
+    </ul>
   </div>
-  <ul class="bds-v5-trust">
-    <li>Built for mobile</li>
-    <li>Your own domain</li>
-    <li>Support after launch</li>
-  </ul>
+  <div class="bds-v5-hero-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 48" role="presentation">
+      <path fill="#1D8DFE" d="M3 1.8h14.6c9.2 0 16.6 5.2 16.6 12.6 0 5-2.6 9.2-7.2 11.4L3 21.2V1.8z"/>
+      <path fill="#ffffff" d="M3 21.6h14.4c10.2 0 18.6 5.6 18.6 13.2 0 7.6-8.4 13.2-18.6 13.2H3V21.6z"/>
+      <path fill="#001C44" d="M6.2 23.8 27 12.4v22.8z"/>
+    </svg>
+  </div>
 </section>
 
 <section class="bds-v5-section" id="paths">

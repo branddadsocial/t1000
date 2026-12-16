@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'BDS_V5_STOREFRONT_LIB' ) ) {
-	define( 'BDS_V5_STOREFRONT_LIB', '0.1.1' );
+	define( 'BDS_V5_STOREFRONT_LIB', '0.1.2' );
 }
 
 function bds_v5_host() {

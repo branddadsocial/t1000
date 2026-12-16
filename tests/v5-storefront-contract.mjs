@@ -31,9 +31,9 @@ function ok( name, pass, detail = '' ) {
   checks.push( { name, pass: Boolean( pass ), detail } );
 }
 
-ok( 'lib version pinned', /BDS_V5_STOREFRONT_LIB', '0\.1\.1'/.test( lib ) );
-ok( 'co mu version pinned', /BDS_V5_CO_STOREFRONT_VER', '0\.1\.1'/.test( coMu ) );
-ok( 'ht mu version pinned', /BDS_V5_HT_STOREFRONT_VER', '0\.1\.1'/.test( htMu ) );
+ok( 'lib version pinned', /BDS_V5_STOREFRONT_LIB', '0\.1\.2'/.test( lib ) );
+ok( 'co mu version pinned', /BDS_V5_CO_STOREFRONT_VER', '0\.1\.2'/.test( coMu ) );
+ok( 'ht mu version pinned', /BDS_V5_HT_STOREFRONT_VER', '0\.1\.2'/.test( htMu ) );
 ok( 'CRLF strip on host', lib.includes( '[\\r\\n\\x00\\t]' ) );
 ok( 'Social host listed as no-op', lib.includes( "'branddad.social'" ) && lib.includes( 'bds_v5_is_social_or_directory' ) );
 ok( 'Directory host listed as no-op', lib.includes( "'directory.branddad.social'" ) );
@@ -52,6 +52,10 @@ ok( 'does not use launch #0878ed as a primary', ! /--[a-z-]+:\s*#0878ed/.test( c
 ok( 'Co theme-color is logo navy', coHtml.includes( 'theme-color" content="#001C44"' ) && coHtml.includes( 'aria-label="BrandDad.co"' ) );
 ok( 'HostTech theme-color is mark blue', htHtml.includes( 'theme-color" content="#1E6BFF"' ) && htHtml.includes( 'aria-label="HostTech"' ) );
 ok( 'Hub CSS copied and stays Directory #0668d8', css.includes( '.bds-hub' ) && css.includes( 'min-height: 44px' ) && css.includes( 'background: #0668d8' ) && html.includes( 'id="bds-hub-dashboard"' ) );
+ok( 'Co hero is full-bleed studio with B-mark', coHtml.includes( 'bds-v5-hero-mark' ) && css.includes( 'box-shadow: inset 10px 0 0 #1D8DFE' ) && css.includes( 'font-size: clamp(46px, 7.4vw, 86px)' ) );
+ok( 'HostTech hero is light split with price panel', htHtml.includes( 'bds-v5-hero-panel' ) && css.includes( 'background: #f3f7ff' ) && css.includes( 'linear-gradient(160deg, #1E6BFF' ) );
+ok( 'button radii differ Co square vs HT pill', css.includes( '.bds-v5--co .bds-v5-btn' ) && css.includes( 'border-radius: 4px' ) && css.includes( '.bds-v5--ht .bds-v5-btn' ) && css.includes( 'border-radius: 999px' ) );
+ok( 'not the shared 28px rounded hero as identity', css.includes( '--radius-hero: 0px' ) );
 ok( 'Co motto', coHtml.includes( 'Your Website. Your Business. Your Opportunity.' ) );
 ok( 'Co H1', coHtml.includes( 'Your next website. Built for you.' ) );
 ok( 'Co Get My Website', coHtml.includes( 'Get My Website' ) );

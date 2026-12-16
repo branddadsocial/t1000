@@ -1,6 +1,6 @@
 # BrandDad V5 handoff
 
-Updated: 15 Dec 2026 (America/Cancun). Logo-accent restyle 0.1.1. No secrets. No live deploy.
+Updated: 15 Dec 2026 (America/Cancun). Layout split 0.1.2. No secrets. No live deploy.
 
 ## Branch / commit
 
@@ -19,7 +19,15 @@ Updated: 15 Dec 2026 (America/Cancun). Logo-accent restyle 0.1.1. No secrets. No
 
 ## UI reference / token / component paths
 
-Shared **quality** (not a 1:1 Social/Directory clone): Arial, 44–48px controls, 18px cards, 72px sticky white header, Hub chrome. Each storefront’s accent comes from its live logo.
+Shared **quality** (not a 1:1 Social/Directory clone): Arial, 44–52px controls, Hub chrome, 72px header. Layout is brand-specific as of 0.1.2 — not one navy rounded-hero with swapped logos.
+
+| | Co | HostTech | Social (live, untouched) | Directory (live, untouched) |
+|---|---|---|---|---|
+| Hero | Full-bleed `#001C44` studio, 10px `#1D8DFE` rail, giant B-mark, 86px type | Light `#f3f7ff` split + `#1E6BFF`→`#3B9EFF` price panel, 46px type | Navy rounded launch `#071a33` | White/blue Experience `#0668d8` |
+| Buttons | 4px square, `#001C44` fill | Pill + gradient `#1E6BFF` | Launch navy / `#0878ed` (live) | `#0668d8` |
+| Hub | `#0668d8` | `#0668d8` | `#0668d8` | `#0668d8` |
+
+Each storefront’s accent still comes from its live logo.
 
 | Token | Co | HostTech | Source |
 |---|---|---|---|
