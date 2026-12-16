@@ -1,0 +1,15 @@
+<header class="bds-v5-page-hero">
+  <h1>Bring your website to HostTech.</h1>
+  <p>Tell us the current platform, approximate size, and whether you need DNS help. Fees are shown before you order. We do not claim free migration.</p>
+</header>
+<section class="bds-v5-section">
+  <form class="bds-v5-form bds-v5-card" method="post" action="/migration/" onsubmit="event.preventDefault(); this.querySelector('[data-mig-done]').hidden=false;">
+    <label>Current platform <input name="platform" type="text" required></label>
+    <label>About how large is the site? <input name="size" type="text" placeholder="pages, media, or MB if you know"></label>
+    <label>Do you control the domain DNS? <select name="dns"><option>Yes</option><option>Not sure</option><option>No</option></select></label>
+    <label>Notes <textarea name="notes"></textarea></label>
+    <p>Do not paste passwords or control-panel keys into this form.</p>
+    <button class="bds-v5-btn" type="submit">Request migration review</button>
+    <p data-mig-done class="bds-v5-success" hidden>Staging: request stayed in the browser. No site was moved.</p>
+  </form>
+</section>

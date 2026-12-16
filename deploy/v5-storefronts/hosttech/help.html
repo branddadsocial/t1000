@@ -1,0 +1,17 @@
+<header class="bds-v5-page-hero">
+  <h1>How can we help?</h1>
+  <p>Guides, tickets, and contact. No false SLA.</p>
+</header>
+<section class="bds-v5-section bds-v5-faq">
+  <details open><summary>Billing</summary><p>Use the HostTech account and Woo receipts. This help page does not change a subscription.</p></details>
+  <details><summary>DNS and SSL</summary><p>Provisioning status is separate from payment status. If setup is still manual on live HostTech, we say so instead of claiming instant SSL.</p></details>
+  <details><summary>Contact</summary><p>Use the existing HostTech contact path. WhatsApp numbers that conflict on live HostTech are not repeated here until verified.</p></details>
+</section>
+<section class="bds-v5-section">
+  <form class="bds-v5-form bds-v5-card" method="post" action="/help/" onsubmit="event.preventDefault(); this.querySelector('[data-help-done]').hidden=false;">
+    <label>Your question <textarea name="q" required minlength="8"></textarea></label>
+    <label>Email <input type="email" name="email" required></label>
+    <button class="bds-v5-btn" type="submit">Send</button>
+    <p data-help-done class="bds-v5-success" hidden>Staging: not sent to production support.</p>
+  </form>
+</section>

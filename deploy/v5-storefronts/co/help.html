@@ -1,0 +1,17 @@
+<header class="bds-v5-page-hero">
+  <h1>Help</h1>
+  <p>How can we help? This staging help center lists real next steps. It does not name internal vendors.</p>
+</header>
+<section class="bds-v5-section bds-v5-faq">
+  <details open><summary>Orders and quotes</summary><p>Get Started sends a brief. Live payment uses the existing WooCommerce checkout on this host once a SKU is verified. Do not send card data in chat.</p></details>
+  <details><summary>Account</summary><p>Use Account on this host. Staging does not send login to Social or Directory.</p></details>
+  <details><summary>Support</summary><p>Email hello@branddad.social for BrandDad questions. Hosting-only questions belong on HostTech after that storefront is approved. This page does not open a public HostTech promotion while the dual gate is off.</p></details>
+</section>
+<section class="bds-v5-section">
+  <form class="bds-v5-form bds-v5-card" method="post" action="/help/" onsubmit="event.preventDefault(); this.querySelector('[data-help-done]').hidden=false;">
+    <label>Your question <textarea name="q" required minlength="8"></textarea></label>
+    <label>Email <input name="email" type="email" required></label>
+    <button class="bds-v5-btn" type="submit">Send</button>
+    <p data-help-done class="bds-v5-success" hidden>Staging: the message stayed in the browser. Live ticket routing is not connected here.</p>
+  </form>
+</section>

@@ -1,0 +1,18 @@
+<header class="bds-v5-page-hero">
+  <h1>Review your hosting order</h1>
+  <p>Recurrence, domain quote, taxes, migration, and add-ons list here when the catalog row is live. Staging does not charge.</p>
+</header>
+<section class="bds-v5-card">
+  <p>Selected plan label is taken from the query string for preview only. It is not a Woo cart.</p>
+  <p id="bds-v5-plan-label"></p>
+  <p class="bds-v5-held">Complete Order withheld until sandbox or live Woo checkout is authorized for this host.</p>
+  <a class="bds-v5-btn bds-v5-btn--ghost" href="/hosting/">Back to plans</a>
+</section>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('plan') || '';
+  var allowed = { starter: 'Starter $9.99/mo (live)', growth: 'Growth $14.99/mo (live)', business: 'Business $19.99/mo (live)', pro: 'Pro $29.99/mo (live)' };
+  var el = document.getElementById('bds-v5-plan-label');
+  if (el) el.textContent = allowed[q] ? ('Preview selection: ' + allowed[q]) : 'No plan selected.';
+})();
+</script>
